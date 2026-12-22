@@ -23,7 +23,7 @@ export const LocationSection: React.FC = () => {
   };
 
   return (
-    <section className="section-space bg-[#F4EFE6]/70 border-y border-[#EFEAE1] relative overflow-hidden">
+    <section id="contact-location" className="section-space bg-[#F4EFE6]/70 border-y border-[#EFEAE1] relative overflow-hidden scroll-mt-24">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 -right-24 w-80 h-80 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -133,8 +133,8 @@ export const LocationSection: React.FC = () => {
                 <div className="relative rounded-2xl overflow-hidden aspect-[16/9] w-full bg-[#0E2016] border border-[#EFEAE1] mb-3.5 group shadow-sm">
                   <img
                     src={HOSTEL_INFO.bannerUrl}
-                    alt="ISHANVI Hostel Banner"
-                    className="w-full h-full object-cover object-[65%_center] transition-transform duration-700 group-hover:scale-105"
+                    alt="ISHANVI Hostel and Accommodation room showcase visual near ISMS Sankalp, Ambegaon Bk, Pune"
+                    className="w-full h-full object-cover object-[72%_center] transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"

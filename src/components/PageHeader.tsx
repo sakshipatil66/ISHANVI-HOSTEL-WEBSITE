@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE } from '../lib/motion';
-import { MaskedLineReveal } from './CinematicReveal';
+import { MaskedWordReveal, MagneticButton } from './CinematicReveal';
 
 export type PageHeaderVariant =
   | 'editorial'
@@ -126,18 +126,20 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 <span className="w-5 sm:w-7 h-[1.5px] bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] shrink-0" />
               </motion.div>
 
-              <h1 className="title-page text-white">
-                <MaskedLineReveal immediate delay={0.14} className="pb-1">
-                  {title}
-                  {titleAccent && (
-                    <>
-                      {' '}
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#DFB76C] via-[#FFF3D6] to-[#E8C680] italic font-normal">
-                        {titleAccent}
-                      </span>
-                    </>
-                  )}
-                </MaskedLineReveal>
+              <h1 className="title-page text-white pb-1">
+                <MaskedWordReveal text={title} immediate delay={0.12} stagger={0.055} />
+                {titleAccent && (
+                  <>
+                    {' '}
+                    <MaskedWordReveal
+                      text={titleAccent}
+                      immediate
+                      delay={0.22}
+                      stagger={0.055}
+                      wordClassName="text-transparent bg-clip-text bg-gradient-to-r from-[#DFB76C] via-[#FFF3D6] to-[#E8C680] italic font-normal pr-0.5"
+                    />
+                  </>
+                )}
               </h1>
 
               <motion.p
@@ -157,17 +159,19 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1"
             >
               {onOpenEnquiry && (
-                <motion.button
-                  type="button"
-                  whileHover={{ y: -2, scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => onOpenEnquiry(`${breadcrumb} Enquiry`)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#DFB76C] text-[#051009] text-xs sm:text-sm font-bold shadow-[0_4px_20px_rgba(223,183,108,0.35)] hover:shadow-[0_8px_28px_rgba(223,183,108,0.45)] transition-shadow cursor-pointer min-h-[44px] group"
-                >
-                  <MessageSquare className="w-4 h-4 text-[#051009]" />
-                  <span>Enquire Now</span>
-                  <ArrowRight className="w-4 h-4 text-[#051009] transition-transform duration-200 group-hover:translate-x-1" />
-                </motion.button>
+                <MagneticButton>
+                  <motion.button
+                    type="button"
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => onOpenEnquiry(`${breadcrumb} Enquiry`)}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#DFB76C] text-[#051009] text-xs sm:text-sm font-bold shadow-[0_4px_20px_rgba(223,183,108,0.35)] hover:shadow-[0_8px_28px_rgba(223,183,108,0.45)] transition-shadow cursor-pointer min-h-[44px] group card-gold-sheen"
+                  >
+                    <MessageSquare className="w-4 h-4 text-[#051009]" />
+                    <span>Enquire Now</span>
+                    <ArrowRight className="w-4 h-4 text-[#051009] transition-transform duration-200 group-hover:translate-x-1" />
+                  </motion.button>
+                </MagneticButton>
               )}
 
               <motion.a

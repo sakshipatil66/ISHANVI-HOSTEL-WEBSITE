@@ -1,40 +1,151 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
-import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+  useMotionValue,
+  useSpring,
+} from 'motion/react';
+import { LUXURY_EASE, MAGNETIC_SPRING, VIEWPORT_CONFIG } from '../lib/motion';
+
+export function useIsCoarsePointer(): boolean {
+  const [isCoarse, setIsCoarse] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(pointer: coarse)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(pointer: coarse)');
+    const handleChange = (e: MediaQueryListEvent) => setIsCoarse(e.matches);
+    setIsCoarse(mq.matches);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', handleChange);
+      return () => mq.removeEventListener('change', handleChange);
+    }
+    mq.addListener(handleChange);
+    return () => mq.removeListener(handleChange);
+  }, []);
+
+  return isCoarse;
+}
 
 interface ParallaxFrameProps {
   children: React.ReactNode;
   className?: string;
   offset?: number;
+  scaleRange?: [number, number];
 }
 
-/**
- * Subtle compositor-only vertical parallax frame driven by scroll position.
- * Keep overlays, badges, and gradient scrims OUTSIDE ParallaxFrame so only
- * the photograph itself translates on scroll. Automatically disables motion
- * when the visitor prefers reduced motion.
- */
-export const ParallaxFrame: React.FC<ParallaxFrameProps> = ({
-  children,
-  className = '',
-  offset = 18,
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
+const ParallaxMotionLayer: React.FC<{
+  children: React.ReactNode;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+  offset: number;
+  scaleRange: [number, number];
+}> = ({ children, containerRef, offset, scaleRange }) => {
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end start'],
   });
   const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
+  const scale = useTransform(scrollYProgress, [0, 1], scaleRange);
+
+  return (
+    <motion.div
+      style={{ y, scale }}
+      className="w-full h-full will-change-transform"
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+/**
+ * Subtle compositor-only vertical parallax frame driven by scroll position.
+ * Keep overlays, badges, and gradient scrims OUTSIDE ParallaxFrame so only
+ * the photograph itself translates on scroll. Automatically disables scroll
+ * listeners and GPU layer promotion on coarse-pointer/mobile devices and when
+ * the visitor prefers reduced motion.
+ */
+export const ParallaxFrame: React.FC<ParallaxFrameProps> = ({
+  children,
+  className = '',
+  offset = 18,
+  scaleRange = [1.06, 1.06],
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const isCoarsePointer = useIsCoarsePointer();
+
+  if (prefersReduced || isCoarsePointer) {
+    return (
+      <div className={`overflow-hidden ${className}`}>
+        <div className="w-full h-full">{children}</div>
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} className={`overflow-hidden ${className}`}>
-      <motion.div
-        style={prefersReduced ? undefined : { y, scale: 1.07 }}
-        className="w-full h-full will-change-transform"
+      <ParallaxMotionLayer
+        containerRef={containerRef}
+        offset={offset}
+        scaleRange={scaleRange}
       >
         {children}
-      </motion.div>
+      </ParallaxMotionLayer>
+    </div>
+  );
+};
+
+interface ParallaxLayerProps {
+  children: React.ReactNode;
+  className?: string;
+  offset?: number;
+}
+
+const FloatingParallaxInner: React.FC<{
+  children: React.ReactNode;
+  targetRef: React.RefObject<HTMLDivElement | null>;
+  offset: number;
+  className: string;
+}> = ({ children, targetRef, offset, className }) => {
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
+
+  return (
+    <motion.div style={{ y }} className={`will-change-transform ${className}`}>
+      {children}
+    </motion.div>
+  );
+};
+
+/**
+ * Multi-plane vertical parallax wrapper for floating editorial cards, badges,
+ * or layered inset photos. Use opposing offsets (e.g. +14 vs -12) for depth.
+ */
+export const ParallaxDepthOffset: React.FC<ParallaxLayerProps> = ({
+  children,
+  className = '',
+  offset = 12,
+}) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const isCoarsePointer = useIsCoarsePointer();
+
+  if (prefersReduced || isCoarsePointer) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={wrapperRef} className={className}>
+      <FloatingParallaxInner targetRef={wrapperRef} offset={offset} className="w-full h-full">
+        {children}
+      </FloatingParallaxInner>
     </div>
   );
 };
@@ -47,8 +158,9 @@ interface ClipRevealFrameProps {
 }
 
 /**
- * Smooth editorial curtain-reveal wrapper using clip-path and subtle scale.
- * Automatically falls back to a clean static container under reduced motion.
+ * Smooth editorial curtain-reveal wrapper using clip-path and opacity without
+ * outer container scaling, preventing rounded-corner flicker and border/badge
+ * slicing. Keep corner badges and borders on the parent wrapper.
  */
 export const ClipRevealFrame: React.FC<ClipRevealFrameProps> = ({
   children,
@@ -67,15 +179,15 @@ export const ClipRevealFrame: React.FC<ClipRevealFrameProps> = ({
       ? 'inset(0% 100% 0% 0%)'
       : direction === 'right'
         ? 'inset(0% 0% 0% 100%)'
-        : 'inset(10% 0% 0% 0%)';
+        : 'inset(8% 0% 0% 0%)';
 
   return (
     <motion.div
-      initial={{ clipPath: initialClip, opacity: 0.6, scale: 1.03 }}
-      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1 }}
+      initial={{ clipPath: initialClip, opacity: 0.4 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
       viewport={VIEWPORT_CONFIG}
-      transition={{ duration: 0.78, delay, ease: LUXURY_EASE }}
-      className={`overflow-hidden ${className}`}
+      transition={{ duration: 0.72, delay, ease: LUXURY_EASE }}
+      className={`overflow-hidden rounded-[inherit] ${className}`}
     >
       {children}
     </motion.div>
@@ -110,7 +222,7 @@ export const MaskedLineReveal: React.FC<MaskedLineRevealProps> = ({
     : { whileInView: { y: '0%', opacity: 1 }, viewport: VIEWPORT_CONFIG };
 
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <span className={`block overflow-hidden pt-[0.04em] -mt-[0.04em] pb-[0.16em] -mb-[0.16em] ${className}`}>
       <motion.span
         initial={{ y: '105%', opacity: 0 }}
         {...motionProps}
@@ -120,6 +232,349 @@ export const MaskedLineReveal: React.FC<MaskedLineRevealProps> = ({
         {children}
       </motion.span>
     </span>
+  );
+};
+
+interface MaskedWordRevealProps {
+  text: string;
+  className?: string;
+  wordClassName?: string;
+  delay?: number;
+  stagger?: number;
+  immediate?: boolean;
+}
+
+/**
+ * Word-by-word masked serif headline reveal. Keeps readable descender clearance
+ * and falls back instantaneously when reduced motion is enabled.
+ */
+export const MaskedWordReveal: React.FC<MaskedWordRevealProps> = ({
+  text,
+  className = '',
+  wordClassName = '',
+  delay = 0,
+  stagger = 0.045,
+  immediate = false,
+}) => {
+  const prefersReduced = useReducedMotion();
+  const words = text.split(' ').filter(Boolean);
+
+  if (prefersReduced) {
+    return <span className={className}>{text}</span>;
+  }
+
+  return (
+    <span className={`inline ${className}`} aria-label={text}>
+      {words.map((word, idx) => {
+        const motionProps = immediate
+          ? { animate: { y: '0%', opacity: 1 } }
+          : { whileInView: { y: '0%', opacity: 1 }, viewport: VIEWPORT_CONFIG };
+
+        return (
+          <span
+            key={`${word}-${idx}`}
+            aria-hidden="true"
+            className="inline-block overflow-hidden align-bottom pt-[0.05em] -mt-[0.05em] pb-[0.16em] -mb-[0.16em] mr-[0.26em] last:mr-0"
+          >
+            <motion.span
+              initial={{ y: '108%', opacity: 0 }}
+              {...motionProps}
+              transition={{
+                duration: 0.62,
+                delay: delay + idx * stagger,
+                ease: LUXURY_EASE,
+              }}
+              className={`inline-block will-change-transform ${wordClassName}`}
+            >
+              {word}
+            </motion.span>
+          </span>
+        );
+      })}
+    </span>
+  );
+};
+
+interface MagneticButtonProps {
+  children: React.ReactNode;
+  className?: string;
+  strength?: number;
+}
+
+/**
+ * Subtle magnetic cursor pull wrapper for primary desktop CTAs.
+ * Automatically becomes a inert wrapper on touch devices and reduced motion.
+ */
+export const MagneticButton: React.FC<MagneticButtonProps> = ({
+  children,
+  className = '',
+  strength = 0.22,
+}) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const isCoarsePointer = useIsCoarsePointer();
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, MAGNETIC_SPRING);
+  const y = useSpring(rawY, MAGNETIC_SPRING);
+
+  const disabled = Boolean(prefersReduced || isCoarsePointer);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (disabled || !wrapperRef.current) return;
+    const rect = wrapperRef.current.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const maxOffset = 7;
+    rawX.set(Math.max(-maxOffset, Math.min(maxOffset, dx * strength)));
+    rawY.set(Math.max(-maxOffset, Math.min(maxOffset, dy * strength)));
+  };
+
+  const handleMouseLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  if (disabled) {
+    return <div className={`inline-block ${className}`}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      ref={wrapperRef}
+      style={{ x, y }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`inline-block btn-magnetic-wrap ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+interface AmbientGlowBridgeProps {
+  from: 'ivory' | 'emerald';
+  to: 'ivory' | 'emerald';
+  className?: string;
+}
+
+const GlowBridgeMotion: React.FC<{
+  targetRef: React.RefObject<HTMLDivElement | null>;
+  from: 'ivory' | 'emerald';
+  to: 'ivory' | 'emerald';
+}> = ({ targetRef, from, to }) => {
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ['start end', 'end start'],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.25, 0.95, 0.35]);
+  const scaleX = useTransform(scrollYProgress, [0, 0.5, 1], [0.7, 1, 0.85]);
+
+  const isToEmerald = from === 'ivory' && to === 'emerald';
+  const glowColor = isToEmerald
+    ? 'radial-gradient(ellipse 68% 100% at 50% 100%, rgba(223, 183, 108, 0.24), rgba(16, 42, 28, 0.14) 55%, transparent 80%)'
+    : 'radial-gradient(ellipse 68% 100% at 50% 0%, rgba(223, 183, 108, 0.22), rgba(253, 251, 247, 0.16) 55%, transparent 80%)';
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ opacity, scaleX, background: glowColor }}
+      className="absolute inset-0 pointer-events-none will-change-transform"
+    />
+  );
+};
+
+/**
+ * Subtle scroll-linked glow seam easing visual transitions between ivory
+ * (#FDFBF7) and forest-emerald (#102A1C) editorial bands.
+ */
+export const AmbientGlowBridge: React.FC<AmbientGlowBridgeProps> = ({
+  from,
+  to,
+  className = '',
+}) => {
+  const bridgeRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const isCoarsePointer = useIsCoarsePointer();
+
+  const seamBg =
+    from === 'ivory' && to === 'emerald'
+      ? 'bg-gradient-to-b from-[#FDFBF7] via-[#102A1C]/12 to-[#102A1C]'
+      : 'bg-gradient-to-b from-[#102A1C] via-[#102A1C]/12 to-[#FDFBF7]';
+
+  return (
+    <div
+      ref={bridgeRef}
+      aria-hidden="true"
+      className={`relative h-8 sm:h-11 w-full overflow-hidden pointer-events-none ${seamBg} ${className}`}
+    >
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-center">
+        <span className="h-px w-2/3 max-w-xl bg-gradient-to-r from-transparent via-[#DFB76C]/45 to-transparent" />
+      </div>
+      {!prefersReduced && !isCoarsePointer && (
+        <GlowBridgeMotion targetRef={bridgeRef} from={from} to={to} />
+      )}
+    </div>
+  );
+};
+
+export interface ChapterRailItem {
+  id: string;
+  chapter: string;
+  label: string;
+}
+
+interface ChapterProgressRailProps {
+  items: ChapterRailItem[];
+  tone?: 'light' | 'dark';
+}
+
+/**
+ * Sticky right-edge chapter progress rail displayed on xl+ viewports for long
+ * inner pages. Tracks active section visibility smoothly with zero clutter.
+ */
+export const ChapterProgressRail: React.FC<ChapterProgressRailProps> = ({
+  items,
+  tone = 'light',
+}) => {
+  const [activeId, setActiveId] = useState<string>(items[0]?.id || '');
+  const [railVisible, setRailVisible] = useState<boolean>(false);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || items.length === 0) return;
+
+    const handleScroll = () => {
+      setRailVisible(window.scrollY > 360);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    const observed: HTMLElement[] = [];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -45% 0px',
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    items.forEach((item) => {
+      const el = document.getElementById(item.id);
+      if (el) {
+        observer.observe(el);
+        observed.push(el);
+      }
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observed.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
+    };
+  }, [items]);
+
+  const activeIndex = Math.max(
+    0,
+    items.findIndex((i) => i.id === activeId)
+  );
+  const progressRatio = items.length > 1 ? (activeIndex + 1) / items.length : 1;
+
+  const jumpTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    setActiveId(id);
+  };
+
+  if (items.length < 2) return null;
+
+  const surfaceClasses =
+    tone === 'dark'
+      ? 'bg-[#07170E]/82 border-[#DFB76C]/35 text-[#EAE3D2]'
+      : 'bg-[#FDFBF7]/92 border-[#DFB76C]/40 text-[#102A1C]';
+
+  return (
+    <aside
+      aria-label="Page section progress"
+      className={`hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 ${
+        railVisible
+          ? 'opacity-100 translate-x-0 pointer-events-auto'
+          : 'opacity-0 translate-x-3 pointer-events-none'
+      }`}
+    >
+      <div
+        className={`relative rounded-2xl border backdrop-blur-md shadow-xl px-2.5 py-3 flex flex-col gap-2.5 ${surfaceClasses}`}
+      >
+        <div className="relative pl-3 flex flex-col gap-2">
+          {/* Background vertical rail */}
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-1 bottom-1 w-[2px] rounded-full bg-[#DFB76C]/22"
+          />
+          {/* Progress fill */}
+          <motion.span
+            aria-hidden="true"
+            animate={{ scaleY: progressRatio }}
+            transition={
+              prefersReduced ? { duration: 0 } : { duration: 0.42, ease: LUXURY_EASE }
+            }
+            style={{ transformOrigin: 'top center' }}
+            className="absolute left-0 top-1 bottom-1 w-[2px] rounded-full bg-gradient-to-b from-[#DFB76C] to-[#A8833E]"
+          />
+
+          {items.map((item) => {
+            const isActive = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => jumpTo(item.id)}
+                title={item.label}
+                aria-current={isActive ? 'location' : undefined}
+                className="group flex items-center gap-2 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] rounded-md pr-1"
+              >
+                <span
+                  className={`font-mono text-[10px] tabular-nums transition-colors ${
+                    isActive
+                      ? tone === 'dark'
+                        ? 'text-[#DFB76C] font-bold'
+                        : 'text-[#856626] font-bold'
+                      : tone === 'dark'
+                        ? 'text-[#EAE3D2]/55 group-hover:text-[#DFB76C]'
+                        : 'text-[#64748B] group-hover:text-[#102A1C]'
+                  }`}
+                >
+                  {item.chapter}
+                </span>
+                <span
+                  className={`text-[10px] font-semibold tracking-[0.06em] uppercase whitespace-nowrap max-w-[104px] truncate transition-all duration-200 ${
+                    isActive
+                      ? tone === 'dark'
+                        ? 'text-white opacity-100'
+                        : 'text-[#102A1C] opacity-100'
+                      : 'opacity-60 group-hover:opacity-100'
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </aside>
   );
 };
 
@@ -135,12 +590,26 @@ export const EditorialDivider: React.FC<EditorialDividerProps> = ({
   tone = 'light',
   className = '',
 }) => {
+  const prefersReduced = useReducedMotion();
   const lineColor =
     tone === 'dark' ? 'via-[#DFB76C]/45' : 'via-[#C5A059]/45';
   const diamondColor =
     tone === 'dark'
       ? 'border-[#DFB76C]/70 bg-[#102A1C]'
       : 'border-[#C5A059]/70 bg-[#FDFBF7]';
+
+  if (prefersReduced) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`flex items-center justify-center gap-3 w-full ${className}`}
+      >
+        <span className={`h-px flex-1 bg-gradient-to-r from-transparent ${lineColor}`} />
+        <span className={`w-2 h-2 rotate-45 border ${diamondColor} shrink-0`} />
+        <span className={`h-px flex-1 bg-gradient-to-l from-transparent ${lineColor}`} />
+      </div>
+    );
+  }
 
   return (
     <motion.div

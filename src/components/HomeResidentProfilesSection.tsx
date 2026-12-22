@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { GraduationCap, Briefcase, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
+import { MaskedWordReveal } from './CinematicReveal';
 
 interface HomeResidentProfilesSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -17,7 +18,7 @@ const RESIDENT_TRACKS = [
     Icon: GraduationCap,
     image: '/assets/images/hero_student_hd_1793946854530.jpg',
     imageAlt: 'Illustrative student living visual representing focused academic life at ISHANVI Hostel',
-    objectPosition: 'object-top',
+    objectPosition: 'object-[50%_18%]',
     badge: 'Illustrative',
     placeholderLabel: 'ISHANVI Student Living',
     points: [
@@ -34,9 +35,10 @@ const RESIDENT_TRACKS = [
     title: 'Calm Workweek Retreat',
     subtitle: 'Designed for young professionals seeking quiet rest, reliable connectivity, and clean spaces in Pune.',
     Icon: Briefcase,
-    image: '/assets/images/hero_slide_room_hd.jpg',
-    imageAlt: 'Furnished room with twin beds, wooden wardrobe, and natural light at ISHANVI Hostel',
+    image: '/assets/images/room_single_deluxe_1793879539915.jpg',
+    imageAlt: 'Illustrative calm single room concept with study desk, wardrobe, and natural light for ISHANVI Hostel',
     objectPosition: 'object-center',
+    badge: 'Illustrative Concept',
     placeholderLabel: 'ISHANVI Professional Stay',
     points: [
       'Private Single & Premium room options for calm evenings',
@@ -54,7 +56,7 @@ const RESIDENT_TRACKS = [
     Icon: ShieldCheck,
     image: '/assets/images/hero_slide_flyer_clean.jpg',
     imageAlt: 'ISHANVI Hostel room showcase collage highlighting student accommodation',
-    objectPosition: 'object-[65%_center]',
+    objectPosition: 'object-[72%_center]',
     placeholderLabel: 'ISHANVI Family Support',
     points: [
       '24×7 security monitoring & visitor entry register',
@@ -88,7 +90,11 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
             <span className="w-5 h-[1.5px] bg-[#DFB76C]" />
           </div>
           <h2 className="heading-section text-white">
-            Ideal for Students &amp; Working Professionals
+            <MaskedWordReveal
+              text="Ideal for Students & Working Professionals"
+              delay={0.08}
+              stagger={0.04}
+            />
           </h2>
           <p className="text-lead text-[#CBD5E0]">
             Whether you are pursuing management and technical degrees, building your career in Pune, or seeking parent-trusted outstation stay, every routine is supported smoothly.
@@ -110,6 +116,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
               >
                 <TiltCard
                   maxTilt={3.5}
+                  depth3d={true}
                   className="w-full bg-[#143322] rounded-3xl overflow-hidden border border-[#DFB76C]/25 hover:border-[#DFB76C]/65 shadow-xl transition-colors duration-300 flex flex-col justify-between group"
                 >
                 <div>
@@ -143,7 +150,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
                     {track.image && (
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0D2316] via-[#0D2316]/60 to-black/25 pointer-events-none" />
                     )}
-                    <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2.5 z-10">
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2.5 z-10 tilt-depth-layer">
                       <div className="w-9 h-9 rounded-xl bg-[#0D2316]/90 border border-[#DFB76C]/50 text-[#DFB76C] flex items-center justify-center shadow-md shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>

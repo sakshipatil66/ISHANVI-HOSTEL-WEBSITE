@@ -4,7 +4,7 @@ import { ShieldCheck, Camera, ClipboardCheck, Clock, PhoneCall, FileCheck2 } fro
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame } from './CinematicReveal';
+import { ParallaxFrame, MaskedWordReveal } from './CinematicReveal';
 
 interface HomeSafetySectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -60,8 +60,8 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
                 <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
                   <img
                     src="/assets/images/hero_student_clean_hd.jpg"
-                    alt="Illustrative reception desk concept representing supervised entry at ISHANVI Hostel"
-                    className="w-full h-full object-cover object-[60%_20%] transition-transform duration-700 group-hover:scale-105"
+                    alt="Illustrative welcome lobby visual representing supervised entry at ISHANVI Hostel"
+                    className="w-full h-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
@@ -95,12 +95,19 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
               </div>
               <ul className="space-y-1.5">
                 {ADMISSION_KYC.map((item, idx) => (
-                  <li key={item} className="text-xs sm:text-[13px] text-[#4A5568] flex items-start gap-2.5">
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, x: -8 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={VIEWPORT_CONFIG}
+                    transition={{ duration: 0.42, delay: 0.08 + idx * 0.06, ease: LUXURY_EASE }}
+                    className="text-xs sm:text-[13px] text-[#4A5568] flex items-start gap-2.5"
+                  >
                     <span className="font-mono text-[11px] font-semibold text-[#C5A059] tabular-nums shrink-0 mt-0.5">
                       0{idx + 1}
                     </span>
                     <span>{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </div>
@@ -120,7 +127,11 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
                 <span>SAFETY &amp; SECURITY</span>
               </div>
               <h2 className="heading-section text-[#102A1C]">
-                Built for Resident Protection &amp; Family Reassurance
+                <MaskedWordReveal
+                  text="Built for Resident Protection & Family Reassurance"
+                  delay={0.05}
+                  stagger={0.04}
+                />
               </h2>
               <p className="text-lead">
                 Whether parents live across Maharashtra or outside the state, ISHANVI maintains clear physical security, documented visitor checks, and approachable on-site supervision.
@@ -136,10 +147,14 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.48, delay: idx * 0.06, ease: LUXURY_EASE }}
                   whileHover={{ y: -3 }}
-                  className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EFEAE1] hover:border-[#DFB76C] hover:shadow-md transition-all space-y-2"
+                  className="relative overflow-hidden bg-white rounded-2xl p-4 sm:p-5 border border-[#EFEAE1] hover:border-[#DFB76C] hover:shadow-md transition-all space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] flex items-center justify-center text-[#102A1C]">
-                    <Icon className="w-4 h-4 text-[#C5A059]" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#DFB76C] to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+                  />
+                  <div className="w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] flex items-center justify-center text-[#102A1C] group-hover:bg-[#102A1C] transition-colors">
+                    <Icon className="w-4 h-4 text-[#C5A059] group-hover:text-[#DFB76C] transition-colors" />
                   </div>
                   <h3 className="heading-card text-sm sm:text-base text-[#102A1C]">{title}</h3>
                   <p className="text-body-sm text-[#4A5568] leading-relaxed">{desc}</p>

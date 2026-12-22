@@ -4,6 +4,7 @@ import { CheckCircle2, HeartHandshake, ArrowRight } from 'lucide-react';
 import { WHY_CHOOSE_ISHANVI } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
+import { MagneticButton } from './CinematicReveal';
 
 interface WhyChooseSectionProps {
   onOpenEnquiry: () => void;
@@ -11,7 +12,7 @@ interface WhyChooseSectionProps {
 
 export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquiry }) => {
   return (
-    <section className="section-space bg-[#F4EFE6]/60 border-y border-[#EFEAE1] relative overflow-hidden">
+    <section id="about-why" className="section-space bg-[#F4EFE6]/60 border-y border-[#EFEAE1] relative overflow-hidden scroll-mt-24">
       {/* Background ambient light */}
       <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#DFB76C]/12 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -50,9 +51,10 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquir
             >
               <TiltCard
                 maxTilt={3.5}
+                depth3d={true}
                 className="w-full bg-white rounded-2xl p-5 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C] transition-all duration-300 space-y-2.5 group cursor-default text-center flex flex-col items-center"
               >
-                <div className="w-9 h-9 rounded-full bg-[#FAF6ED] text-[#C5A059] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-[#DFB76C] transition-all duration-300 shadow-2xs group-hover:scale-110">
+                <div className="w-9 h-9 rounded-full bg-[#FAF6ED] text-[#C5A059] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-[#DFB76C] transition-all duration-300 shadow-2xs group-hover:scale-110 tilt-depth-layer-sm">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <h3 className="heading-card text-sm sm:text-base text-[#102A1C] transition-colors">
@@ -93,15 +95,18 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquir
             </div>
           </div>
 
-          <motion.button
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={onOpenEnquiry}
-            className="btn-primary group cursor-pointer shrink-0 min-h-[44px]"
-          >
-            <span>Schedule a Free Campus Visit</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </motion.button>
+          <MagneticButton>
+            <motion.button
+              type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={onOpenEnquiry}
+              className="btn-primary group cursor-pointer shrink-0 min-h-[44px] card-gold-sheen"
+            >
+              <span>Schedule a Free Campus Visit</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            </motion.button>
+          </MagneticButton>
         </motion.div>
       </div>
     </section>

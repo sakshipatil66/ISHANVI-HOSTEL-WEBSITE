@@ -3,7 +3,15 @@ import { motion } from 'motion/react';
 import { Sparkles, Heart, Sprout, ArrowRight } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame, ClipRevealFrame, ChapterLabel, EditorialDivider } from './CinematicReveal';
+import {
+  ParallaxFrame,
+  ParallaxDepthOffset,
+  ClipRevealFrame,
+  ChapterLabel,
+  EditorialDivider,
+  MaskedWordReveal,
+  MagneticButton,
+} from './CinematicReveal';
 
 interface AboutSectionProps {
   onLearnMore?: () => void;
@@ -87,34 +95,40 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               </div>
             </TiltCard>
 
-            {/* Layered Secondary Concept Inset echoing Reference #6 aesthetic */}
-            <motion.figure
-              initial={{ opacity: 0, y: 20, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.65, delay: 0.22, ease: LUXURY_EASE }}
-              className="hidden sm:block absolute -bottom-2 right-2 lg:-right-3 z-20 w-[44%] max-w-[235px] rounded-2xl overflow-hidden bg-white p-1.5 shadow-2xl border border-[#DFB76C]/45"
+            {/* Layered Secondary Concept Inset with Opposing Scroll Parallax */}
+            <ParallaxDepthOffset
+              offset={14}
+              className="hidden sm:block absolute -bottom-2 right-2 lg:-right-3 z-20 w-[44%] max-w-[235px]"
             >
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#102A1C]">
-                <img
-                  src={insetSrc}
-                  alt={insetAlt}
-                  className="w-full h-full object-cover object-center"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7]">
-                  Illustrative Concept
-                </span>
-              </div>
-              <figcaption className="px-1.5 pt-1.5 pb-0.5 text-[10px] font-medium text-[#4A5568] flex items-center justify-between gap-2">
-                <span className="truncate">
-                  {isStandalonePage ? 'Exterior Concept' : 'Study-Calm Atmosphere'}
-                </span>
-                <span className="text-[#856626] shrink-0">Concept</span>
-              </figcaption>
-            </motion.figure>
+              <motion.figure
+                initial={{ opacity: 0, y: 20, scale: 0.94 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.65, delay: 0.22, ease: LUXURY_EASE }}
+                whileHover={{ y: -4 }}
+                className="rounded-2xl overflow-hidden bg-white p-1.5 shadow-2xl border border-[#DFB76C]/45 transition-shadow hover:shadow-[0_24px_45px_-12px_rgba(16,42,28,0.28)]"
+              >
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#102A1C] card-gold-sheen">
+                  <img
+                    src={insetSrc}
+                    alt={insetAlt}
+                    className="w-full h-full object-cover object-center"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7]">
+                    Illustrative Concept
+                  </span>
+                </div>
+                <figcaption className="px-1.5 pt-1.5 pb-0.5 text-[10px] font-medium text-[#4A5568] flex items-center justify-between gap-2">
+                  <span className="truncate">
+                    {isStandalonePage ? 'Exterior Concept' : 'Study-Calm Atmosphere'}
+                  </span>
+                  <span className="text-[#856626] shrink-0">Concept</span>
+                </figcaption>
+              </motion.figure>
+            </ParallaxDepthOffset>
 
             {/* Editorial Location Anchor */}
             <p className="mt-3 image-source-note text-center sm:text-left">
@@ -141,8 +155,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             />
 
             <h2 className="heading-section text-[#102A1C]">
-              More Than Just <br className="hidden sm:block" />
-              A Stay — A Better Tomorrow
+              <MaskedWordReveal text="More Than Just" delay={0.04} stagger={0.045} />
+              <br className="hidden sm:block" />{' '}
+              <MaskedWordReveal text="A Stay — A Better Tomorrow" delay={0.18} stagger={0.045} />
             </h2>
 
             <p className={`text-lead ${isStandalonePage ? 'mx-auto lg:mx-0' : ''}`}>
@@ -187,29 +202,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             {/* Action button */}
             {onLearnMore && (
               <div className={`pt-2 ${isStandalonePage ? 'flex justify-center lg:justify-start' : ''}`}>
-                <motion.button
-                  type="button"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={onLearnMore}
-                  className="btn-primary group"
-                >
-                  <span>{isStandalonePage ? 'Schedule a Residence Visit' : 'Know More'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </motion.button>
+                <MagneticButton>
+                  <motion.button
+                    type="button"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={onLearnMore}
+                    className="btn-primary group card-gold-sheen"
+                  >
+                    <span>{isStandalonePage ? 'Schedule a Residence Visit' : 'Know More'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </motion.button>
+                </MagneticButton>
               </div>
             )}
           </motion.div>
         </div>
 
-        {/* Dedicated /about Editorial Photo Diptych (Genuine vs Concept Clarity) */}
+        {/* Dedicated /about Editorial Photo Diptych (Showcase vs Concept Clarity) */}
         {isStandalonePage && (
           <motion.div
+            id="about-transparency"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.65, ease: LUXURY_EASE }}
-            className="mt-12 sm:mt-16 pt-10 border-t border-[#EFEAE1] space-y-6"
+            className="mt-12 sm:mt-16 pt-10 border-t border-[#EFEAE1] space-y-6 scroll-mt-24"
           >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div className="space-y-1.5">
@@ -225,48 +243,52 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
               <figure className="md:col-span-7 space-y-2">
-                <ClipRevealFrame direction="up" className="rounded-3xl border border-[#EFEAE1] shadow-md bg-[#FAF8F5]">
-                  <ParallaxFrame
-                    offset={12}
-                    className="aspect-[16/10] w-full"
-                  >
-                    <img
-                      src="/assets/images/hero_slide_flyer_clean.jpg"
-                      alt="Official ISHANVI Hostel showcase collage presenting room views"
-                      className="w-full h-full object-cover object-[70%_center]"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </ParallaxFrame>
-                </ClipRevealFrame>
+                <div className="relative overflow-hidden rounded-3xl border border-[#EFEAE1] shadow-md bg-[#FAF8F5]">
+                  <ClipRevealFrame direction="up" className="w-full h-full">
+                    <ParallaxFrame
+                      offset={12}
+                      className="aspect-[16/10] w-full"
+                    >
+                      <img
+                        src="/assets/images/hero_slide_flyer_clean.jpg"
+                        alt="ISHANVI Hostel showcase collage presenting room views"
+                        className="w-full h-full object-cover object-[72%_center]"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ParallaxFrame>
+                  </ClipRevealFrame>
+                </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 image-source-note">
                   <span className="font-semibold text-[#102A1C]">
-                    Official Room Showcase Visual
+                    Room Showcase Visual
                   </span>
                   <span>Ambegaon Bk, Pune · Confirm unit layout on visit</span>
                 </figcaption>
               </figure>
 
               <figure className="md:col-span-5 space-y-2">
-                <ClipRevealFrame direction="up" delay={0.12} className="relative rounded-3xl bg-[#102A1C] border border-[#EFEAE1] shadow-md md:h-[calc(100%-26px)]">
-                  <ParallaxFrame
-                    offset={14}
-                    className="aspect-[16/10] md:aspect-auto md:h-full min-h-[220px] w-full"
-                  >
-                    <img
-                      src="/assets/images/about_room_hd_1793946868308.jpg"
-                      alt="Illustrative study bedroom concept representing quiet academic living"
-                      className="w-full h-full object-cover object-center"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </ParallaxFrame>
+                <div className="relative overflow-hidden rounded-3xl bg-[#102A1C] border border-[#EFEAE1] shadow-md md:h-[calc(100%-26px)]">
+                  <ClipRevealFrame direction="up" delay={0.12} className="w-full h-full">
+                    <ParallaxFrame
+                      offset={14}
+                      className="aspect-[16/10] md:aspect-auto md:h-full min-h-[220px] w-full"
+                    >
+                      <img
+                        src="/assets/images/about_room_hd_1793946868308.jpg"
+                        alt="Illustrative study bedroom concept representing quiet academic living"
+                        className="w-full h-full object-cover object-center"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ParallaxFrame>
+                  </ClipRevealFrame>
                   <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
                     Illustrative Concept
                   </span>
-                </ClipRevealFrame>
+                </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 image-source-note">
                   <span className="font-semibold text-[#102A1C]">
                     Quiet Study Inspiration

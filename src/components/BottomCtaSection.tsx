@@ -4,7 +4,12 @@ import { MessageSquare, ArrowRight, Phone, MapPin, Sparkles, CheckCircle2 } from
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame } from './CinematicReveal';
+import {
+  ParallaxFrame,
+  ParallaxDepthOffset,
+  MaskedWordReveal,
+  MagneticButton,
+} from './CinematicReveal';
 
 interface BottomCtaSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -43,8 +48,9 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               </div>
 
               <h2 className="heading-section text-[#102A1C]">
-                Start Your Better <br />
-                Tomorrow With ISHANVI
+                <MaskedWordReveal text="Start Your Better" delay={0.04} stagger={0.05} />
+                <br />
+                <MaskedWordReveal text="Tomorrow With ISHANVI" delay={0.18} stagger={0.05} />
               </h2>
 
               <p className={`text-lead ${centered ? 'mx-auto' : ''}`}>
@@ -65,17 +71,19 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               </div>
 
               <div className={`pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 ${centered ? 'justify-center' : ''}`}>
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => onOpenEnquiry('Final CTA Booking')}
-                  className="btn-primary card-gold-sheen group cursor-pointer w-full xs:w-auto"
-                >
-                  <MessageSquare className="w-4 h-4 text-[#DFB76C]" />
-                  <span>Enquire Now</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </motion.button>
+                <MagneticButton className="w-full xs:w-auto">
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => onOpenEnquiry('Final CTA Booking')}
+                    className="btn-primary card-gold-sheen group cursor-pointer w-full xs:w-auto"
+                  >
+                    <MessageSquare className="w-4 h-4 text-[#DFB76C]" />
+                    <span>Enquire Now</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </motion.button>
+                </MagneticButton>
 
                 <motion.a
                   whileHover={{ scale: 1.02 }}
@@ -89,15 +97,20 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Room Photo with Floating Badge, Offset Gold Frame & 3D Tilt */}
+            {/* Right Column: Room Photo with Non-Overlapping Badges, Opposing Parallax & 3D Tilt */}
             <div className="lg:col-span-5 relative perspective-stage">
-              {/* Floating Admissions Open Badge */}
-              <div className="absolute top-2.5 left-2.5 z-30 animate-float-slow">
-                <div className="bg-[#102A1C] text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-lg border border-[#DFB76C]/45 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#DFB76C]" />
-                  <span>Admissions Open · New Term</span>
+              {/* Floating Admissions Open Badge (anchored top-left, opposing parallax) */}
+              <ParallaxDepthOffset
+                offset={10}
+                className="absolute -top-3 left-2.5 sm:top-2.5 sm:left-2.5 z-30 max-w-[calc(100%-20px)]"
+              >
+                <div className="animate-float-slow">
+                  <div className="bg-[#102A1C] text-white text-[10px] sm:text-[11px] font-bold px-3 sm:px-3.5 py-1.5 rounded-full shadow-lg border border-[#DFB76C]/45 flex items-center gap-1.5 whitespace-nowrap">
+                    <Sparkles className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
+                    <span>Admissions Open · New Term</span>
+                  </div>
                 </div>
-              </div>
+              </ParallaxDepthOffset>
 
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
@@ -109,15 +122,16 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
                   <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] max-h-[260px] bg-[#FAF8F5] group card-gold-sheen">
                     <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
                       <img
-                        src="/assets/images/cta_room_hd_1793946882156.jpg"
-                        alt="Illustrative sunlit bedroom concept with study desk and calm interiors for ISHANVI Hostel"
+                        src="/assets/images/room_single_deluxe_1793879539915.jpg"
+                        alt="Illustrative sunlit single bedroom concept with study desk, wardrobe, and calm interiors for ISHANVI Hostel"
                         className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                         referrerPolicy="no-referrer"
                         loading="lazy"
                         decoding="async"
                       />
                     </ParallaxFrame>
-                    <span className="absolute top-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
+                    {/* Illustrative Concept placed bottom-right so it never collides with Admissions Open */}
+                    <span className="absolute bottom-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/95 shadow-sm pointer-events-none">
                       Illustrative Concept
                     </span>
                   </div>

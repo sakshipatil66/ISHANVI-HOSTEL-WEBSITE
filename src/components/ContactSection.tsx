@@ -3,7 +3,13 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Phone, MapPin, Send, CheckCircle2, MessageSquare, Clock } from 'lucide-react';
 import { HOSTEL_INFO, ROOMS_DATA } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
-import { ParallaxFrame, ClipRevealFrame, ChapterLabel } from './CinematicReveal';
+import {
+  ParallaxFrame,
+  ClipRevealFrame,
+  ChapterLabel,
+  MaskedWordReveal,
+  MagneticButton,
+} from './CinematicReveal';
 
 interface ContactSectionProps {
   initialRoom?: string;
@@ -89,7 +95,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="contact" className={`${isStandalonePage ? 'section-space-lg' : 'section-space'} bg-[#FDFBF7] relative overflow-hidden`}>
+    <section id="contact" className={`${isStandalonePage ? 'section-space-lg' : 'section-space'} bg-[#FDFBF7] relative overflow-hidden scroll-mt-24`}>
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 -left-20 w-80 h-80 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -107,7 +113,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            Get In Touch With Ishanvi
+            <MaskedWordReveal text="Get In Touch With Ishanvi" delay={0.05} stagger={0.045} />
           </h2>
           <p className="mt-2 text-lead max-w-xl mx-auto">
             We are here to answer questions, share room pricing, and schedule your campus tour.
@@ -123,13 +129,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
             className="mb-8 sm:mb-10 rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
-            <div className="lg:col-span-5 relative min-h-[200px]">
-              <ClipRevealFrame direction="left" className="w-full h-full min-h-[200px]">
-                <ParallaxFrame offset={10} className="w-full h-full min-h-[200px]">
+            <div className="lg:col-span-5 relative overflow-hidden aspect-[16/10] lg:aspect-auto lg:min-h-[220px] bg-[#07170E]">
+              <ClipRevealFrame direction="left" className="w-full h-full">
+                <ParallaxFrame offset={10} className="w-full h-full">
                   <img
                     src="/assets/images/hero_slide_flyer_clean.jpg"
                     alt="ISHANVI Hostel room showcase visual near ISMS Sankalp, Ambegaon Bk, Pune"
-                    className="w-full h-full object-cover object-[70%_center]"
+                    className="w-full h-full object-cover object-[72%_center]"
                     referrerPolicy="no-referrer"
                     loading="eager"
                     decoding="async"
@@ -481,16 +487,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     Details are prepared locally in your browser. In the next step, please continue via WhatsApp or phone to reach the hostel — enquiries are not received until you send them.
                   </p>
 
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    type="submit"
-                    aria-describedby="contact-local-notice"
-                    className="btn-primary w-full min-h-[44px] cursor-pointer"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Prepare Enquiry Details</span>
-                  </motion.button>
+                  <MagneticButton className="w-full">
+                    <motion.button
+                      whileHover={{ scale: 1.015 }}
+                      whileTap={{ scale: 0.98 }}
+                      type="submit"
+                      aria-describedby="contact-local-notice"
+                      className="btn-primary w-full min-h-[44px] cursor-pointer card-gold-sheen"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Prepare Enquiry Details</span>
+                    </motion.button>
+                  </MagneticButton>
                 </motion.form>
               )}
               </AnimatePresence>

@@ -31,8 +31,69 @@ import { ReviewsPageSection } from './components/ReviewsPageSection';
 import { HomeResidentProfilesSection } from './components/HomeResidentProfilesSection';
 import { HomeLivingExperienceSection } from './components/HomeLivingExperienceSection';
 import { HomeSafetySection } from './components/HomeSafetySection';
+import {
+  AmbientGlowBridge,
+  ChapterProgressRail,
+  ChapterRailItem,
+} from './components/CinematicReveal';
 import { MessageCircle } from 'lucide-react';
 import { HOSTEL_INFO } from './data/hostelData';
+import { CURTAIN_EASE } from './lib/motion';
+
+const PAGE_CHAPTER_RAILS: Partial<Record<PageRoute, { tone: 'light' | 'dark'; items: ChapterRailItem[] }>> = {
+  about: {
+    tone: 'light',
+    items: [
+      { id: 'about', chapter: '01', label: 'Story' },
+      { id: 'about-transparency', chapter: '02', label: 'Clarity' },
+      { id: 'about-promise', chapter: '03', label: 'Promise' },
+      { id: 'about-pillars', chapter: '04', label: 'Pillars' },
+      { id: 'about-why', chapter: '05', label: 'Why Us' },
+    ],
+  },
+  rooms: {
+    tone: 'light',
+    items: [
+      { id: 'single-room', chapter: '01', label: 'Single' },
+      { id: 'sharing-room', chapter: '02', label: 'Double' },
+      { id: 'premium-room', chapter: '03', label: 'Premium' },
+      { id: 'rooms-verify', chapter: '04', label: 'Verify' },
+      { id: 'rooms-inclusions', chapter: '05', label: 'Included' },
+      { id: 'rooms-compare', chapter: '06', label: 'Compare' },
+    ],
+  },
+  amenities: {
+    tone: 'light',
+    items: [
+      { id: 'amenities', chapter: '01', label: 'Overview' },
+      { id: 'amenities-spotlights', chapter: '02', label: 'Highlights' },
+      { id: 'amenities-lifestyle', chapter: '03', label: 'Daily Life' },
+    ],
+  },
+  gallery: {
+    tone: 'dark',
+    items: [
+      { id: 'gallery-featured', chapter: '01', label: 'Featured' },
+      { id: 'gallery-exhibition', chapter: '02', label: 'Exhibition' },
+    ],
+  },
+  reviews: {
+    tone: 'light',
+    items: [
+      { id: 'reviews-summary', chapter: '01', label: 'Overview' },
+      { id: 'reviews-community', chapter: '02', label: 'Spotlight' },
+      { id: 'reviews-list', chapter: '03', label: 'Feedback' },
+    ],
+  },
+  contact: {
+    tone: 'light',
+    items: [
+      { id: 'contact', chapter: '01', label: 'Enquiry' },
+      { id: 'contact-location', chapter: '02', label: 'Location' },
+      { id: 'contact-faq', chapter: '03', label: 'FAQ' },
+    ],
+  },
+};
 
 export type PageRoute =
   | 'home'
@@ -329,18 +390,39 @@ export default function App() {
           onOpenEnquiry={handleOpenEnquiry}
         />
 
+        {/* Sticky Chapter Progress Rail on Long Inner Pages (xl+) */}
+        {PAGE_CHAPTER_RAILS[activePage] && (
+          <ChapterProgressRail
+            key={`rail-${activePage}`}
+            items={PAGE_CHAPTER_RAILS[activePage]!.items}
+            tone={PAGE_CHAPTER_RAILS[activePage]!.tone}
+          />
+        )}
+
         <main className="flex-1">
           <AnimatePresence mode="wait">
             <motion.div
               key={activePage}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
+              initial={{ opacity: 0, y: 14, clipPath: 'inset(0% 0% 1.5% 0%)' }}
+              animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' }}
+              exit={{ opacity: 0, y: -10 }}
               transition={{
-                duration: 0.3,
-                ease: [0.16, 1, 0.3, 1],
+                duration: 0.34,
+                ease: CURTAIN_EASE,
               }}
+              className="relative"
             >
+              {/* Subtle Gold Editorial Curtain Sweep on Route Entry */}
+              <motion.span
+                key={`sweep-${activePage}`}
+                aria-hidden="true"
+                initial={{ scaleX: 1, opacity: 0.7 }}
+                animate={{ scaleX: 0, opacity: 0 }}
+                transition={{ duration: 0.55, ease: CURTAIN_EASE }}
+                style={{ transformOrigin: 'right center' }}
+                className="pointer-events-none fixed top-0 inset-x-0 h-[2px] z-[60] bg-gradient-to-r from-[#102A1C] via-[#DFB76C] to-[#102A1C]"
+              />
+
               {/* PAGE 1: HOME */}
               {activePage === 'home' && (
                 <>
@@ -353,9 +435,13 @@ export default function App() {
                     onLearnMore={() => handlePageChange('about')}
                   />
 
+                  <AmbientGlowBridge from="ivory" to="emerald" />
+
                   <HomeResidentProfilesSection
                     onOpenEnquiry={handleOpenEnquiry}
                   />
+
+                  <AmbientGlowBridge from="emerald" to="ivory" />
 
                   <RoomsSection
                     onOpenEnquiry={handleOpenEnquiry}
@@ -371,10 +457,14 @@ export default function App() {
                     onOpenEnquiry={handleOpenEnquiry}
                   />
 
+                  <AmbientGlowBridge from="ivory" to="emerald" />
+
                   <GallerySection
                     onViewAllGallery={() => handlePageChange('gallery')}
                     isStandalonePage={false}
                   />
+
+                  <AmbientGlowBridge from="emerald" to="ivory" />
 
                   <TestimonialsSection />
 
@@ -407,7 +497,9 @@ export default function App() {
                     isStandalonePage={true}
                   />
 
+                  <AmbientGlowBridge from="ivory" to="emerald" />
                   <EditorialInterlude />
+                  <AmbientGlowBridge from="emerald" to="ivory" />
                   <ExperiencePillarsSection />
 
                   <WhyChooseSection
@@ -433,8 +525,8 @@ export default function App() {
                     title="Rooms Designed"
                     titleAccent="For Your Comfort"
                     subtitle="Explore Single, Double, and Premium room categories at ISHANVI Hostel in Ambegaon Bk, Pune. Please confirm exact furnishings and specifications during your visit."
-                    imageSrc="/assets/images/room_premium_auth.jpg"
-                    imageAlt="Styled preview of the Premium Room category at ISHANVI Hostel Pune"
+                    imageSrc="/assets/images/room_premium_suite_1793879541092.jpg"
+                    imageAlt="Illustrative preview of the Premium Room category with study desk and balcony at ISHANVI Hostel Pune"
                     imagePosition="object-center"
                     badge="Illustrative Preview"
                     onNavigateHome={() => handlePageChange('home')}
@@ -505,6 +597,8 @@ export default function App() {
 
                   <GallerySection isStandalonePage={true} />
 
+                  <AmbientGlowBridge from="emerald" to="ivory" />
+
                   <BottomCtaSection
                     onOpenEnquiry={handleOpenEnquiry}
                     centered={true}
@@ -552,8 +646,8 @@ export default function App() {
                     titleAccent="Admissions Desk"
                     subtitle="We welcome prospective residents and parents for room tours, pricing details, and admissions assistance near ISMS Sankalp."
                     imageSrc="/assets/images/hero_student_clean_hd.jpg"
-                    imageAlt="Illustrative reception desk concept visual representing admissions support at ISHANVI Hostel"
-                    imagePosition="object-[60%_20%] md:object-center"
+                    imageAlt="Illustrative welcome lobby visual representing admissions support at ISHANVI Hostel"
+                    imagePosition="object-[50%_22%] md:object-center"
                     badge="Illustrative Concept"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}

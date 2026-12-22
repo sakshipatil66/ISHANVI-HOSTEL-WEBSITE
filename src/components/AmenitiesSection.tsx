@@ -14,7 +14,13 @@ import {
 import { AMENITIES_LIST } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame, ClipRevealFrame, ChapterLabel, EditorialDivider } from './CinematicReveal';
+import {
+  ParallaxFrame,
+  ClipRevealFrame,
+  ChapterLabel,
+  EditorialDivider,
+  MaskedWordReveal,
+} from './CinematicReveal';
 
 interface AmenitiesSectionProps {
   isStandalonePage?: boolean;
@@ -49,7 +55,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
       id="amenities"
       className={`${
         isStandalonePage ? 'section-space-lg' : 'section-space'
-      } bg-[#FDFBF7]`}
+      } bg-[#FDFBF7] scroll-mt-24`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -68,8 +74,9 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
           </div>
 
           <h2 className="heading-section text-[#102A1C]">
-            Everything You Need <br className="hidden sm:block" />
-            For A Comfortable Stay
+            <MaskedWordReveal text="Everything You Need" delay={0.04} stagger={0.05} />
+            <br className="hidden sm:block" />{' '}
+            <MaskedWordReveal text="For A Comfortable Stay" delay={0.16} stagger={0.05} />
           </h2>
 
           {isStandalonePage && (
@@ -111,7 +118,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
 
         {/* DEDICATED AMENITIES PAGE — EDITORIAL SPOTLIGHTS */}
         {isStandalonePage && (
-          <div className="mt-12 sm:mt-16 space-y-12 sm:space-y-16">
+          <div id="amenities-spotlights" className="mt-12 sm:mt-16 space-y-12 sm:space-y-16 scroll-mt-24">
             <EditorialDivider />
 
             <motion.div
@@ -140,21 +147,23 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
             >
               <div className="lg:col-span-7">
                 <TiltCard maxTilt={2.5} className="rounded-3xl gold-frame-offset">
-                  <ClipRevealFrame direction="left" className="relative z-10 rounded-3xl aspect-[16/10] bg-[#FAF8F5] border-4 border-white shadow-xl card-gold-sheen">
-                    <ParallaxFrame offset={14} className="w-full h-full">
-                      <img
-                        src="/assets/images/amenity_study_lounge_1793879542441.jpg"
-                        alt="Illustrative quiet study lounge visual for ISHANVI Hostel Ambegaon Bk Pune"
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
-                        loading="eager"
-                        decoding="async"
-                      />
-                    </ParallaxFrame>
+                  <div className="relative z-10 overflow-hidden rounded-3xl aspect-[16/10] bg-[#FAF8F5] border-4 border-white shadow-xl card-gold-sheen">
+                    <ClipRevealFrame direction="left" className="w-full h-full">
+                      <ParallaxFrame offset={16} scaleRange={[1.09, 1.03]} className="w-full h-full">
+                        <img
+                          src="/assets/images/amenity_study_lounge_1793879542441.jpg"
+                          alt="Illustrative quiet study lounge visual for ISHANVI Hostel Ambegaon Bk Pune"
+                          className="w-full h-full object-cover object-center"
+                          referrerPolicy="no-referrer"
+                          loading="eager"
+                          decoding="async"
+                        />
+                      </ParallaxFrame>
+                    </ClipRevealFrame>
                     <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
                       Illustrative Concept
                     </span>
-                  </ClipRevealFrame>
+                  </div>
                 </TiltCard>
               </div>
               <div className="lg:col-span-5 space-y-3 text-left">
@@ -199,21 +208,23 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
               </div>
               <div className="lg:col-span-7 order-1 lg:order-2">
                 <TiltCard maxTilt={2.5} className="rounded-3xl gold-frame-offset">
-                  <ClipRevealFrame direction="right" className="relative z-10 rounded-3xl aspect-[16/10] bg-[#FAF8F5] border-4 border-white shadow-xl card-gold-sheen">
-                    <ParallaxFrame offset={14} className="w-full h-full">
-                      <img
-                        src="/assets/images/amenity_recreation_hub_1793879542921.jpg"
-                        alt="Illustrative community lounge and recreation concept visual for ISHANVI Hostel"
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </ParallaxFrame>
+                  <div className="relative z-10 overflow-hidden rounded-3xl aspect-[16/10] bg-[#FAF8F5] border-4 border-white shadow-xl card-gold-sheen">
+                    <ClipRevealFrame direction="right" className="w-full h-full">
+                      <ParallaxFrame offset={16} scaleRange={[1.09, 1.03]} className="w-full h-full">
+                        <img
+                          src="/assets/images/amenity_recreation_hub_1793879542921.jpg"
+                          alt="Illustrative community lounge and recreation concept visual for ISHANVI Hostel"
+                          className="w-full h-full object-cover object-center"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </ParallaxFrame>
+                    </ClipRevealFrame>
                     <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
                       Illustrative Concept
                     </span>
-                  </ClipRevealFrame>
+                  </div>
                 </TiltCard>
               </div>
             </motion.div>
@@ -231,8 +242,8 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <div className="aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
                     <img
                       src="/assets/images/hero_student_clean_hd.jpg"
-                      alt="Illustrative supervised reception desk concept at ISHANVI Hostel"
-                      className="w-full h-full object-cover object-[60%_20%] transition-transform duration-700 group-hover:scale-105"
+                      alt="Illustrative welcome reception visual representing admissions support at ISHANVI Hostel"
+                      className="w-full h-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                       loading="lazy"
                       decoding="async"

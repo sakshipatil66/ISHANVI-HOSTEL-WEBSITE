@@ -2,17 +2,23 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { TESTIMONIALS_LIST } from '../data/hostelData';
-import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
+import { MaskedWordReveal } from './CinematicReveal';
+
+const cardSlideVariants = createDirectionalSlideVariants(22);
 
 export const TestimonialsSection: React.FC = () => {
   const [startIndex, setStartIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
 
   const prevReview = () => {
+    setDirection(-1);
     setStartIndex((prev) => (prev > 0 ? prev - 1 : TESTIMONIALS_LIST.length - 1));
   };
 
   const nextReview = () => {
+    setDirection(1);
     setStartIndex((prev) => (prev < TESTIMONIALS_LIST.length - 1 ? prev + 1 : 0));
   };
 
@@ -38,7 +44,7 @@ export const TestimonialsSection: React.FC = () => {
               <span>TESTIMONIALS & RESIDENT VOICES</span>
             </div>
             <h2 className="heading-section text-[#102A1C]">
-              What Our Residents Say
+              <MaskedWordReveal text="What Our Residents Say" delay={0.05} stagger={0.045} />
             </h2>
             <p className="text-lead mt-1">
               Honest experiences shared by students of ISMS Sankalp & working professionals living at ISHANVI.
@@ -72,7 +78,7 @@ export const TestimonialsSection: React.FC = () => {
 
         {/* 3 Review Cards with AnimatePresence & Subtle 3D Tilt */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 perspective-stage">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" custom={direction}>
             {visibleReviews.map((t, idx) => {
               const initials = t.author
                 .split(' ')
@@ -82,14 +88,17 @@ export const TestimonialsSection: React.FC = () => {
               return (
                 <motion.div
                   key={`${t.id}-${startIndex}`}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.38, delay: idx * 0.06, ease: LUXURY_EASE }}
+                  custom={direction}
+                  variants={cardSlideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ delay: idx * 0.04 }}
                   className="flex"
                 >
                   <TiltCard
                     maxTilt={3.5}
+                    depth3d={true}
                     className="w-full bg-white rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group"
                   >
                     <div className="space-y-2.5 sm:space-y-3">
@@ -131,7 +140,10 @@ export const TestimonialsSection: React.FC = () => {
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setStartIndex(idx)}
+                onClick={() => {
+                  setDirection(idx >= startIndex ? 1 : -1);
+                  setStartIndex(idx);
+                }}
                 aria-label={`Show reviews starting from ${t.author}`}
                 className={`transition-all duration-300 cursor-pointer rounded-full ${
                   isActive

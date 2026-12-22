@@ -1,5 +1,12 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -14,7 +21,7 @@ import {
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE } from '../lib/motion';
 import { isOverlayDialogOpen, isEditableEventTarget } from '../lib/useDialogFocus';
-import { MaskedLineReveal } from './CinematicReveal';
+import { MaskedWordReveal, MagneticButton, useIsCoarsePointer } from './CinematicReveal';
 
 interface HeroSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -42,14 +49,15 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: 1,
     image: '/assets/images/hero_slide_flyer_clean.jpg',
-    alt: 'Official ISHANVI Hostel and Accommodation room showcase visual',
-    objectPosition: 'object-[66%_center] md:object-[72%_center]',
+    alt: 'ISHANVI Hostel and Accommodation room showcase visual',
+    objectPosition: 'object-[68%_center] md:object-[72%_center]',
   },
   {
     id: 2,
-    image: '/assets/images/hero_slide_room_hd.jpg',
-    alt: 'Furnished twin sharing student bedroom with wooden wardrobe and window at ISHANVI Hostel',
+    image: '/assets/images/room_double_sharing_1793879541459.jpg',
+    alt: 'Illustrative twin sharing student bedroom with study desks and natural light for ISHANVI Hostel',
     objectPosition: 'object-center',
+    badge: 'Illustrative Concept',
   },
   {
     id: 3,
@@ -73,67 +81,172 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenEnquiry,
   onExploreRooms,
 }) => {
+  const prefersReduced = useReducedMotion();
+  const isCoarsePointer = useIsCoarsePointer();
   const [currentSlide, setCurrentSlide] = useState<number>(0);
+  const [slideDirection, setSlideDirection] = useState<number>(1);
+  const [progressKey, setProgressKey] = useState<number>(0);
+  const [isTabHidden, setIsTabHidden] = useState<boolean>(() =>
+    typeof document !== 'undefined' ? document.hidden : false
+  );
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pointerStartXRef = useRef<number | null>(null);
+  const pointerStartYRef = useRef<number | null>(null);
+  const swipeHandledRef = useRef<boolean>(false);
+
+  // Subtle desktop fine-pointer mouse counter-parallax (photo vs foreground editorial block)
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24, mass: 0.6 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24, mass: 0.6 });
+
+  const bgShiftX = useTransform(smoothX, [-1, 1], [10, -10]);
+  const bgShiftY = useTransform(smoothY, [-1, 1], [7, -7]);
+  const copyShiftX = useTransform(smoothX, [-1, 1], [-4, 4]);
+  const copyShiftY = useTransform(smoothY, [-1, 1], [-3, 3]);
+
+  const parallaxActive = !prefersReduced && !isCoarsePointer;
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!parallaxActive) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    mouseX.set(nx);
+    mouseY.set(ny);
+  };
+
+  const handleHeroMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const clearTimer = useCallback(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
 
   const nextSlide = useCallback(() => {
+    setSlideDirection(1);
     setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
   }, []);
 
   const prevSlide = useCallback(() => {
+    setSlideDirection(-1);
     setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   }, []);
 
   const goToSlide = useCallback((index: number) => {
-    setCurrentSlide(index);
-  }, []);
-
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, SLIDE_DURATION_MS);
-  }, []);
-
-  useEffect(() => {
-    HERO_SLIDES.forEach((heroSlide) => {
-      const img = new Image();
-      img.src = heroSlide.image;
+    setCurrentSlide((prev) => {
+      setSlideDirection(index >= prev ? 1 : -1);
+      return index;
     });
   }, []);
 
+  const restartCycle = useCallback(() => {
+    clearTimer();
+    setProgressKey((prev) => prev + 1);
+    if (prefersReduced || (typeof document !== 'undefined' && document.hidden)) {
+      return;
+    }
+    timerRef.current = setInterval(() => {
+      setSlideDirection(1);
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      setProgressKey((prev) => prev + 1);
+    }, SLIDE_DURATION_MS);
+  }, [clearTimer, prefersReduced]);
+
+  // Preload slide 1 promptly after mount and defer slides 2-3 to ease initial mobile bandwidth
   useEffect(() => {
-    resetTimer();
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        if (timerRef.current) {
-          clearInterval(timerRef.current);
-          timerRef.current = null;
+    const nextImg = new Image();
+    nextImg.src = HERO_SLIDES[1].image;
+
+    const preloadRest = () => {
+      HERO_SLIDES.slice(2).forEach((heroSlide) => {
+        const img = new Image();
+        img.src = heroSlide.image;
+      });
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === 'function') {
+      const idleId = win.requestIdleCallback(preloadRest, { timeout: 1500 });
+      return () => {
+        if (typeof win.cancelIdleCallback === 'function') {
+          win.cancelIdleCallback(idleId);
         }
+      };
+    }
+
+    const timeoutId = window.setTimeout(preloadRest, 1000);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  useEffect(() => {
+    restartCycle();
+    const handleVisibilityChange = () => {
+      const hidden = document.hidden;
+      setIsTabHidden(hidden);
+      if (hidden) {
+        clearTimer();
       } else {
-        resetTimer();
+        restartCycle();
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      clearTimer();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [resetTimer]);
+  }, [clearTimer, restartCycle]);
 
   const handleNext = () => {
     nextSlide();
-    resetTimer();
+    restartCycle();
   };
 
   const handlePrev = () => {
     prevSlide();
-    resetTimer();
+    restartCycle();
   };
 
   const handleDot = (idx: number) => {
     goToSlide(idx);
-    resetTimer();
+    restartCycle();
+  };
+
+  // Touch-swipe navigation that never blocks vertical scrolling
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    pointerStartXRef.current = e.touches[0].clientX;
+    pointerStartYRef.current = e.touches[0].clientY;
+    swipeHandledRef.current = false;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (pointerStartXRef.current === null || pointerStartYRef.current === null) return;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - pointerStartXRef.current;
+    const dy = touch.clientY - pointerStartYRef.current;
+    pointerStartXRef.current = null;
+    pointerStartYRef.current = null;
+
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      swipeHandledRef.current = true;
+      if (dx < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
   };
 
   useEffect(() => {
@@ -142,15 +255,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === 'ArrowRight') {
         nextSlide();
-        resetTimer();
+        restartCycle();
       } else if (e.key === 'ArrowLeft') {
         prevSlide();
-        resetTimer();
+        restartCycle();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [nextSlide, prevSlide, resetTimer]);
+  }, [nextSlide, prevSlide, restartCycle]);
 
   const activeSlide = HERO_SLIDES[currentSlide];
 
@@ -158,20 +271,50 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       className="hero-shell"
       aria-label="ISHANVI Luxury 4-Image Hero Slider"
+      onMouseMove={handleHeroMouseMove}
+      onMouseLeave={handleHeroMouseLeave}
     >
       {/* HERO SLIDER VIEWPORT */}
-      <div className="hero-viewport">
-        {/* BACKGROUND SLIDES */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden">
-          <AnimatePresence initial={false}>
+      <div
+        className="hero-viewport touch-pan-y"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        {/* BACKGROUND SLIDES WITH DEPTH PUSH & DIRECTIONAL CLIP */}
+        <motion.div
+          style={parallaxActive ? { x: bgShiftX, y: bgShiftY, scale: 1.04 } : undefined}
+          className="absolute inset-0 w-full h-full overflow-hidden will-change-transform"
+        >
+          <AnimatePresence initial={false} custom={slideDirection}>
             <motion.div
               key={activeSlide.id}
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
+              custom={slideDirection}
+              initial={
+                prefersReduced
+                  ? { opacity: 0 }
+                  : {
+                      opacity: 0,
+                      scale: 1.07,
+                      clipPath:
+                        slideDirection >= 0
+                          ? 'inset(0% 0% 0% 6%)'
+                          : 'inset(0% 6% 0% 0%)',
+                    }
+              }
+              animate={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : {
+                      opacity: 1,
+                      scale: 1,
+                      clipPath: 'inset(0% 0% 0% 0%)',
+                    }
+              }
               exit={{ opacity: 0 }}
               transition={{
-                opacity: { duration: 0.75, ease: 'easeInOut' },
-                scale: { duration: 5.5, ease: 'easeOut' },
+                opacity: { duration: 0.72, ease: LUXURY_EASE },
+                clipPath: { duration: 0.85, ease: LUXURY_EASE },
+                scale: { duration: 5.4, ease: 'easeOut' },
               }}
               className="absolute inset-0 w-full h-full flex items-center justify-center"
             >
@@ -194,28 +337,46 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
 
         {/* Accessible background enquiry trigger */}
         <button
           type="button"
-          onClick={() => onOpenEnquiry('Hero Admission Enquiry')}
+          onClick={() => {
+            if (swipeHandledRef.current) {
+              swipeHandledRef.current = false;
+              return;
+            }
+            onOpenEnquiry('Hero Admission Enquiry');
+          }}
           aria-label="Enquire about ISHANVI Hostel"
           title="Click to enquire about ISHANVI Hostel"
           className="absolute inset-0 z-10 w-full h-full cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
         />
 
         {/* ILLUSTRATIVE BADGE (Top Right — only on conceptual slides) */}
-        {activeSlide.badge && (
-          <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-6 z-30 pointer-events-none">
-            <span className="px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95 shadow-sm">
-              {activeSlide.badge}
-            </span>
-          </div>
-        )}
+        <AnimatePresence mode="wait">
+          {activeSlide.badge && (
+            <motion.div
+              key={`badge-${activeSlide.id}`}
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.35, ease: LUXURY_EASE }}
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-6 z-30 pointer-events-none"
+            >
+              <span className="px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95 shadow-sm">
+                {activeSlide.badge}
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* HERO CONTENT */}
-        <div className="flex relative z-20 w-full max-w-7xl mx-auto px-9 min-[360px]:px-10 sm:px-14 md:px-16 pt-6 sm:pt-8 pb-14 sm:pb-12 my-auto pointer-events-none">
+        <motion.div
+          style={parallaxActive ? { x: copyShiftX, y: copyShiftY } : undefined}
+          className="flex relative z-20 w-full max-w-7xl mx-auto px-9 min-[360px]:px-10 sm:px-14 md:px-16 pt-6 sm:pt-8 pb-14 sm:pb-12 my-auto pointer-events-none"
+        >
           <div className="w-full min-w-0 max-w-2xl space-y-2.5 sm:space-y-3.5 md:space-y-4 text-left pointer-events-auto">
             <div className="min-w-0 space-y-1.5 sm:space-y-2">
               <motion.div
@@ -229,14 +390,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </motion.div>
 
               <h1 className="title-page text-white max-w-full break-words">
-                <MaskedLineReveal immediate delay={0.14}>
-                  {HERO_COPY.title}
-                </MaskedLineReveal>
-                <MaskedLineReveal immediate delay={0.26} className="pb-1">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#DFB76C] via-[#FFF3D6] to-[#E8C680] italic font-normal">
-                    {HERO_COPY.titleAccent}
-                  </span>
-                </MaskedLineReveal>
+                <span className="block">
+                  <MaskedWordReveal text={HERO_COPY.title} immediate delay={0.12} stagger={0.055} />
+                </span>
+                <span className="block pb-1.5">
+                  <MaskedWordReveal
+                    text={HERO_COPY.titleAccent}
+                    immediate
+                    delay={0.28}
+                    stagger={0.055}
+                    wordClassName="text-transparent bg-clip-text bg-gradient-to-r from-[#DFB76C] via-[#FFF3D6] to-[#E8C680] italic font-normal pr-0.5"
+                  />
+                </span>
               </h1>
 
               <motion.p
@@ -255,22 +420,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.6, delay: 0.34, ease: LUXURY_EASE }}
               className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1"
             >
-              <motion.button
-                type="button"
-                whileHover={{ y: -2, scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => {
-                  if (onExploreRooms) {
-                    onExploreRooms();
-                  } else {
-                    onOpenEnquiry('Room Enquiry');
-                  }
-                }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#DFB76C] text-[#051009] text-xs sm:text-sm font-bold shadow-[0_4px_20px_rgba(223,183,108,0.35)] hover:shadow-[0_8px_28px_rgba(223,183,108,0.45)] transition-shadow cursor-pointer min-h-[44px] group"
-              >
-                <span>{HERO_COPY.primaryCta}</span>
-                <ArrowRight className="w-4 h-4 text-[#051009] transition-transform duration-200 group-hover:translate-x-1" />
-              </motion.button>
+              <MagneticButton>
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => {
+                    if (onExploreRooms) {
+                      onExploreRooms();
+                    } else {
+                      onOpenEnquiry('Room Enquiry');
+                    }
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#DFB76C] text-[#051009] text-xs sm:text-sm font-bold shadow-[0_4px_20px_rgba(223,183,108,0.35)] hover:shadow-[0_8px_28px_rgba(223,183,108,0.45)] transition-shadow cursor-pointer min-h-[44px] group card-gold-sheen"
+                >
+                  <span>{HERO_COPY.primaryCta}</span>
+                  <ArrowRight className="w-4 h-4 text-[#051009] transition-transform duration-200 group-hover:translate-x-1" />
+                </motion.button>
+              </MagneticButton>
 
               <motion.button
                 type="button"
@@ -284,7 +451,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </motion.button>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
 
         {/* ORIGINAL CENTERED DOT INDICATORS */}
         <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-lg pointer-events-auto">
@@ -308,12 +475,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 {isActive && (
                   <span className="absolute inset-0 overflow-hidden rounded-full pointer-events-none">
-                    <span
-                      key={`progress-${currentSlide}`}
-                      aria-hidden="true"
-                      style={{ ['--slide-duration' as string]: `${SLIDE_DURATION_MS}ms` }}
-                      className="block w-full h-full rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] animate-hero-progress"
-                    />
+                    {prefersReduced ? (
+                      <span
+                        aria-hidden="true"
+                        className="block w-full h-full rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C]"
+                      />
+                    ) : (
+                      <span
+                        key={`progress-${currentSlide}-${progressKey}`}
+                        aria-hidden="true"
+                        style={{
+                          ['--slide-duration' as string]: `${SLIDE_DURATION_MS}ms`,
+                          animationPlayState: isTabHidden ? 'paused' : 'running',
+                        }}
+                        className="block w-full h-full rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] animate-hero-progress"
+                      />
+                    )}
                   </span>
                 )}
               </button>
@@ -321,7 +498,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           })}
         </div>
 
-        {/* ORIGINAL SIDE PREVIOUS / NEXT ARROWS (PRESENT IN LIVE NETLIFY) */}
+        {/* ORIGINAL SIDE PREVIOUS / NEXT ARROWS */}
         <button
           type="button"
           onClick={(e) => {
@@ -366,10 +543,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               { label: '24/7 Security', query: '24/7 Security', Icon: ShieldCheck },
               { label: 'Supportive Community', query: 'Supportive Community', Icon: Users },
               { label: 'Near ISMS Sankalp', query: 'Prime Location', Icon: MapPin },
-            ].map(({ label, query, Icon }) => (
+            ].map(({ label, query, Icon }, idx) => (
               <motion.button
                 key={label}
                 type="button"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.42 + idx * 0.04, ease: LUXURY_EASE }}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => onOpenEnquiry(query)}

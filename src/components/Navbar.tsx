@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MessageSquare, ArrowRight, Menu, X, Phone } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE } from '../lib/motion';
+import { MagneticButton } from './CinematicReveal';
 
 interface NavbarProps {
   activePage: string;
@@ -78,7 +79,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 lg:gap-4 h-16 sm:h-[70px] lg:h-[76px]">
+        <div
+          className={`flex items-center justify-between gap-2 lg:gap-4 transition-all duration-300 ${
+            scrolled
+              ? 'h-14 sm:h-[62px] lg:h-[66px]'
+              : 'h-16 sm:h-[70px] lg:h-[76px]'
+          }`}
+        >
           {/* Left Column: Brand Logo */}
           <div className="flex items-center justify-start xl:flex-1 min-w-0 shrink-0">
             <a
@@ -139,15 +146,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden xl:inline tabular-nums">{HOSTEL_INFO.phonePrimary}</span>
             </a>
 
-            <button
-              type="button"
-              onClick={() => onOpenEnquiry()}
-              className="h-10 px-3.5 xl:px-5 rounded-full bg-[#102A1C] hover:bg-[#1B3B2B] text-white text-xs xl:text-[13px] font-bold shadow-sm hover:shadow-md transition-all inline-flex items-center justify-center gap-1.5 xl:gap-2 whitespace-nowrap shrink-0 cursor-pointer hover:-translate-y-0.5 active:scale-95 group"
-            >
-              <MessageSquare className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#DFB76C] shrink-0" />
-              <span>Enquire Now</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#DFB76C] transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
+            <MagneticButton strength={0.18}>
+              <button
+                type="button"
+                onClick={() => onOpenEnquiry()}
+                className="h-10 px-3.5 xl:px-5 rounded-full bg-[#102A1C] hover:bg-[#1B3B2B] text-white text-xs xl:text-[13px] font-bold shadow-sm hover:shadow-md transition-all inline-flex items-center justify-center gap-1.5 xl:gap-2 whitespace-nowrap shrink-0 cursor-pointer hover:-translate-y-0.5 active:scale-95 group"
+              >
+                <MessageSquare className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#DFB76C] shrink-0" />
+                <span>Enquire Now</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#DFB76C] transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
+            </MagneticButton>
           </div>
 
           {/* Right Column (Tablet & Mobile): Perfectly Aligned Compact Cluster */}

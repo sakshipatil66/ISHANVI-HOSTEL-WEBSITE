@@ -16,7 +16,12 @@ import { TESTIMONIALS_LIST, TestimonialItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { useDialogFocus } from '../lib/useDialogFocus';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame, ClipRevealFrame, ChapterLabel } from './CinematicReveal';
+import {
+  ParallaxFrame,
+  ClipRevealFrame,
+  ChapterLabel,
+  MaskedWordReveal,
+} from './CinematicReveal';
 
 interface ReviewsPageSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -121,7 +126,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
   const displayedReviews = filterReviews();
 
   return (
-    <section className="section-space bg-[#FDFBF7] text-[#102A1C]">
+    <section id="reviews-summary" className="section-space bg-[#FDFBF7] text-[#102A1C] scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-9">
         <h2 className="sr-only">Resident &amp; Parent Reviews</h2>
         {/* Scorecard & Highlights Grid */}
@@ -250,25 +255,28 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
 
         {/* Atmospheric Resident Story Spotlight Banner */}
         <motion.div
+          id="reviews-community"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.6, ease: LUXURY_EASE }}
-          className="relative rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-[#102A1C]"
+          className="relative rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-[#102A1C] scroll-mt-24"
         >
-          <ClipRevealFrame direction="up" className="relative h-56 sm:h-64 w-full">
-            <ParallaxFrame offset={14} className="w-full h-full">
-              <img
-                src="/assets/images/community_terrace_hd_1793946912508.jpg"
-                alt="Illustrative evening community terrace concept overlooking Pune hills"
-                className="w-full h-full object-cover object-center"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                decoding="async"
-              />
-            </ParallaxFrame>
+          <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+            <ClipRevealFrame direction="up" className="w-full h-full">
+              <ParallaxFrame offset={14} className="w-full h-full">
+                <img
+                  src="/assets/images/community_terrace_hd_1793946912508.jpg"
+                  alt="Illustrative evening community terrace concept overlooking Pune hills"
+                  className="w-full h-full object-cover object-center"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </ParallaxFrame>
+            </ClipRevealFrame>
             <div className="absolute inset-0 bg-gradient-to-r from-[#07170E]/92 via-[#07170E]/75 to-[#07170E]/35 pointer-events-none" />
-          </ClipRevealFrame>
+          </div>
           <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
             Illustrative Concept
           </span>
@@ -276,8 +284,17 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
             <div className="max-w-xl space-y-2.5 text-left">
               <ChapterLabel chapter="01" label="COMMUNITY PERSPECTIVE" tone="dark" />
               <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug text-on-photo">
-                Calm Routines, Reachable Support, and{' '}
-                <span className="italic font-normal text-[#DFB76C]">Parent Confidence</span>
+                <MaskedWordReveal
+                  text="Calm Routines, Reachable Support, and"
+                  delay={0.04}
+                  stagger={0.04}
+                />{' '}
+                <MaskedWordReveal
+                  text="Parent Confidence"
+                  delay={0.22}
+                  stagger={0.05}
+                  wordClassName="italic font-normal text-[#DFB76C]"
+                />
               </h3>
               <p className="text-xs sm:text-sm text-[#EAE3D2]/90 leading-relaxed max-w-md text-on-photo">
                 Explore unedited feedback shared by students, working professionals, and parents below — or filter by resident group.
@@ -287,7 +304,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
         </motion.div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-col items-center justify-center gap-3 pt-4 border-b border-[#EFEAE1] pb-5 text-center">
+        <div id="reviews-list" className="flex flex-col items-center justify-center gap-3 pt-4 border-b border-[#EFEAE1] pb-5 text-center scroll-mt-24">
           <div className="flex flex-wrap items-center justify-center gap-2">
             {(
               [
@@ -349,6 +366,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                 >
                   <TiltCard
                     maxTilt={3.5}
+                    depth3d={true}
                     className="w-full bg-white rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 group text-center items-center"
                   >
                     <div className="space-y-3 sm:space-y-4 w-full">

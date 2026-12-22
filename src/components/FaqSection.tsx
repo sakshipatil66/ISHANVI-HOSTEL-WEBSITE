@@ -9,7 +9,9 @@ interface FaqSectionProps {
 }
 
 export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openQuestion, setOpenQuestion] = useState<string | null>(
+    FAQS_DATA[0]?.question ?? null
+  );
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -34,12 +36,12 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
     });
   }, [selectedCategory, searchQuery]);
 
-  const toggleFaq = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+  const toggleFaq = (question: string) => {
+    setOpenQuestion((prev) => (prev === question ? null : question));
   };
 
   return (
-    <section id="faq" className="section-space bg-[#FDFBF7] relative overflow-hidden">
+    <section id="contact-faq" className="section-space bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
       {/* Decorative ambient light */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -103,7 +105,12 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                   whileTap={{ scale: 0.97 }}
                   onClick={() => {
                     setSelectedCategory(cat.id);
-                    setOpenIndex(0);
+                    const nextFirst = FAQS_DATA.find(
+                      (faq) =>
+                        cat.id === 'all' ||
+                        faq.category?.toLowerCase() === cat.id.toLowerCase()
+                    );
+                    setOpenQuestion(nextFirst?.question ?? null);
                   }}
                   className={`relative px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     isSelected
@@ -151,14 +158,15 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
         ) : (
           <div className="space-y-3">
             {filteredFaqs.map((faq: FaqItem, index: number) => {
-              const isOpen = openIndex === index;
+              const isOpen = openQuestion === faq.question;
               return (
                 <motion.div
-                  key={index}
+                  key={faq.question}
+                  layout
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.4, delay: index * 0.04, ease: LUXURY_EASE }}
+                  transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.035, ease: LUXURY_EASE }}
                   whileHover={{ y: -2 }}
                   className="bg-white rounded-2xl border border-[#EFEAE1] overflow-hidden shadow-2xs hover:border-[#DFB76C]/70 hover:shadow-md transition-all"
                 >
@@ -166,7 +174,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                     type="button"
                     id={`faq-trigger-${index}`}
                     aria-controls={`faq-panel-${index}`}
-                    onClick={() => toggleFaq(index)}
+                    onClick={() => toggleFaq(faq.question)}
                     className="relative w-full p-4 sm:p-5 sm:px-12 text-center flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[#FAF8F5]/60 transition-colors"
                     aria-expanded={isOpen}
                   >

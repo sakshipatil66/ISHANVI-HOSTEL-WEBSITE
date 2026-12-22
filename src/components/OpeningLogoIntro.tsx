@@ -197,7 +197,7 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
                 top: p.top,
                 animation: `pulse ${p.duration} ease-in-out infinite ${p.delay}`,
               }}
-              className="absolute w-1.5 h-1.5 rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] pointer-events-none opacity-60"
+              className="intro-particle absolute w-1.5 h-1.5 rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] pointer-events-none opacity-60"
             />
           ))}
         </div>
@@ -311,13 +311,13 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
 
-        {/* Bottom Precision Loading Line */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/10 z-50">
+        {/* Bottom Precision Loading Line (GPU scaleX) */}
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/10 z-50 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#DFB76C] via-[#FFF3D6] to-[#DFB76C] shadow-[0_0_14px_#DFB76C]"
+            className="h-full w-full bg-gradient-to-r from-[#DFB76C] via-[#FFF3D6] to-[#DFB76C] shadow-[0_0_14px_#DFB76C] origin-left will-change-transform"
             style={{
-              width: barStarted ? '100%' : '0%',
-              transition: 'width 2.55s cubic-bezier(0.1, 0.25, 0.25, 1)',
+              transform: barStarted ? 'scaleX(1)' : 'scaleX(0)',
+              transition: 'transform 2.55s cubic-bezier(0.1, 0.25, 0.25, 1)',
             }}
           />
         </div>

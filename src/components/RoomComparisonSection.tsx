@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, Maximize2, Users, Bath, Sparkles, MessageSquare, ArrowRight } from 'lucide-react';
 import { ROOMS_DATA, HOSTEL_INFO } from '../data/hostelData';
-import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
+import { MaskedWordReveal } from './CinematicReveal';
+
+const tabPanelVariants = createDirectionalSlideVariants(26);
 
 interface RoomComparisonSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -11,12 +14,13 @@ interface RoomComparisonSectionProps {
 
 export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ onOpenEnquiry }) => {
   const [selectedRoomId, setSelectedRoomId] = useState<string>('single-room');
+  const [direction, setDirection] = useState<number>(1);
 
   const selectedRoom =
     ROOMS_DATA.find((r) => r.id === selectedRoomId) || ROOMS_DATA[0];
 
   return (
-    <section className="section-space-lg bg-[#FDFBF7] relative overflow-hidden">
+    <section id="rooms-compare" className="section-space-lg bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
       {/* Decorative ambient aura */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-[#DFB76C]/12 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -35,7 +39,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            Compare Our Room Categories
+            <MaskedWordReveal text="Compare Our Room Categories" delay={0.05} stagger={0.045} />
           </h2>
           <p className="text-lead mt-2">
             Select a room category to review its layout, occupancy, and typical features. Please confirm exact room specifications during your campus visit.
@@ -50,7 +54,12 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                   key={room.id}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setSelectedRoomId(room.id)}
+                  onClick={() => {
+                    const prevIdx = ROOMS_DATA.findIndex((r) => r.id === selectedRoomId);
+                    const nextIdx = ROOMS_DATA.findIndex((r) => r.id === room.id);
+                    setDirection(nextIdx >= prevIdx ? 1 : -1);
+                    setSelectedRoomId(room.id);
+                  }}
                   className={`relative px-3.5 sm:px-5 py-2 sm:py-2.5 min-h-[40px] rounded-full text-xs font-bold transition-all cursor-pointer z-10 ${
                     isSelected
                       ? 'text-[#DFB76C]'
@@ -79,16 +88,17 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
           transition={{ duration: 0.6, delay: 0.08, ease: LUXURY_EASE }}
           className="bg-white rounded-3xl p-4 sm:p-6 lg:p-8 border border-[#E2D9C8] shadow-xl overflow-hidden"
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={selectedRoom.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.32, ease: LUXURY_EASE }}
+              custom={direction}
+              variants={tabPanelVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
               className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-7 lg:gap-9 items-center w-full"
             >
-              {/* Left Column: Room Photo with Badge - bounded so it never overflows */}
+              {/* Left Column: Room Photo with Non-Overlapping Badges */}
               <div className="w-full min-w-0 perspective-stage">
                 <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
                   <div className="relative z-10 rounded-2xl overflow-hidden shadow-lg border-4 border-[#FAF8F5] aspect-[16/10] max-h-[310px] w-full bg-[#FAF8F5] group card-gold-sheen">
@@ -103,7 +113,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                           decoding="async"
                         />
                         {selectedRoom.badge && (
-                          <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                          <span className="absolute bottom-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none">
                             {selectedRoom.badge}
                           </span>
                         )}
@@ -121,9 +131,9 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                         </p>
                       </div>
                     )}
-                    <div className="absolute top-3 left-3 bg-[#102A1C]/90 backdrop-blur-md px-3 py-1 rounded-full text-white text-[11px] sm:text-xs font-semibold border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md">
-                      <Sparkles className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
-                      <span>{selectedRoom.tagline}</span>
+                    <div className="absolute top-2.5 left-2.5 max-w-[calc(100%-20px)] bg-[#102A1C]/90 backdrop-blur-md px-2.5 sm:px-3 py-1 rounded-full text-white text-[10px] sm:text-xs font-semibold border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md">
+                      <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DFB76C] shrink-0" />
+                      <span className="truncate">{selectedRoom.tagline}</span>
                     </div>
                   </div>
                 </TiltCard>

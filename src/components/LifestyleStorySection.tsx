@@ -2,11 +2,15 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sun, BookOpen, Users, Moon, CheckCircle2, Sparkles } from 'lucide-react';
 import { DAILY_LIFESTYLE_TIMELINE } from '../data/hostelData';
-import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
+import { MaskedWordReveal } from './CinematicReveal';
+
+const stageSlideVariants = createDirectionalSlideVariants(24);
 
 export const LifestyleStorySection: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
+  const [direction, setDirection] = useState(1);
 
   const getStepIcon = (idx: number) => {
     switch (idx) {
@@ -26,7 +30,7 @@ export const LifestyleStorySection: React.FC = () => {
   const currentItem = DAILY_LIFESTYLE_TIMELINE[activeStep];
 
   return (
-    <section className="section-space bg-[#FDFBF7] relative overflow-hidden">
+    <section id="amenities-lifestyle" className="section-space bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
       {/* Ambient background accent */}
       <div className="absolute top-10 right-0 w-96 h-96 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -45,7 +49,11 @@ export const LifestyleStorySection: React.FC = () => {
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            A Day in the Life: Balanced Rhythm for Ambitious Minds
+            <MaskedWordReveal
+              text="A Day in the Life: Balanced Rhythm for Ambitious Minds"
+              delay={0.05}
+              stagger={0.038}
+            />
           </h2>
           <p className="text-lead mt-2">
             Experience how our curated daily routine keeps you focused, active, and well-rested from morning to night.
@@ -58,7 +66,16 @@ export const LifestyleStorySection: React.FC = () => {
           <div className="lg:col-span-5 relative space-y-2.5 lg:pl-5">
             <span
               aria-hidden="true"
-              className="hidden lg:block absolute left-1.5 top-4 bottom-4 w-[2px] bg-gradient-to-b from-transparent via-[#DFB76C]/55 to-transparent rounded-full"
+              className="hidden lg:block absolute left-1.5 top-4 bottom-4 w-[2px] bg-[#DFB76C]/22 rounded-full"
+            />
+            <motion.span
+              aria-hidden="true"
+              animate={{
+                scaleY: (activeStep + 1) / DAILY_LIFESTYLE_TIMELINE.length,
+              }}
+              transition={{ duration: 0.45, ease: LUXURY_EASE }}
+              style={{ transformOrigin: 'top center' }}
+              className="hidden lg:block absolute left-1.5 top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#DFB76C] to-[#856626] rounded-full shadow-[0_0_8px_rgba(223,183,108,0.45)]"
             />
             {DAILY_LIFESTYLE_TIMELINE.map((step, idx) => {
               const isActive = activeStep === idx;
@@ -73,7 +90,10 @@ export const LifestyleStorySection: React.FC = () => {
                   transition={{ duration: 0.45, delay: idx * 0.07, ease: LUXURY_EASE }}
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.99 }}
-                  onClick={() => setActiveStep(idx)}
+                  onClick={() => {
+                    setDirection(idx >= activeStep ? 1 : -1);
+                    setActiveStep(idx);
+                  }}
                   className={`w-full text-center p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col items-center gap-2 relative overflow-hidden ${
                     isActive
                       ? 'bg-white border-[#102A1C] shadow-lg ring-1 ring-[#102A1C]/15 sm:scale-[1.01]'
@@ -130,13 +150,14 @@ export const LifestyleStorySection: React.FC = () => {
             className="lg:col-span-7 perspective-stage"
           >
             <TiltCard maxTilt={2.5} className="bg-white rounded-3xl p-4 sm:p-6 border border-[#E2D9C8] shadow-xl overflow-hidden relative">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={currentItem.time}
-                  initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98, y: -10 }}
-                  transition={{ duration: 0.38, ease: LUXURY_EASE }}
+                  custom={direction}
+                  variants={stageSlideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
                   className="space-y-4 sm:space-y-5 text-center"
                 >
                   <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[290px] w-full bg-[#FAF8F5] group">
@@ -166,15 +187,18 @@ export const LifestyleStorySection: React.FC = () => {
                         </p>
                       </div>
                     )}
-                    <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#102A1C]/90 backdrop-blur-md text-white text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md">
-                      <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
-                      <span>{currentItem.time} · {currentItem.tag}</span>
+                    {/* Non-overlapping responsive top badge row */}
+                    <div className="absolute inset-x-2.5 top-2.5 sm:inset-x-4 sm:top-4 z-10 flex flex-wrap items-start justify-between gap-1.5 pointer-events-none">
+                      <div className="bg-[#102A1C]/90 backdrop-blur-md text-white text-[10px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md max-w-full">
+                        <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
+                        <span className="truncate">{currentItem.time} · {currentItem.tag}</span>
+                      </div>
+                      {currentItem.badge && (
+                        <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm whitespace-nowrap">
+                          {currentItem.badge}
+                        </span>
+                      )}
                     </div>
-                    {currentItem.badge && (
-                      <span className="absolute top-3 right-3 sm:top-4 sm:right-4 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
-                        {currentItem.badge}
-                      </span>
-                    )}
                   </div>
 
                   <div className="space-y-1.5 text-center">

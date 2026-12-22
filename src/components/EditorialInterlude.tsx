@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
-import { ParallaxFrame } from './CinematicReveal';
+import { ParallaxFrame, MaskedWordReveal } from './CinematicReveal';
 
 export const EditorialInterlude: React.FC = () => {
   const metrics = [
@@ -13,7 +13,7 @@ export const EditorialInterlude: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-9 sm:py-12 lg:py-14 bg-[#102A1C] text-white overflow-hidden">
+    <section id="about-promise" className="relative py-9 sm:py-12 lg:py-14 bg-[#102A1C] text-white overflow-hidden scroll-mt-24">
       {/* Branded Forest-Green & Gold Atmospheric Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <ParallaxFrame className="absolute inset-0 w-full h-full" offset={22}>
@@ -50,7 +50,11 @@ export const EditorialInterlude: React.FC = () => {
           </div>
 
           <h2 className="heading-section text-[#FAF8F5] max-w-3xl mx-auto text-on-photo">
-            "A thoughtfully planned residence where students and professionals can rest comfortably and focus on their goals."
+            <MaskedWordReveal
+              text='"A thoughtfully planned residence where students and professionals can rest comfortably and focus on their goals."'
+              delay={0.04}
+              stagger={0.028}
+            />
           </h2>
 
           <p className="text-lead text-[#E2E8F0] max-w-2xl mx-auto text-on-photo">

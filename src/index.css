@@ -53,8 +53,6 @@ img, video {
 /* Crisper downscaling of the enhanced high-resolution photographs */
 img {
   image-rendering: auto;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }
 
 /* Crisp contrast shadow for text laid over photographs */
@@ -338,6 +336,16 @@ img {
   animation: auraSpinSlow 26s linear infinite;
 }
 
+/* Mobile / touch GPU relief: keep ambient orbs and subtle accents statically rendered */
+@media (max-width: 767px), (pointer: coarse) {
+  .animate-float-slow,
+  .animate-float-ambient,
+  .animate-float-delay,
+  .animate-aura-slow {
+    animation: none;
+  }
+}
+
 /* Cinematic Zoom & Reveal Utilities */
 @keyframes kenBurnsEffect {
   0% {
@@ -385,9 +393,32 @@ img {
 }
 
 @media (pointer: fine) {
+  .tilt-card-surface {
+    transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
   .tilt-card-surface:hover {
     will-change: transform;
   }
+  .tilt-preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .tilt-depth-layer {
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .tilt-preserve-3d[data-tilt-active="true"] .tilt-depth-layer {
+    transform: translateZ(18px);
+  }
+  .tilt-preserve-3d[data-tilt-active="true"] .tilt-depth-layer-sm {
+    transform: translateZ(10px);
+  }
+}
+
+.tilt-depth-layer-sm {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-magnetic-wrap {
+  will-change: transform;
 }
 
 .card-gold-sheen {
@@ -523,6 +554,10 @@ img {
   }
   .gold-frame-offset::before {
     transform: translate(8px, 8px) !important;
+  }
+  .intro-particle {
+    animation: none !important;
+    opacity: 0.35 !important;
   }
 }
 

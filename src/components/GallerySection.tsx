@@ -2,10 +2,17 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { GALLERY_PHOTOS } from '../data/hostelData';
-import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { useDialogFocus, isEditableEventTarget } from '../lib/useDialogFocus';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame, ClipRevealFrame, EditorialDivider } from './CinematicReveal';
+import {
+  ParallaxFrame,
+  ClipRevealFrame,
+  EditorialDivider,
+  MaskedWordReveal,
+} from './CinematicReveal';
+
+const lightboxSlideVariants = createDirectionalSlideVariants(44);
 
 interface GallerySectionProps {
   onViewAllGallery?: () => void;
@@ -18,8 +25,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxDirection, setLightboxDirection] = useState<number>(1);
+  const [isInitialLightboxOpen, setIsInitialLightboxOpen] = useState<boolean>(false);
   const lightboxRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
 
   const allCategories = [
     { id: 'all', label: 'All Spaces' },
@@ -45,18 +56,48 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       : GALLERY_PHOTOS.filter((p) => p.category === selectedCategory)
     : GALLERY_PHOTOS.slice(0, 5);
 
-  const openLightbox = (idx: number) => setLightboxIndex(idx);
-  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const openLightbox = (idx: number) => {
+    setIsInitialLightboxOpen(true);
+    setLightboxIndex(idx);
+  };
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex(null);
+    setIsInitialLightboxOpen(false);
+  }, []);
 
   const nextPhoto = useCallback(() => {
+    setIsInitialLightboxOpen(false);
+    setLightboxDirection(1);
     setLightboxIndex((prev) => (prev !== null ? (prev + 1) % displayPhotos.length : null));
   }, [displayPhotos.length]);
 
   const prevPhoto = useCallback(() => {
+    setIsInitialLightboxOpen(false);
+    setLightboxDirection(-1);
     setLightboxIndex((prev) =>
       prev !== null ? (prev - 1 + displayPhotos.length) % displayPhotos.length : null
     );
   }, [displayPhotos.length]);
+
+  const handleLightboxTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
+  };
+
+  const handleLightboxTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - touchStartXRef.current;
+    const dy = touch.clientY - touchStartYRef.current;
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) nextPhoto();
+      else prevPhoto();
+    }
+  };
 
   useDialogFocus({
     isOpen: lightboxIndex !== null,
@@ -110,7 +151,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               {isStandalonePage && <span className="w-5 h-[1.5px] bg-[#DFB76C]" />}
             </div>
             <h2 className="heading-section text-[#FDFBF7]">
-              A Glimpse Of Our Spaces
+              <MaskedWordReveal text="A Glimpse Of Our Spaces" delay={0.05} stagger={0.045} />
             </h2>
             {isStandalonePage && (
               <p className="text-lead text-[#EFEAE1]/90 mt-2 max-w-xl mx-auto">
@@ -136,29 +177,32 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
         {/* Curated Featured Room Diptych on Dedicated /gallery Page */}
         {isStandalonePage && (
           <motion.div
+            id="gallery-featured"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="mb-10 sm:mb-12 space-y-6"
+            className="mb-10 sm:mb-12 space-y-6 scroll-mt-24"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
               <figure className="md:col-span-7 space-y-2">
-                <ClipRevealFrame direction="up" className="relative rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl">
-                  <ParallaxFrame offset={12} className="aspect-[16/10] w-full">
-                    <img
-                      src="/assets/images/room_single_auth.jpg"
-                      alt="Single room with wooden wardrobe, study desk, and daylight window at ISHANVI Hostel"
-                      className="w-full h-full object-cover object-center"
-                      referrerPolicy="no-referrer"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </ParallaxFrame>
+                <div className="relative overflow-hidden rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl">
+                  <ClipRevealFrame direction="up" className="w-full h-full">
+                    <ParallaxFrame offset={12} className="aspect-[16/10] w-full">
+                      <img
+                        src="/assets/images/room_single_auth.jpg"
+                        alt="Single room with wooden wardrobe, study desk, and daylight window at ISHANVI Hostel"
+                        className="w-full h-full object-cover object-center"
+                        referrerPolicy="no-referrer"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </ParallaxFrame>
+                  </ClipRevealFrame>
                   <span className="absolute bottom-3 left-3 z-10 px-3 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7] pointer-events-none">
                     Featured Room View
                   </span>
-                </ClipRevealFrame>
+                </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#EAE3D2]/80">
                   <span className="font-semibold text-[#DFB76C]">Single Room</span>
                   <span>Private room view · Confirm exact unit furnishings on visit</span>
@@ -166,21 +210,23 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               </figure>
 
               <figure className="md:col-span-5 space-y-2">
-                <ClipRevealFrame direction="up" delay={0.12} className="relative rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl md:h-[calc(100%-26px)]">
-                  <ParallaxFrame offset={14} className="aspect-[16/10] md:aspect-auto md:h-full min-h-[210px] w-full">
-                    <img
-                      src="/assets/images/room_double_auth_clean.jpg"
-                      alt="Double sharing room with individual beds and wardrobe storage at ISHANVI Hostel"
-                      className="w-full h-full object-cover object-center"
-                      referrerPolicy="no-referrer"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </ParallaxFrame>
+                <div className="relative overflow-hidden rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl md:h-[calc(100%-26px)]">
+                  <ClipRevealFrame direction="up" delay={0.12} className="w-full h-full">
+                    <ParallaxFrame offset={14} className="aspect-[16/10] md:aspect-auto md:h-full min-h-[210px] w-full">
+                      <img
+                        src="/assets/images/room_double_auth_clean.jpg"
+                        alt="Double sharing room with individual beds and wardrobe storage at ISHANVI Hostel"
+                        className="w-full h-full object-cover object-center"
+                        referrerPolicy="no-referrer"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </ParallaxFrame>
+                  </ClipRevealFrame>
                   <span className="absolute bottom-3 left-3 z-10 px-3 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7] pointer-events-none">
                     Twin Sharing View
                   </span>
-                </ClipRevealFrame>
+                </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#EAE3D2]/80">
                   <span className="font-semibold text-[#DFB76C]">Double / Sharing</span>
                   <span>Shared room layout · Ambegaon Bk</span>
@@ -193,7 +239,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
         {/* Category Filters for Standalone Page */}
         {isStandalonePage && (
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8 pb-3 border-b border-white/15">
+          <div id="gallery-exhibition" className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8 pb-3 border-b border-white/15 scroll-mt-24">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
@@ -251,7 +297,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                         className="absolute inset-0 z-20 rounded-3xl cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
                       />
                       <div className="relative aspect-[16/10] overflow-hidden bg-[#08160E] card-gold-sheen">
-                        <img
+                        <motion.img
+                          layoutId={`gallery-photo-${photo.id}`}
                           src={photo.image}
                           alt={`${photo.title} - ${photo.caption}`}
                           className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
@@ -302,7 +349,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.45, delay: Math.min(index, 5) * 0.04, ease: LUXURY_EASE }}
-                className={displayPhotos.length === 5 && index === 4 ? 'col-span-2 sm:col-span-1' : ''}
+                className={`flex flex-col ${displayPhotos.length === 5 && index === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
               >
                 <TiltCard
                   maxTilt={4}
@@ -315,7 +362,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                     className="w-full h-full relative block cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
                     title={photo.title}
                   >
-                    <img
+                    <motion.img
+                      layoutId={`gallery-photo-${photo.id}`}
                       src={photo.image}
                       alt={photo.title}
                       className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-110`}
@@ -328,12 +376,17 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                       {photo.title}
                     </span>
                     {photo.badge && (
-                      <span className="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                      <span className="hidden sm:inline-flex absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none max-w-[calc(100%-20px)] truncate">
                         {photo.badge}
                       </span>
                     )}
                   </button>
                 </TiltCard>
+                {photo.badge && (
+                  <p className="sm:hidden mt-1.5 px-1 text-[10px] font-medium uppercase tracking-[0.08em] text-[#EAE3D2]/80 truncate text-left">
+                    {photo.badge}
+                  </p>
+                )}
               </motion.div>
             ))}
           </div>
@@ -403,20 +456,26 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </motion.button>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={lightboxDirection}>
               <motion.div
                 key={activePhoto.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                custom={lightboxDirection}
+                variants={isInitialLightboxOpen ? undefined : lightboxSlideVariants}
+                initial={isInitialLightboxOpen ? { opacity: 0 } : 'enter'}
+                animate={isInitialLightboxOpen ? { opacity: 1 } : 'center'}
+                exit={isInitialLightboxOpen ? { opacity: 0, scale: 0.96 } : 'exit'}
                 transition={{ duration: 0.28, ease: LUXURY_EASE }}
-                className="max-w-4xl w-full max-h-[85vh] flex flex-col items-center justify-center px-8 sm:px-14"
+                className="max-w-4xl w-full max-h-[85vh] flex flex-col items-center justify-center px-8 sm:px-14 touch-pan-y"
                 onClick={(e) => e.stopPropagation()}
+                onTouchStart={handleLightboxTouchStart}
+                onTouchEnd={handleLightboxTouchEnd}
               >
-                <img
+                <motion.img
+                  layoutId={isInitialLightboxOpen ? `gallery-photo-${activePhoto.id}` : undefined}
                   src={activePhoto.image}
                   alt={activePhoto.title}
-                  className="max-w-full max-h-[68vh] rounded-lg object-contain shadow-2xl border border-white/10"
+                  transition={{ duration: 0.4, ease: LUXURY_EASE }}
+                  className="max-w-full max-h-[68vh] rounded-lg object-contain shadow-2xl border border-white/10 select-none"
                   referrerPolicy="no-referrer"
                 />
                 <div className="text-center mt-4 text-white space-y-1">

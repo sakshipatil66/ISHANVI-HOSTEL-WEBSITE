@@ -1,34 +1,53 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
 
 export const ScrollProgress: React.FC = () => {
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReduced) {
+      if (barRef.current) {
+        barRef.current.style.transform = 'scaleX(0)';
+      }
+      return;
+    }
+
     let ticking = false;
+
+    const updateProgress = () => {
+      const el = barRef.current;
+      if (!el) return;
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = totalHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / totalHeight)) : 0;
+      el.style.transform = `scaleX(${ratio})`;
+    };
 
     const handleScroll = () => {
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(() => {
-          const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-          if (totalHeight > 0) {
-            const currentProgress = (window.scrollY / totalHeight) * 100;
-            setScrollProgress(currentProgress);
-          }
+          updateProgress();
           ticking = false;
         });
       }
     };
 
+    updateProgress();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [prefersReduced]);
+
+  if (prefersReduced) {
+    return null;
+  }
 
   return (
     <div className="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-[#DFB76C] via-[#C5A059] to-[#102A1C] transition-all duration-150 ease-out"
-        style={{ width: `${scrollProgress}%` }}
+        ref={barRef}
+        className="h-full w-full origin-left bg-gradient-to-r from-[#DFB76C] via-[#C5A059] to-[#102A1C]"
+        style={{ transform: 'scaleX(0)' }}
       />
     </div>
   );
