@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Sun, BookOpen, Users, Moon, CheckCircle2, Sparkles } from 'lucide-react';
 import { DAILY_LIFESTYLE_TIMELINE } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 export const LifestyleStorySection: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
@@ -53,8 +54,12 @@ export const LifestyleStorySection: React.FC = () => {
 
         {/* Interactive Story Container */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center">
-          {/* Left Column: Interactive Timeline Steps */}
-          <div className="lg:col-span-5 space-y-2.5">
+          {/* Left Column: Interactive Timeline Steps with Vertical Gold Rail */}
+          <div className="lg:col-span-5 relative space-y-2.5 lg:pl-5">
+            <span
+              aria-hidden="true"
+              className="hidden lg:block absolute left-1.5 top-4 bottom-4 w-[2px] bg-gradient-to-b from-transparent via-[#DFB76C]/55 to-transparent rounded-full"
+            />
             {DAILY_LIFESTYLE_TIMELINE.map((step, idx) => {
               const isActive = activeStep === idx;
               return (
@@ -120,9 +125,9 @@ export const LifestyleStorySection: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 perspective-stage"
           >
-            <div className="bg-white rounded-3xl p-4 sm:p-6 border border-[#E2D9C8] shadow-xl overflow-hidden relative">
+            <TiltCard maxTilt={2.5} className="bg-white rounded-3xl p-4 sm:p-6 border border-[#E2D9C8] shadow-xl overflow-hidden relative">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentItem.time}
@@ -133,15 +138,32 @@ export const LifestyleStorySection: React.FC = () => {
                   className="space-y-4 sm:space-y-5 text-center"
                 >
                   <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[290px] w-full bg-[#FAF8F5] group">
-                    <img
-                      src={currentItem.image}
-                      alt={currentItem.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
+                    {currentItem.image ? (
+                      <>
+                        <img
+                          src={currentItem.image}
+                          alt={currentItem.title}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
+                      </>
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative">
+                        <div className="absolute -bottom-14 -right-14 w-44 h-44 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
+                        <div className="w-16 h-16 rounded-2xl bg-[#DFB76C]/12 border border-[#DFB76C]/40 flex items-center justify-center mb-3">
+                          {getStepIcon(activeStep)}
+                        </div>
+                        <p className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
+                          {currentItem.tag}
+                        </p>
+                        <p className="text-[11px] uppercase tracking-[0.14em] text-[#EAE3D2]/80 mt-1">
+                          Confirm available spaces on campus visit
+                        </p>
+                      </div>
+                    )}
                     <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#102A1C]/90 backdrop-blur-md text-white text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md">
                       <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
                       <span>{currentItem.time} · {currentItem.tag}</span>
@@ -161,7 +183,7 @@ export const LifestyleStorySection: React.FC = () => {
                   <div className="pt-3 border-t border-[#EFEAE1] flex flex-wrap items-center justify-center gap-3 text-xs text-[#4A5568]">
                     <div className="flex items-center justify-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#856626] shrink-0" />
-                      <span className="font-medium text-[#2D3748]">Zero mundane distractions—all domestic chores managed</span>
+                      <span className="font-medium text-[#2D3748]">Please confirm housekeeping and laundry arrangements during your visit</span>
                     </div>
                     <span className="font-bold text-[#102A1C] tabular-nums bg-[#FAF8F5] px-2.5 py-1 rounded-full border border-[#EFEAE1] shrink-0">
                       0{activeStep + 1} / 0{DAILY_LIFESTYLE_TIMELINE.length}
@@ -169,7 +191,7 @@ export const LifestyleStorySection: React.FC = () => {
                   </div>
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </TiltCard>
           </motion.div>
         </div>
       </div>

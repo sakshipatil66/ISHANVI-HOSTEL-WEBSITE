@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import { Sparkles, Heart, Sprout, ArrowRight } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 
+import { TiltCard } from './TiltCard';
+
 interface AboutSectionProps {
   onLearnMore?: () => void;
   isStandalonePage?: boolean;
@@ -25,26 +27,56 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#102A1C]/5 rounded-full blur-3xl pointer-events-none -z-10 animate-float-slow" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-          {/* Left Room Image with Arched Framing and Smooth Reveal */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-12 items-center">
+          {/* Left Room Image with Arched Framing, Offset Gold Border & Subtle 3D Tilt */}
           <motion.div
             initial={{ opacity: 0, x: -28, scale: 0.98 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.7, ease: LUXURY_EASE }}
-            className="lg:col-span-6 relative"
+            className="lg:col-span-6 relative perspective-stage"
           >
-            <div className="relative rounded-tl-3xl rounded-tr-[4.5rem] rounded-bl-3xl rounded-br-3xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] sm:aspect-[4/3] max-h-[340px] group bg-[#FAF8F5]">
-              <img
-                src="/assets/ref/about_room.jpg"
-                alt="Comfortable living room at ISHANVI"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
-            </div>
+            <TiltCard maxTilt={3.5} className="rounded-tl-3xl rounded-tr-[4.5rem] rounded-bl-3xl rounded-br-3xl gold-frame-offset">
+              <div className="relative z-10 rounded-tl-3xl rounded-tr-[4.5rem] rounded-bl-3xl rounded-br-3xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] sm:aspect-[4/3] max-h-[360px] bg-[#FAF8F5] group card-gold-sheen">
+                <img
+                  src={
+                    isStandalonePage
+                      ? '/assets/images/room_double_auth_clean.jpg'
+                      : '/assets/images/room_single_auth.jpg'
+                  }
+                  alt={
+                    isStandalonePage
+                      ? 'Twin sharing room with individual beds, curtains, and wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune'
+                      : 'Single room with study desk, wooden wardrobe, and daylight window at ISHANVI Hostel Ambegaon Bk Pune'
+                  }
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/65 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7]">
+                  {isStandalonePage ? 'Twin Sharing View' : 'Single Room View'}
+                </div>
+              </div>
+            </TiltCard>
+
+            {/* Floating Editorial Highlight Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.55, delay: 0.25, ease: LUXURY_EASE }}
+              className="hidden sm:flex items-center gap-3 absolute -bottom-4 right-4 z-20 px-4 py-3 rounded-2xl bg-[#102A1C] text-white border border-[#DFB76C]/40 shadow-xl"
+            >
+              <div className="text-right">
+                <p className="font-serif text-sm font-bold text-[#DFB76C] leading-tight">Near ISMS Sankalp</p>
+                <p className="text-[11px] text-[#EAE3D2]/85">Ambegaon Bk, Pune</p>
+              </div>
+              <div className="w-9 h-9 rounded-full bg-[#DFB76C]/15 border border-[#DFB76C]/45 flex items-center justify-center text-[#DFB76C] shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </div>
+            </motion.div>
 
             {/* Ambient golden halo */}
             <div className="absolute -bottom-8 -left-8 w-56 h-56 bg-[#C5A059]/20 rounded-full blur-3xl pointer-events-none animate-float-ambient -z-10" />

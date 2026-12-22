@@ -56,7 +56,7 @@ export const LocationSection: React.FC = () => {
             <div className="space-y-3 text-center">
               <h3 className="heading-card text-[#102A1C] mb-1 flex flex-col items-center justify-center gap-0.5 text-center">
                 <span>Nearby Colleges &amp; Transit Nodes</span>
-                <span className="text-xs font-semibold text-[#8C6D2D] shrink-0">Walk &amp; Auto Times</span>
+                <span className="text-xs font-semibold text-[#8C6D2D] shrink-0">Proximity Overview</span>
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -121,7 +121,7 @@ export const LocationSection: React.FC = () => {
                   </div>
                   <span className="text-[11px] font-semibold text-[#102A1C] bg-[#DFB76C]/30 px-3 py-0.5 rounded-full border border-[#DFB76C]/40 flex items-center gap-1 shrink-0">
                     <Sparkles className="w-3 h-3 text-[#102A1C]" />
-                    <span>Near ISMS Sankalp (100m)</span>
+                    <span>Near ISMS Sankalp</span>
                   </span>
                 </div>
 
@@ -129,12 +129,12 @@ export const LocationSection: React.FC = () => {
                   {HOSTEL_INFO.address}
                 </p>
 
-                {/* Compact Banner Photo with Strong Contrast Scrim */}
-                <div className="relative rounded-2xl overflow-hidden aspect-[21/9] max-h-[175px] bg-[#0E2016] border border-[#EFEAE1] mb-3.5 group shadow-sm">
+                {/* Banner Photo Matched to 16:9 Ratio to Avoid Cropping */}
+                <div className="relative rounded-2xl overflow-hidden aspect-[16/9] w-full bg-[#0E2016] border border-[#EFEAE1] mb-3.5 group shadow-sm">
                   <img
                     src={HOSTEL_INFO.bannerUrl}
                     alt="ISHANVI Hostel Banner"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"

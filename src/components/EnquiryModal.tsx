@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   X,
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ROOMS_DATA, HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE } from '../lib/motion';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -25,11 +26,21 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   onClose,
   initialRoom,
 }) => {
+  const validRoomNames = ROOMS_DATA.map((r) => r.name);
+  const resolveRoomSelection = (value?: string) =>
+    value && validRoomNames.includes(value) ? value : 'Single Room';
+  const resolveEnquiryContext = (value?: string) =>
+    value && !validRoomNames.includes(value) ? value : '';
+
+  const [enquiryContext, setEnquiryContext] = useState<string>(() =>
+    resolveEnquiryContext(initialRoom)
+  );
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
-    room: initialRoom || 'Single Room',
+    room: resolveRoomSelection(initialRoom),
     moveInDate: '',
     notes: '',
   });
@@ -37,33 +48,17 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [token, setToken] = useState('');
-
-  useEffect(() => {
-    if (initialRoom) {
-      setFormData((prev) => ({
-        ...prev,
-        room: initialRoom,
-      }));
-    }
-  }, [initialRoom]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSubmitted(false);
-        setErrors({});
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isOpen, onClose]);
+    setFormData((prev) => ({
+      ...prev,
+      room: resolveRoomSelection(initialRoom),
+    }));
+    setEnquiryContext(resolveEnquiryContext(initialRoom));
+  }, [initialRoom, isOpen]);
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -112,22 +107,30 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
     setSubmitted(true);
   };
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setSubmitted(false);
 
     setFormData({
       name: '',
       phone: '',
       email: '',
-      room: initialRoom || 'Single Room',
+      room: resolveRoomSelection(initialRoom),
       moveInDate: '',
       notes: '',
     });
 
+    setEnquiryContext(resolveEnquiryContext(initialRoom));
     setErrors({});
     setToken('');
     onClose();
-  };
+  }, [initialRoom, onClose]);
+
+  useDialogFocus({
+    isOpen,
+    containerRef: dialogRef,
+    onClose: handleClose,
+    initialFocusRef: closeButtonRef,
+  });
 
   const whatsappMessage = `Hello ISHANVI Hostel Admissions,
 
@@ -135,7 +138,7 @@ I am enquiring about room booking:
 
 - Name: ${formData.name}
 - Phone: ${formData.phone}
-- Email: ${formData.email}
+- Email: ${formData.email}${enquiryContext ? `\n- Enquiry Type: ${enquiryContext}` : ''}
 - Room Preference: ${formData.room}
 - Move-In Date: ${formData.moveInDate}
 - Reference ID: ${token}`;
@@ -148,9 +151,12 @@ I am enquiring about room booking:
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Accommodation enquiry form"
+          aria-labelledby="enquiry-modal-title"
+          aria-describedby="enquiry-modal-desc"
+          tabIndex={-1}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -169,6 +175,7 @@ I am enquiring about room booking:
             {/* Header */}
             <div className="bg-[#102A1C] text-white p-5 sm:p-6 relative shrink-0">
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
                 className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer flex items-center justify-center"
@@ -179,14 +186,14 @@ I am enquiring about room booking:
 
               <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#DFB76C] mb-1">
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>Admissions & Enquiry</span>
+                <span>Admissions &amp; Enquiry</span>
               </div>
 
-              <h3 className="heading-card text-xl sm:text-2xl font-bold !text-white pr-8">
-                Enquire for {formData.room || 'Accommodation'}
+              <h3 id="enquiry-modal-title" className="heading-card text-xl sm:text-2xl font-bold !text-white pr-8">
+                Enquire for {enquiryContext || formData.room || 'Accommodation'}
               </h3>
 
-              <p className="text-xs text-[#EAE3D2] mt-1">
+              <p id="enquiry-modal-desc" className="text-xs text-[#EAE3D2] mt-1">
                 {HOSTEL_INFO.address}
               </p>
             </div>
@@ -208,20 +215,20 @@ I am enquiring about room booking:
                     </div>
 
                     <h4 className="heading-card text-xl text-[#102A1C]">
-                      Enquiry Details Ready
+                      Enquiry Details Prepared Locally
                     </h4>
 
-                    <p className="text-xs text-[#5B6676] max-w-xs mx-auto">
-                      Thank you <strong>{formData.name}</strong>. Reference:{' '}
+                    <p className="text-xs text-[#5B6676] max-w-sm mx-auto leading-relaxed">
+                      Prepared for <strong>{formData.name}</strong> ({formData.room}). Local reference:{' '}
                       <span className="font-mono font-bold text-[#102A1C]">
                         {token}
-                      </span>{' '}
-                      for <strong>{formData.room}</strong>.
+                      </span>
+                      . <strong>The hostel has not received this enquiry yet</strong> — please continue via WhatsApp or phone below to contact admissions.
                     </p>
 
                     <div className="p-4 bg-[#FAF8F5] rounded-2xl border border-[#EFEAE1] space-y-2.5 text-left">
                       <p className="text-xs font-semibold text-[#102A1C] text-center">
-                        Direct WhatsApp Connect:
+                        Send these details directly to Admissions:
                       </p>
 
                       <a
@@ -231,7 +238,7 @@ I am enquiring about room booking:
                         className="w-full min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-md"
                       >
                         <MessageSquare className="w-4 h-4" />
-                        <span>Send Enquiry via WhatsApp</span>
+                        <span>Continue via WhatsApp</span>
                       </a>
 
                       <a
@@ -266,19 +273,25 @@ I am enquiring about room booking:
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.22 }}
                     onSubmit={handleSubmit}
+                    noValidate
                     className="space-y-4"
                   >
                     {/* Full Name */}
                     <div>
-                      <label className="block text-xs font-semibold text-[#102A1C] mb-1">
+                      <label htmlFor="enquiry-modal-name" className="block text-xs font-semibold text-[#102A1C] mb-1">
                         Full Name *
                       </label>
 
                       <div className="relative">
-                        <User className="w-4 h-4 text-[#4B5563] absolute left-3 top-3" />
+                        <User aria-hidden="true" className="w-4 h-4 text-[#4B5563] absolute left-3 top-3" />
 
                         <input
+                          id="enquiry-modal-name"
                           type="text"
+                          autoComplete="name"
+                          required
+                          aria-invalid={Boolean(errors.name)}
+                          aria-describedby={errors.name ? 'enquiry-modal-name-error' : undefined}
                           value={formData.name}
                           onChange={(e) =>
                             setFormData({
@@ -296,7 +309,7 @@ I am enquiring about room booking:
                       </div>
 
                       {errors.name && (
-                        <p className="text-[11px] text-red-600 font-medium mt-0.5">
+                        <p id="enquiry-modal-name-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5">
                           {errors.name}
                         </p>
                       )}
@@ -305,15 +318,20 @@ I am enquiring about room booking:
                     {/* Phone and Email */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-[#102A1C] mb-1">
+                        <label htmlFor="enquiry-modal-phone" className="block text-xs font-semibold text-[#102A1C] mb-1">
                           Phone Number *
                         </label>
 
                         <div className="relative">
-                          <Phone className="w-4 h-4 text-[#4B5563] absolute left-3 top-3" />
+                          <Phone aria-hidden="true" className="w-4 h-4 text-[#4B5563] absolute left-3 top-3" />
 
                           <input
+                            id="enquiry-modal-phone"
                             type="tel"
+                            autoComplete="tel"
+                            required
+                            aria-invalid={Boolean(errors.phone)}
+                            aria-describedby={errors.phone ? 'enquiry-modal-phone-error' : undefined}
                             value={formData.phone}
                             onChange={(e) =>
                               setFormData({
@@ -321,7 +339,7 @@ I am enquiring about room booking:
                                 phone: e.target.value,
                               })
                             }
-                            placeholder="+91 74209 41414"
+                            placeholder="+91 98XXX XXXXX"
                             className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-white ${
                               errors.phone
                                 ? 'border-red-400 bg-red-50'
@@ -331,22 +349,27 @@ I am enquiring about room booking:
                         </div>
 
                         {errors.phone && (
-                          <p className="text-[11px] text-red-600 font-medium mt-0.5">
+                          <p id="enquiry-modal-phone-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5">
                             {errors.phone}
                           </p>
                         )}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#102A1C] mb-1">
+                        <label htmlFor="enquiry-modal-email" className="block text-xs font-semibold text-[#102A1C] mb-1">
                           Email *
                         </label>
 
                         <div className="relative">
-                          <Mail className="w-4 h-4 text-[#4B5563] absolute left-3 top-3" />
+                          <Mail aria-hidden="true" className="w-4 h-4 text-[#4B5563] absolute left-3 top-3" />
 
                           <input
+                            id="enquiry-modal-email"
                             type="email"
+                            autoComplete="email"
+                            required
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? 'enquiry-modal-email-error' : undefined}
                             value={formData.email}
                             onChange={(e) =>
                               setFormData({
@@ -364,7 +387,7 @@ I am enquiring about room booking:
                         </div>
 
                         {errors.email && (
-                          <p className="text-[11px] text-red-600 font-medium mt-0.5">
+                          <p id="enquiry-modal-email-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5">
                             {errors.email}
                           </p>
                         )}
@@ -374,11 +397,12 @@ I am enquiring about room booking:
                     {/* Room and Move-In Date */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-[#102A1C] mb-1">
+                        <label htmlFor="enquiry-modal-room" className="block text-xs font-semibold text-[#102A1C] mb-1">
                           Room Preference
                         </label>
 
                         <select
+                          id="enquiry-modal-room"
                           value={formData.room}
                           onChange={(e) =>
                             setFormData({
@@ -397,15 +421,19 @@ I am enquiring about room booking:
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#102A1C] mb-1">
+                        <label htmlFor="enquiry-modal-movein" className="block text-xs font-semibold text-[#102A1C] mb-1">
                           Move-In Date *
                         </label>
 
                         <div className="relative">
-                          <Calendar className="w-4 h-4 text-[#5B6676] absolute left-3 top-3" />
+                          <Calendar aria-hidden="true" className="w-4 h-4 text-[#5B6676] absolute left-3 top-3" />
 
                           <input
+                            id="enquiry-modal-movein"
                             type="date"
+                            required
+                            aria-invalid={Boolean(errors.moveInDate)}
+                            aria-describedby={errors.moveInDate ? 'enquiry-modal-movein-error' : undefined}
                             value={formData.moveInDate}
                             onChange={(e) =>
                               setFormData({
@@ -422,23 +450,28 @@ I am enquiring about room booking:
                         </div>
 
                         {errors.moveInDate && (
-                          <p className="text-[11px] text-red-600 font-medium mt-0.5">
+                          <p id="enquiry-modal-movein-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5">
                             {errors.moveInDate}
                           </p>
                         )}
                       </div>
                     </div>
 
+                    <p id="enquiry-modal-local-notice" className="text-[11px] text-[#5B6676] text-center leading-relaxed">
+                      Details are prepared locally in your browser. Please continue through WhatsApp or phone on the next screen to actually contact the hostel.
+                    </p>
+
                     {/* Submit Button */}
-                    <div className="pt-2 pb-1">
+                    <div className="pt-1 pb-1">
                       <motion.button
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         type="submit"
+                        aria-describedby="enquiry-modal-local-notice"
                         className="btn-primary w-full min-h-[46px]"
                       >
                         <Send className="w-3.5 h-3.5" />
-                        <span>Submit Enquiry Now</span>
+                        <span>Prepare Enquiry Details</span>
                       </motion.button>
                     </div>
                   </motion.form>

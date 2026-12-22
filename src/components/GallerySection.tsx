@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { GALLERY_PHOTOS } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { useDialogFocus, isEditableEventTarget } from '../lib/useDialogFocus';
+import { TiltCard } from './TiltCard';
 
 interface GallerySectionProps {
   onViewAllGallery?: () => void;
@@ -15,14 +17,26 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const categories = [
+  const allCategories = [
     { id: 'all', label: 'All Spaces' },
-    { id: 'rooms', label: 'Authentic Rooms' },
-    { id: 'study', label: 'Study & Library' },
+    { id: 'rooms', label: 'Rooms' },
+    { id: 'study', label: 'Study Spaces' },
     { id: 'amenities', label: 'Amenities & Wellness' },
-    { id: 'campus', label: 'Campus & Reception' },
+    { id: 'campus', label: 'Campus & Overview' },
   ];
+
+  const categories = allCategories
+    .map((cat) => ({
+      ...cat,
+      count:
+        cat.id === 'all'
+          ? GALLERY_PHOTOS.length
+          : GALLERY_PHOTOS.filter((p) => p.category === cat.id).length,
+    }))
+    .filter((cat) => cat.id === 'all' || cat.count > 0);
 
   const displayPhotos = isStandalonePage
     ? selectedCategory === 'all'
@@ -43,16 +57,30 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
     );
   }, [displayPhotos.length]);
 
+  useDialogFocus({
+    isOpen: lightboxIndex !== null,
+    containerRef: lightboxRef,
+    onClose: closeLightbox,
+    initialFocusRef: closeButtonRef,
+  });
+
   useEffect(() => {
     if (lightboxIndex === null) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowRight') nextPhoto();
-      else if (e.key === 'ArrowLeft') prevPhoto();
+      if (isEditableEventTarget(e.target)) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        e.stopPropagation();
+        nextPhoto();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        e.stopPropagation();
+        prevPhoto();
+      }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxIndex, closeLightbox, nextPhoto, prevPhoto]);
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [lightboxIndex, nextPhoto, prevPhoto]);
 
   const activePhoto =
     lightboxIndex !== null && displayPhotos[lightboxIndex]
@@ -85,7 +113,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             </h2>
             {isStandalonePage && (
               <p className="text-lead text-[#EFEAE1]/90 mt-2 max-w-xl mx-auto">
-                Explore real, verified photographs of ISHANVI property, sanitized rooms, quiet study library, and wellness amenities in Ambegaon Bk, Pune.
+                Browse available ISHANVI room views, our overview showcase visual, and illustrative student living imagery for Ambegaon Bk, Pune. Please confirm exact room furnishings and facilities during your campus visit.
               </p>
             )}
           </div>
@@ -128,16 +156,16 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                       className="absolute inset-0 rounded-full bg-[#DFB76C] shadow-md"
                     />
                   )}
-                  <span className="relative z-10">{cat.label}</span>
+                  <span className="relative z-10">{cat.label} ({cat.count})</span>
                 </button>
               );
             })}
           </div>
         )}
 
-        {/* Photos Grid: Clean photos with zero text overlay */}
+        {/* Photos Grid: Distinct Editorial Exhibition Layout on /gallery & Clean Tiles on / */}
         {isStandalonePage ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 perspective-stage">
             <AnimatePresence mode="popLayout">
               {displayPhotos.map((photo, index) => (
                 <motion.div
@@ -146,41 +174,65 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                   initial={{ opacity: 0, y: 18, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.42, delay: index * 0.04, ease: LUXURY_EASE }}
-                  whileHover={{ y: -5 }}
-                  onClick={() => openLightbox(index)}
-                  className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-[#E2D9C8] hover:border-[#DFB76C] transition-all duration-300 cursor-pointer flex flex-col"
+                  transition={{ duration: 0.42, delay: index * 0.05, ease: LUXURY_EASE }}
+                  className="flex"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF8F5]">
-                    <img
-                      src={photo.image}
-                      alt={`${photo.title} - ${photo.caption}`}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
+                  <TiltCard
+                    maxTilt={3}
+                    className="w-full group bg-[#143322] rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl border border-[#DFB76C]/25 hover:border-[#DFB76C]/70 transition-all duration-300 cursor-pointer flex flex-col"
+                  >
+                    <article className="relative flex flex-col flex-1">
+                      <button
+                        type="button"
+                        onClick={() => openLightbox(index)}
+                        aria-label={`Open ${photo.title} in lightbox`}
+                        className="absolute inset-0 z-20 rounded-3xl cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
+                      />
+                      <div className="relative aspect-[16/10] overflow-hidden bg-[#08160E] card-gold-sheen">
+                        <img
+                          src={photo.image}
+                          alt={`${photo.title} - ${photo.caption}`}
+                          className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#08160E]/65 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                        <span className="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/35 text-[10px] font-mono text-[#DFB76C] pointer-events-none">
+                          0{index + 1}
+                        </span>
+                        {photo.badge && (
+                          <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                            {photo.badge}
+                          </span>
+                        )}
+                        <span className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/20 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
+                          <Maximize2 className="w-3.5 h-3.5 text-[#DFB76C]" />
+                          <span>Expand</span>
+                        </span>
+                      </div>
 
-                  <div className="p-4 sm:p-5 bg-white flex-1 flex flex-col justify-between border-t border-[#EFEAE1] text-center">
-                    <div>
-                      <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block mb-1">
-                        {photo.category.toUpperCase()}
-                      </span>
-                      <h3 className="heading-card text-sm sm:text-base text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
-                        {photo.title}
-                      </h3>
-                      <p className="text-body-sm text-[#5B6676] mt-1">
-                        {photo.caption}
-                      </p>
-                    </div>
-                  </div>
+                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between border-t border-white/10 text-left">
+                        <div className="space-y-1.5">
+                          <span className="text-[11px] font-bold text-[#DFB76C] uppercase tracking-[0.14em] block">
+                            {photo.category.toUpperCase()}
+                          </span>
+                          <h3 className="heading-card text-base sm:text-lg !text-white group-hover:!text-[#DFB76C] transition-colors">
+                            {photo.title}
+                          </h3>
+                          <p className="text-body-sm !text-[#EAE3D2]/80 mt-1">
+                            {photo.caption}
+                          </p>
+                        </div>
+                      </div>
+                    </article>
+                  </TiltCard>
                 </motion.div>
               ))}
             </AnimatePresence>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className={`grid gap-3 sm:gap-4 perspective-stage ${displayPhotos.length <= 3 ? 'grid-cols-1 sm:grid-cols-3' : displayPhotos.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'}`}>
             {displayPhotos.map((photo, index) => (
               <motion.div
                 key={photo.id}
@@ -188,21 +240,37 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.5, delay: index * 0.06, ease: LUXURY_EASE }}
-                whileHover={{ y: -5, scale: 1.02 }}
-                whileTap={{ scale: 0.99 }}
-                onClick={() => openLightbox(index)}
-                className={`group relative rounded-2xl overflow-hidden aspect-[4/3] bg-black/20 border border-white/15 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 ${
-                  index === 4 ? 'col-span-2 sm:col-span-1' : ''
-                }`}
-                title={photo.title}
+                className={displayPhotos.length === 5 && index === 4 ? 'col-span-2 sm:col-span-1' : ''}
               >
-                <img
-                  src={photo.image}
-                  alt={photo.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                />
+                <TiltCard
+                  maxTilt={4}
+                  className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-black/20 border border-white/15 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 card-gold-sheen"
+                >
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(index)}
+                    aria-label={`Open ${photo.title} in lightbox`}
+                    className="w-full h-full relative block cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
+                    title={photo.title}
+                  >
+                    <img
+                      src={photo.image}
+                      alt={photo.title}
+                      className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-110`}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                    />
+                    <span className="absolute inset-0 bg-gradient-to-t from-[#07170E]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                    <span className="absolute bottom-2.5 left-3 right-3 z-10 text-xs font-serif font-semibold text-[#FDFBF7] truncate opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-on-photo pointer-events-none">
+                      {photo.title}
+                    </span>
+                    {photo.badge && (
+                      <span className="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                        {photo.badge}
+                      </span>
+                    )}
+                  </button>
+                </TiltCard>
               </motion.div>
             ))}
           </div>
@@ -213,8 +281,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       <AnimatePresence>
         {activePhoto && lightboxIndex !== null && (
           <motion.div
+            ref={lightboxRef}
             role="dialog"
             aria-modal="true"
+            aria-labelledby="gallery-lightbox-title"
+            aria-describedby="gallery-lightbox-caption"
+            tabIndex={-1}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -223,6 +295,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             onClick={closeLightbox}
           >
             <motion.button
+              ref={closeButtonRef}
+              type="button"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={closeLightbox}
@@ -275,10 +349,10 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                   referrerPolicy="no-referrer"
                 />
                 <div className="text-center mt-4 text-white space-y-1">
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
+                  <h3 id="gallery-lightbox-title" className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
                     {activePhoto.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300">
+                  <p id="gallery-lightbox-caption" className="text-xs sm:text-sm text-slate-300">
                     {activePhoto.caption}
                   </p>
                   <p className="text-[11px] text-slate-400 tabular-nums">

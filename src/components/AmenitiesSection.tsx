@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { AMENITIES_LIST } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 interface AmenitiesSectionProps {
   isStandalonePage?: boolean;
@@ -67,13 +68,13 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
 
           <h2 className="heading-section text-[#102A1C]">
             Everything You Need <br className="hidden sm:block" />
-            For A Hassle-Free Stay
+            For A Comfortable Stay
           </h2>
 
           {isStandalonePage && (
             <p className="mt-3 text-lead max-w-xl mx-auto">
-              Every utility has been curated so you never have to worry about
-              erratic Wi-Fi, daily upkeep, or safety.
+              Please confirm available utilities, Wi-Fi plan details, and
+              housekeeping arrangements during your visit.
             </p>
           )}
         </motion.div>
@@ -119,16 +120,16 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
               <div className="inline-flex items-center gap-2 mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
                 <span className="text-xs font-bold text-[#856626] uppercase tracking-[0.18em]">
-                  AUTHENTIC RESIDENCE FACILITIES
+                  RESIDENCE HIGHLIGHTS
                 </span>
               </div>
 
               <h2 className="heading-section text-[#102A1C] mt-1">
-                Curated Spaces for Focus &amp; Fitness
+                Focused Living &amp; Resident Support
               </h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 perspective-stage">
 
               {/* STUDY LOUNGE */}
               <motion.div
@@ -136,31 +137,33 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.55, delay: 0.09, ease: LUXURY_EASE }}
-                whileHover={{ y: -5 }}
-                className="group rounded-2xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col"
+                className="flex"
               >
-                <div className="aspect-[16/10] overflow-hidden relative bg-[#FAF8F5]">
-                  <img
-                    src="/assets/images/amenity_study_lounge_1793879542441.jpg"
-                    alt="Silent Study Lounge at ISHANVI Hostel"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <TiltCard maxTilt={3.5} className="w-full group rounded-2xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                  <div className="aspect-[16/10] overflow-hidden relative bg-[#FAF8F5] card-gold-sheen">
+                    <img
+                      src="/assets/images/room_single_auth.jpg"
+                      alt="Quiet single room with study desk and chair at ISHANVI Hostel Ambegaon Bk Pune"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
 
-                <div className="p-4 sm:p-5 space-y-1.5 flex-1 text-center">
-                  <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
-                    Study &amp; Focus
-                  </span>
-                  <h3 className="heading-card text-base text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
-                    Silent Study Lounge
-                  </h3>
-                  <p className="text-body-sm text-[#5A655F]">
-                    Noise-damped zones with ergonomic seating, individual
-                    power sockets and high-speed Wi-Fi.
-                  </p>
-                </div>
+                  <div className="p-4 sm:p-5 space-y-1.5 flex-1 text-center">
+                    <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
+                      Study &amp; Focus
+                    </span>
+                    <h3 className="heading-card text-base text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
+                      Study &amp; Focus Environment
+                    </h3>
+                    <p className="text-body-sm text-[#5A655F]">
+                      Quiet study-friendly atmosphere with Wi-Fi connectivity.
+                      Please confirm dedicated study room details during your visit.
+                    </p>
+                  </div>
+                </TiltCard>
               </motion.div>
 
               {/* SECURITY */}
@@ -169,31 +172,32 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.55, delay: 0.16, ease: LUXURY_EASE }}
-                whileHover={{ y: -5 }}
-                className="group rounded-2xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col"
+                className="flex"
               >
-                <div className="aspect-[16/10] overflow-hidden relative bg-[#FAF8F5]">
-                  <img
-                    src="/assets/images/amenity_security_lobby_1793879543609.jpg"
-                    alt="24x7 Security Lobby at ISHANVI Hostel"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <TiltCard maxTilt={3.5} className="w-full group rounded-2xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                  <div className="aspect-[16/10] overflow-hidden relative bg-gradient-to-br from-[#0B1F14] via-[#133221] to-[#08150E] flex flex-col items-center justify-center">
+                    <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
+                    <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/45 flex items-center justify-center shadow-[0_0_20px_rgba(223,183,108,0.16)]">
+                      <ShieldCheck className="w-8 h-8 text-[#DFB76C]" />
+                    </div>
+                    <span className="text-[11px] uppercase tracking-[0.14em] text-[#DFB76C]/80 mt-2.5">
+                      ISHANVI Security Focus
+                    </span>
+                  </div>
 
-                <div className="p-4 sm:p-5 space-y-1.5 flex-1 text-center">
-                  <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
-                    24×7 Safety
-                  </span>
-                  <h3 className="heading-card text-base text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
-                    Secure Reception Desk
-                  </h3>
-                  <p className="text-body-sm text-[#5A655F]">
-                    Biometric gated entry, 24/7 CCTV surveillance, and
-                    resident warden attendance registers.
-                  </p>
-                </div>
+                  <div className="p-4 sm:p-5 space-y-1.5 flex-1 text-center">
+                    <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
+                      24×7 Safety
+                    </span>
+                    <h3 className="heading-card text-base text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
+                      Supervised Reception &amp; Entry
+                    </h3>
+                    <p className="text-body-sm text-[#5A655F]">
+                      Monitored entry, visitor entry register, and on-site warden
+                      support. Please confirm security protocols during your visit.
+                    </p>
+                  </div>
+                </TiltCard>
               </motion.div>
 
               {/* FITNESS */}
@@ -202,31 +206,32 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.55, delay: 0.23, ease: LUXURY_EASE }}
-                whileHover={{ y: -5 }}
-                className="group rounded-2xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col"
+                className="flex"
               >
-                <div className="aspect-[16/10] overflow-hidden relative bg-[#FAF8F5]">
-                  <img
-                    src="/assets/images/amenity_fitness_hd_1793946898388.jpg"
-                    alt="Resident Fitness Hub at ISHANVI Hostel"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <TiltCard maxTilt={3.5} className="w-full group rounded-2xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                  <div className="aspect-[16/10] overflow-hidden relative bg-gradient-to-br from-[#0B1F14] via-[#133221] to-[#08150E] flex flex-col items-center justify-center">
+                    <div className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
+                    <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/45 flex items-center justify-center shadow-[0_0_20px_rgba(223,183,108,0.16)]">
+                      <Dumbbell className="w-8 h-8 text-[#DFB76C]" />
+                    </div>
+                    <span className="text-[11px] uppercase tracking-[0.14em] text-[#DFB76C]/80 mt-2.5">
+                      Confirm on Campus Visit
+                    </span>
+                  </div>
 
-                <div className="p-4 sm:p-5 space-y-1.5 flex-1 text-center">
-                  <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
-                    Wellness Hub
-                  </span>
-                  <h3 className="heading-card text-base text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
-                    Fitness &amp; Recreation
-                  </h3>
-                  <p className="text-body-sm text-[#5A655F]">
-                    Cardio and strength stations alongside indoor recreation
-                    games to recharge between study hours.
-                  </p>
-                </div>
+                  <div className="p-4 sm:p-5 space-y-1.5 flex-1 text-center">
+                    <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
+                      Wellness &amp; Recreation
+                    </span>
+                    <h3 className="heading-card text-base text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
+                      Wellness &amp; Recreation
+                    </h3>
+                    <p className="text-body-sm text-[#5A655F]">
+                      Please confirm available wellness, common, or recreation
+                      facilities during your campus visit.
+                    </p>
+                  </div>
+                </TiltCard>
               </motion.div>
 
             </div>

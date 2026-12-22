@@ -83,7 +83,7 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
   home: {
     title: 'ISHANVI | Luxury Hostel & Accommodation near ISMS Sankalp Ambegaon Pune',
     description:
-      'Safe, secure, and well-managed hostel accommodation in Ambegaon Pune near ISMS Sankalp Business School. Featuring furnished single and sharing rooms, 24/7 security, high-speed Wi-Fi, and quiet study lounge.',
+      'Safe, secure, and well-managed hostel accommodation in Ambegaon Pune near ISMS Sankalp Business School. Featuring furnished single and sharing rooms, 24/7 security, and Wi-Fi connectivity.',
     keywords:
       'Hostel in Ambegaon Pune, Hostel and Accommodation in Pune, Accommodation near ISMS Sankalp Business School, Hostel near Ambegaon Budruk, Student hostel Pune, Working professional hostel Katraj Pune',
     path: '/',
@@ -99,23 +99,23 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
   rooms: {
     title: 'Rooms & Pricing Enquiry | Single & Sharing Rooms | ISHANVI Hostel Pune',
     description:
-      'Explore furnished Single, Double, and Executive Premium Rooms at ISHANVI Hostel in Ambegaon Bk Pune. Each room features orthopaedic mattresses, study desks, wooden wardrobes, attached bathrooms, and all-inclusive pricing.',
+      'Explore Single, Double, and Premium Rooms at ISHANVI Hostel in Ambegaon Bk Pune. Contact us for pricing, current availability, and exact room specifications during your visit.',
     keywords:
-      'Hostel rooms in Ambegaon Pune, Single room hostel Pune, Double sharing hostel near ISMS Sankalp, Premium AC room hostel, hostel room price Ambegaon',
+      'Hostel rooms in Ambegaon Pune, Single room hostel Pune, Double sharing hostel near ISMS Sankalp, Premium room hostel, hostel room price Ambegaon',
     path: '/rooms',
   },
   amenities: {
-    title: 'Hostel Amenities & Facilities | Wi-Fi, Study Lounge, Gym | ISHANVI Pune',
+    title: 'Hostel Amenities & Facilities | Wi-Fi, Security & Support | ISHANVI Pune',
     description:
-      'Enjoy premium amenities at ISHANVI Hostel: silent study lounge, high-speed Wi-Fi, 24/7 CCTV security, laundry service, power backup, and modern fitness center in Ambegaon Pune.',
+      'Learn about living amenities at ISHANVI Hostel in Ambegaon Pune, including Wi-Fi connectivity, 24/7 security focus, housekeeping support, and calm study-friendly living. Confirm available facilities on visit.',
     keywords:
-      'Hostel amenities Pune, hostel with Wi-Fi Ambegaon, study library hostel Pune, secure hostel CCTV Ambegaon Bk, gym hostel ISMS Sankalp',
+      'Hostel amenities Pune, hostel with Wi-Fi Ambegaon, secure hostel Ambegaon Bk, student hostel near ISMS Sankalp',
     path: '/amenities',
   },
   gallery: {
     title: 'Photo Gallery | Property Rooms & Facilities | ISHANVI Hostel Pune',
     description:
-      'Browse authentic ISHANVI Hostel room photographs alongside representative residence, study lounge, bathroom, fitness, and common area views in Ambegaon Bk, Pune.',
+      'Browse ISHANVI Hostel room views alongside representative concept visuals of living spaces and amenities in Ambegaon Bk, Pune.',
     keywords:
       'Hostel photos Ambegaon Pune, room pictures ISHANVI hostel, hostel gallery Pune, student room photos ISMS Sankalp',
     path: '/gallery',
@@ -123,9 +123,9 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
   reviews: {
     title: 'Resident Reviews & Testimonials | ISHANVI Hostel Ambegaon Pune',
     description:
-      'Read authentic reviews and ratings from students and working professionals living at ISHANVI Hostel near ISMS Sankalp Business School in Ambegaon Bk, Pune. 4.9/5 resident satisfaction.',
+      'Read reviews and feedback shared by students, parents, and working professionals about ISHANVI Hostel near ISMS Sankalp Business School in Ambegaon Bk, Pune.',
     keywords:
-      'Hostel reviews Ambegaon Pune, ISHANVI hostel ratings, student feedback ISMS Sankalp hostel, safe hostel reviews Pune',
+      'Hostel reviews Ambegaon Pune, ISHANVI hostel feedback, student feedback ISMS Sankalp hostel, safe hostel reviews Pune',
     path: '/reviews',
   },
   contact: {
@@ -368,13 +368,16 @@ export default function App() {
               {activePage === 'about' && (
                 <div className="w-full">
                   <PageHeader
+                    variant="editorial"
                     breadcrumb="About Us"
                     kicker="OUR STORY & VALUES"
                     title="About ISHANVI"
                     titleAccent="Residence"
                     subtitle="Discover our philosophy of providing a peaceful sanctuary for scholars and professionals in Ambegaon Bk, Pune."
-                    imageSrc="/assets/images/hero_ishanvi_facade_1793879538556.jpg"
-                    imageAlt="ISHANVI Hostel & Accommodation building exterior in Ambegaon Bk, Pune"
+                    imageSrc="/assets/images/hero_slide_resident_hd.jpg"
+                    imageAlt="Illustrative welcome hero showing a smiling student at ISHANVI Hostel & Accommodation"
+                    imagePosition="object-[60%_18%] md:object-center"
+                    badge="Illustrative Concept"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -404,13 +407,14 @@ export default function App() {
               {activePage === 'rooms' && (
                 <div className="w-full">
                   <PageHeader
+                    variant="architectural"
                     breadcrumb="Rooms"
                     kicker="ACCOMMODATION & SPECIFICATIONS"
                     title="Rooms Designed"
                     titleAccent="For Your Comfort"
-                    subtitle="Inspect authentic room photographs, orthopaedic mattresses, ergonomic study desks, wooden wardrobes, and high-speed Wi-Fi in Ambegaon Bk, Pune."
-                    imageSrc="/assets/images/room_premium_auth.jpg"
-                    imageAlt="Furnished premium suite bedroom at ISHANVI Hostel Pune"
+                    subtitle="Explore Single, Double, and Premium room categories at ISHANVI Hostel in Ambegaon Bk, Pune. Please confirm exact furnishings and specifications during your visit."
+                    imageSrc="/assets/images/room_single_auth.jpg"
+                    imageAlt="Single Room with study desk, wooden wardrobe, and daylight window at ISHANVI Hostel"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -435,13 +439,12 @@ export default function App() {
               {activePage === 'amenities' && (
                 <div className="w-full">
                   <PageHeader
+                    variant="ivory"
                     breadcrumb="Amenities"
                     kicker="COMFORT IN EVERY DETAIL"
                     title="Comprehensive"
                     titleAccent="Living Amenities"
-                    subtitle="Everything you need for focused learning, daily housekeeping, power backup, fitness, and round-the-clock safety."
-                    imageSrc="/assets/images/amenity_recreation_hub_1793879542921.jpg"
-                    imageAlt="Resident recreation lounge and amenities at ISHANVI Hostel"
+                    subtitle="Explore everyday living amenities supporting focused study, Wi-Fi connectivity, power backup, and security focus. Confirm specific facilities during your visit."
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -460,13 +463,15 @@ export default function App() {
               {activePage === 'gallery' && (
                 <div className="w-full">
                   <PageHeader
+                    variant="dark-gallery"
                     breadcrumb="Gallery"
                     kicker="IMMERSIVE SPACES"
                     title="A Glimpse"
                     titleAccent="Of Our Spaces"
-                    subtitle="Explore authentic ISHANVI room photographs alongside representative residence, study, bathroom, and facility views."
-                    imageSrc="/assets/images/community_terrace_hd_1793946912508.jpg"
-                    imageAlt="Open rooftop terrace overlooking Pune hills at ISHANVI Hostel"
+                    subtitle="Explore available ISHANVI room views, accommodation showcase visuals, and student living imagery."
+                    imageSrc="/assets/images/hero_slide_flyer_clean.jpg"
+                    imageAlt="Official ISHANVI Hostel and Accommodation showcase visual"
+                    imagePosition="object-[65%_center] md:object-center"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -484,13 +489,12 @@ export default function App() {
               {activePage === 'reviews' && (
                 <div className="w-full">
                   <PageHeader
+                    variant="masthead"
                     breadcrumb="Reviews"
                     kicker="RESIDENT VOICES & PARENT REVIEWS"
                     title="What Our Residents"
                     titleAccent="& Parents Say"
-                    subtitle="Verified ratings and experiences from scholars at ISMS Sankalp Business School, engineering students, and parents living at ISHANVI Hostel."
-                    imageSrc="/assets/images/amenity_study_lounge_1793879542441.jpg"
-                    imageAlt="Quiet study lounge and student workspace at ISHANVI Hostel"
+                    subtitle="Feedback and experiences shared by students, working professionals, and parents regarding ISHANVI Hostel."
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -510,13 +514,12 @@ export default function App() {
               {activePage === 'contact' && (
                 <div className="w-full">
                   <PageHeader
+                    variant="concierge"
                     breadcrumb="Contact Us"
                     kicker="REACH OUT DIRECTLY"
                     title="Contact &"
                     titleAccent="Admissions Desk"
                     subtitle="We welcome prospective residents and parents for room tours, pricing details, and admissions assistance near ISMS Sankalp."
-                    imageSrc="/assets/images/amenity_security_lobby_1793879543609.jpg"
-                    imageAlt="Reception and 24/7 security lobby at ISHANVI Hostel Ambegaon Bk Pune"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />

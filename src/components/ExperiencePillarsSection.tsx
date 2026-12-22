@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { BookOpen, Sparkles, ShieldCheck, Zap } from 'lucide-react';
 import { ISHANVI_EXPERIENCE_PILLARS } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 export const ExperiencePillarsSection: React.FC = () => {
   const getIcon = (name: string) => {
@@ -42,12 +43,12 @@ export const ExperiencePillarsSection: React.FC = () => {
             Designed for Scholars &amp; Professionals: What Sets Us Apart
           </h2>
           <p className="text-lead mt-2">
-            At ISHANVI, every detail—from noise damping and daily housekeeping to security—is intentionally curated so you can focus entirely on achieving your goals.
+            At ISHANVI, every focus area—from calm study hours and housekeeping support to security—is designed so you can concentrate on your goals.
           </p>
         </motion.div>
 
         {/* 4 Pillars Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 perspective-stage">
           {ISHANVI_EXPERIENCE_PILLARS.map((pillar, idx) => (
             <motion.div
               key={pillar.number}
@@ -55,40 +56,44 @@ export const ExperiencePillarsSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.52, delay: idx * 0.08, ease: LUXURY_EASE }}
-              whileHover={{ y: -5 }}
-              className="bg-white rounded-2xl p-5 sm:p-5 border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col justify-between space-y-4 group cursor-default relative overflow-hidden"
+              className="flex"
             >
-              {/* Subtle gold corner highlight */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#DFB76C]/15 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <TiltCard
+                maxTilt={4}
+                className="w-full bg-white rounded-2xl p-5 border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col justify-between space-y-4 group cursor-default relative overflow-hidden"
+              >
+                {/* Subtle gold corner highlight */}
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#DFB76C]/15 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-              <div className="space-y-3 relative z-10 text-center">
-                <div className="flex flex-col items-center gap-1.5">
-                  <span className="font-serif text-xl font-bold text-[#856626] group-hover:text-[#102A1C] transition-colors tabular-nums">
-                    {pillar.number}
-                  </span>
-                  <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] group-hover:bg-[#102A1C] group-hover:border-[#102A1C] flex items-center justify-center transition-all duration-300 shadow-2xs group-hover:scale-105">
-                    <span className="text-[#102A1C] group-hover:text-[#DFB76C] transition-colors">
-                      {getIcon(pillar.icon)}
+                <div className="space-y-3 relative z-10 text-center">
+                  <div className="flex flex-col items-center gap-1.5">
+                    <span className="font-serif text-xl font-bold text-[#856626] group-hover:text-[#102A1C] transition-colors tabular-nums">
+                      {pillar.number}
                     </span>
+                    <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] group-hover:bg-[#102A1C] group-hover:border-[#102A1C] flex items-center justify-center transition-all duration-300 shadow-2xs group-hover:scale-105">
+                      <span className="text-[#102A1C] group-hover:text-[#DFB76C] transition-colors">
+                        {getIcon(pillar.icon)}
+                      </span>
+                    </div>
                   </div>
+
+                  <h3 className="heading-card text-sm sm:text-base text-[#102A1C] group-hover:text-[#142E20] transition-colors text-center">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="text-body-sm leading-relaxed text-[#4A5568] text-center">
+                    {pillar.description}
+                  </p>
                 </div>
 
-                <h3 className="heading-card text-sm sm:text-base text-[#102A1C] group-hover:text-[#142E20] transition-colors text-center">
-                  {pillar.title}
-                </h3>
-
-                <p className="text-body-sm leading-relaxed text-[#4A5568] text-center">
-                  {pillar.description}
-                </p>
-              </div>
-
-              <div className="pt-2.5 border-t border-[#EFEAE1]/80 flex items-center justify-center gap-2 relative z-10 text-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DFB76C] opacity-60 group-hover:opacity-100 transition-opacity" />
-                <span className="text-[11px] font-bold text-[#8C6D2D] tracking-wider uppercase">
-                  Verified Resident Standard
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DFB76C] opacity-60 group-hover:opacity-100 transition-opacity" />
-              </div>
+                <div className="pt-2.5 border-t border-[#EFEAE1]/80 flex items-center justify-center gap-2 relative z-10 text-center">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#DFB76C] opacity-60 group-hover:opacity-100 transition-opacity" />
+                  <span className="text-[11px] font-bold text-[#8C6D2D] tracking-wider uppercase">
+                    Resident Living Standard
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#DFB76C] opacity-60 group-hover:opacity-100 transition-opacity" />
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

@@ -1,6 +1,6 @@
 {
   "name": "ISHANVI Hostel & Luxury Student Living",
-  "description": "Premium student and working professional hostel accommodation featuring single, double sharing, and executive rooms, 24/7 security, high-speed Wi-Fi, and quiet study lounges.",
+  "description": "Student and working professional hostel accommodation featuring single, double sharing, and premium rooms, 24/7 security, and Wi-Fi connectivity.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

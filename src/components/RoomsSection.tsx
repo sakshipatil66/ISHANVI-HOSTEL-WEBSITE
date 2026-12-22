@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Bed,
@@ -6,14 +6,13 @@ import {
   Crown,
   ArrowRight,
   MessageSquare,
-  Check,
-  Sparkles,
   Maximize2,
   X,
-  Phone,
 } from 'lucide-react';
-import { ROOMS_DATA, HOSTEL_INFO, RoomItem } from '../data/hostelData';
+import { ROOMS_DATA, RoomItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { useDialogFocus } from '../lib/useDialogFocus';
+import { TiltCard } from './TiltCard';
 
 interface RoomsSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -27,15 +26,16 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
   isStandalonePage = false,
 }) => {
   const [inspectingRoom, setInspectingRoom] = useState<RoomItem | null>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const closeInspection = useCallback(() => setInspectingRoom(null), []);
 
-  useEffect(() => {
-    if (!inspectingRoom) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setInspectingRoom(null);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [inspectingRoom]);
+  useDialogFocus({
+    isOpen: inspectingRoom !== null,
+    containerRef: lightboxRef,
+    onClose: closeInspection,
+    initialFocusRef: closeButtonRef,
+  });
 
   const getRoomIcon = (type: string) => {
     switch (type) {
@@ -69,28 +69,51 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
     return (
       <section className="section-space-lg bg-[#FDFBF7]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 lg:space-y-20">
+          {/* Quick-Jump Room Category Bar */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 -mb-4 sm:-mb-6">
+            {ROOMS_DATA.map((room, i) => (
+              <a
+                key={room.id}
+                href={`#${room.id}`}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#EAE3D2] hover:border-[#C5A059] hover:bg-[#102A1C] hover:text-[#DFB76C] text-xs font-semibold text-[#102A1C] shadow-2xs transition-all"
+              >
+                <span className="font-mono text-[10px] text-[#A8833E]">0{i + 1}</span>
+                <span>{room.name}</span>
+              </a>
+            ))}
+          </div>
+
           {/* Room 1: Single Room (Image Left, Text Right) */}
           <motion.div
+            id={ROOMS_DATA[0].id}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full scroll-mt-24 perspective-stage"
           >
             <div className="lg:col-span-6 w-full min-w-0">
-              <div
-                onClick={() => setInspectingRoom(ROOMS_DATA[0])}
-                className="relative rounded-2xl overflow-hidden shadow-md border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer"
-              >
-                <img
-                  src={ROOMS_DATA[0].image}
-                  alt="Furnished Single Room with private study desk and wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune"
-                  className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[0].id)} transition-transform duration-500 group-hover:scale-105`}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
+                <button
+                  type="button"
+                  onClick={() => setInspectingRoom(ROOMS_DATA[0])}
+                  aria-label={`Inspect ${ROOMS_DATA[0].name} photo`}
+                  className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer block text-left card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                >
+                  <img
+                    src={ROOMS_DATA[0].image}
+                    alt="Furnished Single Room with private study desk and wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune"
+                    className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[0].id)} transition-transform duration-700 group-hover:scale-105`}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
+                    <Maximize2 className="w-3.5 h-3.5 text-[#DFB76C]" />
+                    <span>Inspect Room</span>
+                  </span>
+                </button>
+              </TiltCard>
             </div>
 
             <div className="lg:col-span-6 w-full min-w-0 space-y-4 text-left">
@@ -122,11 +145,12 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
 
           {/* Room 2: Double / Sharing Room (Text Left, Image Right) */}
           <motion.div
+            id={ROOMS_DATA[1].id}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full scroll-mt-24 perspective-stage"
           >
             <div className="lg:col-span-6 w-full min-w-0 order-2 lg:order-1 space-y-4 text-left">
               <div className="kicker-label">
@@ -155,44 +179,73 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
             </div>
 
             <div className="lg:col-span-6 w-full min-w-0 order-1 lg:order-2">
-              <div
-                onClick={() => setInspectingRoom(ROOMS_DATA[1])}
-                className="relative rounded-2xl overflow-hidden shadow-md border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer"
-              >
-                <img
-                  src={ROOMS_DATA[1].image}
-                  alt="Furnished Double Sharing Twin Room layout at ISHANVI Hostel Ambegaon Bk Pune"
-                  className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[1].id)} transition-transform duration-500 group-hover:scale-105`}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
+                <button
+                  type="button"
+                  onClick={() => setInspectingRoom(ROOMS_DATA[1])}
+                  aria-label={`Inspect ${ROOMS_DATA[1].name} photo`}
+                  className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer block text-left card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                >
+                  <img
+                    src={ROOMS_DATA[1].image}
+                    alt="Furnished Double Sharing Twin Room layout at ISHANVI Hostel Ambegaon Bk Pune"
+                    className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[1].id)} transition-transform duration-700 group-hover:scale-105`}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
+                    <Maximize2 className="w-3.5 h-3.5 text-[#DFB76C]" />
+                    <span>Inspect Room</span>
+                  </span>
+                </button>
+              </TiltCard>
             </div>
           </motion.div>
 
           {/* Room 3: Premium Room (Image Left, Text Right) */}
           <motion.div
+            id={ROOMS_DATA[2].id}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full scroll-mt-24 perspective-stage"
           >
             <div className="lg:col-span-6 w-full min-w-0">
-              <div
-                onClick={() => setInspectingRoom(ROOMS_DATA[2])}
-                className="relative rounded-2xl overflow-hidden shadow-md border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer"
-              >
-                <img
-                  src={ROOMS_DATA[2].image}
-                  alt="Executive Premium Room Suite with attached bath, ergonomic study desk, and wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune"
-                  className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[2].id)} transition-transform duration-500 group-hover:scale-105`}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
+                <button
+                  type="button"
+                  onClick={() => setInspectingRoom(ROOMS_DATA[2])}
+                  aria-label={`Inspect ${ROOMS_DATA[2].name} preview`}
+                  className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                >
+                  {ROOMS_DATA[2].image ? (
+                    <img
+                      src={ROOMS_DATA[2].image}
+                      alt="Premium Room preview at ISHANVI Hostel Ambegaon Bk Pune"
+                      className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[2].id)} transition-transform duration-500 group-hover:scale-105`}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                      <span className="absolute -top-16 -right-16 w-48 h-48 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
+                      <span className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full border border-[#DFB76C]/15 pointer-events-none" />
+                      <span className="w-20 h-20 rounded-full bg-[#DFB76C]/10 border border-[#DFB76C]/40 flex items-center justify-center mb-3 shadow-[0_0_24px_rgba(223,183,108,0.16)]">
+                        <Crown className="w-9 h-9 text-[#DFB76C]" />
+                      </span>
+                      <span className="block font-serif text-xl sm:text-2xl font-bold text-[#DFB76C]">
+                        {ROOMS_DATA[2].name}
+                      </span>
+                      <span className="block text-[11px] uppercase tracking-[0.16em] text-[#EAE3D2]/85 mt-1.5">
+                        Confirm Room View on Visit
+                      </span>
+                    </span>
+                  )}
+                </button>
+              </TiltCard>
             </div>
 
             <div className="lg:col-span-6 w-full min-w-0 space-y-4 text-left">
@@ -238,7 +291,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               </div>
               <h2 className="heading-section text-[#102A1C]">What's Included In Every Room Stay</h2>
               <p className="text-lead text-sm sm:text-base text-[#5B6676] mx-auto">
-                All our rooms come with an all-inclusive package so scholars and parents face zero hidden expenses.
+                Please confirm room inclusions, utilities, and fee details during your enquiry or campus visit.
               </p>
             </div>
 
@@ -246,18 +299,18 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               {[
                 {
                   emoji: '⚡',
-                  title: 'Power & Wi-Fi Backup',
-                  desc: 'High-speed optical fiber internet across all rooms, supported by 100% generator power backup for study lamps and fans.',
+                  title: 'Power & Wi-Fi Support',
+                  desc: 'Wi-Fi connectivity and backup power support for everyday study needs. Please confirm exact specifications during your visit.',
                 },
                 {
                   emoji: '🧹',
-                  title: 'Daily Housekeeping',
-                  desc: 'Regular room sweeping, mopping, trash clearance, and washroom sanitation handled diligently by professional staff.',
+                  title: 'Housekeeping Support',
+                  desc: 'Regular cleaning and washroom upkeep support handled by residence staff.',
                 },
                 {
                   emoji: '🛡️',
                   title: '24/7 Security & Warden',
-                  desc: 'Round-the-clock security guards at gates, continuous CCTV monitoring in corridors, and on-premise caring wardens.',
+                  desc: 'Monitored entry gate, visitor register records, and approachable on-site warden support.',
                 },
               ].map((inc, idx) => (
                 <motion.div
@@ -284,14 +337,18 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
         <AnimatePresence>
           {inspectingRoom && (
             <motion.div
+              ref={lightboxRef}
               role="dialog"
               aria-modal="true"
+              aria-labelledby="room-lightbox-title"
+              aria-describedby="room-lightbox-desc"
+              tabIndex={-1}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
               className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
-              onClick={() => setInspectingRoom(null)}
+              onClick={closeInspection}
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.94, y: 10 }}
@@ -302,7 +359,9 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
-                  onClick={() => setInspectingRoom(null)}
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={closeInspection}
                   aria-label="Close image inspection"
                   className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white border border-white/25 flex items-center justify-center transition-colors cursor-pointer"
                 >
@@ -310,21 +369,35 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 </button>
 
                 <div className="rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black max-h-[75vh] flex items-center justify-center">
-                  <img
-                    src={inspectingRoom.image}
-                    alt={inspectingRoom.name}
-                    className="max-w-full max-h-[75vh] object-contain rounded-2xl select-none"
-                    referrerPolicy="no-referrer"
-                  />
+                  {inspectingRoom.image ? (
+                    <img
+                      src={inspectingRoom.image}
+                      alt={inspectingRoom.name}
+                      className="max-w-full max-h-[75vh] object-contain rounded-2xl select-none"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <div className="w-full max-w-[540px] aspect-[4/3] bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-8 text-center">
+                      <div className="w-20 h-20 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/40 flex items-center justify-center mb-4">
+                        {getRoomIcon(inspectingRoom.iconType)}
+                      </div>
+                      <p className="font-serif text-2xl font-bold text-[#DFB76C]">
+                        {inspectingRoom.name}
+                      </p>
+                      <p className="text-xs uppercase tracking-[0.16em] text-[#EAE3D2]/85 mt-2">
+                        Genuine room photo available on campus visit
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-4 w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-white px-2 text-center sm:text-left">
                   <div>
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-[#DFB76C]">
-                      {inspectingRoom.name} — Authentic High-Resolution Photography
+                    <h3 id="room-lightbox-title" className="font-serif text-base sm:text-lg font-bold text-[#DFB76C]">
+                      {inspectingRoom.name} — Room Preview
                     </h3>
-                    <p className="text-white/75 text-xs font-sans">
-                      {inspectingRoom.dimensions} · {inspectingRoom.tagline} · Ambegaon Bk, Pune
+                    <p id="room-lightbox-desc" className="text-white/75 text-xs font-sans">
+                      {inspectingRoom.tagline} · Ambegaon Bk, Pune
                     </p>
                   </div>
                   <motion.button
@@ -384,7 +457,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
         </motion.div>
 
         {/* 3 Room Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 perspective-stage">
           {ROOMS_DATA.map((room, idx) => (
             <motion.div
               key={room.id}
@@ -392,109 +465,72 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.55, delay: idx * 0.09, ease: LUXURY_EASE }}
-              whileHover={{ y: -6 }}
-              onClick={() => onOpenEnquiry(room.name)}
-              className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 border border-[#EFEAE1] group cursor-pointer flex flex-col"
+              className="flex"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5]">
-                <img
-                  src={room.image}
-                  alt={`${room.name} fully furnished accommodation with bed, study desk and wooden wardrobe at ISHANVI Hostel Ambegaon Pune`}
-                  className={`w-full h-full object-cover ${getRoomObjectPosition(room.id)} transition-transform duration-700 ease-out group-hover:scale-105`}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              {/* Card Footer Bar */}
-              <div className="p-4 sm:p-5 flex items-center justify-between gap-3 bg-white border-t border-[#EFEAE1]/60">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-white transition-colors duration-300">
-                    {getRoomIcon(room.iconType)}
+              <TiltCard
+                maxTilt={4}
+                className="w-full bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:border-[#DFB76C]/85 transition-all duration-300 border border-[#EFEAE1] group cursor-pointer flex flex-col"
+              >
+                <article className="relative flex flex-col flex-1">
+                  <button
+                    type="button"
+                    onClick={() => onOpenEnquiry(room.name)}
+                    aria-label={`Enquire about ${room.name}`}
+                    className="absolute inset-0 z-30 cursor-pointer rounded-3xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102A1C]"
+                  />
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5] card-gold-sheen">
+                    {room.image ? (
+                      <img
+                        src={room.image}
+                        alt={`${room.name} fully furnished accommodation with bed, study desk and wooden wardrobe at ISHANVI Hostel Ambegaon Pune`}
+                        className={`w-full h-full object-cover ${getRoomObjectPosition(room.id)} transition-transform duration-700 ease-out group-hover:scale-105`}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                        <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
+                        <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/45 flex items-center justify-center mb-3 transition-transform duration-500 group-hover:scale-105 shadow-[0_0_20px_rgba(223,183,108,0.18)]">
+                          <Crown className="w-7 h-7 text-[#DFB76C]" />
+                        </div>
+                        <p className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
+                          {room.name}
+                        </p>
+                        <p className="text-[11px] uppercase tracking-[0.14em] text-[#EAE3D2]/85 mt-1.5">
+                          View Room on Campus Visit
+                        </p>
+                      </div>
+                    )}
+                    <span className="absolute top-3 left-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/70 backdrop-blur-sm border border-[#DFB76C]/35 text-[10px] font-mono text-[#DFB76C]">
+                      0{idx + 1}
+                    </span>
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="heading-card text-[#102A1C] group-hover:text-[#1B3B2B] transition-colors truncate">
-                      {room.name}
-                    </h3>
-                    <p className="text-caption mt-0.5 truncate">{room.tagline}</p>
-                  </div>
-                </div>
 
-                <div className="w-8 h-8 rounded-full bg-[#8C6D2D] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:bg-[#102A1C] transition-colors duration-300">
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </div>
-              </div>
+                  {/* Card Footer Bar */}
+                  <div className="p-4 sm:p-5 flex items-center justify-between gap-3 bg-white border-t border-[#EFEAE1]/60 mt-auto">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-[#FAF8F5] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-white transition-colors duration-300">
+                        {getRoomIcon(room.iconType)}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="heading-card text-[#102A1C] group-hover:text-[#1B3B2B] transition-colors truncate">
+                          {room.name}
+                        </h3>
+                        <p className="text-caption mt-0.5 truncate">{room.tagline}</p>
+                      </div>
+                    </div>
+
+                    <div className="w-8 h-8 rounded-full bg-[#8C6D2D] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:bg-[#102A1C] transition-colors duration-300">
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </div>
+                  </div>
+                </article>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
       </div>
-
-      {/* FULL IMAGE INSPECTION LIGHTBOX MODAL */}
-      <AnimatePresence>
-        {inspectingRoom && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
-            onClick={() => setInspectingRoom(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 10 }}
-              transition={{ duration: 0.28, ease: LUXURY_EASE }}
-              className="max-w-5xl w-full max-h-[92vh] flex flex-col items-center justify-center relative"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => setInspectingRoom(null)}
-                aria-label="Close image inspection"
-                className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white border border-white/25 flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black max-h-[75vh] flex items-center justify-center">
-                <img
-                  src={inspectingRoom.image}
-                  alt={inspectingRoom.name}
-                  className="max-w-full max-h-[75vh] object-contain rounded-2xl select-none"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-
-              <div className="mt-4 w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-white px-2 text-center sm:text-left">
-                <div>
-                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#DFB76C]">
-                    {inspectingRoom.name} — Authentic High-Resolution Photography
-                  </h3>
-                  <p className="text-white/75 text-xs font-sans">
-                    {inspectingRoom.dimensions} · {inspectingRoom.tagline} · Ambegaon Bk, Pune
-                  </p>
-                </div>
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => {
-                    const name = inspectingRoom.name;
-                    setInspectingRoom(null);
-                    onOpenEnquiry(name);
-                  }}
-                  className="px-5 py-2.5 rounded-full bg-[#DFB76C] text-[#0E2016] text-xs font-bold transition-colors cursor-pointer flex items-center gap-2 min-h-[42px] shrink-0"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>Enquire for this Room</span>
-                </motion.button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };

@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, MapPin, Send, CheckCircle2, MessageSquare, Clock } from 'lucide-react';
-import { HOSTEL_INFO } from '../data/hostelData';
+import { HOSTEL_INFO, ROOMS_DATA } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 
 interface ContactSectionProps {
@@ -9,19 +9,37 @@ interface ContactSectionProps {
   isStandalonePage?: boolean;
 }
 
+const VALID_ROOM_NAMES = ROOMS_DATA.map((r) => r.name);
+const resolveRoomSelection = (value?: string) =>
+  value && VALID_ROOM_NAMES.includes(value) ? value : 'Single Room';
+const resolveEnquiryContext = (value?: string) =>
+  value && !VALID_ROOM_NAMES.includes(value) ? value : '';
+
 export const ContactSection: React.FC<ContactSectionProps> = ({
   initialRoom,
   isStandalonePage = false,
 }) => {
+  const [enquiryContext, setEnquiryContext] = useState<string>(() =>
+    resolveEnquiryContext(initialRoom)
+  );
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     residentType: 'Student',
-    preferredRoom: initialRoom || 'Single Room',
+    preferredRoom: resolveRoomSelection(initialRoom),
     moveInDate: '',
     message: '',
   });
+
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      preferredRoom: resolveRoomSelection(initialRoom),
+    }));
+    setEnquiryContext(resolveEnquiryContext(initialRoom));
+  }, [initialRoom]);
 
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -55,10 +73,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       phone: '',
       email: '',
       residentType: 'Student',
-      preferredRoom: 'Single Room',
+      preferredRoom: resolveRoomSelection(initialRoom),
       moveInDate: '',
       message: '',
     });
+    setEnquiryContext(resolveEnquiryContext(initialRoom));
     setErrors({});
   };
 
@@ -200,27 +219,27 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <CheckCircle2 className="w-8 h-8 text-[#102A1C]" />
                   </div>
                   <h3 className="font-serif text-2xl font-bold text-[#102A1C]">
-                    Enquiry Details Ready
+                    Enquiry Details Prepared Locally
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5B6676] max-w-sm mx-auto">
-                    Thank you <strong>{formData.name}</strong>. Reference ID: <span className="font-mono font-bold text-[#102A1C]">{token}</span> for <strong>{formData.preferredRoom}</strong>.
+                  <p className="text-xs sm:text-sm text-[#5B6676] max-w-md mx-auto leading-relaxed">
+                    Prepared for <strong>{formData.name}</strong> ({enquiryContext || formData.preferredRoom}). Local reference ID: <span className="font-mono font-bold text-[#102A1C]">{token}</span>. <strong>The hostel has not received this enquiry yet</strong> — please continue via WhatsApp or phone below to contact admissions.
                   </p>
                   
-                  {/* Real WhatsApp Fallback & Direct Connect */}
+                  {/* Real WhatsApp & Phone Handoff */}
                   <div className="p-4 bg-[#FAF8F5] rounded-2xl border border-[#EFEAE1] max-w-md mx-auto space-y-3 text-center">
                     <p className="text-xs font-semibold text-[#102A1C] text-center">
-                      Connect directly with ISHANVI Admissions on WhatsApp:
+                      Send these details directly to ISHANVI Admissions:
                     </p>
                     <a
                       href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent(
-                        `Hello ISHANVI Hostel Admissions,\n\nI am enquiring about accommodation:\n- Name: ${formData.name}\n- Phone: ${formData.phone}\n- Email: ${formData.email}\n- Category: ${formData.residentType}\n- Preferred Room: ${formData.preferredRoom}\n- Reference ID: ${token}\n- Note: ${formData.message || 'Please share tariff & availability'}`
+                        `Hello ISHANVI Hostel Admissions,\n\nI am enquiring about accommodation:\n- Name: ${formData.name}\n- Phone: ${formData.phone}\n- Email: ${formData.email}\n- Category: ${formData.residentType}${enquiryContext ? `\n- Enquiry Type: ${enquiryContext}` : ''}\n- Preferred Room: ${formData.preferredRoom}\n- Reference ID: ${token}\n- Note: ${formData.message || 'Please share tariff & availability'}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-md"
                     >
                       <MessageSquare className="w-4 h-4" />
-                      <span>Send Enquiry via WhatsApp ({HOSTEL_INFO.phonePrimary})</span>
+                      <span>Continue via WhatsApp ({HOSTEL_INFO.phonePrimary})</span>
                     </a>
                     <a
                       href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
@@ -233,10 +252,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                   <div className="pt-2">
                     <button
+                      type="button"
                       onClick={resetForm}
                       className="px-5 py-2 text-xs font-semibold text-[#102A1C] bg-[#F4EFE6] rounded-full hover:bg-[#EAE3D2] transition-colors cursor-pointer"
                     >
-                      Submit Another Enquiry
+                      Prepare Another Enquiry
                     </button>
                   </div>
                 </motion.div>
@@ -248,6 +268,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25 }}
                   onSubmit={handleSubmit}
+                  noValidate
                   className="space-y-4"
                 >
                   <h3 className="heading-card text-lg sm:text-xl text-[#102A1C] pb-2 border-b border-[#EFEAE1] text-center">
@@ -256,11 +277,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                      <label htmlFor="contact-name" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
                         Full Name *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
+                        autoComplete="name"
+                        required
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? 'contact-name-error' : undefined}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Your Name"
@@ -268,33 +294,51 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                           errors.name ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
                         }`}
                       />
-                      {errors.name && <p className="text-[11px] text-red-600 font-medium mt-0.5 text-center">{errors.name}</p>}
+                      {errors.name && (
+                        <p id="contact-name-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5 text-center">
+                          {errors.name}
+                        </p>
+                      )}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                      <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
                         Mobile Phone Number *
                       </label>
                       <input
+                        id="contact-phone"
                         type="tel"
+                        autoComplete="tel"
+                        required
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 74209 41414"
+                        placeholder="+91 98XXX XXXXX"
                         className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
                           errors.phone ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
                         }`}
                       />
-                      {errors.phone && <p className="text-[11px] text-red-600 font-medium mt-0.5 text-center">{errors.phone}</p>}
+                      {errors.phone && (
+                        <p id="contact-phone-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5 text-center">
+                          {errors.phone}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                      <label htmlFor="contact-email" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
                         Email Address *
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
+                        autoComplete="email"
+                        required
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'contact-email-error' : undefined}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="you@example.com"
@@ -302,30 +346,38 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                           errors.email ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
                         }`}
                       />
-                      {errors.email && <p className="text-[11px] text-red-600 font-medium mt-0.5 text-center">{errors.email}</p>}
+                      {errors.email && (
+                        <p id="contact-email-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5 text-center">
+                          {errors.email}
+                        </p>
+                      )}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                      <label htmlFor="contact-room" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
                         Room Preference
                       </label>
                       <select
+                        id="contact-room"
                         value={formData.preferredRoom}
-                        onChange={(e) => setFormData({ ...formData, preferredRoom: e.target.value })}
+                        onChange={(e) => setFormData({ ...formData, preferredRoom: resolveRoomSelection(e.target.value) })}
                         className="w-full px-3.5 py-2.5 rounded-lg border border-[#EFEAE1] text-sm text-[#102A1C] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5]"
                       >
-                        <option value="Single Room">Single Room (Privacy & Peace)</option>
-                        <option value="Double / Sharing Room">Double / Sharing Room</option>
-                        <option value="Premium Room">Premium Room (Extra Comfort)</option>
+                        {ROOMS_DATA.map((room) => (
+                          <option key={room.id} value={room.name}>
+                            {room.name}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                    <label htmlFor="contact-message" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
                       Message / Special Query
                     </label>
                     <textarea
+                      id="contact-message"
                       rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -334,14 +386,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     />
                   </div>
 
+                  <p id="contact-local-notice" className="text-[11px] text-[#5B6676] text-center leading-relaxed">
+                    Details are prepared locally in your browser. In the next step, please continue via WhatsApp or phone to reach the hostel — enquiries are not received until you send them.
+                  </p>
+
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     type="submit"
+                    aria-describedby="contact-local-notice"
                     className="btn-primary w-full cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>Submit Enquiry</span>
+                    <span>Prepare Enquiry Details</span>
                   </motion.button>
                 </motion.form>
               )}

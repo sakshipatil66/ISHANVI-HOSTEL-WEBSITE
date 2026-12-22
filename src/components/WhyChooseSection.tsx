@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { CheckCircle2, HeartHandshake, ArrowRight } from 'lucide-react';
 import { WHY_CHOOSE_ISHANVI } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 interface WhyChooseSectionProps {
   onOpenEnquiry: () => void;
@@ -32,12 +33,12 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquir
             Where Every Detail is Built to Support Your Success.
           </h2>
           <p className="text-lead mx-auto">
-            Finding the right hostel can make or break your academic year. We eliminate mundane chores, maintenance hassles, and safety anxieties so you can devote 100% of your energy to your studies and career.
+            Choose a calm, well-managed residence close to campus. Please confirm housekeeping, laundry arrangements, and included services during your visit.
           </p>
         </motion.div>
 
         {/* 6 Benefits in Balanced 3-Column Grid (3 desktop, 2 tablet, 1 mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 perspective-stage">
           {WHY_CHOOSE_ISHANVI.map((item, idx) => (
             <motion.div
               key={idx}
@@ -45,18 +46,22 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquir
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.48, delay: idx * 0.05, ease: LUXURY_EASE }}
-              whileHover={{ y: -4 }}
-              className="bg-white rounded-2xl p-5 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C] transition-all duration-300 space-y-2.5 group cursor-default text-center flex flex-col items-center"
+              className="flex"
             >
-              <div className="w-9 h-9 rounded-full bg-[#FAF6ED] text-[#C5A059] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-[#DFB76C] transition-all duration-300 shadow-2xs group-hover:scale-110">
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <h3 className="heading-card text-sm sm:text-base text-[#102A1C] transition-colors">
-                {item.title}
-              </h3>
-              <p className="text-body-sm">
-                {item.desc}
-              </p>
+              <TiltCard
+                maxTilt={3.5}
+                className="w-full bg-white rounded-2xl p-5 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C] transition-all duration-300 space-y-2.5 group cursor-default text-center flex flex-col items-center"
+              >
+                <div className="w-9 h-9 rounded-full bg-[#FAF6ED] text-[#C5A059] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-[#DFB76C] transition-all duration-300 shadow-2xs group-hover:scale-110">
+                  <CheckCircle2 className="w-4 h-4" />
+                </div>
+                <h3 className="heading-card text-sm sm:text-base text-[#102A1C] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-body-sm">
+                  {item.desc}
+                </p>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
@@ -79,11 +84,11 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquir
                   Direct Parent Transparency
                 </h3>
                 <span className="text-[11px] font-bold text-[#8C6D2D] uppercase tracking-wider bg-[#FAF6ED] px-2 py-0.5 rounded-full border border-[#DFB76C]/30 whitespace-nowrap">
-                  24/7 Verified
+                  Warden Support
                 </span>
               </div>
               <p className="text-body-sm">
-                Parents receive direct 24x7 phone access to the resident warden and verified student attendance tracking.
+                Parents can reach the on-site warden desk directly for updates and entry-register coordination.
               </p>
             </div>
           </div>

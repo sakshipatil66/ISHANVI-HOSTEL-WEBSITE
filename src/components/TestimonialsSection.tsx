@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { TESTIMONIALS_LIST } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 export const TestimonialsSection: React.FC = () => {
   const [startIndex, setStartIndex] = useState(0);
@@ -67,8 +68,8 @@ export const TestimonialsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 Review Cards with AnimatePresence & Micro-hover interactions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        {/* 3 Review Cards with AnimatePresence & Subtle 3D Tilt */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 perspective-stage">
           <AnimatePresence mode="popLayout">
             {visibleReviews.map((t, idx) => {
               const initials = t.author
@@ -83,37 +84,61 @@ export const TestimonialsSection: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.38, delay: idx * 0.06, ease: LUXURY_EASE }}
-                  whileHover={{ y: -4 }}
-                  className="bg-white rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/60 transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group"
+                  className="flex"
                 >
-                  <div className="space-y-2.5 sm:space-y-3">
-                    <Quote className="w-6 h-6 sm:w-7 sm:h-7 text-[#DFB76C]/40 group-hover:text-[#DFB76C] transition-colors" />
-                    <p className="text-body text-[#4A5568] leading-relaxed italic md:min-h-[84px]">
-                      "{t.quote}"
-                    </p>
-                  </div>
-
-                  <div className="pt-4 sm:pt-5 border-t border-[#EFEAE1]/60 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#102A1C] text-[#DFB76C] font-serif font-bold text-sm flex items-center justify-center border-2 border-[#DFB76C]/40 group-hover:bg-[#1B3B2B] shrink-0 transition-colors shadow-xs">
-                        {initials}
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="heading-card text-sm text-[#102A1C]">{t.author}</h3>
-                        <p className="text-caption text-[#5B6676]">{t.role}</p>
-                      </div>
+                  <TiltCard
+                    maxTilt={3.5}
+                    className="w-full bg-white rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group"
+                  >
+                    <div className="space-y-2.5 sm:space-y-3">
+                      <Quote className="w-6 h-6 sm:w-7 sm:h-7 text-[#DFB76C]/45 group-hover:text-[#DFB76C] transition-colors" />
+                      <p className="text-body text-[#4A5568] leading-relaxed italic md:min-h-[84px]">
+                        "{t.quote}"
+                      </p>
                     </div>
 
-                    <div className="flex items-center gap-0.5 shrink-0">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#DFB76C] text-[#DFB76C]" />
-                      ))}
+                    <div className="pt-4 sm:pt-5 border-t border-[#EFEAE1]/60 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#102A1C] text-[#DFB76C] font-serif font-bold text-sm flex items-center justify-center border-2 border-[#DFB76C]/40 group-hover:bg-[#1B3B2B] shrink-0 transition-colors shadow-xs">
+                          {initials}
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="heading-card text-sm text-[#102A1C]">{t.author}</h3>
+                          <p className="text-caption text-[#5B6676]">{t.role}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className="w-3.5 h-3.5 fill-[#DFB76C] text-[#DFB76C]" />
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  </TiltCard>
                 </motion.div>
               );
             })}
           </AnimatePresence>
+        </div>
+
+        {/* Review Set Indicator Dots */}
+        <div className="flex items-center justify-center gap-2 mt-6">
+          {TESTIMONIALS_LIST.map((t, idx) => {
+            const isActive = startIndex === idx;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setStartIndex(idx)}
+                aria-label={`Show reviews starting from ${t.author}`}
+                className={`transition-all duration-300 cursor-pointer rounded-full ${
+                  isActive
+                    ? 'w-6 h-2 bg-[#102A1C]'
+                    : 'w-2 h-2 bg-[#C5A059]/40 hover:bg-[#C5A059]'
+                }`}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

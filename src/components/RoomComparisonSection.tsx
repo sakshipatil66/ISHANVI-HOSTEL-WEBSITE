@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Check, Maximize2, Users, Bath, Sparkles, MessageSquare, ArrowRight } from 'lucide-react';
 import { ROOMS_DATA, HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 interface RoomComparisonSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -34,10 +35,10 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            Transparent Comfort: Every Specification Verified
+            Compare Our Room Categories
           </h2>
           <p className="text-lead mt-2">
-            Select a room category to examine its exact dimensions, furnishings, study amenities, and daylight orientation.
+            Select a room category to review its layout, occupancy, and typical features. Please confirm exact room specifications during your campus visit.
           </p>
 
           {/* Interactive Room Tabs with layoutId smooth transition */}
@@ -86,22 +87,35 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
               className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-7 lg:gap-9 items-center w-full"
             >
               {/* Left Column: Room Photo with Badge - bounded so it never overflows */}
-              <div className="w-full min-w-0">
-                <motion.div
-                  whileHover={{ scale: 1.01 }}
-                  className="relative rounded-2xl overflow-hidden shadow-lg border-4 border-[#FAF8F5] aspect-[16/10] max-h-[300px] w-full bg-[#FAF8F5] group"
-                >
-                  <img
-                    src={selectedRoom.image}
-                    alt={selectedRoom.name}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute top-3 left-3 bg-[#102A1C]/90 backdrop-blur-md px-3 py-1 rounded-full text-white text-[11px] sm:text-xs font-semibold border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md">
-                    <Sparkles className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
-                    <span>{selectedRoom.tagline}</span>
+              <div className="w-full min-w-0 perspective-stage">
+                <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
+                  <div className="relative z-10 rounded-2xl overflow-hidden shadow-lg border-4 border-[#FAF8F5] aspect-[16/10] max-h-[310px] w-full bg-[#FAF8F5] group card-gold-sheen">
+                    {selectedRoom.image ? (
+                      <img
+                        src={selectedRoom.image}
+                        alt={selectedRoom.name}
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center">
+                        <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/40 flex items-center justify-center mb-3 shadow-[0_0_20px_rgba(223,183,108,0.16)]">
+                          <Sparkles className="w-7 h-7 text-[#DFB76C]" />
+                        </div>
+                        <p className="font-serif text-xl sm:text-2xl font-bold text-[#DFB76C]">
+                          {selectedRoom.name}
+                        </p>
+                        <p className="text-[11px] uppercase tracking-[0.16em] text-[#EAE3D2]/85 mt-1.5">
+                          Confirm Exact Layout on Campus Visit
+                        </p>
+                      </div>
+                    )}
+                    <div className="absolute top-3 left-3 bg-[#102A1C]/90 backdrop-blur-md px-3 py-1 rounded-full text-white text-[11px] sm:text-xs font-semibold border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md">
+                      <Sparkles className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
+                      <span>{selectedRoom.tagline}</span>
+                    </div>
                   </div>
-                </motion.div>
+                </TiltCard>
               </div>
 
               {/* Right Column: In-Depth Specs */}
@@ -126,7 +140,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                     <Maximize2 className="w-4 h-4 text-[#C5A059] shrink-0" />
                     <div className="min-w-0">
                       <p className="text-caption">Room Size</p>
-                      <p className="font-semibold text-xs sm:text-sm text-[#102A1C]">{selectedRoom.dimensions}</p>
+                      <p className="font-semibold text-xs sm:text-sm text-[#102A1C]">Confirm on Visit</p>
                     </div>
                   </motion.div>
                   <motion.div whileHover={{ y: -2 }} className="flex flex-col items-center justify-center text-center gap-1.5 p-3 rounded-xl bg-[#FAF8F5]/70">
@@ -140,7 +154,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                     <Bath className="w-4 h-4 text-[#C5A059] shrink-0" />
                     <div className="min-w-0">
                       <p className="text-caption">Bathroom</p>
-                      <p className="font-semibold text-xs sm:text-sm text-[#102A1C]">Attached Sanitized</p>
+                      <p className="font-semibold text-xs sm:text-sm text-[#102A1C]">{selectedRoom.bathroom}</p>
                     </div>
                   </motion.div>
                 </div>

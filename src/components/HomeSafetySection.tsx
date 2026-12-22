@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ShieldCheck, Camera, ClipboardCheck, Clock, PhoneCall, FileCheck2 } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 interface HomeSafetySectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -12,22 +13,22 @@ const SECURITY_MEASURES = [
   {
     Icon: ShieldCheck,
     title: '24×7 Guarded Entry Gate',
-    desc: 'Round-the-clock perimeter monitoring at the entrance ensures only verified residents and logged guests enter the premises.',
+    desc: 'Monitored entrance access helps ensure only residents and logged guests enter the premises. Please confirm entry protocols during your visit.',
   },
   {
     Icon: Camera,
-    title: 'CCTV Across Common Corridors',
-    desc: 'Continuous camera coverage across entrances, hallways, and common/reception areas strengthens floor safety day and night.',
+    title: 'Security Monitoring',
+    desc: 'Security supervision across entry points and common hallways supports resident safety day and night.',
   },
   {
     Icon: ClipboardCheck,
-    title: 'Biometric & Visitor Logging',
-    desc: 'Every visitor checks in at the reception desk with entry records and access to a dedicated parent & guardian lounge.',
+    title: 'Visitor Entry Register',
+    desc: 'Visitors check in with entry records and scheduled parent visits are coordinated through the admissions desk.',
   },
   {
     Icon: Clock,
-    title: 'Disciplined 10:00 PM Gate Policy',
-    desc: 'Standard night gate timing promotes quiet rest; extensions for late lectures or lab hours are coordinated with prior warden notice.',
+    title: 'Structured Gate Policy',
+    desc: 'Standard night gate timing promotes quiet rest; extensions for late lectures or work hours are coordinated with prior warden notice.',
   },
 ];
 
@@ -45,39 +46,43 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
-          {/* Left: Verified Lobby Visual + KYC Checklist */}
+          {/* Left: Safety Desk Panel + KYC Checklist */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.65, ease: LUXURY_EASE }}
-            className="lg:col-span-5 space-y-4"
+            className="lg:col-span-5 space-y-4 perspective-stage"
           >
-            <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[245px] border-4 border-white shadow-lg bg-[#0E2016] group">
-              <img
-                src="/assets/images/amenity_security_lobby_1793879543609.jpg"
-                alt="24/7 supervised security reception lobby at ISHANVI Hostel Pune"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/15 pointer-events-none" />
-              <div className="absolute bottom-3.5 left-4 right-4 text-white z-10 text-on-photo">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#DFB76C]">
-                  Supervised Reception Desk
-                </p>
-                <p className="font-serif text-base sm:text-lg font-bold mt-0.5 leading-snug">
-                  On-Duty Resident Warden &amp; Visitor Log
-                </p>
+            <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
+              <div className="relative z-10 rounded-2xl overflow-hidden aspect-[16/10] max-h-[245px] border-4 border-white shadow-xl bg-gradient-to-br from-[#0A1D12] via-[#123120] to-[#08150E] flex items-center justify-center">
+                <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full border border-[#DFB76C]/25 pointer-events-none animate-aura-slow" />
+                <div className="absolute -bottom-12 -left-12 w-40 h-40 rounded-full border border-[#DFB76C]/15 pointer-events-none" />
+                <div className="flex flex-col items-center justify-center -mt-8 relative z-10">
+                  <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/45 flex items-center justify-center animate-pulse-glow">
+                    <ShieldCheck className="w-8 h-8 text-[#DFB76C]" />
+                  </div>
+                  <span className="text-[11px] uppercase tracking-[0.16em] text-[#DFB76C]/85 mt-2.5">
+                    ISHANVI Safety Desk
+                  </span>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-3.5 left-4 right-4 text-white z-10 text-on-photo">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#DFB76C]">
+                    Entry &amp; Visitor Protocol
+                  </p>
+                  <p className="font-serif text-base sm:text-lg font-bold mt-0.5 leading-snug">
+                    On-Site Warden Support &amp; Visitor Log
+                  </p>
+                </div>
               </div>
-            </div>
+            </TiltCard>
 
-            {/* Verified Onboarding KYC Card */}
+            {/* Resident Onboarding KYC Card */}
             <div className="bg-[#FAF8F5] rounded-2xl p-4 sm:p-5 border border-[#EFEAE1] space-y-2.5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#102A1C]">
                 <FileCheck2 className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <span>Verified Resident Onboarding (KYC)</span>
+                <span>Resident Onboarding Checklist (KYC)</span>
               </div>
               <ul className="space-y-1.5">
                 {ADMISSION_KYC.map((item) => (
@@ -152,7 +157,7 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
                   </span>
                 </div>
                 <span className="text-[#5B6676] text-xs">
-                  Visiting Lounge: <strong className="text-[#102A1C]">{HOSTEL_INFO.visitingHours}</strong>
+                  Visiting Hours: <strong className="text-[#102A1C]">{HOSTEL_INFO.visitingHours}</strong>
                 </span>
               </div>
 

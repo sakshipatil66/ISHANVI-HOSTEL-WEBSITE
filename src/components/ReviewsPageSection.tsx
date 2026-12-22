@@ -1,14 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Star,
   Quote,
   ShieldCheck,
-  CheckCircle2,
-  Users,
+  Info,
   GraduationCap,
   Heart,
-  MessageSquare,
   Plus,
   X,
   Send,
@@ -16,6 +14,8 @@ import {
 } from 'lucide-react';
 import { TESTIMONIALS_LIST, TestimonialItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { useDialogFocus } from '../lib/useDialogFocus';
+import { TiltCard } from './TiltCard';
 
 interface ReviewsPageSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -25,6 +25,9 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'students' | 'parents' | 'professionals'>('all');
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [reviewsList, setReviewsList] = useState<TestimonialItem[]>(TESTIMONIALS_LIST);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const resetTimerRef = useRef<number | null>(null);
 
   // Form state
   const [formName, setFormName] = useState('');
@@ -32,16 +35,33 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
   const [formInstitution, setFormInstitution] = useState('');
   const [formQuote, setFormQuote] = useState('');
   const [formRating, setFormRating] = useState(5);
+  const [formErrors, setFormErrors] = useState<{ name?: string; quote?: string }>({});
   const [formSubmitted, setFormSubmitted] = useState(false);
 
+  const closeSubmitModal = useCallback(() => {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+    setIsSubmitModalOpen(false);
+    setFormSubmitted(false);
+    setFormErrors({});
+  }, []);
+
   useEffect(() => {
-    if (!isSubmitModalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsSubmitModalOpen(false);
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isSubmitModalOpen]);
+  }, []);
+
+  useDialogFocus({
+    isOpen: isSubmitModalOpen,
+    containerRef: dialogRef,
+    onClose: closeSubmitModal,
+    initialFocusRef: closeButtonRef,
+  });
 
   const filterReviews = () => {
     if (selectedCategory === 'all') return reviewsList;
@@ -61,7 +81,15 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
 
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formName.trim() || !formQuote.trim()) return;
+    const errs: { name?: string; quote?: string } = {};
+    if (!formName.trim()) {
+      errs.name = 'Please enter your full name.';
+    }
+    if (!formQuote.trim()) {
+      errs.quote = 'Please share your review feedback before previewing.';
+    }
+    setFormErrors(errs);
+    if (Object.keys(errs).length > 0) return;
 
     const newReview: TestimonialItem = {
       id: `user-${Date.now()}`,
@@ -70,19 +98,23 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
       institution: formInstitution.trim() || `${formRole}, Ambegaon Bk`,
       quote: formQuote.trim(),
       rating: formRating,
-      roomType: 'Verified Resident',
+      roomType: formRole,
     };
 
-    setReviewsList([newReview, ...reviewsList]);
+    setReviewsList((prev) => [newReview, ...prev]);
     setFormSubmitted(true);
-    setTimeout(() => {
+    setFormName('');
+    setFormInstitution('');
+    setFormQuote('');
+    setFormRating(5);
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+    }
+    resetTimerRef.current = window.setTimeout(() => {
+      resetTimerRef.current = null;
       setFormSubmitted(false);
       setIsSubmitModalOpen(false);
-      setFormName('');
-      setFormInstitution('');
-      setFormQuote('');
-      setFormRating(5);
-    }, 1800);
+    }, 3200);
   };
 
   const displayedReviews = filterReviews();
@@ -90,7 +122,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
   return (
     <section className="section-space bg-[#FDFBF7] text-[#102A1C]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-9">
-        <h2 className="sr-only">Verified Resident Ratings &amp; Reviews</h2>
+        <h2 className="sr-only">Resident &amp; Parent Reviews</h2>
         {/* Scorecard & Highlights Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Main Rating Summary Card */}
@@ -104,40 +136,38 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
             <div className="w-full">
               <div className="flex items-center justify-center gap-2 text-[#DFB76C] text-xs font-bold uppercase tracking-widest mb-3">
                 <ShieldCheck className="w-4 h-4 text-[#DFB76C] shrink-0" />
-                <span>VERIFIED RESIDENCY REVIEWS</span>
+                <span>RESIDENT &amp; PARENT FEEDBACK</span>
               </div>
               <div className="flex items-baseline justify-center gap-3">
-                <span className="font-serif text-5xl sm:text-6xl font-bold text-white tracking-tight">4.9</span>
-                <span className="text-xl sm:text-2xl text-[#DFB76C] font-semibold">/ 5.0</span>
-              </div>
-              <div className="flex items-center justify-center gap-1 mt-2">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-[#DFB76C] text-[#DFB76C]" />
-                ))}
+                <span className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">Shared Voices</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-200 mt-3 leading-relaxed max-w-md mx-auto">
-                Based on reviews from verified residents, parents, and scholars attending ISMS Sankalp Business School & Ambegaon institutions.
+                Feedback shared by students, parents, and working professionals regarding their stay at ISHANVI Hostel near ISMS Sankalp Business School.
               </p>
             </div>
 
             <div className="w-full pt-5 sm:pt-6 mt-5 sm:mt-6 border-t border-white/15 flex flex-col items-center justify-center gap-3 text-center">
               <div className="text-center min-w-0">
-                <p className="text-xs text-slate-300">Total Resident Trust</p>
-                <p className="font-bold text-sm text-[#DFB76C]">100% Parent Endorsement</p>
+                <p className="text-xs text-slate-300">Community Feedback</p>
+                <p className="font-bold text-sm text-[#DFB76C]">Schedule a Visit to See Firsthand</p>
               </div>
               <motion.button
+                type="button"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => setIsSubmitModalOpen(true)}
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#DFB76C] hover:bg-[#EAC885] text-[#102A1C] text-xs font-bold transition-colors shadow-md cursor-pointer shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Write a Review</span>
+                <span>Write a Review (Preview)</span>
               </motion.button>
+              <p className="text-[11px] text-slate-300 max-w-xs leading-snug">
+                Session preview only — reviews are not saved, published, or sent to management.
+              </p>
             </div>
           </motion.div>
 
-          {/* 4 Trust Metrics */}
+          {/* 4 Living Highlights */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -145,29 +175,16 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: 0.05, ease: LUXURY_EASE }}
               whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-between text-center items-center"
+              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center"
             >
               <div className="w-full">
                 <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
                   <ShieldCheck className="w-5 h-5 text-[#8C6D2D]" />
                 </div>
-                <div className="flex flex-col items-center justify-center gap-0.5">
-                  <h3 className="heading-card text-base text-[#102A1C]">Safety &amp; Security</h3>
-                  <span className="font-mono text-xs font-bold text-[#8C6D2D] shrink-0">5.0 / 5.0</span>
-                </div>
+                <h3 className="heading-card text-base text-[#102A1C]">Safety &amp; Security</h3>
                 <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  24/7 guarded gates, CCTV monitoring across corridors, biometric visitor registers, and caring resident wardens.
+                  24/7 security focus, gate entry guidelines, and accessible warden support. Confirm on-site measures during your visit.
                 </p>
-              </div>
-              <div className="w-full bg-[#F3EFE6] h-1.5 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.9, delay: 0.15, ease: LUXURY_EASE }}
-                  style={{ transformOrigin: 'left' }}
-                  className="bg-[#8C6D2D] h-full w-[100%]"
-                />
               </div>
             </motion.div>
 
@@ -177,29 +194,16 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: 0.12, ease: LUXURY_EASE }}
               whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-between text-center items-center"
+              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center"
             >
               <div className="w-full">
                 <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
                   <Heart className="w-5 h-5 text-[#8C6D2D]" />
                 </div>
-                <div className="flex flex-col items-center justify-center gap-0.5">
-                  <h3 className="heading-card text-base text-[#102A1C]">Wi-Fi &amp; Power Backup</h3>
-                  <span className="font-mono text-xs font-bold text-[#8C6D2D] shrink-0">4.9 / 5.0</span>
-                </div>
+                <h3 className="heading-card text-base text-[#102A1C]">Wi-Fi &amp; Power Backup</h3>
                 <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  High-speed optical fiber Wi-Fi across all rooms paired with 100% inverter and generator backup for uninterrupted study.
+                  Wi-Fi connectivity and power backup support designed for everyday convenience. Confirm plan details during your visit.
                 </p>
-              </div>
-              <div className="w-full bg-[#F3EFE6] h-1.5 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.9, delay: 0.22, ease: LUXURY_EASE }}
-                  style={{ transformOrigin: 'left' }}
-                  className="bg-[#8C6D2D] h-full w-[98%]"
-                />
               </div>
             </motion.div>
 
@@ -209,29 +213,16 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: 0.19, ease: LUXURY_EASE }}
               whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-between text-center items-center"
+              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center"
             >
               <div className="w-full">
                 <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
                   <GraduationCap className="w-5 h-5 text-[#8C6D2D]" />
                 </div>
-                <div className="flex flex-col items-center justify-center gap-0.5">
-                  <h3 className="heading-card text-base text-[#102A1C]">Study Environment</h3>
-                  <span className="font-mono text-xs font-bold text-[#8C6D2D] shrink-0">4.9 / 5.0</span>
-                </div>
+                <h3 className="heading-card text-base text-[#102A1C]">Study Environment</h3>
                 <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  Enforced silent hours, dedicated quiet study library, high-speed fiber internet, and 100% power generator backup.
+                  Calm atmosphere supporting exam preparation and coursework. Confirm dedicated study spaces during your campus visit.
                 </p>
-              </div>
-              <div className="w-full bg-[#F3EFE6] h-1.5 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.9, delay: 0.29, ease: LUXURY_EASE }}
-                  style={{ transformOrigin: 'left' }}
-                  className="bg-[#8C6D2D] h-full w-[98%]"
-                />
               </div>
             </motion.div>
 
@@ -241,29 +232,16 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: 0.26, ease: LUXURY_EASE }}
               whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-between text-center items-center"
+              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center"
             >
               <div className="w-full">
                 <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
                   <Building className="w-5 h-5 text-[#8C6D2D]" />
                 </div>
-                <div className="flex flex-col items-center justify-center gap-0.5">
-                  <h3 className="heading-card text-base text-[#102A1C]">Daily Housekeeping</h3>
-                  <span className="font-mono text-xs font-bold text-[#8C6D2D] shrink-0">4.8 / 5.0</span>
-                </div>
+                <h3 className="heading-card text-base text-[#102A1C]">Housekeeping Support</h3>
                 <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  Spotless daily floor sweeping, mopping, sanitized washrooms, prompt electrical support, and on-site laundry.
+                  Regular cleaning support for common areas and rooms. Confirm housekeeping and laundry schedules during your visit.
                 </p>
-              </div>
-              <div className="w-full bg-[#F3EFE6] h-1.5 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.9, delay: 0.36, ease: LUXURY_EASE }}
-                  style={{ transformOrigin: 'left' }}
-                  className="bg-[#8C6D2D] h-full w-[96%]"
-                />
               </div>
             </motion.div>
           </div>
@@ -303,12 +281,12 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           </div>
 
           <span className="text-xs text-[#5B6676]">
-            Showing <strong>{displayedReviews.length}</strong> verified reviews
+            Showing <strong>{displayedReviews.length}</strong> reviews
           </span>
         </div>
 
         {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 perspective-stage">
           <AnimatePresence mode="popLayout">
             {displayedReviews.map((item, idx) => {
               const initials = item.author
@@ -324,37 +302,37 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.42, delay: idx * 0.04, ease: LUXURY_EASE }}
-                  whileHover={{ y: -4 }}
-                  className="bg-white rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/60 transition-all flex flex-col justify-between space-y-4 group text-center items-center"
+                  className="flex"
                 >
-                  <div className="space-y-3 sm:space-y-4 w-full">
-                    <div className="flex flex-col items-center justify-center gap-2">
-                      <Quote className="w-7 h-7 text-[#DFB76C]/40 group-hover:text-[#DFB76C] transition-colors" />
-                      <div className="flex items-center justify-center gap-1">
-                        {[...Array(item.rating)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-[#DFB76C] text-[#DFB76C]" />
-                        ))}
+                  <TiltCard
+                    maxTilt={3.5}
+                    className="w-full bg-white rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 group text-center items-center"
+                  >
+                    <div className="space-y-3 sm:space-y-4 w-full">
+                      <div className="flex flex-col items-center justify-center gap-2">
+                        <Quote className="w-7 h-7 text-[#DFB76C]/45 group-hover:text-[#DFB76C] transition-colors" />
+                        <div className="flex items-center justify-center gap-1">
+                          {[...Array(item.rating)].map((_, i) => (
+                            <Star key={i} className="w-3.5 h-3.5 fill-[#DFB76C] text-[#DFB76C]" />
+                          ))}
+                        </div>
+                      </div>
+
+                      <p className="text-body text-[#4A5568] leading-relaxed italic text-center">
+                        "{item.quote}"
+                      </p>
+                    </div>
+
+                    <div className="w-full pt-4 sm:pt-5 border-t border-[#EFEAE1]/70 flex flex-col items-center justify-center gap-2.5 text-center">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#102A1C] text-[#DFB76C] font-serif font-bold text-sm flex items-center justify-center border-2 border-[#DFB76C]/40 shrink-0 shadow-xs mx-auto">
+                        {initials}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="heading-card text-sm text-[#102A1C]">{item.author}</h3>
+                        <p className="text-caption text-[#5B6676]">{item.institution || item.role}</p>
                       </div>
                     </div>
-
-                    <p className="text-body text-[#4A5568] leading-relaxed italic text-center">
-                      "{item.quote}"
-                    </p>
-                  </div>
-
-                  <div className="w-full pt-4 sm:pt-5 border-t border-[#EFEAE1]/70 flex flex-col items-center justify-center gap-2.5 text-center">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#102A1C] text-[#DFB76C] font-serif font-bold text-sm flex items-center justify-center border-2 border-[#DFB76C]/40 shrink-0 shadow-xs mx-auto">
-                      {initials}
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="heading-card text-sm text-[#102A1C]">{item.author}</h3>
-                      <p className="text-caption text-[#5B6676]">{item.institution || item.role}</p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#8C6D2D] bg-[#FAF8F5] border border-[#EFEAE1] px-2.5 py-0.5 rounded-full">
-                      <CheckCircle2 className="w-3 h-3 text-[#8C6D2D]" />
-                      <span>Verified</span>
-                    </span>
-                  </div>
+                  </TiltCard>
                 </motion.div>
               );
             })}
@@ -366,14 +344,18 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
       <AnimatePresence>
         {isSubmitModalOpen && (
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
+            aria-labelledby="review-modal-title"
+            aria-describedby="review-modal-notice"
+            tabIndex={-1}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: LUXURY_EASE }}
             className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-            onClick={() => setIsSubmitModalOpen(false)}
+            onClick={closeSubmitModal}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -384,9 +366,11 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                onClick={() => setIsSubmitModalOpen(false)}
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeSubmitModal}
                 className="absolute top-5 right-5 p-2 rounded-full text-[#5B6676] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
-                aria-label="Close modal"
+                aria-label="Close review preview modal"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -402,12 +386,23 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                     className="text-center py-8 space-y-3"
                   >
                     <div className="w-14 h-14 rounded-full bg-[#102A1C] text-[#DFB76C] flex items-center justify-center mx-auto shadow-md">
-                      <CheckCircle2 className="w-7 h-7" />
+                      <Info className="w-7 h-7" />
                     </div>
-                    <h3 className="heading-card text-xl text-[#102A1C]">Thank You for Your Feedback!</h3>
-                    <p className="text-xs sm:text-sm text-[#5B6676]">
-                      Your review has been successfully submitted and verified.
+                    <h3 id="review-modal-title" className="heading-card text-xl text-[#102A1C]">
+                      Session Preview Added
+                    </h3>
+                    <p id="review-modal-notice" className="text-xs sm:text-sm text-[#5B6676] leading-relaxed max-w-sm mx-auto">
+                      This review is displayed temporarily in your current browser session only. It has not been permanently saved, published, or received by hostel management, and will disappear when you reload or leave this page.
                     </p>
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={closeSubmitModal}
+                        className="px-5 py-2 text-xs font-semibold text-[#102A1C] bg-[#F4EFE6] hover:bg-[#EAE3D2] rounded-full transition-colors cursor-pointer"
+                      >
+                        Close Preview
+                      </button>
+                    </div>
                   </motion.div>
                 ) : (
                   <motion.form
@@ -417,37 +412,69 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.25 }}
                     onSubmit={handleReviewSubmit}
+                    noValidate
                     className="space-y-4"
                   >
-                <div className="space-y-1">
+                <div className="space-y-1 pr-8">
                   <div className="kicker-label">
                     <span className="w-4 h-[1.5px] bg-[#C5A059]" />
-                    <span>SHARE YOUR EXPERIENCE</span>
+                    <span>LOCAL PREVIEW</span>
                   </div>
-                  <h3 className="heading-card text-xl text-[#102A1C]">Write a Resident Review</h3>
+                  <h3 id="review-modal-title" className="heading-card text-xl text-[#102A1C]">
+                    Preview a Resident Review
+                  </h3>
                   <p className="text-xs text-[#5B6676]">
-                    Help future scholars and parents learn about living at ISHANVI.
+                    See how your feedback would look on this page.
                   </p>
                 </div>
 
+                <div
+                  id="review-modal-notice"
+                  className="p-3 rounded-xl bg-[#FAF8F5] border border-[#C5A059]/45 text-[11px] sm:text-xs text-[#102A1C] flex items-start gap-2 leading-relaxed"
+                >
+                  <Info className="w-4 h-4 text-[#856626] shrink-0 mt-0.5" />
+                  <span>
+                    <strong>Session preview only:</strong> Reviews entered here are displayed locally for this visit only. They are not permanently saved, published, or received by hostel management.
+                  </span>
+                </div>
+
                 <div>
-                  <label className="block text-xs font-bold text-[#102A1C] mb-1">Your Full Name *</label>
+                  <label htmlFor="review-name" className="block text-xs font-bold text-[#102A1C] mb-1">
+                    Your Full Name *
+                  </label>
                   <input
+                    id="review-name"
                     type="text"
                     required
+                    autoComplete="name"
+                    aria-invalid={Boolean(formErrors.name)}
+                    aria-describedby={formErrors.name ? 'review-name-error' : undefined}
                     value={formName}
-                    onChange={(e) => setFormName(e.target.value)}
+                    onChange={(e) => {
+                      setFormName(e.target.value);
+                      if (formErrors.name) setFormErrors((prev) => ({ ...prev, name: undefined }));
+                    }}
                     placeholder="e.g. Aditi Sharma"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5]"
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#64748B] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5] ${
+                      formErrors.name ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
+                    }`}
                   />
+                  {formErrors.name && (
+                    <p id="review-name-error" role="alert" className="text-[11px] text-red-600 font-medium mt-1">
+                      {formErrors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#102A1C] mb-1">You Are A *</label>
+                    <label htmlFor="review-role" className="block text-xs font-bold text-[#102A1C] mb-1">
+                      You Are A *
+                    </label>
                     <select
+                      id="review-role"
                       value={formRole}
-                      onChange={(e) => setFormRole(e.target.value as any)}
+                      onChange={(e) => setFormRole(e.target.value as 'Student' | 'Parent' | 'Working Professional')}
                       className="w-full px-3 py-2.5 rounded-xl border border-[#EFEAE1] text-sm text-[#102A1C] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5]"
                     >
                       <option value="Student">Student</option>
@@ -457,15 +484,22 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#102A1C] mb-1">Star Rating</label>
-                    <div className="flex items-center gap-1 py-2">
+                    <span id="review-rating-label" className="block text-xs font-bold text-[#102A1C] mb-1">
+                      Star Rating
+                    </span>
+                    <div
+                      role="group"
+                      aria-labelledby="review-rating-label"
+                      className="flex items-center gap-1 py-2"
+                    >
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
                           type="button"
                           onClick={() => setFormRating(star)}
-                          className="cursor-pointer focus:outline-none p-0.5"
-                          aria-label={`Rate ${star} stars`}
+                          aria-pressed={star === formRating}
+                          className="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] rounded p-0.5"
+                          aria-label={`Rate ${star} ${star === 1 ? 'star' : 'stars'}`}
                         >
                           <Star
                             className={`w-5 h-5 ${
@@ -481,9 +515,13 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#102A1C] mb-1">College / Organization</label>
+                  <label htmlFor="review-institution" className="block text-xs font-bold text-[#102A1C] mb-1">
+                    College / Organization
+                  </label>
                   <input
+                    id="review-institution"
                     type="text"
+                    autoComplete="organization"
                     value={formInstitution}
                     onChange={(e) => setFormInstitution(e.target.value)}
                     placeholder="e.g. ISMS Sankalp Business School"
@@ -492,15 +530,30 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#102A1C] mb-1">Your Review & Feedback *</label>
+                  <label htmlFor="review-quote" className="block text-xs font-bold text-[#102A1C] mb-1">
+                    Your Review &amp; Feedback *
+                  </label>
                   <textarea
+                    id="review-quote"
                     required
                     rows={4}
+                    aria-invalid={Boolean(formErrors.quote)}
+                    aria-describedby={formErrors.quote ? 'review-quote-error' : undefined}
                     value={formQuote}
-                    onChange={(e) => setFormQuote(e.target.value)}
+                    onChange={(e) => {
+                      setFormQuote(e.target.value);
+                      if (formErrors.quote) setFormErrors((prev) => ({ ...prev, quote: undefined }));
+                    }}
                     placeholder="Describe your stay, room comfort, safety, study environment, and staff friendliness..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5]"
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#64748B] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5] ${
+                      formErrors.quote ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
+                    }`}
                   />
+                  {formErrors.quote && (
+                    <p id="review-quote-error" role="alert" className="text-[11px] text-red-600 font-medium mt-1">
+                      {formErrors.quote}
+                    </p>
+                  )}
                 </div>
 
                 <motion.button
@@ -510,7 +563,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   className="w-full py-3 rounded-full bg-[#102A1C] text-white text-xs font-bold hover:bg-[#1B3B2B] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5 text-[#DFB76C]" />
-                  <span>Submit Verified Review</span>
+                  <span>Add Session Preview</span>
                 </motion.button>
               </motion.form>
                 )}

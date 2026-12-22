@@ -1,5 +1,5 @@
 /**
- * ISHANVI Hostel & Accommodation - Exact Verified Reference Data
+ * ISHANVI Hostel & Accommodation - Residence Data
  */
 
 export interface RoomItem {
@@ -75,22 +75,21 @@ export const ROOMS_DATA: RoomItem[] = [
     authenticImage: '/assets/images/room_single_auth.jpg',
     iconType: 'bed',
     description: 'A private room for focused study or work, with a desk, storage and a cosy bed.',
-    dimensions: '160 sq. ft.',
+    dimensions: 'Confirm on visit',
     occupancy: '1 Resident (Private)',
-    bathroom: 'Attached / Dedicated Sanitized Bath',
+    bathroom: 'Confirm on visit',
     furnishings: [
-      'Single Bed with comfortable orthopaedic mattress',
-      'Solid wooden study workstation with lamp',
-      'High-back ergonomic study chair',
-      'Floor-to-ceiling wooden wardrobe with key & mirror',
-      'Ceiling fan and natural daylight window',
+      'Single bed with mattress',
+      'Study desk and chair (confirm layout on visit)',
+      'Wooden wardrobe storage',
+      'Ceiling fan and daylight window',
     ],
     highlights: [
-      'Private personal bedroom with dedicated lock',
-      'Wide study desk and ergonomic chair',
-      'Spacious wooden wardrobe with mirror',
-      'High-speed Wi-Fi & ceiling fan ventilation',
-      'Large window with curtains providing natural daylight',
+      'Private personal bedroom option',
+      'Study desk and storage space',
+      'Wooden wardrobe unit',
+      'Wi-Fi access and ceiling fan ventilation',
+      'Window with curtains for natural daylight',
     ],
   },
   {
@@ -100,26 +99,26 @@ export const ROOMS_DATA: RoomItem[] = [
     kicker: 'COMFORT WITH COMPANIONSHIP',
     tagline: 'Comfort with Companionship',
     priceNote: 'Enquire for pricing · Contact us for availability',
-    image: '/assets/images/room_double_auth.jpg',
-    authenticImage: '/assets/images/room_double_auth.jpg',
+    image: '/assets/images/room_double_auth_clean.jpg',
+    authenticImage: '/assets/images/room_double_auth_clean.jpg',
     iconType: 'users',
     description: 'A friendly shared room with individual beds and space for everyone.',
-    dimensions: '240 sq. ft.',
+    dimensions: 'Confirm on visit',
     occupancy: '2 Residents (Twin Sharing)',
-    bathroom: 'Attached Spacious Bath',
+    bathroom: 'Confirm on visit',
     furnishings: [
-      '2 Individual single beds with fresh linens',
-      '2 Separate wide study desks with book racks',
-      '2 Independent wardrobe units with personal locks',
-      'Dual bedside switches and charging points',
-      'Twin study lamps and acoustic spacing',
+      '2 Individual single beds with linens',
+      'Study space (confirm desk setup on visit)',
+      'Wardrobe storage (confirm layout on visit)',
+      'Electrical points for daily use',
+      'Practical twin-sharing room layout',
     ],
     highlights: [
-      'Individual comfortable single beds with fresh linens',
-      'Dedicated personal wardrobe storage for each resident',
-      'Individual study spaces with ample room for laptops & books',
-      'Daily housekeeping and regular linen sanitation',
-      'Airy and hygienic environment for productive study',
+      'Individual single beds in a shared layout',
+      'Wardrobe storage space for residents',
+      'Room setup suited for study and rest',
+      'Housekeeping support (confirm schedule on visit)',
+      'Clean and well-ventilated living environment',
     ],
   },
   {
@@ -129,33 +128,33 @@ export const ROOMS_DATA: RoomItem[] = [
     kicker: 'EXTRA COMFORT & SPACE',
     tagline: 'Extra Comfort & Space',
     priceNote: 'Enquire for pricing · Contact us for availability',
-    image: '/assets/images/room_premium_auth.jpg',
-    authenticImage: '/assets/images/room_premium_auth.jpg',
+    image: '',
+    authenticImage: '',
     iconType: 'crown',
     description: 'Our most spacious option with upgraded furnishings and extra comfort.',
-    dimensions: '300 sq. ft.',
+    dimensions: 'Confirm on visit',
     occupancy: '1-2 Residents (Single / Sibling)',
-    bathroom: 'Attached Premium Luxury Bath',
+    bathroom: 'Confirm on visit',
     furnishings: [
-      'Deluxe bed with premium cushioning',
-      'Executive-grade workstation with ergonomic chair',
-      'Grand sliding wardrobe with full dressing mirror',
-      'Extra lounge corner chair with side table',
-      'Optimal ventilation and scenic balcony access',
+      'Comfortable bed with bedding',
+      'Workstation setup (confirm furnishings on visit)',
+      'Spacious wardrobe storage',
+      'Extra space (confirm room layout on visit)',
+      'Well-ventilated room (confirm window/layout on visit)',
     ],
     highlights: [
-      'Most spacious room layout with upgraded furnishings',
-      'Enhanced storage and premium wooden cupboards',
-      'Ideal for residents desiring extra room, quiet and comfort',
-      'Prime location within the hostel with optimal airflow',
-      'All inclusive utilities, housekeeping, and high-speed Wi-Fi',
+      'Spacious room category option',
+      'Wooden cupboard storage',
+      'Ideal for residents seeking extra comfort and space',
+      'Natural light and airflow (confirm specific unit on visit)',
+      'Utilities, housekeeping, and Wi-Fi — confirm inclusions on visit',
     ],
   },
 ];
 
 export const FLOATING_FEATURES = [
   { title: 'Comfortable Rooms', icon: 'Bed' },
-  { title: 'High-Speed Wi-Fi', icon: 'Wifi' },
+  { title: 'Wi-Fi Connectivity', icon: 'Wifi' },
   { title: 'Study Lounge', icon: 'BookOpen' },
   { title: '24/7 Security', icon: 'Shield' },
   { title: 'Supportive Community', icon: 'Users' },
@@ -165,51 +164,51 @@ export const FLOATING_FEATURES = [
 export const AMENITIES_LIST: AmenityItem[] = [
   {
     id: 'wifi',
-    title: 'High-Speed Wi-Fi',
+    title: 'Wi-Fi Connectivity',
     iconName: 'Wifi',
-    description: 'Reliable, high-speed fiber internet throughout all rooms and study corners.',
+    description: 'Wi-Fi connectivity available across living areas; confirm plan details during your visit.',
     category: 'study',
   },
   {
     id: 'security',
     title: '24/7 Security',
     iconName: 'Shield',
-    description: 'Round-the-clock security monitoring, CCTV surveillance, and safe gate control.',
+    description: 'Round-the-clock security focus with gate control and warden support. Confirm camera coverage on visit.',
     category: 'security',
   },
   {
     id: 'laundry',
-    title: 'Laundry Service',
+    title: 'Laundry Support',
     iconName: 'Shirt',
-    description: 'Dedicated laundry facilities and washing support for busy students.',
+    description: 'Please confirm available laundry arrangements and washing support during your visit.',
     category: 'daily',
   },
   {
     id: 'lounge',
     title: 'Common Lounge',
     iconName: 'Sofa',
-    description: 'Relaxing community area to unwind, read, and converse with fellow residents.',
+    description: 'Community living concept — please confirm shared lounge availability during your visit.',
     category: 'wellness',
   },
   {
     id: 'study',
-    title: 'Study Area',
+    title: 'Study Environment',
     iconName: 'BookOpen',
-    description: 'Quiet, well-lit spaces created for deep concentration and exam preparation.',
+    description: 'Quiet spaces suited for focused reading. Confirm dedicated study room availability on visit.',
     category: 'study',
   },
   {
     id: 'fitness',
-    title: 'Fitness Facility',
+    title: 'Wellness & Recreation',
     iconName: 'Dumbbell',
-    description: 'Dedicated physical wellness and indoor recreation space to stay energetic.',
+    description: 'Illustrative preview — please confirm available fitness or recreation facilities during your visit.',
     category: 'wellness',
   },
   {
     id: 'location',
     title: 'Prime Location',
     iconName: 'MapPin',
-    description: 'Near ISMS Sankalp Business School in Ambegaon Bk with easy public transit.',
+    description: 'Near ISMS Sankalp Business School in Ambegaon Bk with access to local transit.',
     category: 'daily',
   },
 ];
@@ -217,30 +216,30 @@ export const AMENITIES_LIST: AmenityItem[] = [
 export const ISHANVI_EXPERIENCE_PILLARS = [
   {
     number: '01',
-    title: 'Acoustic Serenity & Deep Study',
+    title: 'Calm Study-Friendly Environment',
     description:
-      'We enforce quiet study hours and sound-conscious room layouts so medical, engineering, and civil service aspirants can study with total focus without hallway disruptions.',
+      'A thoughtfully planned residential environment designed to support quiet study routines. Please confirm quiet hours and study-space arrangements during your visit.',
     icon: 'BookOpen',
   },
   {
     number: '02',
-    title: 'Spotless Hygiene & Daily Care',
+    title: 'Cleanliness & Housekeeping Support',
     description:
-      'Dedicated housekeeping staff keep rooms, corridors, and washrooms thoroughly cleaned and sanitized every day so you live in a fresh, healthy space.',
+      'Housekeeping arrangements and cleaning schedules for rooms and shared areas can be confirmed with the team during your visit.',
     icon: 'Sparkles',
   },
   {
     number: '03',
     title: 'Complete Parent Peace of Mind',
     description:
-      '24/7 guarded gates, verified visitor registers, on-premise warden care, and automated attendance give parents complete reassurance.',
+      '24/7 security focus, gate entry protocols, and accessible warden support help give parents peace of mind.',
     icon: 'ShieldCheck',
   },
   {
     number: '04',
-    title: 'Zero Downtime Living',
+    title: 'Practical Everyday Living',
     description:
-      'High-speed optical fiber internet, 100% power generator backup for study lights, and daily housekeeping take all chores off your plate.',
+      'Wi-Fi connectivity, power backup support, and housekeeping assistance designed to simplify daily routines. Confirm specifics during your visit.',
     icon: 'Zap',
   },
 ];
@@ -251,79 +250,81 @@ export const DAILY_LIFESTYLE_TIMELINE = [
     title: 'Fresh Morning Start & Quiet Prep',
     subtitle: 'Natural daylight, clean surroundings, and calm routines',
     description:
-      'Wake up refreshed in your ventilated room. Get ready smoothly with sanitized washrooms, reliable hot water, and high-speed connectivity before heading out to ISMS Sankalp or college classes.',
+      'Wake up refreshed in your ventilated room. Get ready smoothly and prepare for classes at ISMS Sankalp or your workplace.',
     image: '/assets/images/room_single_auth.jpg',
     tag: 'Morning Ritual',
   },
   {
     time: '11:00 AM',
     title: 'Deep Work & Silent Study Sessions',
-    subtitle: 'Distraction-free environment with high-speed fiber internet',
+    subtitle: 'Quiet environment with Wi-Fi connectivity',
     description:
-      'Whether preparing for competitive examinations or attending online college lectures, our study spaces provide ergonomic seating, personal plug points, and absolute quiet.',
-    image: '/assets/images/amenity_study_lounge_1793879542441.jpg',
+      'Whether preparing for exams or attending online college lectures, enjoy a calm environment for study. Confirm dedicated study room availability during your visit.',
+    image: '',
     tag: 'Peak Productivity',
   },
   {
     time: '05:30 PM',
     title: 'Evening Unwind & Community Connection',
-    subtitle: 'Leisure table tennis and relaxation in the recreation lounge',
+    subtitle: 'Relaxation and community time after classes',
     description:
-      'Unwind after intensive classes. Relax with your fellow residents or play a round of table tennis in the recreation area.',
-    image: '/assets/images/amenity_recreation_hub_1793879542921.jpg',
+      'Unwind after intensive classes and connect with fellow residents. Please confirm available common areas during your visit.',
+    image: '',
     tag: 'Social Balance',
   },
   {
     time: '10:30 PM',
-    title: 'Safe, Guarded Night Sleep',
-    subtitle: 'Strict night security, peaceful silence, and orthopaedic rest',
+    title: 'Safe, Restful Night Hours',
+    subtitle: 'Evening gate timings and peaceful quiet hours',
     description:
-      'Quiet hours take effect. With 24x7 security guards at the gate and on-duty wardens, you can sleep peacefully ready for tomorrow.',
-    image: '/assets/rooms/single_room_large.jpg',
+      'Quiet hours take effect. With night security focus and warden support, residents can rest peacefully for the day ahead.',
+    image: '/assets/images/hero_slide_room_hd.jpg',
     tag: 'Rest & Security',
   },
 ];
 
 export const WHY_CHOOSE_ISHANVI = [
   {
-    title: 'Directly Opposite ISMS Sankalp',
-    desc: 'Just a 1-minute walk from college gates, saving you hours of daily travel and commute costs.',
+    title: 'Close to ISMS Sankalp',
+    desc: 'Conveniently located near ISMS Sankalp Business School, helping reduce daily commute time and travel stress.',
   },
   {
-    title: 'Zero Hidden Charges',
-    desc: 'Transparent pricing covering room accommodation, electricity, high-speed Wi-Fi, and daily housekeeping.',
+    title: 'Clear Fee Structure',
+    desc: 'Transparent pricing shared upfront during enquiry. Confirm included utilities and services during your visit.',
   },
   {
-    title: 'Parent-Friendly Verification',
-    desc: 'Direct warden helpline, safe guest receiving lounge, and strict gate entry compliance.',
+    title: 'Parent-Friendly Support',
+    desc: 'Direct warden helpline and clear gate entry guidelines. Please confirm visiting arrangements on visit.',
   },
   {
-    title: 'Spotless Daily Hygiene',
-    desc: 'Professional staff conducts daily floor sanitation, dust removal, and weekly linen changes.',
+    title: 'Clean Living Standards',
+    desc: 'Regular housekeeping support to maintain clean rooms and corridors. Confirm schedules during your visit.',
   },
   {
     title: 'Supportive Student Community',
     desc: 'Surrounded by serious scholars and young professionals striving towards bright career goals.',
   },
   {
-    title: 'Quick Maintenance Support',
-    desc: 'Any electrical, plumbing, or Wi-Fi query is promptly resolved by on-premise staff within hours.',
+    title: 'Maintenance Support',
+    desc: 'Report electrical, plumbing, or Wi-Fi issues directly to on-site management for prompt assistance.',
   },
 ];
 
-export const GALLERY_PHOTOS = [
-  { id: '1', title: 'Reception & Entrance Lobby', category: 'campus', image: '/assets/images/amenity_security_lobby_1793879543609.jpg', caption: 'Front reception desk with guest assistance and 24/7 security log register' },
-  { id: '2', title: 'Community Living Lounge', category: 'amenities', image: '/assets/images/amenity_recreation_hub_1793879542921.jpg', caption: 'Table tennis, indoor games, and comfortable community social lounge area' },
-  { id: '4', title: 'Premium Suite Bedroom', category: 'rooms', image: '/assets/images/room_premium_auth.jpg', caption: 'Spacious premium room with upgraded wood finishes and expansive window daylight' },
-  { id: '5', title: 'Rooftop Community Terrace', category: 'campus', image: '/assets/images/community_terrace_hd_1793946912508.jpg', caption: 'Breezy open terrace garden overlooking Pune hills for relaxation and conversation' },
-  { id: '6', title: 'Single Room (Authentic Property)', category: 'rooms', image: '/assets/images/room_single_auth.jpg', caption: 'Actual single room at ISHANVI with wooden wardrobe, ergonomic study desk, and natural ventilation' },
-  { id: '7', title: 'Double / Sharing Room (Authentic Property)', category: 'rooms', image: '/assets/images/room_double_auth.jpg', caption: 'Actual twin sharing room layout with individual beds, separate wardrobes, and study space' },
-  { id: '9', title: 'Silent Study Library', category: 'study', image: '/assets/images/amenity_study_lounge_1793879542441.jpg', caption: 'Dedicated quiet study lounge with high-speed Wi-Fi, individual charging points, and desk lamps' },
-  { id: '10', title: 'Fitness & Wellness Facility', category: 'amenities', image: '/assets/images/amenity_fitness_hd_1793946898388.jpg', caption: 'Dedicated fitness and workout area with treadmills, free weights, and stretching mats' },
-  { id: '11', title: 'Study Workstation Suite', category: 'study', image: '/assets/ref/about_room.jpg', caption: 'Comfortable study suite with integrated bookshelf, ergonomic seating, and deep focus ambiance' },
-  { id: '12', title: 'ISHANVI Campus & Suite Interior', category: 'campus', image: '/assets/images/hero_slide_flyer_clean.jpg', caption: 'Signature ISHANVI suite architectural presentation and furnished twin accommodations' },
-  { id: '13', title: 'Student Living & Grand Reception Showcase', category: 'campus', image: '/assets/images/hero_student_clean_hd.jpg', caption: 'Welcoming resident reception desk with illuminated 3D golden emblem and scholar study lounge' },
-  { id: '14', title: 'Furnished Bedroom Sanctuary (Twin Beds)', category: 'rooms', image: '/assets/images/hero_room_clean_hd.jpg', caption: 'Spacious interior of twin-sharing student bedroom with orthopaedic beds, wardrobe, and daylight window' },
+export interface GalleryPhotoItem {
+  id: string;
+  title: string;
+  category: string;
+  image: string;
+  caption: string;
+  objectPosition?: string;
+  badge?: string;
+}
+
+export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
+  { id: '6', title: 'Single Room', category: 'rooms', image: '/assets/images/room_single_auth.jpg', caption: 'Single room view with wooden wardrobe and daylight window — confirm furnishings on visit' },
+  { id: '7', title: 'Double / Sharing Room', category: 'rooms', image: '/assets/images/room_double_auth_clean.jpg', caption: 'Twin sharing room view with individual beds and wardrobe storage' },
+  { id: '12', title: 'ISHANVI Overview Showcase', category: 'campus', image: '/assets/images/hero_slide_flyer_clean.jpg', caption: 'ISHANVI promotional visual highlighting room views and student accommodation', objectPosition: 'object-[65%_center]' },
+  { id: '13', title: 'Student Living Concept', category: 'campus', image: '/assets/images/hero_student_hd_1793946854530.jpg', caption: 'Illustrative student living visual representing academic focus and accommodation near ISMS Sankalp', badge: 'Illustrative Concept' },
 ];
 
 export const TESTIMONIALS_LIST: TestimonialItem[] = [
@@ -391,17 +392,17 @@ export const FAQS_DATA: FaqItem[] = [
   },
   {
     question: 'What room types are available for booking?',
-    answer: 'We offer three carefully planned categories: Single Rooms (Privacy & Peace), Double / Sharing Rooms (Comfort with Companionship), and Premium Rooms (Extra Comfort & Space). All options are fully furnished with orthopaedic beds, study tables, chairs, and dedicated wooden wardrobes with locks.',
+    answer: 'We offer three room categories: Single Rooms (Privacy & Peace), Double / Sharing Rooms (Comfort with Companionship), and Premium Rooms (Extra Comfort & Space). Please confirm exact furnishings, room dimensions, and availability during your visit.',
     category: 'rooms',
   },
   {
     question: 'What security measures are in place for resident safety?',
-    answer: 'Safety is our highest priority. The property features 24/7 guarded main gates, comprehensive CCTV surveillance coverage across all common corridors and entrances, biometric/visitor register logging, and caring on-duty resident wardens.',
+    answer: 'Safety is a key priority. We maintain 24/7 security focus, gate entry protocols, and warden support. Please confirm current CCTV and visitor register arrangements during your campus visit.',
     category: 'security',
   },
   {
     question: 'What are the gate timings and curfew policy?',
-    answer: 'Standard gate closing time is 10:00 PM for resident safety and disciplined study environment. Students attending late college classes, lab work, or library study can receive extended permissions with prior intimation to the hostel warden.',
+    answer: 'Standard gate closing time is 10:00 PM for resident safety and a calm study environment. Students attending late classes or evening study can coordinate extensions with prior intimation to the warden.',
     category: 'security',
   },
   {
@@ -410,32 +411,32 @@ export const FAQS_DATA: FaqItem[] = [
     category: 'admission',
   },
   {
-    question: 'Is there power backup and high-speed internet for studies?',
-    answer: 'Yes. We provide high-speed optical fiber Wi-Fi throughout all rooms and study corners, along with 100% generator/inverter power backup to ensure lights, study fans, and internet remain active during any grid outages.',
+    question: 'Is there power backup and Wi-Fi for studies?',
+    answer: 'Wi-Fi connectivity and power backup support are available. Please confirm bandwidth, coverage, and exact backup scope during your campus visit.',
     category: 'amenities',
   },
   {
     question: 'How is laundry and room housekeeping managed?',
-    answer: 'Common areas, corridors, and room floors are swept and sanitized daily by professional housekeeping staff. Washrooms are deep-cleaned regularly. Dedicated laundry facilities and washing machine access are provided on-site.',
+    answer: 'Regular housekeeping is maintained for common areas and rooms. Please confirm cleaning schedules and available laundry arrangements during your visit.',
     category: 'amenities',
   },
   {
     question: 'How do I enquire about pricing and reserve a room?',
-    answer: 'You can submit an online enquiry via the "Enquire Now" button on any room card, message our admissions desk directly on WhatsApp at +91 74209 41414, or call us to schedule a free property tour.',
+    answer: 'You can submit an online enquiry via the "Enquire Now" button on any room card, message our admissions desk directly on WhatsApp at +91 74209 41414, or call us to schedule a property tour.',
     category: 'admission',
   },
   {
     question: 'Can parents visit residents at the hostel?',
-    answer: 'Yes! Parents and authorized guardians are always welcome. We have a dedicated visitor receiving lounge open from 9:00 AM to 8:00 PM every day.',
+    answer: 'Yes! Parents and authorized guardians are welcome during visiting hours (9:00 AM to 8:00 PM every day). Please contact the warden in advance to arrange your visit.',
     category: 'admission',
   },
 ];
 
 export const NEARBY_CONNECTIVITY = [
-  { name: 'ISMS Sankalp Business School', distance: '100 meters', time: '1 min walk', type: 'education' },
-  { name: 'Ambegaon Main Bus Stop', distance: '300 meters', time: '4 min walk', type: 'transit' },
-  { name: 'Supermarket & Pharmacy Store', distance: '150 meters', time: '2 min walk', type: 'convenience' },
-  { name: 'Katraj Chowk Transit Hub', distance: '2.5 km', time: '7 min drive', type: 'transit' },
-  { name: 'Sinhgad Technical Education Campus', distance: '3.2 km', time: '9 min drive', type: 'education' },
-  { name: 'Multi-Specialty Hospital', distance: '1.8 km', time: '5 min drive', type: 'health' },
+  { name: 'ISMS Sankalp Business School', distance: 'Nearby', time: 'Short distance', type: 'education' },
+  { name: 'Ambegaon Main Bus Stop', distance: 'Nearby', time: 'Local transit access', type: 'transit' },
+  { name: 'Supermarket & Pharmacy Store', distance: 'Nearby', time: 'Daily essentials nearby', type: 'convenience' },
+  { name: 'Katraj Chowk Transit Hub', distance: 'Short distance', time: 'Regional transit hub', type: 'transit' },
+  { name: 'Sinhgad Technical Education Campus', distance: 'Nearby', time: 'Accessible via local transit', type: 'education' },
+  { name: 'Multi-Specialty Hospital', distance: 'Nearby', time: 'Medical access nearby', type: 'health' },
 ];

@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { MessageSquare, ArrowRight, Phone, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 interface BottomCtaSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -49,16 +50,16 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
                 {HOSTEL_INFO.tagline} — Secure, serene and well-managed student accommodation walking distance from ISMS Sankalp Business School, Ambegaon Bk, Pune.
               </p>
 
-              {/* Verified Trust Badges */}
+              {/* Residence Highlights */}
               <div className={`flex flex-wrap items-center gap-3 pt-1 text-xs text-[#102A1C] font-semibold ${centered ? 'justify-center' : ''}`}>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#E2D9C8] shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> 24x7 In-House Warden
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> 24×7 Security Focus
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#E2D9C8] shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> High-Speed Wi-Fi
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> Wi-Fi Connectivity
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#E2D9C8] shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> Daily Housekeeping
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> Housekeeping Support
                 </span>
               </div>
 
@@ -67,7 +68,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => onOpenEnquiry('Final CTA Booking')}
-                  className="btn-primary group cursor-pointer w-full xs:w-auto"
+                  className="btn-primary card-gold-sheen group cursor-pointer w-full xs:w-auto"
                 >
                   <MessageSquare className="w-4 h-4 text-[#DFB76C]" />
                   <span>Enquire Now</span>
@@ -86,11 +87,11 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Room Photo with Floating Badge & Hover Lift */}
-            <div className="lg:col-span-5 relative">
+            {/* Right Column: Room Photo with Floating Badge, Offset Gold Frame & 3D Tilt */}
+            <div className="lg:col-span-5 relative perspective-stage">
               {/* Floating Admissions Open Badge */}
-              <div className="absolute top-2.5 left-2.5 z-20 animate-float-slow">
-                <div className="bg-[#102A1C] text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-lg border border-[#DFB76C]/40 flex items-center gap-1.5">
+              <div className="absolute top-2.5 left-2.5 z-30 animate-float-slow">
+                <div className="bg-[#102A1C] text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-lg border border-[#DFB76C]/45 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#DFB76C]" />
                   <span>Admissions Open · New Term</span>
                 </div>
@@ -100,18 +101,20 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
                 initial={{ opacity: 0, scale: 0.96 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={VIEWPORT_CONFIG}
-                whileHover={{ y: -4, scale: 1.02 }}
                 transition={{ duration: 0.55, ease: LUXURY_EASE }}
-                className="rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] max-h-[250px] bg-white group cursor-pointer"
               >
-                <img
-                  src="/assets/ref/cta_room.jpg"
-                  alt="Cozy room at ISHANVI"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <TiltCard maxTilt={4} className="rounded-2xl gold-frame-offset">
+                  <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] max-h-[260px] bg-[#FAF8F5] group card-gold-sheen">
+                    <img
+                      src="/assets/images/hero_slide_room_hd.jpg"
+                      alt="Furnished twin room with wooden wardrobe and daylight window at ISHANVI Hostel Ambegaon Bk Pune"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </TiltCard>
               </motion.div>
             </div>
           </div>

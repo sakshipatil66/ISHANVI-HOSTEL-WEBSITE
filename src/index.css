@@ -377,6 +377,117 @@ img {
   box-shadow: 0 20px 35px -10px rgba(16, 42, 28, 0.12), 0 0 0 1px rgba(223, 183, 108, 0.3);
 }
 
+/* ========================================================
+   PHASE 17: CINEMATIC 3D DEPTH, SHEEN & EDITORIAL ACCENTS
+   ======================================================== */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.tilt-card-surface {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-gold-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.card-gold-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(223, 183, 108, 0.16) 45%,
+    rgba(255, 246, 218, 0.24) 50%,
+    rgba(223, 183, 108, 0.12) 55%,
+    transparent 80%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 15;
+}
+.card-gold-sheen:hover::after {
+  animation: shimmerSweep 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-glass-bar {
+  background: rgba(7, 23, 14, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(223, 183, 108, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-shell-tall {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #07170E;
+  color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+}
+@media (min-width: 768px) {
+  .hero-shell-tall {
+    height: 540px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-shell-tall {
+    height: 590px;
+  }
+}
+@media (min-width: 1280px) {
+  .hero-shell-tall {
+    height: 620px;
+  }
+}
+
+@keyframes heroProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: heroProgressFill var(--slide-duration, 3000ms) linear forwards;
+}
+
+.gold-frame-offset {
+  position: relative;
+}
+.gold-frame-offset::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(223, 183, 108, 0.45);
+  border-radius: inherit;
+  transform: translate(10px, 10px);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+.gold-frame-offset:hover::before {
+  transform: translate(6px, 6px);
+  border-color: rgba(223, 183, 108, 0.8);
+}
+
+.editorial-grid-pattern {
+  background-image:
+    linear-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 160, 89, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
 /* Accessibility: Prefers Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -384,6 +495,12 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .card-gold-sheen::after {
+    display: none !important;
+  }
+  .gold-frame-offset::before {
+    transform: translate(8px, 8px) !important;
   }
 }
 

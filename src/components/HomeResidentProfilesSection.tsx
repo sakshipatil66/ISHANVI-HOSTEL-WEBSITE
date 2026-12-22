@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { GraduationCap, Briefcase, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { TiltCard } from './TiltCard';
 
 interface HomeResidentProfilesSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -14,11 +15,14 @@ const RESIDENT_TRACKS = [
     title: 'Focused Academic Living',
     subtitle: 'Ideal for scholars at ISMS Sankalp Business School, Sinhgad Campus, and nearby Pune colleges.',
     Icon: GraduationCap,
-    image: '/assets/images/hero_student_clean_hd.jpg',
-    imageAlt: 'Students studying and thriving at ISHANVI Hostel Pune',
+    image: '/assets/images/hero_student_hd_1793946854530.jpg',
+    imageAlt: 'Illustrative student living visual representing focused academic life at ISHANVI Hostel',
+    objectPosition: 'object-top',
+    badge: 'Illustrative',
+    placeholderLabel: 'ISHANVI Student Living',
     points: [
-      '1-minute walk to ISMS Sankalp Business School gates',
-      'Quiet study spaces and ergonomic room workstations',
+      'Convenient location near ISMS Sankalp Business School',
+      'Quiet study-friendly rooms and desk-ready setups',
       'Supportive circle of MBA, engineering & college peers',
     ],
     ctaLabel: 'Enquire for Student Stay',
@@ -27,14 +31,16 @@ const RESIDENT_TRACKS = [
   {
     id: 'professionals',
     kicker: 'FOR WORKING PROFESSIONALS',
-    title: 'Zero-Chore Workweek Retreat',
+    title: 'Calm Workweek Retreat',
     subtitle: 'Designed for young professionals seeking quiet rest, reliable connectivity, and clean spaces in Pune.',
     Icon: Briefcase,
-    image: '/assets/images/room_premium_auth.jpg',
-    imageAlt: 'Spacious furnished room for working professionals at ISHANVI',
+    image: '/assets/images/hero_slide_room_hd.jpg',
+    imageAlt: 'Furnished room with twin beds, wooden wardrobe, and natural light at ISHANVI Hostel',
+    objectPosition: 'object-center',
+    placeholderLabel: 'ISHANVI Professional Stay',
     points: [
       'Private Single & Premium room options for calm evenings',
-      'On-site laundry access and daily housekeeping care',
+      'Laundry & housekeeping support (confirm details on visit)',
       'Quick access to Ambegaon stops & Katraj transit routes',
     ],
     ctaLabel: 'Enquire for Professional Stay',
@@ -44,14 +50,16 @@ const RESIDENT_TRACKS = [
     id: 'families',
     kicker: 'PARENT-TRUSTED CAMPUS STAY',
     title: 'Peace of Mind for Families',
-    subtitle: 'Structured safety, transparent warden support, and daily housekeeping for outstation residents.',
+    subtitle: 'Structured safety, approachable warden support, and clean living spaces for outstation residents.',
     Icon: ShieldCheck,
-    image: '/assets/images/amenity_security_lobby_1793879543609.jpg',
-    imageAlt: '24/7 guarded reception and family visiting lounge at ISHANVI Hostel',
+    image: '/assets/images/hero_slide_flyer_clean.jpg',
+    imageAlt: 'ISHANVI Hostel room showcase collage highlighting student accommodation',
+    objectPosition: 'object-[65%_center]',
+    placeholderLabel: 'ISHANVI Family Support',
     points: [
-      '24×7 guarded gates, CCTV coverage & visitor logging',
-      'Daily housekeeping, laundry access & power backup',
-      'Direct warden helpline & dedicated parent visiting lounge',
+      '24×7 security monitoring & visitor entry register',
+      'Housekeeping, laundry & power backup support (ask on tour)',
+      'Direct warden helpline & welcoming parent visit support',
     ],
     ctaLabel: 'Schedule Family Visit',
     ctaTarget: 'Parent & Family Visit Enquiry',
@@ -88,7 +96,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
         </motion.div>
 
         {/* Responsive 3-Card Grid (3 cols desktop, 2 cols tablet, 1 col mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 perspective-stage">
           {RESIDENT_TRACKS.map((track, idx) => {
             const { Icon } = track;
             return (
@@ -98,22 +106,43 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: LUXURY_EASE }}
-                whileHover={{ y: -4 }}
-                className={`bg-[#143322] rounded-3xl overflow-hidden border border-[#DFB76C]/25 hover:border-[#DFB76C]/60 shadow-xl transition-all duration-300 flex flex-col justify-between group ${
-                  idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
-                }`}
+                className={`flex ${idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''}`}
               >
+                <TiltCard
+                  maxTilt={3.5}
+                  className="w-full bg-[#143322] rounded-3xl overflow-hidden border border-[#DFB76C]/25 hover:border-[#DFB76C]/65 shadow-xl transition-colors duration-300 flex flex-col justify-between group"
+                >
                 <div>
-                  <div className="relative aspect-[16/10] max-h-[195px] w-full overflow-hidden bg-[#0E2016]">
-                    <img
-                      src={track.image}
-                      alt={track.imageAlt}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D2316] via-[#0D2316]/60 to-black/25 pointer-events-none" />
+                  <div className="relative aspect-[16/10] max-h-[200px] w-full overflow-hidden bg-[#0E2016] card-gold-sheen">
+                    {track.image ? (
+                      <>
+                        <img
+                          src={track.image}
+                          alt={track.imageAlt}
+                          className={`w-full h-full object-cover ${track.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        {track.badge && (
+                          <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
+                            {track.badge}
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-[#0B1F14] via-[#133221] to-[#08150E] flex flex-col items-center justify-center relative">
+                        <div className="w-20 h-20 rounded-full border border-[#DFB76C]/25 flex items-center justify-center -mt-4">
+                          <Icon className="w-8 h-8 text-[#DFB76C]/70" />
+                        </div>
+                        <span className="text-[11px] uppercase tracking-[0.14em] text-[#DFB76C]/70 mt-2">
+                          {track.placeholderLabel}
+                        </span>
+                      </div>
+                    )}
+                    {track.image && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0D2316] via-[#0D2316]/60 to-black/25 pointer-events-none" />
+                    )}
                     <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2.5 z-10">
                       <div className="w-9 h-9 rounded-xl bg-[#0D2316]/90 border border-[#DFB76C]/50 text-[#DFB76C] flex items-center justify-center shadow-md shrink-0">
                         <Icon className="w-4 h-4" />
@@ -159,6 +188,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </motion.button>
                 </div>
+                </TiltCard>
               </motion.div>
             );
           })}
