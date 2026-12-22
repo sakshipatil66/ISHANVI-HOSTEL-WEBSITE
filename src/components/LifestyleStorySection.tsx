@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sun, BookOpen, Coffee, Moon, CheckCircle2, Sparkles } from 'lucide-react';
+import { Sun, BookOpen, Users, Moon, CheckCircle2, Sparkles } from 'lucide-react';
 import { DAILY_LIFESTYLE_TIMELINE } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 
@@ -14,7 +14,7 @@ export const LifestyleStorySection: React.FC = () => {
       case 1:
         return <BookOpen className="w-5 h-5 text-[#DFB76C]" />;
       case 2:
-        return <Coffee className="w-5 h-5 text-[#DFB76C]" />;
+        return <Users className="w-5 h-5 text-[#DFB76C]" />;
       case 3:
         return <Moon className="w-5 h-5 text-[#DFB76C]" />;
       default:
@@ -47,7 +47,7 @@ export const LifestyleStorySection: React.FC = () => {
             A Day in the Life: Balanced Rhythm for Ambitious Minds
           </h2>
           <p className="text-lead mt-2">
-            Experience how our curated daily routine keeps you nourished, productive, and well-rested from morning to night.
+            Experience how our curated daily routine keeps you focused, active, and well-rested from morning to night.
           </p>
         </motion.div>
 

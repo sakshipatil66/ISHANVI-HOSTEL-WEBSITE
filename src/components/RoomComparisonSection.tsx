@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, Maximize2, Users, Bath, Sparkles, MessageSquare, ArrowRight } from 'lucide-react';
-import { ROOMS_DATA } from '../data/hostelData';
+import { ROOMS_DATA, HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 
 interface RoomComparisonSectionProps {
@@ -175,10 +175,10 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                   <motion.a
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    href="tel:+917767058988"
+                    href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
                     className="btn-secondary w-full sm:w-auto justify-center"
                   >
-                    <span>Call Warden: +91 77670 58988</span>
+                    <span>Call Warden: {HOSTEL_INFO.phonePrimary}</span>
                   </motion.a>
                 </div>
               </div>

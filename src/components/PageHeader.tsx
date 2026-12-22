@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import {
   MapPin,
   ShieldCheck,
-  Utensils,
+  Sparkles,
   Zap,
   Phone,
   MessageSquare,
@@ -178,7 +178,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
             {[
               { Icon: MapPin, label: '100m to ISMS Sankalp' },
               { Icon: ShieldCheck, label: '24/7 Guarded Security' },
-              { Icon: Utensils, label: '4 Fresh Daily Meals' },
+              { Icon: Sparkles, label: 'Daily Housekeeping' },
               { Icon: Zap, label: '100% Power & Wi-Fi' },
             ].map(({ Icon, label }) => (
               <div

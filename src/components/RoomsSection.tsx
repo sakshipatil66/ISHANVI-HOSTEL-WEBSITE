@@ -12,7 +12,7 @@ import {
   X,
   Phone,
 } from 'lucide-react';
-import { ROOMS_DATA, RoomItem } from '../data/hostelData';
+import { ROOMS_DATA, HOSTEL_INFO, RoomItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 
 interface RoomsSectionProps {
@@ -64,24 +64,23 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
     }
   };
 
-  // DEDICATED ROOMS PAGE WITH EXPANDED SPECS & FULL-VISIBILITY PHOTOGRAPHS
+  // DEDICATED ROOMS PAGE — SIMPLIFIED ALTERNATING LAYOUT MATCHING REFERENCE SCREENSHOTS
   if (isStandalonePage) {
     return (
       <section className="section-space-lg bg-[#FDFBF7]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 lg:space-y-10">
-          {/* Room 1: Single Room (Image on Left, Rich Specs on Right) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 lg:space-y-20">
+          {/* Room 1: Single Room (Image Left, Text Right) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center bg-white p-4 sm:p-6 lg:p-8 rounded-3xl border border-[#EFEAE1] shadow-md hover:shadow-xl hover:border-[#DFB76C]/60 transition-all duration-300 w-full overflow-hidden"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full"
           >
-            <div className="lg:col-span-5 w-full min-w-0 space-y-2.5">
-              {/* Spacious Proportionate Image Container - Zero Cut-off & Zero Horizontal Overlap */}
+            <div className="lg:col-span-6 w-full min-w-0">
               <div
                 onClick={() => setInspectingRoom(ROOMS_DATA[0])}
-                className="relative rounded-2xl overflow-hidden shadow-lg border-2 border-[#EFEAE1] aspect-[16/10] max-h-[300px] w-full bg-[#FAF8F5] group cursor-pointer"
+                className="relative rounded-2xl overflow-hidden shadow-md border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer"
               >
                 <img
                   src={ROOMS_DATA[0].image}
@@ -92,164 +91,73 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   decoding="async"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#5B6676] px-1 text-center">
-                <span>Natural Daylight &amp; Private Study Desk</span>
-                <span className="font-semibold text-[#102A1C]">Private Lock &amp; Wardrobe</span>
-              </div>
             </div>
 
-            <div className="lg:col-span-7 w-full min-w-0 space-y-5 text-center">
-              <div className="kicker-label justify-center">
-                <span className="w-5 h-[1.5px] bg-[#C5A059]" />
+            <div className="lg:col-span-6 w-full min-w-0 space-y-4 text-left">
+              <div className="kicker-label">
+                <span className="w-6 h-[1.5px] bg-[#C5A059]" />
                 <span>{ROOMS_DATA[0].kicker}</span>
-                <span className="w-5 h-[1.5px] bg-[#C5A059]" />
               </div>
-              <div>
-                <h2 className="heading-section text-[#102A1C]">
-                  {ROOMS_DATA[0].name}
-                </h2>
-                <p className="text-lead text-[#4A5568] mt-2 mx-auto">
-                  {ROOMS_DATA[0].description}
-                </p>
-              </div>
-
-              {/* Key Specs Pills */}
-              <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5 pt-1">
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Area</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">{ROOMS_DATA[0].dimensions}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Occupancy</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">{ROOMS_DATA[0].occupancy}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Bathroom</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">Attached / Private</p>
-                </div>
-              </div>
-
-              {/* Room Furnishings List */}
-              <div className="space-y-2.5 pt-1">
-                <p className="text-xs font-bold text-[#102A1C] uppercase tracking-wider text-center">Room Furnishings &amp; Features:</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {ROOMS_DATA[0].highlights.map((h, i) => (
-                    <div key={i} className="flex items-center justify-center gap-1.5 text-xs text-[#4A5568] text-center">
-                      <Check className="w-4 h-4 text-[#C5A059] shrink-0" />
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-[#EFEAE1] flex flex-col items-center justify-center gap-3 text-center">
-                <p className="text-xs italic text-[#5B6676]">
-                  {ROOMS_DATA[0].priceNote}
-                </p>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 w-full sm:w-auto">
-                  <button
-                    onClick={() => onOpenEnquiry(ROOMS_DATA[0].name)}
-                    className="btn-primary !py-2.5 !px-5 text-xs text-center justify-center min-h-[44px]"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>Enquire Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                  <a
-                    href={`https://wa.me/917767058988?text=${encodeURIComponent(`Hello ISHANVI, I would like to inquire about Single Room pricing and availability.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-full bg-[#FAF8F5] text-[#102A1C] border border-[#EFEAE1] hover:border-[#DFB76C] text-xs font-semibold transition-colors flex items-center justify-center min-h-[44px]"
-                  >
-                    WhatsApp Enquiry
-                  </a>
-                </div>
+              <h2 className="heading-section text-[#102A1C]">
+                {ROOMS_DATA[0].name}
+              </h2>
+              <p className="text-lead text-[#4A5568] max-w-lg">
+                {ROOMS_DATA[0].description}
+              </p>
+              <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
+                {ROOMS_DATA[0].priceNote}
+              </p>
+              <div className="pt-2">
+                <button
+                  onClick={() => onOpenEnquiry(ROOMS_DATA[0].name)}
+                  className="btn-primary !py-3 !px-6 text-xs sm:text-sm min-h-[44px] group"
+                >
+                  <MessageSquare className="w-4 h-4 text-[#DFB76C]" />
+                  <span>Enquire Now</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
               </div>
             </div>
           </motion.div>
 
-          {/* Room 2: Double / Sharing Room (Specs on Left, Image on Right) */}
+          {/* Room 2: Double / Sharing Room (Text Left, Image Right) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center bg-white p-4 sm:p-6 lg:p-8 rounded-3xl border border-[#EFEAE1] shadow-md hover:shadow-xl hover:border-[#DFB76C]/60 transition-all duration-300 w-full overflow-hidden"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full"
           >
-            <div className="lg:col-span-7 w-full min-w-0 order-2 lg:order-1 space-y-5 text-center">
-              <div className="kicker-label justify-center">
-                <span className="w-5 h-[1.5px] bg-[#C5A059]" />
+            <div className="lg:col-span-6 w-full min-w-0 order-2 lg:order-1 space-y-4 text-left">
+              <div className="kicker-label">
+                <span className="w-6 h-[1.5px] bg-[#C5A059]" />
                 <span>{ROOMS_DATA[1].kicker}</span>
-                <span className="w-5 h-[1.5px] bg-[#C5A059]" />
               </div>
-              <div>
-                <h2 className="heading-section text-[#102A1C]">
-                  {ROOMS_DATA[1].name}
-                </h2>
-                <p className="text-lead text-[#4A5568] mt-2 mx-auto">
-                  {ROOMS_DATA[1].description}
-                </p>
-              </div>
-
-              {/* Key Specs Pills */}
-              <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5 pt-1">
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Area</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">{ROOMS_DATA[1].dimensions}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Occupancy</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">{ROOMS_DATA[1].occupancy}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Bathroom</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">Attached Bath</p>
-                </div>
-              </div>
-
-              {/* Room Furnishings List */}
-              <div className="space-y-2.5 pt-1">
-                <p className="text-xs font-bold text-[#102A1C] uppercase tracking-wider text-center">Room Furnishings &amp; Features:</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {ROOMS_DATA[1].highlights.map((h, i) => (
-                    <div key={i} className="flex items-center justify-center gap-1.5 text-xs text-[#4A5568] text-center">
-                      <Check className="w-4 h-4 text-[#C5A059] shrink-0" />
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-[#EFEAE1] flex flex-col items-center justify-center gap-3 text-center">
-                <p className="text-xs italic text-[#5B6676]">
-                  {ROOMS_DATA[1].priceNote}
-                </p>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 w-full sm:w-auto">
-                  <button
-                    onClick={() => onOpenEnquiry(ROOMS_DATA[1].name)}
-                    className="btn-primary !py-2.5 !px-5 text-xs text-center justify-center min-h-[44px]"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>Enquire Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                  <a
-                    href={`https://wa.me/917767058988?text=${encodeURIComponent(`Hello ISHANVI, I would like to inquire about Double / Sharing Room pricing and availability.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-full bg-[#FAF8F5] text-[#102A1C] border border-[#EFEAE1] hover:border-[#DFB76C] text-xs font-semibold transition-colors flex items-center justify-center min-h-[44px]"
-                  >
-                    WhatsApp Enquiry
-                  </a>
-                </div>
+              <h2 className="heading-section text-[#102A1C]">
+                {ROOMS_DATA[1].name}
+              </h2>
+              <p className="text-lead text-[#4A5568] max-w-lg">
+                {ROOMS_DATA[1].description}
+              </p>
+              <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
+                {ROOMS_DATA[1].priceNote}
+              </p>
+              <div className="pt-2">
+                <button
+                  onClick={() => onOpenEnquiry(ROOMS_DATA[1].name)}
+                  className="btn-primary !py-3 !px-6 text-xs sm:text-sm min-h-[44px] group"
+                >
+                  <MessageSquare className="w-4 h-4 text-[#DFB76C]" />
+                  <span>Enquire Now</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
               </div>
             </div>
 
-            <div className="lg:col-span-5 w-full min-w-0 order-1 lg:order-2 space-y-2.5">
-              {/* Spacious Proportionate Image Container - Complete Twin Bed View */}
+            <div className="lg:col-span-6 w-full min-w-0 order-1 lg:order-2">
               <div
                 onClick={() => setInspectingRoom(ROOMS_DATA[1])}
-                className="relative rounded-2xl overflow-hidden shadow-lg border-2 border-[#EFEAE1] aspect-[16/10] max-h-[300px] w-full bg-[#FAF8F5] group cursor-pointer"
+                className="relative rounded-2xl overflow-hidden shadow-md border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer"
               >
                 <img
                   src={ROOMS_DATA[1].image}
@@ -260,26 +168,21 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   decoding="async"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#5B6676] px-1 text-center">
-                <span>Both Beds, Headboards &amp; Wardrobes Fully Visible</span>
-                <span className="font-semibold text-[#102A1C]">Separate Wooden Units</span>
-              </div>
             </div>
           </motion.div>
 
-          {/* Room 3: Premium Room (Image on Left, Specs on Right) */}
+          {/* Room 3: Premium Room (Image Left, Text Right) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center bg-white p-4 sm:p-6 lg:p-8 rounded-3xl border border-[#EFEAE1] shadow-md hover:shadow-xl hover:border-[#DFB76C]/60 transition-all duration-300 w-full overflow-hidden"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center w-full"
           >
-            <div className="lg:col-span-5 w-full min-w-0 space-y-2.5">
-              {/* Spacious Proportionate Image Container - Complete Premium Room Perspective */}
+            <div className="lg:col-span-6 w-full min-w-0">
               <div
                 onClick={() => setInspectingRoom(ROOMS_DATA[2])}
-                className="relative rounded-2xl overflow-hidden shadow-lg border-2 border-[#EFEAE1] aspect-[16/10] max-h-[300px] w-full bg-[#FAF8F5] group cursor-pointer"
+                className="relative rounded-2xl overflow-hidden shadow-md border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer"
               >
                 <img
                   src={ROOMS_DATA[2].image}
@@ -290,77 +193,31 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   decoding="async"
                 />
               </div>
-              <div className="flex items-center justify-center text-xs text-[#5B6676] px-1 text-center">
-                <span className="font-semibold text-[#102A1C]">Extra Space &amp; Ventilation</span>
-              </div>
             </div>
 
-            <div className="lg:col-span-7 w-full min-w-0 space-y-5 text-center">
-              <div className="kicker-label justify-center">
-                <span className="w-5 h-[1.5px] bg-[#C5A059]" />
+            <div className="lg:col-span-6 w-full min-w-0 space-y-4 text-left">
+              <div className="kicker-label">
+                <span className="w-6 h-[1.5px] bg-[#C5A059]" />
                 <span>{ROOMS_DATA[2].kicker}</span>
-                <span className="w-5 h-[1.5px] bg-[#C5A059]" />
               </div>
-              <div>
-                <h2 className="heading-section text-[#102A1C]">
-                  {ROOMS_DATA[2].name}
-                </h2>
-                <p className="text-lead text-[#4A5568] mt-2 mx-auto">
-                  {ROOMS_DATA[2].description}
-                </p>
-              </div>
-
-              {/* Key Specs Pills */}
-              <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5 pt-1">
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Area</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">{ROOMS_DATA[2].dimensions}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Occupancy</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">{ROOMS_DATA[2].occupancy}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] text-center">
-                  <p className="text-[11px] text-[#5B6676] uppercase font-bold">Bathroom</p>
-                  <p className="text-xs sm:text-sm font-bold text-[#102A1C] mt-0.5">Luxury Bath</p>
-                </div>
-              </div>
-
-              {/* Room Furnishings List */}
-              <div className="space-y-2.5 pt-1">
-                <p className="text-xs font-bold text-[#102A1C] uppercase tracking-wider text-center">Room Furnishings &amp; Features:</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {ROOMS_DATA[2].highlights.map((h, i) => (
-                    <div key={i} className="flex items-center justify-center gap-1.5 text-xs text-[#4A5568] text-center">
-                      <Check className="w-4 h-4 text-[#C5A059] shrink-0" />
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-[#EFEAE1] flex flex-col items-center justify-center gap-3 text-center">
-                <p className="text-xs italic text-[#5B6676]">
-                  {ROOMS_DATA[2].priceNote}
-                </p>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 w-full sm:w-auto">
-                  <button
-                    onClick={() => onOpenEnquiry(ROOMS_DATA[2].name)}
-                    className="btn-primary !py-2.5 !px-5 text-xs justify-center min-h-[44px]"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>Enquire Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                  <a
-                    href={`https://wa.me/917767058988?text=${encodeURIComponent(`Hello ISHANVI, I would like to inquire about Premium Room pricing and availability.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-full bg-[#FAF8F5] text-[#102A1C] border border-[#EFEAE1] hover:border-[#DFB76C] text-xs font-semibold transition-colors flex items-center justify-center min-h-[44px]"
-                  >
-                    WhatsApp Enquiry
-                  </a>
-                </div>
+              <h2 className="heading-section text-[#102A1C]">
+                {ROOMS_DATA[2].name}
+              </h2>
+              <p className="text-lead text-[#4A5568] max-w-lg">
+                {ROOMS_DATA[2].description}
+              </p>
+              <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
+                {ROOMS_DATA[2].priceNote}
+              </p>
+              <div className="pt-2">
+                <button
+                  onClick={() => onOpenEnquiry(ROOMS_DATA[2].name)}
+                  className="btn-primary !py-3 !px-6 text-xs sm:text-sm min-h-[44px] group"
+                >
+                  <MessageSquare className="w-4 h-4 text-[#DFB76C]" />
+                  <span>Enquire Now</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
               </div>
             </div>
           </motion.div>
@@ -385,13 +242,8 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {[
-                {
-                  emoji: '🍽️',
-                  title: '4 Homestyle Meals',
-                  desc: 'Breakfast with tea, wholesome lunch, evening snacks & high-tea, and hot balanced dinner prepared fresh daily.',
-                },
                 {
                   emoji: '⚡',
                   title: 'Power & Wi-Fi Backup',

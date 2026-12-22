@@ -32,6 +32,7 @@ import { HomeResidentProfilesSection } from './components/HomeResidentProfilesSe
 import { HomeLivingExperienceSection } from './components/HomeLivingExperienceSection';
 import { HomeSafetySection } from './components/HomeSafetySection';
 import { MessageCircle } from 'lucide-react';
+import { HOSTEL_INFO } from './data/hostelData';
 
 export type PageRoute =
   | 'home'
@@ -82,7 +83,7 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
   home: {
     title: 'ISHANVI | Luxury Hostel & Accommodation near ISMS Sankalp Ambegaon Pune',
     description:
-      'Safe, secure, and well-managed hostel accommodation in Ambegaon Pune near ISMS Sankalp Business School. Featuring furnished single and sharing rooms, 24/7 security, high-speed Wi-Fi, 4 hygienic meals, and quiet study lounge.',
+      'Safe, secure, and well-managed hostel accommodation in Ambegaon Pune near ISMS Sankalp Business School. Featuring furnished single and sharing rooms, 24/7 security, high-speed Wi-Fi, and quiet study lounge.',
     keywords:
       'Hostel in Ambegaon Pune, Hostel and Accommodation in Pune, Accommodation near ISMS Sankalp Business School, Hostel near Ambegaon Budruk, Student hostel Pune, Working professional hostel Katraj Pune',
     path: '/',
@@ -104,17 +105,17 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
     path: '/rooms',
   },
   amenities: {
-    title: 'Hostel Amenities & Facilities | Wi-Fi, Food, Gym | ISHANVI Pune',
+    title: 'Hostel Amenities & Facilities | Wi-Fi, Study Lounge, Gym | ISHANVI Pune',
     description:
-      'Enjoy premium amenities at ISHANVI Hostel: 4 homestyle meals daily, silent study lounge, high-speed Wi-Fi, 24/7 CCTV security, solar water heating, power backup, and modern fitness center in Ambegaon Pune.',
+      'Enjoy premium amenities at ISHANVI Hostel: silent study lounge, high-speed Wi-Fi, 24/7 CCTV security, laundry service, power backup, and modern fitness center in Ambegaon Pune.',
     keywords:
-      'Hostel amenities Pune, hostel with mess food Ambegaon, study library hostel Pune, secure hostel CCTV Ambegaon Bk, gym hostel ISMS Sankalp',
+      'Hostel amenities Pune, hostel with Wi-Fi Ambegaon, study library hostel Pune, secure hostel CCTV Ambegaon Bk, gym hostel ISMS Sankalp',
     path: '/amenities',
   },
   gallery: {
-    title: 'Photo Gallery | Verified Property & Rooms | ISHANVI Hostel Pune',
+    title: 'Photo Gallery | Property Rooms & Facilities | ISHANVI Hostel Pune',
     description:
-      'Browse verified, authentic photographs of ISHANVI Hostel & Accommodation in Ambegaon Bk, Pune. High-resolution images of deluxe bedrooms, study lounge, dining hall, recreation areas, and building exterior.',
+      'Browse authentic ISHANVI Hostel room photographs alongside representative residence, study lounge, bathroom, fitness, and common area views in Ambegaon Bk, Pune.',
     keywords:
       'Hostel photos Ambegaon Pune, room pictures ISHANVI hostel, hostel gallery Pune, student room photos ISMS Sankalp',
     path: '/gallery',
@@ -130,7 +131,7 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
   contact: {
     title: 'Contact & Admissions Desk | ISHANVI Hostel Ambegaon Bk Pune',
     description:
-      'Get in touch with ISHANVI Hostel & Accommodation. Located near ISMS Sankalp Business School, Ambegaon Bk, Pune. Call +91 77670 58988 for room bookings, price details, and campus tours.',
+      'Get in touch with ISHANVI Hostel & Accommodation. Located near ISMS Sankalp Business School, Ambegaon Bk, Pune. Call +91 74209 41414 for room bookings, price details, and campus tours.',
     keywords:
       'Contact ISHANVI Hostel, Hostel phone number Ambegaon, hostel address near ISMS Sankalp, book hostel room Pune, admissions desk ISHANVI',
     path: '/contact',
@@ -407,7 +408,7 @@ export default function App() {
                     kicker="ACCOMMODATION & SPECIFICATIONS"
                     title="Rooms Designed"
                     titleAccent="For Your Comfort"
-                    subtitle="Inspect verified room photographs, orthopaedic mattresses, ergonomic study desks, wooden wardrobes, and daily homestyle meals in Ambegaon Bk, Pune."
+                    subtitle="Inspect authentic room photographs, orthopaedic mattresses, ergonomic study desks, wooden wardrobes, and high-speed Wi-Fi in Ambegaon Bk, Pune."
                     imageSrc="/assets/images/room_premium_auth.jpg"
                     imageAlt="Furnished premium suite bedroom at ISHANVI Hostel Pune"
                     onNavigateHome={() => handlePageChange('home')}
@@ -438,9 +439,9 @@ export default function App() {
                     kicker="COMFORT IN EVERY DETAIL"
                     title="Comprehensive"
                     titleAccent="Living Amenities"
-                    subtitle="Everything you need for focused learning, hygienic homestyle meals, power backup, and round-the-clock safety."
-                    imageSrc="/assets/images/amenity_dining_hall_1793879543322.jpg"
-                    imageAlt="Hygienic homestyle dining hall and resident amenities at ISHANVI Hostel"
+                    subtitle="Everything you need for focused learning, daily housekeeping, power backup, fitness, and round-the-clock safety."
+                    imageSrc="/assets/images/amenity_recreation_hub_1793879542921.jpg"
+                    imageAlt="Resident recreation lounge and amenities at ISHANVI Hostel"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -463,7 +464,7 @@ export default function App() {
                     kicker="IMMERSIVE SPACES"
                     title="A Glimpse"
                     titleAccent="Of Our Spaces"
-                    subtitle="Tour verified photographs of our clean bedrooms, silent study library, hygienic dining hall, and guarded campus grounds."
+                    subtitle="Explore authentic ISHANVI room photographs alongside representative residence, study, bathroom, and facility views."
                     imageSrc="/assets/images/community_terrace_hd_1793946912508.jpg"
                     imageAlt="Open rooftop terrace overlooking Pune hills at ISHANVI Hostel"
                     onNavigateHome={() => handlePageChange('home')}
@@ -566,14 +567,14 @@ export default function App() {
             <motion.a
               whileHover={{ scale: 1.08, y: -2 }}
               whileTap={{ scale: 0.94 }}
-              href={`https://wa.me/917767058988?text=${encodeURIComponent(
+              href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent(
                 'Hello ISHANVI Hostel, I would like to inquire about room availability.'
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
               className="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl transition-shadow hover:shadow-[0_10px_28px_rgba(37,211,102,0.45)]"
-              title="Chat on WhatsApp (+91 77670 58988)"
+              title={`Chat on WhatsApp (${HOSTEL_INFO.phonePrimary})`}
             >
               <MessageCircle className="w-6 h-6 fill-white text-[#25D366]" />
             </motion.a>

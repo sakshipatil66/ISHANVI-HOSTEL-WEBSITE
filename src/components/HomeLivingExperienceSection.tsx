@@ -1,14 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { UtensilsCrossed, Sun, Zap, Sparkles } from 'lucide-react';
+import { Sun, Zap, Sparkles } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
-
-const MEAL_TIMINGS = [
-  { meal: 'Breakfast & Hot Chai', time: '7:30 AM – 9:30 AM' },
-  { meal: 'Homestyle Lunch', time: '12:30 PM – 2:30 PM' },
-  { meal: 'Evening High-Tea & Snacks', time: '5:00 PM – 6:30 PM' },
-  { meal: 'Fresh Dinner', time: '8:00 PM – 10:00 PM' },
-];
 
 const LIVING_HIGHLIGHTS = [
   {
@@ -41,12 +34,6 @@ const SPACE_PHOTOS = [
     label: 'Spotless Upkeep',
     caption: 'Orthopaedic beds, natural daylight & daily cleaning',
   },
-  {
-    src: '/assets/images/amenity_dining_hall_1793879543322.jpg',
-    alt: 'Sanitized pure-vegetarian dining hall at ISHANVI Hostel',
-    label: 'Hygienic Dining Hall',
-    caption: 'Sanitized kitchen serving 4 fresh homestyle meals daily',
-  },
 ];
 
 export const HomeLivingExperienceSection: React.FC = () => {
@@ -63,19 +50,19 @@ export const HomeLivingExperienceSection: React.FC = () => {
         >
           <div className="kicker-label justify-center">
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
-            <span>LIVING EXPERIENCE &amp; DINING</span>
+            <span>LIVING EXPERIENCE &amp; CARE</span>
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            Thoughtful Daily Care, Cleanliness &amp; Meals
+            Thoughtful Daily Care &amp; Cleanliness
           </h2>
           <p className="text-lead">
-            Every essential—from fresh vegetarian kitchen schedules to daily sanitation and backup power—is managed in-house.
+            Every essential—from daily housekeeping and laundry support to quiet floors and backup power—is managed in-house.
           </p>
         </motion.div>
 
-        {/* Balanced 3-Card Photo Showcase */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-5 sm:mb-6">
+        {/* Balanced 2-Card Photo Showcase */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-5 sm:mb-6">
           {SPACE_PHOTOS.map((photo, idx) => (
             <motion.div
               key={photo.label}
@@ -108,7 +95,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
         </div>
 
         {/* 3 Compact Equal Upkeep Highlight Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-5 sm:mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {LIVING_HIGHLIGHTS.map(({ Icon, title, desc }, idx) => (
             <motion.div
               key={title}
@@ -129,45 +116,6 @@ export const HomeLivingExperienceSection: React.FC = () => {
             </motion.div>
           ))}
         </div>
-
-        {/* Verified Pure-Veg Meal Schedule Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_CONFIG}
-          transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
-          className="bg-[#102A1C] text-white rounded-2xl p-4 sm:p-5 border border-[#DFB76C]/30 shadow-lg"
-        >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="w-10 h-10 rounded-xl bg-[#DFB76C]/15 border border-[#DFB76C]/40 text-[#DFB76C] flex items-center justify-center shrink-0">
-                <UtensilsCrossed className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#DFB76C]">
-                  Daily Pure-Veg Kitchen
-                </p>
-                <p className="font-serif text-base sm:text-lg font-bold text-white">
-                  4 Fresh Meals Served Daily
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 flex-1">
-              {MEAL_TIMINGS.map((item) => (
-                <div
-                  key={item.meal}
-                  className="bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 space-y-0.5"
-                >
-                  <p className="text-xs font-semibold text-[#EAE3D2]">{item.meal}</p>
-                  <p className="text-xs font-mono font-bold text-[#DFB76C] tabular-nums">
-                    {item.time}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

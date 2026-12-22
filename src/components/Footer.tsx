@@ -52,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                   <Phone className="w-4 h-4" />
                 </a>
                 <a
-                  href={`https://wa.me/917767058988?text=${encodeURIComponent('Hello ISHANVI Hostel, I would like to enquire about accommodation.')}`}
+                  href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent('Hello ISHANVI Hostel, I would like to enquire about accommodation.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp ISHANVI Hostel"

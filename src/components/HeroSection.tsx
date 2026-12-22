@@ -8,7 +8,6 @@ import {
   MessageSquare,
   Bed,
   Wifi,
-  Utensils,
   ShieldCheck,
   Users,
   MapPin,
@@ -368,11 +367,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 label: 'High-Speed Wi-Fi',
                 query: 'High-Speed Wi-Fi',
                 Icon: Wifi,
-              },
-              {
-                label: '4 Hygienic Meals',
-                query: 'Hygienic Meals',
-                Icon: Utensils,
               },
               {
                 label: '24/7 Security',

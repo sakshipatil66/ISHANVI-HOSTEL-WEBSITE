@@ -16,7 +16,6 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
   const categories = [
     { id: 'all', label: 'All Questions' },
     { id: 'rooms', label: 'Rooms & Booking' },
-    { id: 'food', label: 'Meals & Food' },
     { id: 'security', label: 'Security & Curfew' },
     { id: 'amenities', label: 'Amenities & Wi-Fi' },
     { id: 'admission', label: 'Admissions & KYC' },
@@ -61,7 +60,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
             Frequently Asked Questions
           </h2>
           <p className="text-lead mt-2 max-w-xl mx-auto">
-            Everything students and parents need to know about tariffs, food hygiene, study hours, security, and room bookings in Ambegaon Bk, Pune.
+            Everything students and parents need to know about tariffs, housekeeping, study hours, security, and room bookings in Ambegaon Bk, Pune.
           </p>
         </motion.div>
 
@@ -72,7 +71,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
             <Search className="w-4 h-4 text-[#5B6676] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search questions (e.g. curfew, Wi-Fi, meals, deposit)..."
+              placeholder="Search questions (e.g. curfew, Wi-Fi, laundry, admission)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-16 py-2.5 rounded-full bg-white border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] shadow-2xs focus:outline-none focus:border-[#102A1C] focus:ring-2 focus:ring-[#DFB76C]/30 transition-all"
@@ -237,7 +236,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              href={`https://wa.me/917767058988?text=${encodeURIComponent('Hello ISHANVI, I have a query regarding hostel admissions.')}`}
+              href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent('Hello ISHANVI, I have a query regarding hostel admissions.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary !py-2.5 !px-4 text-xs !text-[#102A1C] hover:!border-[#16A34A] min-h-[44px]"

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { BookOpen, Utensils, ShieldCheck, Zap } from 'lucide-react';
+import { BookOpen, Sparkles, ShieldCheck, Zap } from 'lucide-react';
 import { ISHANVI_EXPERIENCE_PILLARS } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 
@@ -9,8 +9,8 @@ export const ExperiencePillarsSection: React.FC = () => {
     switch (name) {
       case 'BookOpen':
         return <BookOpen className="w-6 h-6" />;
-      case 'Utensils':
-        return <Utensils className="w-6 h-6" />;
+      case 'Sparkles':
+        return <Sparkles className="w-6 h-6" />;
       case 'ShieldCheck':
         return <ShieldCheck className="w-6 h-6" />;
       case 'Zap':
@@ -42,7 +42,7 @@ export const ExperiencePillarsSection: React.FC = () => {
             Designed for Scholars &amp; Professionals: What Sets Us Apart
           </h2>
           <p className="text-lead mt-2">
-            At ISHANVI, every detail—from noise damping and meal schedules to security—is intentionally curated so you can focus entirely on achieving your goals.
+            At ISHANVI, every detail—from noise damping and daily housekeeping to security—is intentionally curated so you can focus entirely on achieving your goals.
           </p>
         </motion.div>
 

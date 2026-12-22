@@ -32,7 +32,7 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquir
             Where Every Detail is Built to Support Your Success.
           </h2>
           <p className="text-lead mx-auto">
-            Finding the right hostel can make or break your academic year. We eliminate mundane chores, chaotic dining, and safety anxieties so you can devote 100% of your energy to your studies and career.
+            Finding the right hostel can make or break your academic year. We eliminate mundane chores, maintenance hassles, and safety anxieties so you can devote 100% of your energy to your studies and career.
           </p>
         </motion.div>
 

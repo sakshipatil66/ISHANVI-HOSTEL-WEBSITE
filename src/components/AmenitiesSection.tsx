@@ -3,7 +3,6 @@ import React from 'react';
 import { motion } from 'motion/react';
 import {
   Wifi,
-  Utensils,
   ShieldCheck,
   Shirt,
   Armchair,
@@ -26,8 +25,6 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
     switch (name) {
       case 'Wifi':
         return <Wifi className="w-6 h-6 text-[#C5A059]" />;
-      case 'Utensils':
-        return <Utensils className="w-6 h-6 text-[#C5A059]" />;
       case 'Shield':
         return <ShieldCheck className="w-6 h-6 text-[#C5A059]" />;
       case 'Shirt':
@@ -76,13 +73,13 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
           {isStandalonePage && (
             <p className="mt-3 text-lead max-w-xl mx-auto">
               Every utility has been curated so you never have to worry about
-              erratic Wi-Fi, food hygiene, or safety.
+              erratic Wi-Fi, daily upkeep, or safety.
             </p>
           )}
         </motion.div>
 
-        {/* 8 AMENITIES */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-5">
+        {/* 7 AMENITIES */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-5">
           {AMENITIES_LIST.map((item, idx) => (
             <motion.div
               key={item.id}
@@ -127,47 +124,11 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
               </div>
 
               <h2 className="heading-section text-[#102A1C] mt-1">
-                Curated Spaces for Focus, Fitness &amp; Feasting
+                Curated Spaces for Focus &amp; Fitness
               </h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-
-              {/* DINING */}
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.55, delay: 0.02, ease: LUXURY_EASE }}
-                whileHover={{ y: -5 }}
-                className="group rounded-2xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col"
-              >
-                <div className="aspect-[16/10] overflow-hidden relative bg-[#FAF8F5]">
-                  <img
-                    src="/assets/images/amenity_dining_hall_1793879543322.jpg"
-                    alt="Hygienic Dining Hall at ISHANVI Hostel"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#102A1C]/90 backdrop-blur-md text-[#DFB76C] text-[11px] font-bold border border-[#DFB76C]/30 shadow-xs">
-                    4 Chef Meals Daily
-                  </div>
-                </div>
-
-                <div className="p-4 sm:p-5 space-y-1.5 flex-1 text-center">
-                  <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
-                    Hygienic Dining
-                  </span>
-                  <h3 className="heading-card text-base text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
-                    Fresh Homestyle Meals
-                  </h3>
-                  <p className="text-body-sm text-[#5A655F]">
-                    Nutritious breakfast, lunch &amp; dinner prepared in
-                    sanitized kitchens with seasonal menus.
-                  </p>
-                </div>
-              </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
 
               {/* STUDY LOUNGE */}
               <motion.div

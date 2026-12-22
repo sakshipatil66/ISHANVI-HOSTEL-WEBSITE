@@ -58,7 +58,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> High-Speed Wi-Fi
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#E2D9C8] shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> 4 Hot Meals Daily
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> Daily Housekeeping
                 </span>
               </div>
 

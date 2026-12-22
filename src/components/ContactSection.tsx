@@ -165,7 +165,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <motion.a
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  href={`https://wa.me/917767058988?text=${encodeURIComponent('Hello ISHANVI Hostel, I would like to inquire about room availability.')}`}
+                  href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent('Hello ISHANVI Hostel, I would like to inquire about room availability.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold transition-all shadow-md cursor-pointer"
@@ -212,7 +212,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       Connect directly with ISHANVI Admissions on WhatsApp:
                     </p>
                     <a
-                      href={`https://wa.me/917767058988?text=${encodeURIComponent(
+                      href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent(
                         `Hello ISHANVI Hostel Admissions,\n\nI am enquiring about accommodation:\n- Name: ${formData.name}\n- Phone: ${formData.phone}\n- Email: ${formData.email}\n- Category: ${formData.residentType}\n- Preferred Room: ${formData.preferredRoom}\n- Reference ID: ${token}\n- Note: ${formData.message || 'Please share tariff & availability'}`
                       )}`}
                       target="_blank"
@@ -220,7 +220,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-md"
                     >
                       <MessageSquare className="w-4 h-4" />
-                      <span>Send Enquiry via WhatsApp (+91 77670 58988)</span>
+                      <span>Send Enquiry via WhatsApp ({HOSTEL_INFO.phonePrimary})</span>
                     </a>
                     <a
                       href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
@@ -279,7 +279,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 77670 58988"
+                        placeholder="+91 74209 41414"
                         className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
                           errors.phone ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
                         }`}
@@ -329,7 +329,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Ask about move-in date, food timings, or fee structure..."
+                      placeholder="Ask about move-in date, room availability, or fee structure..."
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5]"
                     />
                   </div>

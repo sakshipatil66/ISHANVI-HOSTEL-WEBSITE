@@ -53,8 +53,9 @@ export const HOSTEL_INFO = {
   heroKicker: 'A SAFE PLACE FOR A BRIGHTER TOMORROW',
   heroTitle: 'Premium Hostel & Accommodation',
   heroSubtitle: 'Comfortable Living  |  Safe Environment  |  Brighter Future',
-  phonePrimary: '+91 77670 58988',
-  phoneSecondary: '+91 77670 58988',
+  phonePrimary: '+91 74209 41414',
+  phoneSecondary: '+91 74209 41414',
+  whatsappNumber: '917420941414',
   email: 'enquiry@ishanvihostel.com',
   address: 'Near ISMS Sankalp Business School, Ambegaon Bk, Pune - 411066',
   googleMapsUrl: 'https://maps.google.com/?q=Near+ISMS+Sankalp+Business+School,+Ambegaon+Bk,+Pune+-+411066',
@@ -139,7 +140,7 @@ export const ROOMS_DATA: RoomItem[] = [
       'Deluxe bed with premium cushioning',
       'Executive-grade workstation with ergonomic chair',
       'Grand sliding wardrobe with full dressing mirror',
-      'Extra lounge corner chair with coffee side table',
+      'Extra lounge corner chair with side table',
       'Optimal ventilation and scenic balcony access',
     ],
     highlights: [
@@ -147,7 +148,7 @@ export const ROOMS_DATA: RoomItem[] = [
       'Enhanced storage and premium wooden cupboards',
       'Ideal for residents desiring extra room, quiet and comfort',
       'Prime location within the hostel with optimal airflow',
-      'All inclusive meals, utilities, and high-speed Wi-Fi',
+      'All inclusive utilities, housekeeping, and high-speed Wi-Fi',
     ],
   },
 ];
@@ -155,7 +156,7 @@ export const ROOMS_DATA: RoomItem[] = [
 export const FLOATING_FEATURES = [
   { title: 'Comfortable Rooms', icon: 'Bed' },
   { title: 'High-Speed Wi-Fi', icon: 'Wifi' },
-  { title: 'Hygienic Meals', icon: 'Utensils' },
+  { title: 'Study Lounge', icon: 'BookOpen' },
   { title: '24/7 Security', icon: 'Shield' },
   { title: 'Supportive Community', icon: 'Users' },
   { title: 'Prime Location', icon: 'MapPin' },
@@ -168,13 +169,6 @@ export const AMENITIES_LIST: AmenityItem[] = [
     iconName: 'Wifi',
     description: 'Reliable, high-speed fiber internet throughout all rooms and study corners.',
     category: 'study',
-  },
-  {
-    id: 'meals',
-    title: 'Hygienic Meals',
-    iconName: 'Utensils',
-    description: 'Freshly prepared, homestyle, hygienic daily meals crafted with care.',
-    category: 'daily',
   },
   {
     id: 'security',
@@ -230,10 +224,10 @@ export const ISHANVI_EXPERIENCE_PILLARS = [
   },
   {
     number: '02',
-    title: 'Homestyle Nourishment',
+    title: 'Spotless Hygiene & Daily Care',
     description:
-      'Pure, hygienic, chef-cooked Indian meals prepared daily with seasonal vegetables, fresh rotis, rice, dal, and evening high-tea just like home.',
-    icon: 'Utensils',
+      'Dedicated housekeeping staff keep rooms, corridors, and washrooms thoroughly cleaned and sanitized every day so you live in a fresh, healthy space.',
+    icon: 'Sparkles',
   },
   {
     number: '03',
@@ -254,11 +248,11 @@ export const ISHANVI_EXPERIENCE_PILLARS = [
 export const DAILY_LIFESTYLE_TIMELINE = [
   {
     time: '07:30 AM',
-    title: 'Morning Serenity & Warm Breakfast',
-    subtitle: 'Nourishing start with fresh poha, upma, parathas, and hot tea',
+    title: 'Fresh Morning Start & Quiet Prep',
+    subtitle: 'Natural daylight, clean surroundings, and calm routines',
     description:
-      'Wake up refreshed in your ventilated room. Head down for a wholesome breakfast and morning chai before heading out to ISMS Sankalp or college classes.',
-    image: '/assets/images/amenity_dining_hall_1793879543322.jpg',
+      'Wake up refreshed in your ventilated room. Get ready smoothly with sanitized washrooms, reliable hot water, and high-speed connectivity before heading out to ISMS Sankalp or college classes.',
+    image: '/assets/images/room_single_auth.jpg',
     tag: 'Morning Ritual',
   },
   {
@@ -272,10 +266,10 @@ export const DAILY_LIFESTYLE_TIMELINE = [
   },
   {
     time: '05:30 PM',
-    title: 'Evening Refreshment & Community Connection',
-    subtitle: 'Chai, snacks, and leisure table tennis in the recreation lounge',
+    title: 'Evening Unwind & Community Connection',
+    subtitle: 'Leisure table tennis and relaxation in the recreation lounge',
     description:
-      'Unwind after intensive classes. Enjoy hot evening snacks and tea with your fellow residents or play a round of table tennis in the recreation area.',
+      'Unwind after intensive classes. Relax with your fellow residents or play a round of table tennis in the recreation area.',
     image: '/assets/images/amenity_recreation_hub_1793879542921.jpg',
     tag: 'Social Balance',
   },
@@ -297,7 +291,7 @@ export const WHY_CHOOSE_ISHANVI = [
   },
   {
     title: 'Zero Hidden Charges',
-    desc: 'Transparent pricing covering room accommodation, 4 daily meals, electricity, Wi-Fi, and housekeeping.',
+    desc: 'Transparent pricing covering room accommodation, electricity, high-speed Wi-Fi, and daily housekeeping.',
   },
   {
     title: 'Parent-Friendly Verification',
@@ -320,12 +314,10 @@ export const WHY_CHOOSE_ISHANVI = [
 export const GALLERY_PHOTOS = [
   { id: '1', title: 'Reception & Entrance Lobby', category: 'campus', image: '/assets/images/amenity_security_lobby_1793879543609.jpg', caption: 'Front reception desk with guest assistance and 24/7 security log register' },
   { id: '2', title: 'Community Living Lounge', category: 'amenities', image: '/assets/images/amenity_recreation_hub_1793879542921.jpg', caption: 'Table tennis, indoor games, and comfortable community social lounge area' },
-  { id: '3', title: 'Hygienic Dining Hall', category: 'amenities', image: '/assets/images/amenity_dining_hall_1793879543322.jpg', caption: 'Clean homestyle dining hall serving 4 fresh vegetarian chef-prepared meals daily' },
   { id: '4', title: 'Premium Suite Bedroom', category: 'rooms', image: '/assets/images/room_premium_auth.jpg', caption: 'Spacious premium room with upgraded wood finishes and expansive window daylight' },
-  { id: '5', title: 'Rooftop Community Terrace', category: 'campus', image: '/assets/images/community_terrace_hd_1793946912508.jpg', caption: 'Breezy open terrace garden overlooking Pune hills for evening chai, relaxation, and conversation' },
+  { id: '5', title: 'Rooftop Community Terrace', category: 'campus', image: '/assets/images/community_terrace_hd_1793946912508.jpg', caption: 'Breezy open terrace garden overlooking Pune hills for relaxation and conversation' },
   { id: '6', title: 'Single Room (Authentic Property)', category: 'rooms', image: '/assets/images/room_single_auth.jpg', caption: 'Actual single room at ISHANVI with wooden wardrobe, ergonomic study desk, and natural ventilation' },
   { id: '7', title: 'Double / Sharing Room (Authentic Property)', category: 'rooms', image: '/assets/images/room_double_auth.jpg', caption: 'Actual twin sharing room layout with individual beds, separate wardrobes, and study space' },
-  { id: '8', title: 'Premium Room (Authentic Property)', category: 'rooms', image: '/assets/images/room_premium_auth.jpg', caption: 'Actual premium room layout at ISHANVI hostel' },
   { id: '9', title: 'Silent Study Library', category: 'study', image: '/assets/images/amenity_study_lounge_1793879542441.jpg', caption: 'Dedicated quiet study lounge with high-speed Wi-Fi, individual charging points, and desk lamps' },
   { id: '10', title: 'Fitness & Wellness Facility', category: 'amenities', image: '/assets/images/amenity_fitness_hd_1793946898388.jpg', caption: 'Dedicated fitness and workout area with treadmills, free weights, and stretching mats' },
   { id: '11', title: 'Study Workstation Suite', category: 'study', image: '/assets/ref/about_room.jpg', caption: 'Comfortable study suite with integrated bookshelf, ergonomic seating, and deep focus ambiance' },
@@ -349,7 +341,7 @@ export const TESTIMONIALS_LIST: TestimonialItem[] = [
     author: 'Aakiv K.',
     role: 'Working Professional',
     institution: 'Working Professional, Pune',
-    quote: 'Clean rooms, good food and a friendly environment. Highly recommended!',
+    quote: 'Clean rooms, well-maintained spaces and a friendly environment. Highly recommended!',
     rating: 5,
     roomType: 'Working Professional',
   },
@@ -385,7 +377,7 @@ export const TESTIMONIALS_LIST: TestimonialItem[] = [
     author: 'Sunita Kulkarni',
     role: 'Parent',
     institution: 'Parent of Resident',
-    quote: 'We visited 5 different hostels in Ambegaon Bk before choosing ISHANVI. The hygiene of the kitchen and the polite behavior of the staff made our choice completely clear.',
+    quote: 'We visited 5 different hostels in Ambegaon Bk before choosing ISHANVI. The cleanliness of the rooms and the polite behavior of the staff made our choice completely clear.',
     rating: 5,
     roomType: 'Premium Room',
   },
@@ -401,11 +393,6 @@ export const FAQS_DATA: FaqItem[] = [
     question: 'What room types are available for booking?',
     answer: 'We offer three carefully planned categories: Single Rooms (Privacy & Peace), Double / Sharing Rooms (Comfort with Companionship), and Premium Rooms (Extra Comfort & Space). All options are fully furnished with orthopaedic beds, study tables, chairs, and dedicated wooden wardrobes with locks.',
     category: 'rooms',
-  },
-  {
-    question: 'Are meals included in the accommodation fee?',
-    answer: 'Yes! We provide 4 freshly prepared, hygienic homestyle meals every day: Breakfast with hot chai (7:30 AM – 9:30 AM), wholesome lunch (12:30 PM – 2:30 PM), evening high-tea with snacks (5:00 PM – 6:30 PM), and balanced dinner (8:00 PM – 10:00 PM). Pure vegetarian and cooked with utmost cleanliness.',
-    category: 'food',
   },
   {
     question: 'What security measures are in place for resident safety?',
@@ -434,7 +421,7 @@ export const FAQS_DATA: FaqItem[] = [
   },
   {
     question: 'How do I enquire about pricing and reserve a room?',
-    answer: 'You can submit an online enquiry via the "Enquire Now" button on any room card, message our admissions desk directly on WhatsApp at +91 77670 58988, or call us to schedule a free property tour.',
+    answer: 'You can submit an online enquiry via the "Enquire Now" button on any room card, message our admissions desk directly on WhatsApp at +91 74209 41414, or call us to schedule a free property tour.',
     category: 'admission',
   },
   {

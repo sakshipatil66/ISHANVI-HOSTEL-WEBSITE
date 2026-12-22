@@ -17,7 +17,7 @@ const SECURITY_MEASURES = [
   {
     Icon: Camera,
     title: 'CCTV Across Common Corridors',
-    desc: 'Continuous camera coverage across entrances, hallways, and dining/reception areas strengthens floor safety day and night.',
+    desc: 'Continuous camera coverage across entrances, hallways, and common/reception areas strengthens floor safety day and night.',
   },
   {
     Icon: ClipboardCheck,

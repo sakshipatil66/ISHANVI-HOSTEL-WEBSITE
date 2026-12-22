@@ -6,7 +6,7 @@ import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 export const EditorialInterlude: React.FC = () => {
   const metrics = [
     { value: '100m', label: 'To ISMS Sankalp Gates' },
-    { value: '4 Meals', label: 'Cooked Fresh Daily' },
+    { value: '3 Types', label: 'Furnished Room Options' },
     { value: '24×7', label: 'Guarded Security & CCTV' },
     { value: '100%', label: 'Power & Wi-Fi Uptime' },
   ];
@@ -46,7 +46,7 @@ export const EditorialInterlude: React.FC = () => {
           </div>
 
           <h2 className="heading-section text-[#FAF8F5] max-w-3xl mx-auto text-on-photo">
-            "A thoughtful home where ambitious students rest deeply, eat wholesomely, and focus without interruption."
+            "A thoughtful home where ambitious students rest deeply, stay well-cared-for, and focus without interruption."
           </h2>
 
           <p className="text-lead text-[#E2E8F0] max-w-2xl mx-auto text-on-photo">

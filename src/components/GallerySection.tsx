@@ -20,7 +20,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
     { id: 'all', label: 'All Spaces' },
     { id: 'rooms', label: 'Authentic Rooms' },
     { id: 'study', label: 'Study & Library' },
-    { id: 'amenities', label: 'Amenities & Dining' },
+    { id: 'amenities', label: 'Amenities & Wellness' },
     { id: 'campus', label: 'Campus & Reception' },
   ];
 
@@ -60,7 +60,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       : null;
 
   return (
-    <section id="gallery" className={`${isStandalonePage ? 'section-space-lg bg-[#FDFBF7] text-[#102A1C]' : 'section-space bg-[#102A1C] text-white'} overflow-hidden`}>
+    <section id="gallery" className={`${isStandalonePage ? 'section-space-lg' : 'section-space'} bg-[#102A1C] text-white overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -75,17 +75,17 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
           }
         >
           <div>
-            <div className={`kicker-label ${isStandalonePage ? 'justify-center text-[#C5A059]' : 'text-[#DFB76C]'} mb-2`}>
-              <span className={`w-5 h-[1.5px] ${isStandalonePage ? 'bg-[#C5A059]' : 'bg-[#DFB76C]'}`} />
+            <div className={`kicker-label ${isStandalonePage ? 'justify-center' : ''} text-[#DFB76C] mb-2`}>
+              <span className="w-5 h-[1.5px] bg-[#DFB76C]" />
               <span>GALLERY</span>
-              {isStandalonePage && <span className="w-5 h-[1.5px] bg-[#C5A059]" />}
+              {isStandalonePage && <span className="w-5 h-[1.5px] bg-[#DFB76C]" />}
             </div>
-            <h2 className={`heading-section ${isStandalonePage ? 'text-[#102A1C]' : 'text-white'}`}>
+            <h2 className="heading-section text-[#FDFBF7]">
               A Glimpse Of Our Spaces
             </h2>
             {isStandalonePage && (
-              <p className="text-lead mt-2 max-w-xl mx-auto">
-                Explore real, verified photographs of ISHANVI property, sanitized rooms, quiet study library, and hygienic dining amenities in Ambegaon Bk, Pune.
+              <p className="text-lead text-[#EFEAE1]/90 mt-2 max-w-xl mx-auto">
+                Explore real, verified photographs of ISHANVI property, sanitized rooms, quiet study library, and wellness amenities in Ambegaon Bk, Pune.
               </p>
             )}
           </div>
@@ -95,7 +95,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               whileHover={{ x: 2 }}
               whileTap={{ scale: 0.97 }}
               onClick={onViewAllGallery}
-              className={`inline-flex items-center gap-1.5 text-xs font-semibold ${isStandalonePage ? 'text-[#102A1C] hover:text-[#C5A059]' : 'text-[#DFB76C] hover:text-white'} transition-colors cursor-pointer group ${isStandalonePage ? 'mt-3' : 'self-start sm:self-auto'}`}
+              className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFB76C] hover:text-white transition-colors cursor-pointer group ${isStandalonePage ? 'mt-3' : 'self-start sm:self-auto'}`}
             >
               <span>View Gallery</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -105,7 +105,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
         {/* Category Filters for Standalone Page */}
         {isStandalonePage && (
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8 pb-3 border-b border-[#E2D9C8]">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8 pb-3 border-b border-white/15">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
@@ -117,15 +117,15 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                   }}
                   className={`relative px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     isSelected
-                      ? 'text-[#DFB76C]'
-                      : 'bg-white text-[#1F2937] hover:text-[#102A1C] hover:bg-[#FAF8F5] border border-[#E2D9C8]'
+                      ? 'text-[#102A1C]'
+                      : 'bg-white/10 text-[#FDFBF7] hover:text-[#DFB76C] hover:bg-white/15 border border-white/20'
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="activeGalleryTab"
                       transition={{ duration: 0.35, ease: LUXURY_EASE }}
-                      className="absolute inset-0 rounded-full bg-[#102A1C] shadow-md border border-[#DFB76C]/40"
+                      className="absolute inset-0 rounded-full bg-[#DFB76C] shadow-md"
                     />
                   )}
                   <span className="relative z-10">{cat.label}</span>

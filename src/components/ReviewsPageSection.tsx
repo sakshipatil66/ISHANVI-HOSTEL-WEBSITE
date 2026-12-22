@@ -184,11 +184,11 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   <Heart className="w-5 h-5 text-[#8C6D2D]" />
                 </div>
                 <div className="flex flex-col items-center justify-center gap-0.5">
-                  <h3 className="heading-card text-base text-[#102A1C]">Hygienic Homestyle Meals</h3>
+                  <h3 className="heading-card text-base text-[#102A1C]">Wi-Fi &amp; Power Backup</h3>
                   <span className="font-mono text-xs font-bold text-[#8C6D2D] shrink-0">4.9 / 5.0</span>
                 </div>
                 <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  4 fresh vegetarian chef-prepared meals daily: breakfast with chai, wholesome lunch, evening snacks, and hot dinner.
+                  High-speed optical fiber Wi-Fi across all rooms paired with 100% inverter and generator backup for uninterrupted study.
                 </p>
               </div>
               <div className="w-full bg-[#F3EFE6] h-1.5 rounded-full overflow-hidden">
@@ -498,7 +498,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                     rows={4}
                     value={formQuote}
                     onChange={(e) => setFormQuote(e.target.value)}
-                    placeholder="Describe your stay, food quality, safety, study environment, and staff friendliness..."
+                    placeholder="Describe your stay, room comfort, safety, study environment, and staff friendliness..."
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5]"
                   />
                 </div>

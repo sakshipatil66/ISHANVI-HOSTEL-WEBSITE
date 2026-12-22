@@ -167,7 +167,12 @@ export const LocationSection: React.FC = () => {
                   </div>
                   <div className="flex flex-col items-center justify-center gap-0.5 p-2 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1]">
                     <span className="text-[#5B6676] text-[11px]">Admissions Helpline</span>
-                    <span className="font-semibold text-[#102A1C]">{HOSTEL_INFO.phonePrimary}</span>
+                    <a
+                      href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
+                      className="font-semibold text-[#102A1C] hover:text-[#8C6D2D] transition-colors"
+                    >
+                      {HOSTEL_INFO.phonePrimary}
+                    </a>
                   </div>
                 </div>
               </div>

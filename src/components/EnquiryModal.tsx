@@ -140,7 +140,7 @@ I am enquiring about room booking:
 - Move-In Date: ${formData.moveInDate}
 - Reference ID: ${token}`;
 
-  const whatsappLink = `https://wa.me/917767058988?text=${encodeURIComponent(
+  const whatsappLink = `https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent(
     whatsappMessage
   )}`;
 
@@ -321,7 +321,7 @@ I am enquiring about room booking:
                                 phone: e.target.value,
                               })
                             }
-                            placeholder="+91 77670 58988"
+                            placeholder="+91 74209 41414"
                             className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-white ${
                               errors.phone
                                 ? 'border-red-400 bg-red-50'
