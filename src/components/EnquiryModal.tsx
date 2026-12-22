@@ -293,12 +293,13 @@ I am enquiring about room booking:
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? 'enquiry-modal-name-error' : undefined}
                           value={formData.name}
-                          onChange={(e) =>
+                          onChange={(e) => {
                             setFormData({
                               ...formData,
                               name: e.target.value,
-                            })
-                          }
+                            });
+                            if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
+                          }}
                           placeholder="Resident or Parent Name"
                           className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-white ${
                             errors.name
@@ -328,17 +329,19 @@ I am enquiring about room booking:
                           <input
                             id="enquiry-modal-phone"
                             type="tel"
+                            inputMode="tel"
                             autoComplete="tel"
                             required
                             aria-invalid={Boolean(errors.phone)}
                             aria-describedby={errors.phone ? 'enquiry-modal-phone-error' : undefined}
                             value={formData.phone}
-                            onChange={(e) =>
+                            onChange={(e) => {
                               setFormData({
                                 ...formData,
                                 phone: e.target.value,
-                              })
-                            }
+                              });
+                              if (errors.phone) setErrors((prev) => ({ ...prev, phone: '' }));
+                            }}
                             placeholder="+91 98XXX XXXXX"
                             className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-white ${
                               errors.phone
@@ -366,17 +369,19 @@ I am enquiring about room booking:
                           <input
                             id="enquiry-modal-email"
                             type="email"
+                            inputMode="email"
                             autoComplete="email"
                             required
                             aria-invalid={Boolean(errors.email)}
                             aria-describedby={errors.email ? 'enquiry-modal-email-error' : undefined}
                             value={formData.email}
-                            onChange={(e) =>
+                            onChange={(e) => {
                               setFormData({
                                 ...formData,
                                 email: e.target.value,
-                              })
-                            }
+                              });
+                              if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
+                            }}
                             placeholder="name@email.com"
                             className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
                               errors.email
@@ -435,12 +440,13 @@ I am enquiring about room booking:
                             aria-invalid={Boolean(errors.moveInDate)}
                             aria-describedby={errors.moveInDate ? 'enquiry-modal-movein-error' : undefined}
                             value={formData.moveInDate}
-                            onChange={(e) =>
+                            onChange={(e) => {
                               setFormData({
                                 ...formData,
                                 moveInDate: e.target.value,
-                              })
-                            }
+                              });
+                              if (errors.moveInDate) setErrors((prev) => ({ ...prev, moveInDate: '' }));
+                            }}
                             className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
                               errors.moveInDate
                                 ? 'border-red-400 bg-red-50'

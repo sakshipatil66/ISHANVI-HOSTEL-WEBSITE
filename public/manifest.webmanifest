@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "ISHANVI Hostel & Accommodation",
+  "short_name": "ISHANVI",
+  "description": "Safe, secure, and well-managed hostel accommodation near ISMS Sankalp Business School, Ambegaon Bk, Pune.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FDFBF7",
+  "theme_color": "#102A1C",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -134,7 +134,7 @@ export const LocationSection: React.FC = () => {
                   <img
                     src={HOSTEL_INFO.bannerUrl}
                     alt="ISHANVI Hostel Banner"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover object-[65%_center] transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"

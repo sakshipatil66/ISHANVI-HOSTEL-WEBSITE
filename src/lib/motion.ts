@@ -8,7 +8,7 @@ export const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const VIEWPORT_CONFIG = {
   once: true,
-  amount: 0.12 as const,
+  amount: 'some' as const,
 };
 
 export const SECTION_TRANSITION: Transition = {

@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Sparkles, Heart, Sprout, ArrowRight } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
-
 import { TiltCard } from './TiltCard';
+import { ParallaxFrame, ClipRevealFrame, ChapterLabel, EditorialDivider } from './CinematicReveal';
 
 interface AboutSectionProps {
   onLearnMore?: () => void;
@@ -15,138 +15,271 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   isStandalonePage = false,
 }) => {
   const pillars = [
-    { Icon: Sprout, title: 'Comfortable Living' },
-    { Icon: Heart, title: 'Safe & Supportive' },
-    { Icon: Sparkles, title: 'Community Growth' },
+    {
+      Icon: Sprout,
+      title: 'Comfortable Living',
+      detail: 'Ventilated rooms with natural daylight',
+    },
+    {
+      Icon: Heart,
+      title: 'Safe & Supportive',
+      detail: '24/7 security focus & warden desk',
+    },
+    {
+      Icon: Sparkles,
+      title: 'Community Growth',
+      detail: 'Calm peer circle for focus & rest',
+    },
   ];
 
+  const primarySrc = isStandalonePage
+    ? '/assets/images/room_double_auth_clean.jpg'
+    : '/assets/images/room_single_auth.jpg';
+  const primaryAlt = isStandalonePage
+    ? 'Twin sharing room with individual beds, curtains, and wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune'
+    : 'Single room with study desk, wooden wardrobe, and daylight window at ISHANVI Hostel Ambegaon Bk Pune';
+
+  const insetSrc = isStandalonePage
+    ? '/assets/images/hero_ishanvi_facade_1793879538556.jpg'
+    : '/assets/images/about_room_hd_1793946868308.jpg';
+  const insetAlt = isStandalonePage
+    ? 'Illustrative exterior concept render for ISHANVI Hostel & Accommodation in Ambegaon Bk, Pune'
+    : 'Illustrative warm bedroom and study desk concept representing calm student living';
+
   return (
-    <section id="about" className="section-space bg-[#FDFBF7] relative overflow-hidden">
-      {/* Decorative subtle floating ambient gradients */}
+    <section
+      id="about"
+      className="section-space ivory-editorial-band relative overflow-hidden"
+    >
+      {/* Decorative subtle ambient gradients */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-float-ambient" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#102A1C]/5 rounded-full blur-3xl pointer-events-none -z-10 animate-float-slow" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-12 items-center">
-          {/* Left Room Image with Arched Framing, Offset Gold Border & Subtle 3D Tilt */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
+          {/* Left Layered Editorial Frame (Arched Primary + Concept Inset) */}
           <motion.div
             initial={{ opacity: 0, x: -28, scale: 0.98 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={VIEWPORT_CONFIG}
-            transition={{ duration: 0.7, ease: LUXURY_EASE }}
-            className="lg:col-span-6 relative perspective-stage"
+            transition={{ duration: 0.72, ease: LUXURY_EASE }}
+            className="lg:col-span-6 relative perspective-stage pb-4 sm:pb-8"
           >
-            <TiltCard maxTilt={3.5} className="rounded-tl-3xl rounded-tr-[4.5rem] rounded-bl-3xl rounded-br-3xl gold-frame-offset">
-              <div className="relative z-10 rounded-tl-3xl rounded-tr-[4.5rem] rounded-bl-3xl rounded-br-3xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] sm:aspect-[4/3] max-h-[360px] bg-[#FAF8F5] group card-gold-sheen">
-                <img
-                  src={
-                    isStandalonePage
-                      ? '/assets/images/room_double_auth_clean.jpg'
-                      : '/assets/images/room_single_auth.jpg'
-                  }
-                  alt={
-                    isStandalonePage
-                      ? 'Twin sharing room with individual beds, curtains, and wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune'
-                      : 'Single room with study desk, wooden wardrobe, and daylight window at ISHANVI Hostel Ambegaon Bk Pune'
-                  }
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/65 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7]">
+            <TiltCard
+              maxTilt={3}
+              className="arch-editorial-frame gold-frame-offset"
+            >
+              <div className="relative z-10 arch-editorial-frame overflow-hidden shadow-xl border-4 border-white aspect-[4/3] max-h-[390px] w-full bg-[#FAF8F5] group card-gold-sheen">
+                <ParallaxFrame offset={14} className="w-full h-full">
+                  <img
+                    src={primarySrc}
+                    alt={primaryAlt}
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </ParallaxFrame>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/60 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-3.5 left-4 z-10 px-3 py-1 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7]">
                   {isStandalonePage ? 'Twin Sharing View' : 'Single Room View'}
                 </div>
               </div>
             </TiltCard>
 
-            {/* Floating Editorial Highlight Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
+            {/* Layered Secondary Concept Inset echoing Reference #6 aesthetic */}
+            <motion.figure
+              initial={{ opacity: 0, y: 20, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.55, delay: 0.25, ease: LUXURY_EASE }}
-              className="hidden sm:flex items-center gap-3 absolute -bottom-4 right-4 z-20 px-4 py-3 rounded-2xl bg-[#102A1C] text-white border border-[#DFB76C]/40 shadow-xl"
+              transition={{ duration: 0.65, delay: 0.22, ease: LUXURY_EASE }}
+              className="hidden sm:block absolute -bottom-2 right-2 lg:-right-3 z-20 w-[44%] max-w-[235px] rounded-2xl overflow-hidden bg-white p-1.5 shadow-2xl border border-[#DFB76C]/45"
             >
-              <div className="text-right">
-                <p className="font-serif text-sm font-bold text-[#DFB76C] leading-tight">Near ISMS Sankalp</p>
-                <p className="text-[11px] text-[#EAE3D2]/85">Ambegaon Bk, Pune</p>
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#102A1C]">
+                <img
+                  src={insetSrc}
+                  alt={insetAlt}
+                  className="w-full h-full object-cover object-center"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7]">
+                  Illustrative Concept
+                </span>
               </div>
-              <div className="w-9 h-9 rounded-full bg-[#DFB76C]/15 border border-[#DFB76C]/45 flex items-center justify-center text-[#DFB76C] shrink-0">
-                <Sparkles className="w-4 h-4" />
-              </div>
-            </motion.div>
+              <figcaption className="px-1.5 pt-1.5 pb-0.5 text-[10px] font-medium text-[#4A5568] flex items-center justify-between gap-2">
+                <span className="truncate">
+                  {isStandalonePage ? 'Exterior Concept' : 'Study-Calm Atmosphere'}
+                </span>
+                <span className="text-[#856626] shrink-0">Concept</span>
+              </figcaption>
+            </motion.figure>
 
-            {/* Ambient golden halo */}
+            {/* Editorial Location Anchor */}
+            <p className="mt-3 image-source-note text-center sm:text-left">
+              Primary frame: {isStandalonePage ? 'Twin sharing room view' : 'Single room view'}
+              <span className="hidden sm:inline"> · Inset concept visual is illustrative only.</span>
+            </p>
+
             <div className="absolute -bottom-8 -left-8 w-56 h-56 bg-[#C5A059]/20 rounded-full blur-3xl pointer-events-none animate-float-ambient -z-10" />
           </motion.div>
 
-          {/* Right Content with Staggered Entrance */}
+          {/* Right Narrative Column */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.65, delay: 0.08, ease: LUXURY_EASE }}
-            className={`lg:col-span-6 space-y-3.5 ${isStandalonePage ? 'text-center' : ''}`}
+            className={`lg:col-span-6 space-y-4 ${isStandalonePage ? 'text-center lg:text-left' : ''}`}
           >
-            <div className={`kicker-label ${isStandalonePage ? 'justify-center' : ''}`}>
-              <span className="w-5 h-[1.5px] bg-[#C5A059]" />
-              <span>ABOUT ISHANVI</span>
-              {isStandalonePage && <span className="w-5 h-[1.5px] bg-[#C5A059]" />}
-            </div>
+            <ChapterLabel
+              chapter="01"
+              label="ABOUT ISHANVI"
+              centered={isStandalonePage}
+              className={isStandalonePage ? 'lg:justify-start' : ''}
+            />
 
             <h2 className="heading-section text-[#102A1C]">
               More Than Just <br className="hidden sm:block" />
-              A Stay – A Better Tomorrow
+              A Stay — A Better Tomorrow
             </h2>
 
-            <p className={`text-lead ${isStandalonePage ? 'mx-auto' : ''}`}>
-              At Ishanvi Hostel & Accommodation, we provide a safe, comfortable and homely environment for students and working professionals. Our focus is on creating a supportive community where you can live, learn and grow with confidence.
+            <p className={`text-lead ${isStandalonePage ? 'mx-auto lg:mx-0' : ''}`}>
+              At ISHANVI Hostel &amp; Accommodation, we provide a safe, comfortable and homely environment for students and working professionals near ISMS Sankalp Business School, Ambegaon Bk, Pune. Our focus is on creating a supportive community where you can live, learn and grow with confidence.
             </p>
 
-            {/* 3 Pillars with staggered entrance & smooth icon hover */}
-            <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-4 pt-2">
-              {pillars.map(({ Icon, title }, idx) => (
+            {isStandalonePage && (
+              <p className="text-body text-[#4A5568] leading-relaxed">
+                Moving to a new city for management studies, engineering, or your first career role brings real responsibilities for both residents and families. We keep everyday living straightforward — clear room categories, structured entry guidelines, accessible warden support, and honest on-site walkthroughs before you decide.
+              </p>
+            )}
+
+            <EditorialDivider className="py-1" />
+
+            {/* 3 Unboxed Architectural Pillars */}
+            <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 sm:gap-5 pt-0.5">
+              {pillars.map(({ Icon, title, detail }, idx) => (
                 <motion.div
                   key={title}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.48, delay: 0.14 + idx * 0.08, ease: LUXURY_EASE }}
-                  whileHover={{ y: -4 }}
-                  className={`flex transition-all cursor-default group rounded-2xl bg-white/80 border border-[#EFEAE1] hover:border-[#DFB76C] hover:shadow-md ${
-                    isStandalonePage
-                      ? 'flex-col items-center justify-center text-center gap-2 p-3 sm:p-3.5'
-                      : 'xs:flex-col items-center xs:items-center sm:items-start gap-3 xs:gap-2 text-left xs:text-center sm:text-left p-3 xs:p-2.5 sm:p-3'
-                  }`}
+                  whileHover={{ y: -3 }}
+                  className="flex xs:flex-col items-center xs:items-center sm:items-start gap-3 xs:gap-2 text-left xs:text-center sm:text-left group cursor-default"
                 >
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FAF8F5] border border-[#EFEAE1] flex items-center justify-center text-[#C5A059] group-hover:bg-[#102A1C] group-hover:text-[#DFB76C] shrink-0 shadow-2xs transition-colors duration-300">
+                  <div className="w-11 h-11 rounded-full bg-white border border-[#EAE3D2] flex items-center justify-center text-[#C5A059] group-hover:bg-[#102A1C] group-hover:text-[#DFB76C] shrink-0 shadow-2xs transition-colors duration-300">
                     <Icon className="w-5 h-5 stroke-[1.75] transition-transform duration-300 group-hover:scale-110" />
                   </div>
-                  <h3 className="heading-card text-xs sm:text-sm text-[#102A1C] leading-snug">
-                    {title}
-                  </h3>
+                  <div className="space-y-0.5">
+                    <h3 className="heading-card text-xs sm:text-sm text-[#102A1C] leading-snug">
+                      {title}
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-[#5B6676] leading-snug">
+                      {detail}
+                    </p>
+                  </div>
                 </motion.div>
               ))}
             </div>
 
             {/* Action button */}
-            <div className={`pt-2 ${isStandalonePage ? 'flex justify-center' : ''}`}>
-              <motion.button
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onLearnMore}
-                className="btn-primary group"
-              >
-                <span>Know More</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </motion.button>
-            </div>
+            {onLearnMore && (
+              <div className={`pt-2 ${isStandalonePage ? 'flex justify-center lg:justify-start' : ''}`}>
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={onLearnMore}
+                  className="btn-primary group"
+                >
+                  <span>{isStandalonePage ? 'Schedule a Residence Visit' : 'Know More'}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </motion.button>
+              </div>
+            )}
           </motion.div>
         </div>
+
+        {/* Dedicated /about Editorial Photo Diptych (Genuine vs Concept Clarity) */}
+        {isStandalonePage && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: 0.65, ease: LUXURY_EASE }}
+            className="mt-12 sm:mt-16 pt-10 border-t border-[#EFEAE1] space-y-6"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div className="space-y-1.5">
+                <ChapterLabel chapter="02" label="SPACE & TRANSPARENCY" />
+                <h3 className="heading-section text-[#102A1C]">
+                  Showcase &amp; Concept Clarity
+                </h3>
+              </div>
+              <p className="text-body-sm text-[#5B6676] max-w-md">
+                Every illustrative mood visual is labeled clearly across the site so families know exactly what to verify in person during a tour.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+              <figure className="md:col-span-7 space-y-2">
+                <ClipRevealFrame direction="up" className="rounded-3xl border border-[#EFEAE1] shadow-md bg-[#FAF8F5]">
+                  <ParallaxFrame
+                    offset={12}
+                    className="aspect-[16/10] w-full"
+                  >
+                    <img
+                      src="/assets/images/hero_slide_flyer_clean.jpg"
+                      alt="Official ISHANVI Hostel showcase collage presenting room views"
+                      className="w-full h-full object-cover object-[70%_center]"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </ParallaxFrame>
+                </ClipRevealFrame>
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 image-source-note">
+                  <span className="font-semibold text-[#102A1C]">
+                    Official Room Showcase Visual
+                  </span>
+                  <span>Ambegaon Bk, Pune · Confirm unit layout on visit</span>
+                </figcaption>
+              </figure>
+
+              <figure className="md:col-span-5 space-y-2">
+                <ClipRevealFrame direction="up" delay={0.12} className="relative rounded-3xl bg-[#102A1C] border border-[#EFEAE1] shadow-md md:h-[calc(100%-26px)]">
+                  <ParallaxFrame
+                    offset={14}
+                    className="aspect-[16/10] md:aspect-auto md:h-full min-h-[220px] w-full"
+                  >
+                    <img
+                      src="/assets/images/about_room_hd_1793946868308.jpg"
+                      alt="Illustrative study bedroom concept representing quiet academic living"
+                      className="w-full h-full object-cover object-center"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </ParallaxFrame>
+                  <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+                    Illustrative Concept
+                  </span>
+                </ClipRevealFrame>
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 image-source-note">
+                  <span className="font-semibold text-[#102A1C]">
+                    Quiet Study Inspiration
+                  </span>
+                  <span>Illustrative Concept Only</span>
+                </figcaption>
+              </figure>
+            </div>
+          </motion.div>
+        )}
       </div>
     </section>
   );
 };
+
 

@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Phone, MapPin, Mail, MessageSquare, ArrowUp } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { EditorialDivider } from './CinematicReveal';
 
 interface FooterProps {
   onNavClick: (id: string) => void;
@@ -17,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
   return (
     <footer className="bg-[#0E2016] text-[#EFEAE1] pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-14 lg:pb-10 border-t border-[#1B3B2B] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 pb-6 sm:pb-8 lg:pb-10 border-b border-[#1B3B2B]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 pb-4 sm:pb-6 lg:pb-8">
           {/* Column 1: Logo & Tagline */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -47,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                 <a
                   href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
                   aria-label="Call ISHANVI Hostel"
-                  className="w-9 h-9 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
+                  className="w-10 h-10 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                 </a>
@@ -56,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp ISHANVI Hostel"
-                  className="w-9 h-9 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
+                  className="w-10 h-10 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
                 >
                   <MessageSquare className="w-4 h-4" />
                 </a>
@@ -65,7 +66,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="View ISHANVI Hostel on Google Maps"
-                  className="w-9 h-9 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
+                  className="w-10 h-10 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
                 >
                   <MapPin className="w-4 h-4" />
                 </a>
@@ -164,6 +165,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                   Visiting Hours: {HOSTEL_INFO.visitingHours}
                 </p>
                 <button
+                  type="button"
                   onClick={() => onOpenEnquiry()}
                   className="text-xs font-semibold text-[#DFB76C] hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
                 >
@@ -173,6 +175,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
             </div>
           </motion.div>
         </div>
+
+        <EditorialDivider tone="dark" className="pt-5 sm:pt-6" />
 
         {/* Bottom Bar */}
         <motion.div
@@ -186,10 +190,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
             © {new Date().getFullYear()} ISHANVI HOSTEL &amp; ACCOMMODATION. All Rights Reserved.
           </p>
           <motion.button
+            type="button"
             whileHover={{ y: -2, scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             onClick={scrollToTop}
-            className="flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-[#142E20] hover:bg-[#1B3B2B] text-white transition-colors cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-[#142E20] hover:bg-[#1B3B2B] text-white transition-colors cursor-pointer shrink-0"
             title="Back to Top"
           >
             <ArrowUp className="w-3.5 h-3.5 text-[#DFB76C]" />

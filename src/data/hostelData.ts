@@ -18,6 +18,7 @@ export interface RoomItem {
   occupancy: string;
   bathroom: string;
   furnishings: string[];
+  badge?: string;
 }
 
 export interface AmenityItem {
@@ -128,12 +129,13 @@ export const ROOMS_DATA: RoomItem[] = [
     kicker: 'EXTRA COMFORT & SPACE',
     tagline: 'Extra Comfort & Space',
     priceNote: 'Enquire for pricing · Contact us for availability',
-    image: '',
-    authenticImage: '',
+    image: '/assets/images/room_premium_auth.jpg',
+    authenticImage: '/assets/images/room_premium_auth.jpg',
+    badge: 'Illustrative Preview',
     iconType: 'crown',
-    description: 'Our most spacious option with upgraded furnishings and extra comfort.',
+    description: 'An upgraded comfort room category — please confirm exact layout, space, and furnishings during your visit.',
     dimensions: 'Confirm on visit',
-    occupancy: '1-2 Residents (Single / Sibling)',
+    occupancy: 'Confirm on visit',
     bathroom: 'Confirm on visit',
     furnishings: [
       'Comfortable bed with bedding',
@@ -244,7 +246,15 @@ export const ISHANVI_EXPERIENCE_PILLARS = [
   },
 ];
 
-export const DAILY_LIFESTYLE_TIMELINE = [
+export const DAILY_LIFESTYLE_TIMELINE: Array<{
+  time: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  tag: string;
+  badge?: string;
+}> = [
   {
     time: '07:30 AM',
     title: 'Fresh Morning Start & Quiet Prep',
@@ -260,8 +270,9 @@ export const DAILY_LIFESTYLE_TIMELINE = [
     subtitle: 'Quiet environment with Wi-Fi connectivity',
     description:
       'Whether preparing for exams or attending online college lectures, enjoy a calm environment for study. Confirm dedicated study room availability during your visit.',
-    image: '',
+    image: '/assets/images/amenity_study_lounge_1793879542441.jpg',
     tag: 'Peak Productivity',
+    badge: 'Illustrative Concept',
   },
   {
     time: '05:30 PM',
@@ -269,8 +280,9 @@ export const DAILY_LIFESTYLE_TIMELINE = [
     subtitle: 'Relaxation and community time after classes',
     description:
       'Unwind after intensive classes and connect with fellow residents. Please confirm available common areas during your visit.',
-    image: '',
+    image: '/assets/images/community_terrace_hd_1793946912508.jpg',
     tag: 'Social Balance',
+    badge: 'Illustrative Concept',
   },
   {
     time: '10:30 PM',
@@ -278,8 +290,9 @@ export const DAILY_LIFESTYLE_TIMELINE = [
     subtitle: 'Evening gate timings and peaceful quiet hours',
     description:
       'Quiet hours take effect. With night security focus and warden support, residents can rest peacefully for the day ahead.',
-    image: '/assets/images/hero_slide_room_hd.jpg',
+    image: '/assets/images/cta_room_hd_1793946882156.jpg',
     tag: 'Rest & Security',
+    badge: 'Illustrative Concept',
   },
 ];
 
@@ -321,10 +334,101 @@ export interface GalleryPhotoItem {
 }
 
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
-  { id: '6', title: 'Single Room', category: 'rooms', image: '/assets/images/room_single_auth.jpg', caption: 'Single room view with wooden wardrobe and daylight window — confirm furnishings on visit' },
-  { id: '7', title: 'Double / Sharing Room', category: 'rooms', image: '/assets/images/room_double_auth_clean.jpg', caption: 'Twin sharing room view with individual beds and wardrobe storage' },
-  { id: '12', title: 'ISHANVI Overview Showcase', category: 'campus', image: '/assets/images/hero_slide_flyer_clean.jpg', caption: 'ISHANVI promotional visual highlighting room views and student accommodation', objectPosition: 'object-[65%_center]' },
-  { id: '13', title: 'Student Living Concept', category: 'campus', image: '/assets/images/hero_student_hd_1793946854530.jpg', caption: 'Illustrative student living visual representing academic focus and accommodation near ISMS Sankalp', badge: 'Illustrative Concept' },
+  {
+    id: 'single-room-view',
+    title: 'Single Room',
+    category: 'rooms',
+    image: '/assets/images/room_single_auth.jpg',
+    caption: 'Single room view with wooden wardrobe, study desk, and daylight window — confirm furnishings on visit',
+  },
+  {
+    id: 'double-room-view',
+    title: 'Double / Sharing Room',
+    category: 'rooms',
+    image: '/assets/images/room_double_auth_clean.jpg',
+    caption: 'Twin sharing room view with individual beds and wardrobe storage — confirm exact layout on visit',
+  },
+  {
+    id: 'premium-room-preview',
+    title: 'Premium Room Preview',
+    category: 'rooms',
+    image: '/assets/images/room_premium_auth.jpg',
+    caption: 'Styled preview of the spacious room category with wardrobe and desk — confirm exact unit on visit',
+    badge: 'Illustrative Preview',
+  },
+  {
+    id: 'ishanvi-overview-showcase',
+    title: 'ISHANVI Overview Showcase',
+    category: 'campus',
+    image: '/assets/images/hero_slide_flyer_clean.jpg',
+    caption: 'ISHANVI promotional visual highlighting room views and student accommodation',
+    objectPosition: 'object-[68%_center]',
+  },
+  {
+    id: 'twin-study-room-concept',
+    title: 'Twin Room with Study Desks',
+    category: 'rooms',
+    image: '/assets/images/hero_room_clean_hd.jpg',
+    caption: 'Illustrative twin-sharing study layout — please confirm actual desk setup during your campus visit',
+    badge: 'Illustrative Concept',
+  },
+  {
+    id: 'study-lounge-concept',
+    title: 'Quiet Study Lounge Concept',
+    category: 'study',
+    image: '/assets/images/amenity_study_lounge_1793879542441.jpg',
+    caption: 'Illustrative reading and study environment visual — confirm dedicated study room availability on visit',
+    badge: 'Illustrative Concept',
+  },
+  {
+    id: 'study-bedroom-concept',
+    title: 'Focused Study Space Concept',
+    category: 'study',
+    image: '/assets/images/about_room_hd_1793946868308.jpg',
+    caption: 'Illustrative warm bedroom and desk concept representing calm academic living',
+    badge: 'Illustrative Concept',
+  },
+  {
+    id: 'recreation-lounge-concept',
+    title: 'Common Lounge Concept',
+    category: 'amenities',
+    image: '/assets/images/amenity_recreation_hub_1793879542921.jpg',
+    caption: 'Illustrative community lounge visual — please confirm available common areas during your visit',
+    badge: 'Illustrative Concept',
+  },
+  {
+    id: 'fitness-wellness-concept',
+    title: 'Wellness & Fitness Concept',
+    category: 'amenities',
+    image: '/assets/images/amenity_fitness_hd_1793946898388.jpg',
+    caption: 'Illustrative wellness area visual — confirm available fitness or recreation facilities during your visit',
+    badge: 'Illustrative Concept',
+  },
+  {
+    id: 'student-living-concept',
+    title: 'Student Living Concept',
+    category: 'campus',
+    image: '/assets/images/hero_student_clean_hd.jpg',
+    caption: 'Illustrative student welcome visual representing accommodation near ISMS Sankalp, Ambegaon Bk',
+    objectPosition: 'object-[60%_20%]',
+    badge: 'Illustrative Concept',
+  },
+  {
+    id: 'community-terrace-concept',
+    title: 'Evening Terrace Concept',
+    category: 'campus',
+    image: '/assets/images/community_terrace_hd_1793946912508.jpg',
+    caption: 'Illustrative evening community gathering concept — confirm outdoor spaces on visit',
+    badge: 'Illustrative Concept',
+  },
+  {
+    id: 'exterior-facade-concept',
+    title: 'Residence Exterior Concept',
+    category: 'campus',
+    image: '/assets/images/hero_ishanvi_facade_1793879538556.jpg',
+    caption: 'Illustrative architectural concept render only — visit in person to view the actual Ambegaon Bk property',
+    badge: 'Illustrative Concept',
+  },
 ];
 
 export const TESTIMONIALS_LIST: TestimonialItem[] = [
@@ -422,7 +526,7 @@ export const FAQS_DATA: FaqItem[] = [
   },
   {
     question: 'How do I enquire about pricing and reserve a room?',
-    answer: 'You can submit an online enquiry via the "Enquire Now" button on any room card, message our admissions desk directly on WhatsApp at +91 74209 41414, or call us to schedule a property tour.',
+    answer: 'You can prepare your enquiry details locally in your browser using the "Enquire Now" button and then continue through WhatsApp at +91 74209 41414 or call us directly to reach admissions and schedule a property tour.',
     category: 'admission',
   },
   {

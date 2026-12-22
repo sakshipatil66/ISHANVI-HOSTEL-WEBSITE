@@ -4,6 +4,7 @@ import { ShieldCheck, Camera, ClipboardCheck, Clock, PhoneCall, FileCheck2 } fro
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
+import { ParallaxFrame } from './CinematicReveal';
 
 interface HomeSafetySectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -55,25 +56,33 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
             className="lg:col-span-5 space-y-4 perspective-stage"
           >
             <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
-              <div className="relative z-10 rounded-2xl overflow-hidden aspect-[16/10] max-h-[245px] border-4 border-white shadow-xl bg-gradient-to-br from-[#0A1D12] via-[#123120] to-[#08150E] flex items-center justify-center">
-                <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full border border-[#DFB76C]/25 pointer-events-none animate-aura-slow" />
-                <div className="absolute -bottom-12 -left-12 w-40 h-40 rounded-full border border-[#DFB76C]/15 pointer-events-none" />
-                <div className="flex flex-col items-center justify-center -mt-8 relative z-10">
-                  <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/45 flex items-center justify-center animate-pulse-glow">
-                    <ShieldCheck className="w-8 h-8 text-[#DFB76C]" />
+              <div className="relative z-10 rounded-2xl overflow-hidden aspect-[16/10] max-h-[245px] border-4 border-white shadow-xl bg-[#0A1D12] group card-gold-sheen">
+                <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
+                  <img
+                    src="/assets/images/hero_student_clean_hd.jpg"
+                    alt="Illustrative reception desk concept representing supervised entry at ISHANVI Hostel"
+                    className="w-full h-full object-cover object-[60%_20%] transition-transform duration-700 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </ParallaxFrame>
+                <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
+                  Illustrative Concept
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/90 via-[#07170E]/40 to-[#07170E]/15 pointer-events-none" />
+                <div className="absolute bottom-3.5 left-4 right-4 text-white z-10 text-on-photo flex items-end gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#0A1D12]/85 border border-[#DFB76C]/50 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-5 h-5 text-[#DFB76C]" />
                   </div>
-                  <span className="text-[11px] uppercase tracking-[0.16em] text-[#DFB76C]/85 mt-2.5">
-                    ISHANVI Safety Desk
-                  </span>
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3.5 left-4 right-4 text-white z-10 text-on-photo">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#DFB76C]">
-                    Entry &amp; Visitor Protocol
-                  </p>
-                  <p className="font-serif text-base sm:text-lg font-bold mt-0.5 leading-snug">
-                    On-Site Warden Support &amp; Visitor Log
-                  </p>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-[#DFB76C]">
+                      Entry &amp; Visitor Protocol
+                    </p>
+                    <p className="font-serif text-base sm:text-lg font-bold mt-0.5 leading-snug">
+                      On-Site Warden Support &amp; Visitor Log
+                    </p>
+                  </div>
                 </div>
               </div>
             </TiltCard>
@@ -85,9 +94,11 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
                 <span>Resident Onboarding Checklist (KYC)</span>
               </div>
               <ul className="space-y-1.5">
-                {ADMISSION_KYC.map((item) => (
-                  <li key={item} className="text-xs sm:text-[13px] text-[#4A5568] flex items-start gap-2">
-                    <span className="text-[#C5A059] font-bold">·</span>
+                {ADMISSION_KYC.map((item, idx) => (
+                  <li key={item} className="text-xs sm:text-[13px] text-[#4A5568] flex items-start gap-2.5">
+                    <span className="font-mono text-[11px] font-semibold text-[#C5A059] tabular-nums shrink-0 mt-0.5">
+                      0{idx + 1}
+                    </span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -162,6 +173,7 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
               </div>
 
               <button
+                type="button"
                 onClick={() => onOpenEnquiry('Safety & Parent Visit Enquiry')}
                 className="text-xs font-bold text-[#8C6D2D] hover:text-[#102A1C] transition-colors cursor-pointer"
               >

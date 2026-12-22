@@ -81,7 +81,7 @@ interface PageSeoData {
 
 export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
   home: {
-    title: 'ISHANVI | Luxury Hostel & Accommodation near ISMS Sankalp Ambegaon Pune',
+    title: 'ISHANVI Hostel & Accommodation | Ambegaon Pune near ISMS Sankalp',
     description:
       'Safe, secure, and well-managed hostel accommodation in Ambegaon Pune near ISMS Sankalp Business School. Featuring furnished single and sharing rooms, 24/7 security, and Wi-Fi connectivity.',
     keywords:
@@ -89,31 +89,31 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
     path: '/',
   },
   about: {
-    title: 'About Us | ISHANVI Hostel & Accommodation Ambegaon Bk Pune',
+    title: 'About Us | ISHANVI Hostel & Accommodation, Ambegaon Pune',
     description:
-      'Learn about ISHANVI Hostel & Accommodation near ISMS Sankalp Business School, Ambegaon Bk, Pune. Discover our mission to provide scholars and professionals with a quiet, secure, and supportive living environment.',
+      'Learn about ISHANVI Hostel & Accommodation near ISMS Sankalp Business School, Ambegaon Bk, Pune, focused on calm, secure, and supportive living.',
     keywords:
       'About ISHANVI Hostel, Hostel Ambegaon Pune background, student accommodation values, safe hostel near ISMS Sankalp, hostel facilities Pune',
     path: '/about',
   },
   rooms: {
-    title: 'Rooms & Pricing Enquiry | Single & Sharing Rooms | ISHANVI Hostel Pune',
+    title: 'Rooms & Enquiries | Single & Sharing | ISHANVI Hostel Pune',
     description:
-      'Explore Single, Double, and Premium Rooms at ISHANVI Hostel in Ambegaon Bk Pune. Contact us for pricing, current availability, and exact room specifications during your visit.',
+      'Explore Single, Double, and Premium Rooms at ISHANVI Hostel in Ambegaon Bk Pune. Contact us for pricing, current availability, and room details on visit.',
     keywords:
       'Hostel rooms in Ambegaon Pune, Single room hostel Pune, Double sharing hostel near ISMS Sankalp, Premium room hostel, hostel room price Ambegaon',
     path: '/rooms',
   },
   amenities: {
-    title: 'Hostel Amenities & Facilities | Wi-Fi, Security & Support | ISHANVI Pune',
+    title: 'Amenities & Facilities | Wi-Fi & Security | ISHANVI Hostel',
     description:
-      'Learn about living amenities at ISHANVI Hostel in Ambegaon Pune, including Wi-Fi connectivity, 24/7 security focus, housekeeping support, and calm study-friendly living. Confirm available facilities on visit.',
+      'Learn about everyday living amenities at ISHANVI Hostel in Ambegaon Pune, including Wi-Fi connectivity, 24/7 security focus, and housekeeping support.',
     keywords:
       'Hostel amenities Pune, hostel with Wi-Fi Ambegaon, secure hostel Ambegaon Bk, student hostel near ISMS Sankalp',
     path: '/amenities',
   },
   gallery: {
-    title: 'Photo Gallery | Property Rooms & Facilities | ISHANVI Hostel Pune',
+    title: 'Photo Gallery | Rooms & Living Spaces | ISHANVI Hostel Pune',
     description:
       'Browse ISHANVI Hostel room views alongside representative concept visuals of living spaces and amenities in Ambegaon Bk, Pune.',
     keywords:
@@ -121,17 +121,17 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
     path: '/gallery',
   },
   reviews: {
-    title: 'Resident Reviews & Testimonials | ISHANVI Hostel Ambegaon Pune',
+    title: 'Resident & Parent Reviews | ISHANVI Hostel Ambegaon Pune',
     description:
-      'Read reviews and feedback shared by students, parents, and working professionals about ISHANVI Hostel near ISMS Sankalp Business School in Ambegaon Bk, Pune.',
+      'Read feedback shared by students, parents, and working professionals about ISHANVI Hostel near ISMS Sankalp Business School in Ambegaon Bk, Pune.',
     keywords:
       'Hostel reviews Ambegaon Pune, ISHANVI hostel feedback, student feedback ISMS Sankalp hostel, safe hostel reviews Pune',
     path: '/reviews',
   },
   contact: {
-    title: 'Contact & Admissions Desk | ISHANVI Hostel Ambegaon Bk Pune',
+    title: 'Contact & Admissions | ISHANVI Hostel Ambegaon Bk Pune',
     description:
-      'Get in touch with ISHANVI Hostel & Accommodation. Located near ISMS Sankalp Business School, Ambegaon Bk, Pune. Call +91 74209 41414 for room bookings, price details, and campus tours.',
+      'Contact ISHANVI Hostel near ISMS Sankalp Business School, Ambegaon Bk, Pune. Call +91 74209 41414 for room details, enquiries, and campus tours.',
     keywords:
       'Contact ISHANVI Hostel, Hostel phone number Ambegaon, hostel address near ISMS Sankalp, book hostel room Pune, admissions desk ISHANVI',
     path: '/contact',
@@ -145,13 +145,17 @@ function getPageFromLocation(): PageRoute {
   if (typeof window === 'undefined') return 'home';
 
   const pathname =
-    window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+    window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
 
   if (ROUTE_PATH_MAP[pathname]) {
     return ROUTE_PATH_MAP[pathname];
   }
 
-  const hash = window.location.hash.toLowerCase().replace(/^#\/?/, '');
+  const hash = window.location.hash
+    .toLowerCase()
+    .split('?')[0]
+    .replace(/^#\/?/, '')
+    .replace(/\/+$/, '');
 
   if (hash) {
     const hashPath = `/${hash}`;
@@ -230,9 +234,7 @@ export default function App() {
     setMetaTag('name', 'twitter:title', seo.title);
     setMetaTag('name', 'twitter:description', seo.description);
 
-    const canonicalUrl = `https://ishanvihostel.com${
-      seo.path === '/' ? '' : seo.path
-    }`;
+    const canonicalUrl = `https://ishanvihostel.com${seo.path}`;
 
     setMetaTag('property', 'og:url', canonicalUrl);
 
@@ -266,20 +268,38 @@ export default function App() {
   }, []);
 
   // Multi-page navigation handler.
-  const handlePageChange = (target: string) => {
+  const handlePageChange = useCallback((target: string) => {
+    const normalized =
+      target
+        .trim()
+        .toLowerCase()
+        .split('?')[0]
+        .replace(/^#/, '')
+        .replace(/\/+$/, '') || '/';
+    const withLeadingSlash = normalized.startsWith('/')
+      ? normalized
+      : `/${normalized}`;
+
     const page: PageRoute =
-      ROUTE_PATH_MAP[target] ||
-      (target in PAGE_TO_PATH ? (target as PageRoute) : 'home');
+      ROUTE_PATH_MAP[normalized] ||
+      ROUTE_PATH_MAP[withLeadingSlash] ||
+      (normalized in PAGE_TO_PATH ? (normalized as PageRoute) : 'home');
 
     const path = PAGE_TO_PATH[page] || '/';
 
-    if (window.location.pathname !== path) {
-      window.history.pushState({ page }, '', path);
+    try {
+      const currentPath =
+        window.location.pathname.replace(/\/+$/, '') || '/';
+      if (currentPath !== path || window.location.hash) {
+        window.history.pushState({ page }, '', path);
+      }
+    } catch {
+      // Ignore history API restrictions in sandboxed origins.
     }
 
     setActivePage(page);
     window.scrollTo({ top: 0, behavior: 'auto' });
-  };
+  }, []);
 
   const handleOpenEnquiry = (roomName?: string) => {
     setSelectedRoomForEnquiry(roomName);
@@ -293,7 +313,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#222B25] font-sans selection:bg-[#102A1C] selection:text-[#DFB76C] overflow-x-hidden">
+      <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#222B25] font-sans selection:bg-[#102A1C] selection:text-[#DFB76C] overflow-x-clip">
         {/* Cinematic Logo Intro Animation */}
         {showLogoIntro && (
           <OpeningLogoIntro onComplete={handleLogoIntroComplete} />
@@ -374,9 +394,9 @@ export default function App() {
                     title="About ISHANVI"
                     titleAccent="Residence"
                     subtitle="Discover our philosophy of providing a peaceful sanctuary for scholars and professionals in Ambegaon Bk, Pune."
-                    imageSrc="/assets/images/hero_slide_resident_hd.jpg"
-                    imageAlt="Illustrative welcome hero showing a smiling student at ISHANVI Hostel & Accommodation"
-                    imagePosition="object-[60%_18%] md:object-center"
+                    imageSrc="/assets/images/hero_ishanvi_facade_1793879538556.jpg"
+                    imageAlt="Illustrative exterior concept render for ISHANVI Hostel & Accommodation in Ambegaon Bk, Pune"
+                    imagePosition="object-center"
                     badge="Illustrative Concept"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
@@ -413,8 +433,10 @@ export default function App() {
                     title="Rooms Designed"
                     titleAccent="For Your Comfort"
                     subtitle="Explore Single, Double, and Premium room categories at ISHANVI Hostel in Ambegaon Bk, Pune. Please confirm exact furnishings and specifications during your visit."
-                    imageSrc="/assets/images/room_single_auth.jpg"
-                    imageAlt="Single Room with study desk, wooden wardrobe, and daylight window at ISHANVI Hostel"
+                    imageSrc="/assets/images/room_premium_auth.jpg"
+                    imageAlt="Styled preview of the Premium Room category at ISHANVI Hostel Pune"
+                    imagePosition="object-center"
+                    badge="Illustrative Preview"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -445,6 +467,10 @@ export default function App() {
                     title="Comprehensive"
                     titleAccent="Living Amenities"
                     subtitle="Explore everyday living amenities supporting focused study, Wi-Fi connectivity, power backup, and security focus. Confirm specific facilities during your visit."
+                    imageSrc="/assets/images/amenity_recreation_hub_1793879542921.jpg"
+                    imageAlt="Illustrative common lounge concept visual for ISHANVI Hostel & Accommodation"
+                    imagePosition="object-center"
+                    badge="Illustrative Concept"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -469,9 +495,10 @@ export default function App() {
                     title="A Glimpse"
                     titleAccent="Of Our Spaces"
                     subtitle="Explore available ISHANVI room views, accommodation showcase visuals, and student living imagery."
-                    imageSrc="/assets/images/hero_slide_flyer_clean.jpg"
-                    imageAlt="Official ISHANVI Hostel and Accommodation showcase visual"
-                    imagePosition="object-[65%_center] md:object-center"
+                    imageSrc="/assets/images/community_terrace_hd_1793946912508.jpg"
+                    imageAlt="Illustrative open rooftop terrace concept overlooking Pune hills"
+                    imagePosition="object-center"
+                    badge="Illustrative Concept"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -495,6 +522,10 @@ export default function App() {
                     title="What Our Residents"
                     titleAccent="& Parents Say"
                     subtitle="Feedback and experiences shared by students, working professionals, and parents regarding ISHANVI Hostel."
+                    imageSrc="/assets/images/amenity_study_lounge_1793879542441.jpg"
+                    imageAlt="Illustrative quiet study lounge concept visual for ISHANVI Hostel"
+                    imagePosition="object-center"
+                    badge="Illustrative Concept"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -520,6 +551,10 @@ export default function App() {
                     title="Contact &"
                     titleAccent="Admissions Desk"
                     subtitle="We welcome prospective residents and parents for room tours, pricing details, and admissions assistance near ISMS Sankalp."
+                    imageSrc="/assets/images/hero_student_clean_hd.jpg"
+                    imageAlt="Illustrative reception desk concept visual representing admissions support at ISHANVI Hostel"
+                    imagePosition="object-[60%_20%] md:object-center"
+                    badge="Illustrative Concept"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />

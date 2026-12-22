@@ -9,10 +9,11 @@ import {
   Maximize2,
   X,
 } from 'lucide-react';
-import { ROOMS_DATA, RoomItem } from '../data/hostelData';
+import { ROOMS_DATA, HOSTEL_INFO, RoomItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { useDialogFocus } from '../lib/useDialogFocus';
 import { TiltCard } from './TiltCard';
+import { ParallaxFrame, ClipRevealFrame, ChapterLabel } from './CinematicReveal';
 
 interface RoomsSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -105,7 +106,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     alt="Furnished Single Room with private study desk and wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune"
                     className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[0].id)} transition-transform duration-700 group-hover:scale-105`}
                     referrerPolicy="no-referrer"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
@@ -127,11 +128,19 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               <p className="text-lead text-[#4A5568] max-w-lg">
                 {ROOMS_DATA[0].description}
               </p>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5B6676]">
+                <span className="font-semibold text-[#102A1C]">{ROOMS_DATA[0].occupancy}</span>
+                <span aria-hidden="true">·</span>
+                <span>Bathroom: {ROOMS_DATA[0].bathroom}</span>
+                <span aria-hidden="true">·</span>
+                <span>Desk &amp; Wardrobe</span>
+              </div>
               <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
                 {ROOMS_DATA[0].priceNote}
               </p>
               <div className="pt-2">
                 <button
+                  type="button"
                   onClick={() => onOpenEnquiry(ROOMS_DATA[0].name)}
                   className="btn-primary !py-3 !px-6 text-xs sm:text-sm min-h-[44px] group"
                 >
@@ -163,11 +172,19 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               <p className="text-lead text-[#4A5568] max-w-lg">
                 {ROOMS_DATA[1].description}
               </p>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5B6676]">
+                <span className="font-semibold text-[#102A1C]">{ROOMS_DATA[1].occupancy}</span>
+                <span aria-hidden="true">·</span>
+                <span>Bathroom: {ROOMS_DATA[1].bathroom}</span>
+                <span aria-hidden="true">·</span>
+                <span>Twin Beds</span>
+              </div>
               <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
                 {ROOMS_DATA[1].priceNote}
               </p>
               <div className="pt-2">
                 <button
+                  type="button"
                   onClick={() => onOpenEnquiry(ROOMS_DATA[1].name)}
                   className="btn-primary !py-3 !px-6 text-xs sm:text-sm min-h-[44px] group"
                 >
@@ -191,7 +208,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     alt="Furnished Double Sharing Twin Room layout at ISHANVI Hostel Ambegaon Bk Pune"
                     className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[1].id)} transition-transform duration-700 group-hover:scale-105`}
                     referrerPolicy="no-referrer"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
@@ -221,14 +238,25 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
                 >
                   {ROOMS_DATA[2].image ? (
-                    <img
-                      src={ROOMS_DATA[2].image}
-                      alt="Premium Room preview at ISHANVI Hostel Ambegaon Bk Pune"
-                      className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[2].id)} transition-transform duration-500 group-hover:scale-105`}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <>
+                      <img
+                        src={ROOMS_DATA[2].image}
+                        alt="Premium Room illustrative preview with wooden wardrobe, twin beds, and study desk at ISHANVI Hostel Ambegaon Bk Pune"
+                        className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[2].id)} transition-transform duration-500 group-hover:scale-105`}
+                        referrerPolicy="no-referrer"
+                        loading="eager"
+                        decoding="async"
+                      />
+                      {ROOMS_DATA[2].badge && (
+                        <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                          {ROOMS_DATA[2].badge}
+                        </span>
+                      )}
+                      <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <Maximize2 className="w-3.5 h-3.5 text-[#DFB76C]" />
+                        <span>Inspect Room</span>
+                      </span>
+                    </>
                   ) : (
                     <span className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
                       <span className="absolute -top-16 -right-16 w-48 h-48 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
@@ -259,11 +287,19 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               <p className="text-lead text-[#4A5568] max-w-lg">
                 {ROOMS_DATA[2].description}
               </p>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5B6676]">
+                <span className="font-semibold text-[#102A1C]">{ROOMS_DATA[2].occupancy}</span>
+                <span aria-hidden="true">·</span>
+                <span>Bathroom: {ROOMS_DATA[2].bathroom}</span>
+                <span aria-hidden="true">·</span>
+                <span>Illustrative Preview</span>
+              </div>
               <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
                 {ROOMS_DATA[2].priceNote}
               </p>
               <div className="pt-2">
                 <button
+                  type="button"
                   onClick={() => onOpenEnquiry(ROOMS_DATA[2].name)}
                   className="btn-primary !py-3 !px-6 text-xs sm:text-sm min-h-[44px] group"
                 >
@@ -272,6 +308,48 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
               </div>
+            </div>
+          </motion.div>
+
+          {/* Quick Visual Walkthrough Note for Families */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: 0.55, ease: LUXURY_EASE }}
+            className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center rounded-3xl bg-white border border-[#EFEAE1] p-5 sm:p-7 shadow-sm"
+          >
+            <div className="md:col-span-5">
+              <ClipRevealFrame direction="left" className="relative rounded-2xl border border-[#EFEAE1] bg-[#FAF8F5]">
+                <ParallaxFrame
+                  offset={10}
+                  className="aspect-[16/10] w-full"
+                >
+                  <img
+                    src="/assets/images/hero_room_clean_hd.jpg"
+                    alt="Illustrative twin-sharing room with study desks concept"
+                    className="w-full h-full object-cover object-center"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </ParallaxFrame>
+                <span className="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+                  Illustrative Concept
+                </span>
+              </ClipRevealFrame>
+            </div>
+            <div className="md:col-span-7 space-y-2.5 text-left">
+              <ChapterLabel chapter="02" label="VERIFY IN PERSON" />
+              <h2 className="heading-card text-lg sm:text-xl text-[#102A1C]">
+                See Every Room Before You Decide
+              </h2>
+              <p className="text-body text-[#4A5568] leading-relaxed">
+                Room layouts, natural light, study desk placement, and washroom attachments can vary by unit. Visit our Ambegaon Bk residence during visiting hours ({HOSTEL_INFO.visitingHours}) to inspect available rooms directly with the warden.
+              </p>
+              <p className="image-source-note">
+                Note: Concept and styled preview images carry clear labels; actual furnishings are confirmed on visit.
+              </p>
             </div>
           </motion.div>
 
@@ -305,7 +383,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 {
                   emoji: '🧹',
                   title: 'Housekeeping Support',
-                  desc: 'Regular cleaning and washroom upkeep support handled by residence staff.',
+                  desc: 'Housekeeping and upkeep support for rooms and shared areas — confirm cleaning schedules during your visit.',
                 },
                 {
                   emoji: '🛡️',
@@ -401,6 +479,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     </p>
                   </div>
                   <motion.button
+                    type="button"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => {
@@ -447,6 +526,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
 
           {onViewAllRooms && (
             <button
+              type="button"
               onClick={onViewAllRooms}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#102A1C] hover:text-[#856626] transition-colors cursor-pointer group self-start sm:self-auto"
             >
@@ -478,59 +558,67 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     aria-label={`Enquire about ${room.name}`}
                     className="absolute inset-0 z-30 cursor-pointer rounded-3xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102A1C]"
                   />
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5] card-gold-sheen">
-                    {room.image ? (
-                      <img
-                        src={room.image}
-                        alt={`${room.name} fully furnished accommodation with bed, study desk and wooden wardrobe at ISHANVI Hostel Ambegaon Pune`}
-                        className={`w-full h-full object-cover ${getRoomObjectPosition(room.id)} transition-transform duration-700 ease-out group-hover:scale-105`}
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-                        <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
-                        <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/45 flex items-center justify-center mb-3 transition-transform duration-500 group-hover:scale-105 shadow-[0_0_20px_rgba(223,183,108,0.18)]">
-                          <Crown className="w-7 h-7 text-[#DFB76C]" />
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5] card-gold-sheen">
+                      {room.image ? (
+                        <>
+                          <img
+                            src={room.image}
+                            alt={`${room.name} — ${room.tagline} at ISHANVI Hostel Ambegaon Bk Pune${room.badge ? ` (${room.badge})` : ''}`}
+                            className={`w-full h-full object-cover ${getRoomObjectPosition(room.id)} transition-transform duration-700 ease-out group-hover:scale-105`}
+                            referrerPolicy="no-referrer"
+                            loading="eager"
+                            decoding="async"
+                          />
+                          {room.badge && (
+                            <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                              {room.badge}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                          <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
+                          <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/45 flex items-center justify-center mb-3 transition-transform duration-500 group-hover:scale-105 shadow-[0_0_20px_rgba(223,183,108,0.18)]">
+                            <Crown className="w-7 h-7 text-[#DFB76C]" />
+                          </div>
+                          <p className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
+                            {room.name}
+                          </p>
+                          <p className="text-[11px] uppercase tracking-[0.14em] text-[#EAE3D2]/85 mt-1.5">
+                            View Room on Campus Visit
+                          </p>
                         </div>
-                        <p className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
-                          {room.name}
-                        </p>
-                        <p className="text-[11px] uppercase tracking-[0.14em] text-[#EAE3D2]/85 mt-1.5">
-                          View Room on Campus Visit
-                        </p>
-                      </div>
-                    )}
-                    <span className="absolute top-3 left-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/70 backdrop-blur-sm border border-[#DFB76C]/35 text-[10px] font-mono text-[#DFB76C]">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  {/* Card Footer Bar */}
-                  <div className="p-4 sm:p-5 flex items-center justify-between gap-3 bg-white border-t border-[#EFEAE1]/60 mt-auto">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-[#FAF8F5] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-white transition-colors duration-300">
-                        {getRoomIcon(room.iconType)}
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="heading-card text-[#102A1C] group-hover:text-[#1B3B2B] transition-colors truncate">
-                          {room.name}
-                        </h3>
-                        <p className="text-caption mt-0.5 truncate">{room.tagline}</p>
-                      </div>
+                      )}
                     </div>
 
-                    <div className="w-8 h-8 rounded-full bg-[#8C6D2D] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:bg-[#102A1C] transition-colors duration-300">
-                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    {/* Card Footer Bar — faithful to Reference #1 */}
+                    <div className="p-4 sm:p-5 flex items-center justify-between gap-3 bg-white border-t border-[#EFEAE1]/60 mt-auto">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-full bg-[#FAF8F5] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-white transition-colors duration-300">
+                          {getRoomIcon(room.iconType)}
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="heading-card text-[#102A1C] group-hover:text-[#1B3B2B] transition-colors truncate">
+                            {room.name}
+                          </h3>
+                          <p className="text-caption mt-0.5 truncate">{room.tagline}</p>
+                        </div>
+                      </div>
+
+                      <div className="w-8 h-8 rounded-full bg-[#8C6D2D] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:bg-[#102A1C] transition-colors duration-300">
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </div>
                     </div>
-                  </div>
-                </article>
-              </TiltCard>
-            </motion.div>
-          ))}
+                  </article>
+                </TiltCard>
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="mt-4 text-center image-source-note">
+            Single and Double room views shown above · Premium Room displays a clearly labeled illustrative preview. Confirm exact layouts during your visit.
+          </p>
         </div>
-      </div>
     </section>
   );
 };

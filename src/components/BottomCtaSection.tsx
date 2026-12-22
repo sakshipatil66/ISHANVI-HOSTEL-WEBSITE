@@ -4,6 +4,7 @@ import { MessageSquare, ArrowRight, Phone, MapPin, Sparkles, CheckCircle2 } from
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
+import { ParallaxFrame } from './CinematicReveal';
 
 interface BottomCtaSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -65,6 +66,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
 
               <div className={`pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 ${centered ? 'justify-center' : ''}`}>
                 <motion.button
+                  type="button"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => onOpenEnquiry('Final CTA Booking')}
@@ -105,14 +107,19 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               >
                 <TiltCard maxTilt={4} className="rounded-2xl gold-frame-offset">
                   <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] max-h-[260px] bg-[#FAF8F5] group card-gold-sheen">
-                    <img
-                      src="/assets/images/hero_slide_room_hd.jpg"
-                      alt="Furnished twin room with wooden wardrobe and daylight window at ISHANVI Hostel Ambegaon Bk Pune"
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
+                      <img
+                        src="/assets/images/cta_room_hd_1793946882156.jpg"
+                        alt="Illustrative sunlit bedroom concept with study desk and calm interiors for ISHANVI Hostel"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ParallaxFrame>
+                    <span className="absolute top-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
+                      Illustrative Concept
+                    </span>
                   </div>
                 </TiltCard>
               </motion.div>

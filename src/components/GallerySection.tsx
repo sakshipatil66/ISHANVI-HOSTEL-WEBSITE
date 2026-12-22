@@ -5,6 +5,7 @@ import { GALLERY_PHOTOS } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { useDialogFocus, isEditableEventTarget } from '../lib/useDialogFocus';
 import { TiltCard } from './TiltCard';
+import { ParallaxFrame, ClipRevealFrame, EditorialDivider } from './CinematicReveal';
 
 interface GallerySectionProps {
   onViewAllGallery?: () => void;
@@ -120,6 +121,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
           {onViewAllGallery && (
             <motion.button
+              type="button"
               whileHover={{ x: 2 }}
               whileTap={{ scale: 0.97 }}
               onClick={onViewAllGallery}
@@ -131,6 +133,64 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
           )}
         </motion.div>
 
+        {/* Curated Featured Room Diptych on Dedicated /gallery Page */}
+        {isStandalonePage && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: 0.6, ease: LUXURY_EASE }}
+            className="mb-10 sm:mb-12 space-y-6"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+              <figure className="md:col-span-7 space-y-2">
+                <ClipRevealFrame direction="up" className="relative rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl">
+                  <ParallaxFrame offset={12} className="aspect-[16/10] w-full">
+                    <img
+                      src="/assets/images/room_single_auth.jpg"
+                      alt="Single room with wooden wardrobe, study desk, and daylight window at ISHANVI Hostel"
+                      className="w-full h-full object-cover object-center"
+                      referrerPolicy="no-referrer"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </ParallaxFrame>
+                  <span className="absolute bottom-3 left-3 z-10 px-3 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7] pointer-events-none">
+                    Featured Room View
+                  </span>
+                </ClipRevealFrame>
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#EAE3D2]/80">
+                  <span className="font-semibold text-[#DFB76C]">Single Room</span>
+                  <span>Private room view · Confirm exact unit furnishings on visit</span>
+                </figcaption>
+              </figure>
+
+              <figure className="md:col-span-5 space-y-2">
+                <ClipRevealFrame direction="up" delay={0.12} className="relative rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl md:h-[calc(100%-26px)]">
+                  <ParallaxFrame offset={14} className="aspect-[16/10] md:aspect-auto md:h-full min-h-[210px] w-full">
+                    <img
+                      src="/assets/images/room_double_auth_clean.jpg"
+                      alt="Double sharing room with individual beds and wardrobe storage at ISHANVI Hostel"
+                      className="w-full h-full object-cover object-center"
+                      referrerPolicy="no-referrer"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </ParallaxFrame>
+                  <span className="absolute bottom-3 left-3 z-10 px-3 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7] pointer-events-none">
+                    Twin Sharing View
+                  </span>
+                </ClipRevealFrame>
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#EAE3D2]/80">
+                  <span className="font-semibold text-[#DFB76C]">Double / Sharing</span>
+                  <span>Shared room layout · Ambegaon Bk</span>
+                </figcaption>
+              </figure>
+            </div>
+            <EditorialDivider tone="dark" className="pt-2" />
+          </motion.div>
+        )}
+
         {/* Category Filters for Standalone Page */}
         {isStandalonePage && (
           <div className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8 pb-3 border-b border-white/15">
@@ -139,11 +199,13 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               return (
                 <button
                   key={cat.id}
+                  type="button"
+                  aria-pressed={isSelected}
                   onClick={() => {
                     setSelectedCategory(cat.id);
                     setLightboxIndex(null);
                   }}
-                  className={`relative px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                  className={`relative px-3.5 sm:px-4 py-2 min-h-[40px] rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     isSelected
                       ? 'text-[#102A1C]'
                       : 'bg-white/10 text-[#FDFBF7] hover:text-[#DFB76C] hover:bg-white/15 border border-white/20'
@@ -165,7 +227,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
         {/* Photos Grid: Distinct Editorial Exhibition Layout on /gallery & Clean Tiles on / */}
         {isStandalonePage ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 perspective-stage">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 perspective-stage">
             <AnimatePresence mode="popLayout">
               {displayPhotos.map((photo, index) => (
                 <motion.div
@@ -194,12 +256,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                           alt={`${photo.title} - ${photo.caption}`}
                           className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
                           referrerPolicy="no-referrer"
-                          loading="lazy"
+                          loading={index < 6 ? 'eager' : 'lazy'}
                           decoding="async"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#08160E]/65 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none" />
                         <span className="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/35 text-[10px] font-mono text-[#DFB76C] pointer-events-none">
-                          0{index + 1}
+                          {String(index + 1).padStart(2, '0')}
                         </span>
                         {photo.badge && (
                           <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
@@ -232,14 +294,14 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             </AnimatePresence>
           </div>
         ) : (
-          <div className={`grid gap-3 sm:gap-4 perspective-stage ${displayPhotos.length <= 3 ? 'grid-cols-1 sm:grid-cols-3' : displayPhotos.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'}`}>
+          <div className={`grid gap-3 sm:gap-4 perspective-stage ${displayPhotos.length <= 3 ? 'grid-cols-1 sm:grid-cols-3' : displayPhotos.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : displayPhotos.length === 5 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' : 'grid-cols-2 md:grid-cols-4'}`}>
             {displayPhotos.map((photo, index) => (
               <motion.div
                 key={photo.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.5, delay: index * 0.06, ease: LUXURY_EASE }}
+                transition={{ duration: 0.45, delay: Math.min(index, 5) * 0.04, ease: LUXURY_EASE }}
                 className={displayPhotos.length === 5 && index === 4 ? 'col-span-2 sm:col-span-1' : ''}
               >
                 <TiltCard
@@ -258,10 +320,11 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                       alt={photo.title}
                       className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-110`}
                       referrerPolicy="no-referrer"
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                     />
-                    <span className="absolute inset-0 bg-gradient-to-t from-[#07170E]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                    <span className="absolute bottom-2.5 left-3 right-3 z-10 text-xs font-serif font-semibold text-[#FDFBF7] truncate opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-on-photo pointer-events-none">
+                    <span className="absolute inset-0 bg-gradient-to-t from-[#07170E]/85 via-[#07170E]/20 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                    <span className="absolute bottom-2.5 left-3 right-3 z-10 text-xs font-serif font-semibold text-[#FDFBF7] truncate opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 text-on-photo pointer-events-none text-left">
                       {photo.title}
                     </span>
                     {photo.badge && (
@@ -274,6 +337,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               </motion.div>
             ))}
           </div>
+        )}
+
+        {!isStandalonePage && (
+          <p className="mt-4 text-center text-[11px] text-[#EAE3D2]/75 tracking-[0.03em]">
+            Click any frame to inspect · Room showcase views and clearly labeled illustrative concepts.
+          </p>
         )}
       </div>
 
@@ -307,6 +376,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             </motion.button>
 
             <motion.button
+              type="button"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={(e) => {
@@ -320,6 +390,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             </motion.button>
 
             <motion.button
+              type="button"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={(e) => {

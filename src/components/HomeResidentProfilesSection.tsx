@@ -179,6 +179,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
 
                 <div className="px-5 pb-5 sm:px-6 sm:pb-6">
                   <motion.button
+                    type="button"
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => onOpenEnquiry(track.ctaTarget)}

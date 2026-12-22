@@ -81,8 +81,20 @@ export const HomeLivingExperienceSection: React.FC = () => {
               maxTilt={3.5}
               className="w-full rounded-3xl bg-gradient-to-br from-[#0A1E13] via-[#102A1C] to-[#173A27] text-white p-6 sm:p-7 border border-[#DFB76C]/35 shadow-xl flex flex-col justify-between overflow-hidden relative"
             >
+              <img
+                src="/assets/images/about_room_hd_1793946868308.jpg"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-center opacity-18 pointer-events-none"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/92 via-[#102A1C]/86 to-[#0A1E13]/92 pointer-events-none" />
               <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
               <div className="absolute -bottom-24 -left-16 w-48 h-48 rounded-full bg-[#DFB76C]/10 blur-2xl pointer-events-none" />
+              <span className="absolute bottom-3 right-4 z-10 text-[10px] uppercase tracking-[0.12em] text-white/50 pointer-events-none">
+                Illustrative Concept Background
+              </span>
 
               <div className="relative z-10 space-y-3">
                 <span className="inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-[#DFB76C]">

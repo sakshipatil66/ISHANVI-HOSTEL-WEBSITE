@@ -3,7 +3,7 @@
 @theme {
   --breakpoint-xs: 24rem;
   --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --color-cream-50: #FDFBF7;
   --color-cream-100: #FAF8F2;
   --color-cream-200: #F3EFE6;
@@ -18,7 +18,7 @@
 }
 
 :root {
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 
@@ -27,7 +27,7 @@
 }
 
 .font-sans {
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 /* ========================================================
@@ -384,9 +384,10 @@ img {
   perspective: 1100px;
 }
 
-.tilt-card-surface {
-  transform-style: preserve-3d;
-  will-change: transform;
+@media (pointer: fine) {
+  .tilt-card-surface:hover {
+    will-change: transform;
+  }
 }
 
 .card-gold-sheen {
@@ -459,7 +460,7 @@ img {
 
 .animate-hero-progress {
   transform-origin: left center;
-  animation: heroProgressFill var(--slide-duration, 3000ms) linear forwards;
+  animation: heroProgressFill var(--slide-duration, 5000ms) linear forwards;
 }
 
 .gold-frame-offset {
@@ -486,6 +487,27 @@ img {
     linear-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(197, 160, 89, 0.08) 1px, transparent 1px);
   background-size: 40px 40px;
+}
+
+/* Soft botanical ivory backdrop inspired by the master layout reference */
+.ivory-editorial-band {
+  background:
+    radial-gradient(ellipse 60% 55% at 0% 10%, rgba(223, 183, 108, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 100% 90%, rgba(16, 42, 28, 0.045), transparent 70%),
+    #FDFBF7;
+}
+
+/* Subtle top-right arched editorial image frame matching Reference #6 */
+.arch-editorial-frame {
+  border-radius: 1.5rem 5rem 1.5rem 1.5rem;
+}
+
+/* Unboxed crisp visual classification caption beneath frames */
+.image-source-note {
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #5B6676;
 }
 
 /* Accessibility: Prefers Reduced Motion */

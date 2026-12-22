@@ -16,6 +16,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenEnquiry,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -41,12 +49,33 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMobileMenuOpen(false);
   };
 
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    if (
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
+      return;
+    }
+    e.preventDefault();
+    handleNavClick(id);
+  };
+
   return (
     <motion.header
       initial={{ y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: LUXURY_EASE }}
-      className="sticky top-0 z-50 bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#EFEAE1] transition-shadow shadow-2xs"
+      className={`sticky top-0 z-50 backdrop-blur-md border-b transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#FDFBF7]/98 border-[#DFB76C]/35 shadow-md'
+          : 'bg-[#FDFBF7]/92 border-[#EFEAE1] shadow-2xs'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-2 lg:gap-4 h-16 sm:h-[70px] lg:h-[76px]">
@@ -54,11 +83,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center justify-start xl:flex-1 min-w-0 shrink-0">
             <a
               href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('home');
-              }}
-              className="inline-flex items-center text-left cursor-pointer focus:outline-none group shrink-0 py-1"
+              onClick={(e) => handleLinkClick(e, 'home')}
+              className="inline-flex items-center text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2 rounded-lg group shrink-0 py-1"
               title="ISHANVI Hostel & Accommodation - Home"
             >
               <img
@@ -72,7 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Center Column: Desktop Navigation Menu */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 h-full shrink-0"
+            className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 h-full shrink-0 relative z-10"
           >
             {navLinks.map((link) => {
               const isActive = activePage === link.id;
@@ -80,10 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <a
                   key={link.id}
                   href={link.path}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.id);
-                  }}
+                  onClick={(e) => handleLinkClick(e, link.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative flex items-center h-full px-2 xl:px-3 text-[13px] xl:text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
@@ -117,6 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             <button
+              type="button"
               onClick={() => onOpenEnquiry()}
               className="h-10 px-3.5 xl:px-5 rounded-full bg-[#102A1C] hover:bg-[#1B3B2B] text-white text-xs xl:text-[13px] font-bold shadow-sm hover:shadow-md transition-all inline-flex items-center justify-center gap-1.5 xl:gap-2 whitespace-nowrap shrink-0 cursor-pointer hover:-translate-y-0.5 active:scale-95 group"
             >
@@ -138,16 +162,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             <button
+              type="button"
               onClick={() => onOpenEnquiry()}
-              className="h-9 sm:h-10 px-3.5 sm:px-4 inline-flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-[#102A1C] hover:bg-[#1B3B2B] active:scale-95 rounded-full transition-all shadow-xs shrink-0 cursor-pointer leading-none whitespace-nowrap"
+              className="h-10 px-3.5 sm:px-4 inline-flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-[#102A1C] hover:bg-[#1B3B2B] active:scale-95 rounded-full transition-all shadow-xs shrink-0 cursor-pointer leading-none whitespace-nowrap"
             >
               <MessageSquare className="w-3.5 h-3.5 text-[#DFB76C] shrink-0 hidden xs:inline-block" />
               <span>Enquire</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="h-9 w-9 sm:h-10 sm:w-10 inline-flex items-center justify-center text-[#102A1C] bg-white/80 hover:bg-[#F4EFE6] rounded-full border border-[#EFEAE1] transition-colors cursor-pointer shrink-0 active:scale-95"
+              className="h-10 w-10 inline-flex items-center justify-center text-[#102A1C] bg-white/80 hover:bg-[#F4EFE6] rounded-full border border-[#EFEAE1] transition-colors cursor-pointer shrink-0 active:scale-95"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
@@ -204,10 +230,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.22, delay: idx * 0.03, ease: LUXURY_EASE }}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link.id);
-                    }}
+                    onClick={(e) => handleLinkClick(e, link.id)}
                     aria-current={isActive ? 'page' : undefined}
                     className={`w-full text-left py-3 px-3.5 rounded-xl text-sm font-semibold transition-colors min-h-[44px] flex items-center justify-between ${
                       isActive
@@ -235,6 +258,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span>Call: {HOSTEL_INFO.phonePrimary}</span>
                 </a>
                 <button
+                  type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenEnquiry();

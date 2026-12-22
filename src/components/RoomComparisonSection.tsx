@@ -48,8 +48,10 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
               return (
                 <button
                   key={room.id}
+                  type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedRoomId(room.id)}
-                  className={`relative px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer z-10 ${
+                  className={`relative px-3.5 sm:px-5 py-2 sm:py-2.5 min-h-[40px] rounded-full text-xs font-bold transition-all cursor-pointer z-10 ${
                     isSelected
                       ? 'text-[#DFB76C]'
                       : 'text-[#1F2937] hover:text-[#102A1C] hover:bg-[#FAF8F5]'
@@ -91,12 +93,21 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                 <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
                   <div className="relative z-10 rounded-2xl overflow-hidden shadow-lg border-4 border-[#FAF8F5] aspect-[16/10] max-h-[310px] w-full bg-[#FAF8F5] group card-gold-sheen">
                     {selectedRoom.image ? (
-                      <img
-                        src={selectedRoom.image}
-                        alt={selectedRoom.name}
-                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                        referrerPolicy="no-referrer"
-                      />
+                      <>
+                        <img
+                          src={selectedRoom.image}
+                          alt={selectedRoom.name}
+                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                          referrerPolicy="no-referrer"
+                          loading="eager"
+                          decoding="async"
+                        />
+                        {selectedRoom.badge && (
+                          <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                            {selectedRoom.badge}
+                          </span>
+                        )}
+                      </>
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center">
                         <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/40 flex items-center justify-center mb-3 shadow-[0_0_20px_rgba(223,183,108,0.16)]">
@@ -177,6 +188,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                 {/* Action Trigger */}
                 <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
                   <motion.button
+                    type="button"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => onOpenEnquiry(selectedRoom.name)}

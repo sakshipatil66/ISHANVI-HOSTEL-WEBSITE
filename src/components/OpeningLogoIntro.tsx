@@ -14,9 +14,32 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
   const circleRef = useRef<SVGCircleElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fallbackTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasStartedRevealRef = useRef(false);
+  const hasCompletedRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  const finishIntro = useCallback(() => {
+    if (hasCompletedRef.current) return;
+    hasCompletedRef.current = true;
+    if (animFrameRef.current !== null) {
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+    }
+    if (fallbackTimeoutRef.current) {
+      clearTimeout(fallbackTimeoutRef.current);
+      fallbackTimeoutRef.current = null;
+    }
+    onCompleteRef.current();
+  }, []);
 
   const triggerReveal = useCallback(() => {
-    if (phase === 'revealing') return;
+    if (hasStartedRevealRef.current || hasCompletedRef.current) return;
+    hasStartedRevealRef.current = true;
     setPhase('revealing');
 
     if (timeoutRef.current) {
@@ -26,6 +49,11 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
 
     const startTime = performance.now();
     const duration = 1000; // 1s cinematic circular expansion
+
+    // Guarantee intro unmounts even if requestAnimationFrame is throttled
+    fallbackTimeoutRef.current = setTimeout(() => {
+      finishIntro();
+    }, duration + 250);
 
     const animateMask = (now: number) => {
       const elapsed = Math.max(0, now - startTime);
@@ -42,12 +70,12 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
       if (t < 1) {
         animFrameRef.current = requestAnimationFrame(animateMask);
       } else {
-        onComplete();
+        finishIntro();
       }
     };
 
     animFrameRef.current = requestAnimationFrame(animateMask);
-  }, [phase, onComplete]);
+  }, [finishIntro]);
 
   useEffect(() => {
     const prefersReducedMotion =
@@ -56,7 +84,7 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
 
     if (prefersReducedMotion) {
       const quickTimer = setTimeout(() => {
-        onComplete();
+        finishIntro();
       }, 350);
       return () => clearTimeout(quickTimer);
     }
@@ -81,11 +109,21 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
 
     return () => {
       clearTimeout(startTimer);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+      if (fallbackTimeoutRef.current) {
+        clearTimeout(fallbackTimeoutRef.current);
+        fallbackTimeoutRef.current = null;
+      }
+      if (animFrameRef.current !== null) {
+        cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
+      }
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [triggerReveal]);
+  }, [finishIntro, triggerReveal]);
 
   const isRevealing = phase === 'revealing';
 
@@ -261,11 +299,12 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
 
         {/* Top Right "Enter Website" Button */}
         <button
+          type="button"
           onClick={(e) => {
             e.stopPropagation();
             triggerReveal();
           }}
-          className="absolute top-5 right-5 z-50 px-4 py-2 rounded-full bg-black/60 hover:bg-[#102A1C] border border-[#DFB76C]/40 hover:border-[#DFB76C] text-[#DFB76C] text-xs font-semibold backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 shadow-lg hover:scale-105 active:scale-95"
+          className="absolute top-5 right-5 z-50 px-4 py-2 min-h-[40px] rounded-full bg-black/60 hover:bg-[#102A1C] border border-[#DFB76C]/40 hover:border-[#DFB76C] text-[#DFB76C] text-xs font-semibold backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 shadow-lg hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C]"
           aria-label="Skip intro and enter website"
         >
           <span>Enter Website</span>

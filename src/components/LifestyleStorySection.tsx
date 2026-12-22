@@ -65,6 +65,8 @@ export const LifestyleStorySection: React.FC = () => {
               return (
                 <motion.button
                   key={idx}
+                  type="button"
+                  aria-pressed={isActive}
                   initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={VIEWPORT_CONFIG}
@@ -168,6 +170,11 @@ export const LifestyleStorySection: React.FC = () => {
                       <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
                       <span>{currentItem.time} · {currentItem.tag}</span>
                     </div>
+                    {currentItem.badge && (
+                      <span className="absolute top-3 right-3 sm:top-4 sm:right-4 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                        {currentItem.badge}
+                      </span>
+                    )}
                   </div>
 
                   <div className="space-y-1.5 text-center">

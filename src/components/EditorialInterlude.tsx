@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { ParallaxFrame } from './CinematicReveal';
 
 export const EditorialInterlude: React.FC = () => {
   const metrics = [
@@ -13,12 +14,25 @@ export const EditorialInterlude: React.FC = () => {
 
   return (
     <section className="relative py-9 sm:py-12 lg:py-14 bg-[#102A1C] text-white overflow-hidden">
-      {/* Branded Forest-Green & Gold Ambient Background */}
+      {/* Branded Forest-Green & Gold Atmospheric Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13]" />
+        <ParallaxFrame className="absolute inset-0 w-full h-full" offset={22}>
+          <img
+            src="/assets/images/community_terrace_hd_1793946912508.jpg"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover object-center opacity-25"
+            loading="lazy"
+            decoding="async"
+          />
+        </ParallaxFrame>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/92 via-[#102A1C]/86 to-[#0A1E13]/92" />
         <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full border border-[#DFB76C]/15" />
         <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full border border-[#DFB76C]/12" />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-[#DFB76C]/12 rounded-full blur-3xl animate-float-ambient" />
+        <span className="absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.12em] text-white/55">
+          Illustrative Concept Background
+        </span>
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-7">

@@ -16,6 +16,7 @@ import { TESTIMONIALS_LIST, TestimonialItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { useDialogFocus } from '../lib/useDialogFocus';
 import { TiltCard } from './TiltCard';
+import { ParallaxFrame, ClipRevealFrame, ChapterLabel } from './CinematicReveal';
 
 interface ReviewsPageSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -247,21 +248,63 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           </div>
         </div>
 
+        {/* Atmospheric Resident Story Spotlight Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_CONFIG}
+          transition={{ duration: 0.6, ease: LUXURY_EASE }}
+          className="relative rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-[#102A1C]"
+        >
+          <ClipRevealFrame direction="up" className="relative h-56 sm:h-64 w-full">
+            <ParallaxFrame offset={14} className="w-full h-full">
+              <img
+                src="/assets/images/community_terrace_hd_1793946912508.jpg"
+                alt="Illustrative evening community terrace concept overlooking Pune hills"
+                className="w-full h-full object-cover object-center"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
+              />
+            </ParallaxFrame>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#07170E]/92 via-[#07170E]/75 to-[#07170E]/35 pointer-events-none" />
+          </ClipRevealFrame>
+          <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+            Illustrative Concept
+          </span>
+          <div className="absolute inset-0 z-10 flex items-center p-6 sm:p-10">
+            <div className="max-w-xl space-y-2.5 text-left">
+              <ChapterLabel chapter="01" label="COMMUNITY PERSPECTIVE" tone="dark" />
+              <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug text-on-photo">
+                Calm Routines, Reachable Support, and{' '}
+                <span className="italic font-normal text-[#DFB76C]">Parent Confidence</span>
+              </h3>
+              <p className="text-xs sm:text-sm text-[#EAE3D2]/90 leading-relaxed max-w-md text-on-photo">
+                Explore unedited feedback shared by students, working professionals, and parents below — or filter by resident group.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Category Filter Tabs */}
         <div className="flex flex-col items-center justify-center gap-3 pt-4 border-b border-[#EFEAE1] pb-5 text-center">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            {[
-              { id: 'all', label: 'All Reviews' },
-              { id: 'students', label: 'Student Scholars' },
-              { id: 'parents', label: 'Parents & Families' },
-              { id: 'professionals', label: 'Working Professionals' },
-            ].map((cat) => {
+            {(
+              [
+                { id: 'all', label: 'All Reviews' },
+                { id: 'students', label: 'Student Scholars' },
+                { id: 'parents', label: 'Parents & Families' },
+                { id: 'professionals', label: 'Working Professionals' },
+              ] as const
+            ).map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
                 <button
                   key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id as any)}
-                  className={`relative px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`relative px-4 py-2 min-h-[40px] rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     isSelected
                       ? 'text-[#DFB76C]'
                       : 'bg-white text-[#4A5568] hover:text-[#102A1C] hover:bg-[#FAF8F5] border border-[#EFEAE1]'
@@ -369,7 +412,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                 ref={closeButtonRef}
                 type="button"
                 onClick={closeSubmitModal}
-                className="absolute top-5 right-5 p-2 rounded-full text-[#5B6676] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+                className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full text-[#5B6676] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
                 aria-label="Close review preview modal"
               >
                 <X className="w-5 h-5" />
@@ -498,7 +541,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                           type="button"
                           onClick={() => setFormRating(star)}
                           aria-pressed={star === formRating}
-                          className="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] rounded p-0.5"
+                          className="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] rounded min-w-[36px] min-h-[36px] flex items-center justify-center"
                           aria-label={`Rate ${star} ${star === 1 ? 'star' : 'stars'}`}
                         >
                           <Star
@@ -560,7 +603,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="w-full py-3 rounded-full bg-[#102A1C] text-white text-xs font-bold hover:bg-[#1B3B2B] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                  className="w-full py-3 min-h-[44px] rounded-full bg-[#102A1C] text-white text-xs font-bold hover:bg-[#1B3B2B] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5 text-[#DFB76C]" />
                   <span>Add Session Preview</span>

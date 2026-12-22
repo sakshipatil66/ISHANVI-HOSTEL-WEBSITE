@@ -48,6 +48,7 @@ export const TestimonialsSection: React.FC = () => {
           {/* Navigation Controls */}
           <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
             <motion.button
+              type="button"
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
               onClick={prevReview}
@@ -57,6 +58,7 @@ export const TestimonialsSection: React.FC = () => {
               <ChevronLeft className="w-4 h-4" />
             </motion.button>
             <motion.button
+              type="button"
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
               onClick={nextReview}
@@ -140,6 +142,10 @@ export const TestimonialsSection: React.FC = () => {
             );
           })}
         </div>
+
+        <p className="mt-3 text-center text-[11px] uppercase tracking-[0.14em] text-[#5B6676]">
+          Showing 3 of {TESTIMONIALS_LIST.length} resident &amp; parent voices
+        </p>
       </div>
     </section>
   );

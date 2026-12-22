@@ -15,6 +15,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
 
   const categories = [
     { id: 'all', label: 'All Questions' },
+    { id: 'location', label: 'Location' },
     { id: 'rooms', label: 'Rooms & Booking' },
     { id: 'security', label: 'Security & Curfew' },
     { id: 'amenities', label: 'Amenities & Wi-Fi' },
@@ -71,6 +72,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
             <Search className="w-4 h-4 text-[#5B6676] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Search frequently asked questions"
               placeholder="Search questions (e.g. curfew, Wi-Fi, laundry, admission)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -78,8 +80,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
             />
             {searchQuery && (
               <button
+                type="button"
+                aria-label="Clear search query"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[#5B6676] hover:text-[#102A1C] cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 min-h-[36px] text-xs text-[#5B6676] hover:text-[#102A1C] cursor-pointer"
               >
                 Clear
               </button>
@@ -93,13 +97,15 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
               return (
                 <motion.button
                   key={cat.id}
+                  type="button"
+                  aria-pressed={isSelected}
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => {
                     setSelectedCategory(cat.id);
                     setOpenIndex(0);
                   }}
-                  className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`relative px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     isSelected
                       ? 'text-[#DFB76C]'
                       : 'bg-white text-[#4A5568] hover:text-[#102A1C] border border-[#EFEAE1] hover:border-[#DFB76C]/60'
@@ -132,11 +138,12 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
               Try searching with another keyword or contact our admissions warden directly.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="btn-secondary !py-2 !px-4 text-xs mt-2 cursor-pointer"
+              className="btn-secondary !py-2 !px-4 text-xs mt-2 min-h-[44px] cursor-pointer"
             >
               Reset Filters
             </button>
@@ -156,6 +163,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                   className="bg-white rounded-2xl border border-[#EFEAE1] overflow-hidden shadow-2xs hover:border-[#DFB76C]/70 hover:shadow-md transition-all"
                 >
                   <button
+                    type="button"
+                    id={`faq-trigger-${index}`}
+                    aria-controls={`faq-panel-${index}`}
                     onClick={() => toggleFaq(index)}
                     className="relative w-full p-4 sm:p-5 sm:px-12 text-center flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[#FAF8F5]/60 transition-colors"
                     aria-expanded={isOpen}
@@ -179,6 +189,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                   <AnimatePresence>
                     {isOpen && (
                       <motion.div
+                        id={`faq-panel-${index}`}
+                        role="region"
+                        aria-labelledby={`faq-trigger-${index}`}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -193,6 +206,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                               Category: {faq.category || 'General Residence'}
                             </span>
                             <button
+                              type="button"
                               onClick={() => onOpenEnquiry(faq.question)}
                               className="text-[#8C6D2D] font-semibold hover:underline cursor-pointer"
                             >
