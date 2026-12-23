@@ -4,10 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
-import { MotionConfig, AnimatePresence, motion } from 'motion/react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { MotionConfig, AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
+import { CinemaAtmosphere } from './components/CinemaAtmosphere';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { EditorialInterlude } from './components/EditorialInterlude';
@@ -37,6 +38,12 @@ import {
   ChapterProgressRail,
   ChapterRailItem,
 } from './components/CinematicReveal';
+import {
+  TheIshanviExperienceInterlude,
+  APlaceToFeelAtHomeBand,
+  ACloserLookInterlude,
+  CinematicClosingScene,
+} from './components/CinematicStoryInterludes';
 import { MessageCircle } from 'lucide-react';
 import { HOSTEL_INFO } from './data/hostelData';
 import { CURTAIN_EASE } from './lib/motion';
@@ -244,6 +251,10 @@ export default function App() {
   const [selectedRoomForEnquiry, setSelectedRoomForEnquiry] =
     useState<string | undefined>(undefined);
 
+  const [routeAnnouncement, setRouteAnnouncement] = useState<string>('');
+  const pendingScrollTopRef = useRef<boolean>(false);
+  const prefersReducedMotion = useReducedMotion();
+
   // Cinematic intro plays only once on initial browser session entry.
   const [showLogoIntro, setShowLogoIntro] = useState<boolean>(() => {
     try {
@@ -314,6 +325,7 @@ export default function App() {
     }
 
     canonical.setAttribute('href', canonicalUrl);
+    setRouteAnnouncement(`Navigated to ${seo.title}`);
   }, [activePage]);
 
   // Handle browser Back / Forward buttons and URL hash changes.
@@ -362,9 +374,18 @@ export default function App() {
       // Ignore history API restrictions in sandboxed origins.
     }
 
-    setActivePage(page);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    pendingScrollTopRef.current = true;
+    setActivePage((prev) => {
+      if (prev === page) {
+        pendingScrollTopRef.current = false;
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
+      return page;
+    });
+  }, [prefersReducedMotion]);
 
   const handleOpenEnquiry = (roomName?: string) => {
     setSelectedRoomForEnquiry(roomName);
@@ -383,6 +404,9 @@ export default function App() {
         {showLogoIntro && (
           <OpeningLogoIntro onComplete={handleLogoIntroComplete} />
         )}
+
+        {/* Global subtle 35mm film grain & desktop optical vignette */}
+        <CinemaAtmosphere />
 
         {/* Hairline Scroll Progress Bar */}
         <ScrollProgress />
@@ -403,29 +427,56 @@ export default function App() {
           />
         )}
 
-        <main className="flex-1">
-          <AnimatePresence mode="wait">
+        {/* Screen-reader live region for SPA route announcements */}
+        <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+          {routeAnnouncement}
+        </div>
+
+        <main id="main-content" className="flex-1 focus:outline-none scroll-mt-20" tabIndex={-1}>
+          <AnimatePresence
+            mode="wait"
+            onExitComplete={() => {
+              if (pendingScrollTopRef.current) {
+                pendingScrollTopRef.current = false;
+                window.scrollTo({ top: 0, behavior: 'auto' });
+              }
+            }}
+          >
             <motion.div
               key={activePage}
-              initial={{ opacity: 0, y: 14, clipPath: 'inset(0% 0% 1.5% 0%)' }}
-              animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' }}
-              exit={{ opacity: 0, y: -10 }}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 12, clipPath: 'inset(0% 0% 1.2% 0%)' }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' }
+              }
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: -8 }
+              }
               transition={{
-                duration: 0.34,
+                duration: prefersReducedMotion ? 0.14 : 0.3,
                 ease: CURTAIN_EASE,
               }}
               className="relative"
             >
-              {/* Subtle Gold Editorial Curtain Sweep on Route Entry */}
-              <motion.span
-                key={`sweep-${activePage}`}
-                aria-hidden="true"
-                initial={{ scaleX: 1, opacity: 0.7 }}
-                animate={{ scaleX: 0, opacity: 0 }}
-                transition={{ duration: 0.55, ease: CURTAIN_EASE }}
-                style={{ transformOrigin: 'right center' }}
-                className="pointer-events-none fixed top-0 inset-x-0 h-[2px] z-[60] bg-gradient-to-r from-[#102A1C] via-[#DFB76C] to-[#102A1C]"
-              />
+              {/* Subtle Branded Gold Editorial Curtain Sweep on Route Entry */}
+              {!prefersReducedMotion && (
+                <motion.span
+                  key={`sweep-${activePage}`}
+                  aria-hidden="true"
+                  initial={{ scaleX: 1, opacity: 0.85 }}
+                  animate={{ scaleX: 0, opacity: 0 }}
+                  transition={{ duration: 0.52, ease: CURTAIN_EASE }}
+                  style={{ transformOrigin: 'right center' }}
+                  className="pointer-events-none fixed top-0 inset-x-0 h-[3px] z-[60] bg-gradient-to-r from-[#102A1C] via-[#DFB76C] to-[#102A1C]"
+                />
+              )}
 
               {/* PAGE 1: HOME */}
               {activePage === 'home' && (
@@ -441,11 +492,19 @@ export default function App() {
 
                   <AmbientGlowBridge from="ivory" to="emerald" />
 
+                  <TheIshanviExperienceInterlude
+                    onOpenEnquiry={handleOpenEnquiry}
+                  />
+
                   <HomeResidentProfilesSection
                     onOpenEnquiry={handleOpenEnquiry}
                   />
 
                   <AmbientGlowBridge from="emerald" to="ivory" />
+
+                  <APlaceToFeelAtHomeBand
+                    onExploreRooms={() => handlePageChange('rooms')}
+                  />
 
                   <RoomsSection
                     onOpenEnquiry={handleOpenEnquiry}
@@ -474,6 +533,8 @@ export default function App() {
 
                   <AmbientGlowBridge from="ivory" to="emerald" />
 
+                  <ACloserLookInterlude />
+
                   <GallerySection
                     onViewAllGallery={() => handlePageChange('gallery')}
                     isStandalonePage={false}
@@ -484,6 +545,12 @@ export default function App() {
                   <TestimonialsSection />
 
                   <BottomCtaSection
+                    onOpenEnquiry={handleOpenEnquiry}
+                  />
+
+                  <AmbientGlowBridge from="ivory" to="emerald" />
+
+                  <CinematicClosingScene
                     onOpenEnquiry={handleOpenEnquiry}
                   />
                 </>
@@ -719,11 +786,11 @@ export default function App() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl transition-shadow hover:shadow-[0_10px_28px_rgba(37,211,102,0.45)]"
+              aria-label={`Chat on WhatsApp with ISHANVI Hostel (${HOSTEL_INFO.phonePrimary}), opens in a new tab`}
+              className="w-12 h-12 rounded-full bg-[#1F9E50] hover:bg-[#1A8A45] text-white flex items-center justify-center shadow-2xl transition-all hover:shadow-[0_10px_28px_rgba(31,158,80,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
               title={`Chat on WhatsApp (${HOSTEL_INFO.phonePrimary})`}
             >
-              <MessageCircle className="w-6 h-6 fill-white text-[#25D366]" />
+              <MessageCircle aria-hidden="true" className="w-6 h-6 fill-white text-[#1F9E50]" />
             </motion.a>
           </motion.div>
         )}

@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import {
   MapPin,
   ShieldCheck,
@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE } from '../lib/motion';
-import { MaskedWordReveal, MagneticButton } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw, MagneticButton, useIsCoarsePointer } from './CinematicReveal';
 
 export type PageHeaderVariant =
   | 'editorial'
@@ -51,26 +51,38 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   onOpenEnquiry,
 }) => {
   const phoneHref = `tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`;
+  const headerRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+  const isCoarsePointer = useIsCoarsePointer();
+  const parallaxActive = !prefersReduced && !isCoarsePointer;
+  const { scrollYProgress } = useScroll({
+    target: headerRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const bgParallaxScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.09]);
 
   return (
     <section
+      ref={headerRef}
       className="hero-shell"
       aria-label={`${breadcrumb} Hero Header`}
     >
       <div className="hero-viewport">
-        {/* Full-bleed photographic background with gentle Ken Burns drift and readability overlays */}
+        {/* Full-bleed photographic background with gentle Ken Burns drift, desktop scroll parallax, and readability overlays */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden [contain:paint]">
           {imageSrc && (
             <motion.div
-              initial={{ opacity: 0.72 }}
+              initial={prefersReduced ? false : { opacity: 0.72 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, ease: LUXURY_EASE }}
+              style={parallaxActive ? { y: bgParallaxY, scale: bgParallaxScale } : undefined}
               className="w-full h-full"
             >
               <img
                 src={imageSrc}
                 alt={imageAlt || breadcrumb}
-                className={`w-full h-full object-cover ${imagePosition || 'object-center'} select-none animate-bg-drift`}
+                className={`w-full h-full object-cover ${imagePosition || 'object-center'} select-none ${prefersReduced ? '' : 'animate-bg-drift'}`}
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"
@@ -85,15 +97,22 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 background:
                   'radial-gradient(ellipse 60% 50% at 50% 35%, rgba(223,183,108,0.16), transparent 72%)',
               }}
-              className="absolute inset-0 animate-veil-drift"
+              className={`absolute inset-0 ${prefersReduced ? '' : 'animate-veil-drift'}`}
             />
+            {parallaxActive && (
+              <div
+                key={`page-sweep-${breadcrumb}`}
+                aria-hidden="true"
+                className="animate-hero-lens-sweep absolute inset-y-0 left-0 w-[55%] pointer-events-none"
+              />
+            )}
           </div>
         </div>
 
         {/* Optional illustrative badge on conceptual visuals */}
         {badge && (
           <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-6 z-30 pointer-events-none">
-            <span className="px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95 shadow-sm">
+            <span className="inline-block max-w-full leading-tight px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95 shadow-sm">
               {badge}
             </span>
           </div>
@@ -136,9 +155,21 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
                 className="flex items-center justify-center gap-2 sm:gap-2.5"
               >
-                <span className="w-5 sm:w-7 h-[1.5px] bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] shrink-0" />
-                <span className="hero-kicker">{kicker}</span>
-                <span className="w-5 sm:w-7 h-[1.5px] bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] shrink-0" />
+                <motion.span
+                  aria-hidden="true"
+                  initial={prefersReduced ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.55, delay: 0.1, ease: LUXURY_EASE }}
+                  className="w-5 sm:w-7 h-[1.5px] bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] shrink-0 origin-right"
+                />
+                <span className={`hero-kicker ${prefersReduced ? '' : 'animate-kicker-settle'}`}>{kicker}</span>
+                <motion.span
+                  aria-hidden="true"
+                  initial={prefersReduced ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.55, delay: 0.1, ease: LUXURY_EASE }}
+                  className="w-5 sm:w-7 h-[1.5px] bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] shrink-0 origin-left"
+                />
               </motion.div>
 
               <h1 className="title-page text-white pb-1">
@@ -156,6 +187,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                   </>
                 )}
               </h1>
+              <GoldRuleDraw widthClass="w-20 sm:w-24" align="center" tone="dark" immediate delay={0.36} />
 
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
@@ -217,14 +249,17 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               { Icon: ShieldCheck, label: '24/7 Security' },
               { Icon: Sparkles, label: 'Housekeeping Support' },
               { Icon: Zap, label: 'Wi-Fi & Power Backup' },
-            ].map(({ Icon, label }) => (
-              <div
+            ].map(({ Icon, label }, idx) => (
+              <motion.div
                 key={label}
+                initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.42, delay: 0.4 + idx * 0.055, ease: LUXURY_EASE }}
                 className="flex items-center gap-1.5 px-2.5 py-1 sm:px-3 rounded-full bg-white border border-[#EFEAE1] text-[#102A1C] text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 shadow-2xs"
               >
                 <Icon className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
                 <span>{label}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
 

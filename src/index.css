@@ -45,6 +45,17 @@ body {
   overflow-x: hidden;
 }
 
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 2px solid #C5A059;
+    outline-offset: 2px;
+  }
+}
+
 /* Never let media overflow its container on small screens */
 img, video {
   max-width: 100%;
@@ -593,6 +604,117 @@ img {
   color: #5B6676;
 }
 
+/* Subtle diagonal golden volumetric light ray (compositor-only, desktop only) */
+@keyframes lightRayBreathe {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translate3d(-4%, -2%, 0) rotate(-18deg);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(4%, 2%, 0) rotate(-16deg);
+  }
+}
+
+.hero-light-ray {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(223, 183, 108, 0.07) 36%,
+    rgba(255, 243, 214, 0.14) 50%,
+    rgba(223, 183, 108, 0.06) 64%,
+    transparent 100%
+  );
+  animation: lightRayBreathe 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-light-ray-delayed {
+  animation-delay: -8s;
+  animation-duration: 21s;
+}
+
+/* Refined film-title letter-spacing settle on mount */
+@keyframes cinemaKickerSettle {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.24em;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-kicker-settle {
+  animation: cinemaKickerSettle 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+/* Hairline optical corner frame accents for subtle foreground/background separation */
+.cinema-aperture-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  border-color: rgba(223, 183, 108, 0.34);
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .hero-light-ray,
+  .cinema-film-grain,
+  .cinema-vignette {
+    display: none !important;
+  }
+}
+
+/* Cinematic Experience 2.0: subtle 35mm film grain & optical edge vignette */
+.cinema-film-grain {
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse 86% 80% at 50% 50%,
+    transparent 58%,
+    rgba(7, 23, 14, 0.08) 88%,
+    rgba(7, 23, 14, 0.14) 100%
+  );
+}
+
+/* Single-shot golden lens sweep on Hero slide transitions */
+@keyframes heroLensSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-110%, 0, 0) skewX(-16deg);
+  }
+  28% {
+    opacity: 0.44;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(135%, 0, 0) skewX(-16deg);
+  }
+}
+
+.animate-hero-lens-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(223, 183, 108, 0.04) 28%,
+    rgba(255, 243, 214, 0.15) 50%,
+    rgba(223, 183, 108, 0.04) 72%,
+    transparent 100%
+  );
+  animation: heroLensSweep 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
 /* Accessibility: Prefers Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -601,7 +723,10 @@ img {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .card-gold-sheen::after {
+  .card-gold-sheen::after,
+  .animate-hero-lens-sweep,
+  .cinema-film-grain,
+  .cinema-vignette {
     display: none !important;
   }
   .gold-frame-offset::before {
@@ -613,7 +738,9 @@ img {
   }
   .animate-bg-drift,
   .animate-bg-drift-alt,
-  .animate-veil-drift {
+  .animate-veil-drift,
+  .hero-light-ray,
+  .animate-kicker-settle {
     animation: none !important;
     transform: none !important;
   }

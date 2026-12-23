@@ -1,16 +1,45 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Phone, MapPin, Send, CheckCircle2, MessageSquare, Clock } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { Phone, Mail, MapPin, Send, CheckCircle2, Check, Copy, MessageSquare, Clock } from 'lucide-react';
 import { HOSTEL_INFO, ROOMS_DATA } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import {
   ParallaxFrame,
   ClipRevealFrame,
   ChapterLabel,
+  GoldRuleDraw,
   MaskedWordReveal,
   MagneticButton,
   CinematicBackdrop,
 } from './CinematicReveal';
+
+type ContactField = 'name' | 'phone' | 'email';
+
+const validateContactField = (field: ContactField, value: string): string => {
+  const trimmed = value.trim();
+  if (field === 'name') {
+    return trimmed ? '' : 'Please enter your name.';
+  }
+  if (field === 'phone') {
+    const phoneDigits = value.replace(/\D/g, '');
+    if (
+      !trimmed ||
+      !/^\+?[0-9\s-]+$/.test(trimmed) ||
+      phoneDigits.length < 10 ||
+      phoneDigits.length > 13
+    ) {
+      return 'Please enter a valid mobile number.';
+    }
+    return '';
+  }
+  if (field === 'email') {
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      return 'Please enter a valid email address.';
+    }
+    return '';
+  }
+  return '';
+};
 
 interface ContactSectionProps {
   initialRoom?: string;
@@ -50,26 +79,65 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   }, [initialRoom]);
 
   const [submitted, setSubmitted] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
+  const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [token, setToken] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const [statusAnnouncement, setStatusAnnouncement] = useState('');
+  const prefersReduced = useReducedMotion();
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleFieldChange = (field: ContactField, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (touched[field] || errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: validateContactField(field, value) }));
+    }
+  };
+
+  const handleFieldBlur = (field: ContactField) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    setErrors((prev) => ({ ...prev, [field]: validateContactField(field, formData[field]) }));
+  };
+
+  const isFieldValid = (field: ContactField) =>
+    Boolean(touched[field]) && !errors[field] && Boolean(formData[field].trim());
 
   const validate = () => {
-    const errs: Record<string, string> = {};
-    if (!formData.name.trim()) errs.name = 'Please enter your name.';
-    const phoneDigits = formData.phone.replace(/\D/g, '');
-    if (
-      !formData.phone.trim() ||
-      !/^\+?[0-9\s-]+$/.test(formData.phone.trim()) ||
-      phoneDigits.length < 10 ||
-      phoneDigits.length > 13
-    ) {
-      errs.phone = 'Please enter a valid mobile number.';
-    }
-    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      errs.email = 'Please enter a valid email address.';
-    }
+    const order: ContactField[] = ['name', 'phone', 'email'];
+    const errs: Partial<Record<ContactField, string>> = {};
+    order.forEach((field) => {
+      const msg = validateContactField(field, formData[field]);
+      if (msg) errs[field] = msg;
+    });
+    setTouched({ name: true, phone: true, email: true });
     setErrors(errs);
-    return Object.keys(errs).length === 0;
+
+    const firstInvalid = order.find((field) => Boolean(errs[field]));
+    if (firstInvalid) {
+      const refMap: Record<ContactField, React.RefObject<HTMLInputElement | null>> = {
+        name: nameRef,
+        phone: phoneRef,
+        email: emailRef,
+      };
+      refMap[firstInvalid].current?.focus();
+      const count = Object.keys(errs).length;
+      setStatusAnnouncement(
+        `Please fix ${count} ${count === 1 ? 'field' : 'fields'} before preparing your enquiry.`
+      );
+      return false;
+    }
+    return true;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -77,10 +145,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     if (!validate()) return;
     const ref = `ISH-${Math.floor(1000 + Math.random() * 9000)}`;
     setToken(ref);
+    setCopied(false);
+    setCopyError(false);
     setSubmitted(true);
+    setStatusAnnouncement(
+      `Enquiry details prepared locally with reference ${ref}. Continue via WhatsApp, email, or phone to reach admissions.`
+    );
   };
 
   const resetForm = () => {
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
     setSubmitted(false);
     setFormData({
       name: '',
@@ -93,6 +170,36 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     });
     setEnquiryContext(resolveEnquiryContext(initialRoom));
     setErrors({});
+    setTouched({});
+    setToken('');
+    setCopied(false);
+    setCopyError(false);
+    setStatusAnnouncement('');
+  };
+
+  const summaryMessage = `Hello ISHANVI Hostel Admissions,\n\nI am enquiring about accommodation:\n- Name: ${formData.name}\n- Phone: ${formData.phone}\n- Email: ${formData.email}\n- Category: ${formData.residentType}${enquiryContext ? `\n- Enquiry Type: ${enquiryContext}` : ''}\n- Preferred Room: ${formData.preferredRoom}${formData.moveInDate ? `\n- Move-In Date: ${formData.moveInDate}` : ''}\n- Reference ID: ${token}\n- Note: ${formData.message || 'Please share tariff & availability'}`;
+
+  const whatsappSuccessLink = `https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent(summaryMessage)}`;
+  const mailtoSuccessLink = `mailto:${HOSTEL_INFO.email}?subject=${encodeURIComponent(
+    `Enquiry: ${enquiryContext || formData.preferredRoom} (${token})`
+  )}&body=${encodeURIComponent(summaryMessage)}`;
+
+  const handleCopySummary = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard unavailable');
+      }
+      await navigator.clipboard.writeText(summaryMessage);
+      setCopied(true);
+      setCopyError(false);
+      setStatusAnnouncement('Enquiry summary copied to clipboard.');
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2600);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+      setStatusAnnouncement('Could not copy automatically. Please use WhatsApp, email, or phone.');
+    }
   };
 
   return (
@@ -123,7 +230,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           <h2 className="heading-section text-[#102A1C]">
             <MaskedWordReveal text="Get In Touch With Ishanvi" delay={0.05} stagger={0.045} />
           </h2>
-          <p className="mt-2 text-lead max-w-xl mx-auto">
+          <GoldRuleDraw widthClass="w-20" align="center" delay={0.2} className="mt-2.5" />
+          <p className="mt-2.5 text-lead max-w-xl mx-auto">
             We are here to answer questions, share room pricing, and schedule your campus tour.
           </p>
         </motion.div>
@@ -184,8 +292,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     title: 'Confirm Details',
                     desc: 'Review inclusions, house rules, and required KYC documents directly.',
                   },
-                ].map((item) => (
-                  <div key={item.step} className="space-y-1">
+                ].map((item, stepIdx) => (
+                  <motion.div
+                    key={item.step}
+                    initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT_CONFIG}
+                    transition={{
+                      duration: prefersReduced ? 0.01 : 0.45,
+                      delay: prefersReduced ? 0 : 0.08 + stepIdx * 0.08,
+                      ease: LUXURY_EASE,
+                    }}
+                    className="space-y-1"
+                  >
                     <span className="font-serif text-lg font-bold text-[#856626] tabular-nums">
                       {item.step}
                     </span>
@@ -195,7 +314,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <p className="text-[11px] sm:text-xs text-[#5B6676] leading-relaxed">
                       {item.desc}
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -277,14 +396,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               {/* Direct WhatsApp Action */}
               <div className="pt-2">
                 <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent('Hello ISHANVI Hostel, I would like to inquire about room availability.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold transition-all shadow-md cursor-pointer"
+                  aria-label={`Chat with us on WhatsApp at ${HOSTEL_INFO.phonePrimary} (opens in a new tab)`}
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold transition-all shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <MessageSquare className="w-4 h-4" aria-hidden="true" />
                   <span>Chat with Us on WhatsApp</span>
                 </motion.a>
               </div>
@@ -300,215 +420,314 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             className="lg:col-span-7"
           >
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-[#EFEAE1] shadow-lg">
+              <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+                {statusAnnouncement}
+              </div>
               <AnimatePresence mode="wait">
                 {submitted ? (
                   <motion.div
                     key="submitted"
-                    initial={{ opacity: 0, scale: 0.96, y: 8 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96, y: -8 }}
-                    transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
+                    animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+                    exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -8 }}
+                    transition={{ duration: prefersReduced ? 0.01 : 0.35, ease: LUXURY_EASE }}
                     className="text-center py-8 space-y-4"
                   >
-                  <div className="w-14 h-14 rounded-full bg-[#102A1C]/10 text-[#102A1C] flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8 text-[#102A1C]" />
-                  </div>
-                  <h3 className="font-serif text-2xl font-bold text-[#102A1C]">
-                    Enquiry Details Prepared Locally
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#5B6676] max-w-md mx-auto leading-relaxed">
-                    Prepared for <strong>{formData.name}</strong> ({enquiryContext || formData.preferredRoom}). Local reference ID: <span className="font-mono font-bold text-[#102A1C]">{token}</span>. <strong>The hostel has not received this enquiry yet</strong> — please continue via WhatsApp or phone below to contact admissions.
-                  </p>
-                  {/* Real WhatsApp & Phone Handoff */}
-                  <div className="p-4 bg-[#FAF8F5] rounded-2xl border border-[#EFEAE1] max-w-md mx-auto space-y-3 text-center">
-                    <p className="text-xs font-semibold text-[#102A1C] text-center">
-                      Send these details directly to ISHANVI Admissions:
+                    <motion.div
+                      initial={prefersReduced ? undefined : { scale: 0.6, opacity: 0 }}
+                      animate={prefersReduced ? undefined : { scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.38, ease: LUXURY_EASE }}
+                      className="w-14 h-14 rounded-full bg-[#15803D]/12 text-[#15803D] flex items-center justify-center mx-auto"
+                    >
+                      <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
+                    </motion.div>
+                    <h3 className="font-serif text-2xl font-bold text-[#102A1C]">
+                      Enquiry Details Prepared Locally
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#5B6676] max-w-md mx-auto leading-relaxed">
+                      Prepared for <strong>{formData.name}</strong> ({enquiryContext || formData.preferredRoom}). Local reference ID: <span className="font-mono font-bold text-[#102A1C]">{token}</span>. <strong>The hostel has not received this enquiry yet</strong> — please continue via WhatsApp, email, or phone below to contact admissions.
                     </p>
-                    <a
-                      href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent(
-                        `Hello ISHANVI Hostel Admissions,\n\nI am enquiring about accommodation:\n- Name: ${formData.name}\n- Phone: ${formData.phone}\n- Email: ${formData.email}\n- Category: ${formData.residentType}${enquiryContext ? `\n- Enquiry Type: ${enquiryContext}` : ''}\n- Preferred Room: ${formData.preferredRoom}\n- Reference ID: ${token}\n- Note: ${formData.message || 'Please share tariff & availability'}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-md"
-                    >
-                      <MessageSquare className="w-4 h-4" />
-                      <span>Continue via WhatsApp ({HOSTEL_INFO.phonePrimary})</span>
-                    </a>
-                    <a
-                      href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
-                      className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-white border border-[#EFEAE1] hover:border-[#102A1C] text-[#102A1C] text-xs font-semibold transition-all"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-[#C5A059]" />
-                      <span>Or Call Admissions Directly ({HOSTEL_INFO.phonePrimary})</span>
-                    </a>
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={resetForm}
-                      className="px-5 py-2.5 min-h-[44px] text-xs font-semibold text-[#102A1C] bg-[#F4EFE6] rounded-full hover:bg-[#EAE3D2] transition-colors cursor-pointer"
-                    >
-                      Prepare Another Enquiry
-                    </button>
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="form"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="space-y-4"
-                >
-                  <h3 className="heading-card text-lg sm:text-xl text-[#102A1C] pb-2 border-b border-[#EFEAE1] text-center">
-                    Online Room Enquiry
-                  </h3>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="contact-name" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
-                        Full Name *
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        aria-invalid={Boolean(errors.name)}
-                        aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                        value={formData.name}
-                        onChange={(e) => {
-                          setFormData({ ...formData, name: e.target.value });
-                          if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
-                        }}
-                        placeholder="Your Name"
-                        className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
-                          errors.name ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
-                        }`}
-                      />
-                      {errors.name && (
-                        <p id="contact-name-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5 text-center">
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
-                        Mobile Phone Number *
-                      </label>
-                      <input
-                        id="contact-phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        required
-                        aria-invalid={Boolean(errors.phone)}
-                        aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
-                        value={formData.phone}
-                        onChange={(e) => {
-                          setFormData({ ...formData, phone: e.target.value });
-                          if (errors.phone) setErrors((prev) => ({ ...prev, phone: '' }));
-                        }}
-                        placeholder="+91 98XXX XXXXX"
-                        className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
-                          errors.phone ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
-                        }`}
-                      />
-                      {errors.phone && (
-                        <p id="contact-phone-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5 text-center">
-                          {errors.phone}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="contact-email" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
-                        Email Address *
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        required
-                        aria-invalid={Boolean(errors.email)}
-                        aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                        value={formData.email}
-                        onChange={(e) => {
-                          setFormData({ ...formData, email: e.target.value });
-                          if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
-                        }}
-                        placeholder="you@example.com"
-                        className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
-                          errors.email ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
-                        }`}
-                      />
-                      {errors.email && (
-                        <p id="contact-email-error" role="alert" className="text-[11px] text-red-600 font-medium mt-0.5 text-center">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-room" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
-                        Room Preference
-                      </label>
-                      <select
-                        id="contact-room"
-                        value={formData.preferredRoom}
-                        onChange={(e) => setFormData({ ...formData, preferredRoom: resolveRoomSelection(e.target.value) })}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#EFEAE1] text-sm text-[#102A1C] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5]"
+                    {/* Real WhatsApp, Email & Phone Handoff */}
+                    <div className="p-4 bg-[#FAF8F5] rounded-2xl border border-[#EFEAE1] max-w-md mx-auto space-y-2.5 text-center">
+                      <p className="text-xs font-semibold text-[#102A1C] text-center">
+                        Send these details directly to ISHANVI Admissions:
+                      </p>
+                      <a
+                        href={whatsappSuccessLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Continue via WhatsApp to ${HOSTEL_INFO.phonePrimary} (opens in a new tab)`}
+                        className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
                       >
-                        {ROOMS_DATA.map((room) => (
-                          <option key={room.id} value={room.name}>
-                            {room.name}
-                          </option>
-                        ))}
-                      </select>
+                        <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                        <span>Continue via WhatsApp ({HOSTEL_INFO.phonePrimary})</span>
+                      </a>
+                      <a
+                        href={mailtoSuccessLink}
+                        className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-white border border-[#EFEAE1] hover:border-[#102A1C] text-[#102A1C] text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-[#856626]" aria-hidden="true" />
+                        <span>Email Admissions ({HOSTEL_INFO.email})</span>
+                      </a>
+                      <a
+                        href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
+                        className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-white border border-[#EFEAE1] hover:border-[#102A1C] text-[#102A1C] text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#856626]" aria-hidden="true" />
+                        <span>Or Call Admissions Directly ({HOSTEL_INFO.phonePrimary})</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopySummary}
+                        className="w-full min-h-[42px] flex items-center justify-center gap-2 py-2 px-4 rounded-full bg-[#F4EFE6] hover:bg-[#EAE3D2] text-[#102A1C] text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+                            <span className="text-[#15803D]">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Copy Summary &amp; Ref ({token})</span>
+                          </>
+                        )}
+                      </button>
+                      {copyError && (
+                        <p role="alert" className="text-[11px] text-red-700 text-center font-medium">
+                          Could not access clipboard. Please continue via WhatsApp, email, or phone.
+                        </p>
+                      )}
                     </div>
-                  </div>
 
-                  <div>
-                    <label htmlFor="contact-message" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
-                      Message / Special Query
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={3}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Ask about move-in date, room availability, or fee structure..."
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5]"
-                    />
-                  </div>
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={resetForm}
+                        className="px-5 py-2.5 min-h-[44px] text-xs font-semibold text-[#102A1C] bg-[#F4EFE6] rounded-full hover:bg-[#EAE3D2] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                      >
+                        Prepare Another Enquiry
+                      </button>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: prefersReduced ? 0.01 : 0.25 }}
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="space-y-4"
+                  >
+                    <h3 className="heading-card text-lg sm:text-xl text-[#102A1C] pb-2 border-b border-[#EFEAE1] text-center">
+                      Online Room Enquiry
+                    </h3>
 
-                  <p id="contact-local-notice" className="text-[11px] text-[#5B6676] text-center leading-relaxed">
-                    Details are prepared locally in your browser. In the next step, please continue via WhatsApp or phone to reach the hostel — enquiries are not received until you send them.
-                  </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="contact-name" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                          Full Name *
+                        </label>
+                        <div className="relative">
+                          <input
+                            ref={nameRef}
+                            id="contact-name"
+                            type="text"
+                            autoComplete="name"
+                            required
+                            aria-invalid={Boolean(errors.name)}
+                            aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                            value={formData.name}
+                            onChange={(e) => handleFieldChange('name', e.target.value)}
+                            onBlur={() => handleFieldBlur('name')}
+                            placeholder="Your Name"
+                            className={`w-full px-8 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                              errors.name
+                                ? 'border-red-500 bg-red-50'
+                                : isFieldValid('name')
+                                ? 'border-[#15803D]/60'
+                                : 'border-[#EFEAE1]'
+                            }`}
+                          />
+                          {isFieldValid('name') && (
+                            <CheckCircle2
+                              aria-hidden="true"
+                              className="w-4 h-4 text-[#15803D] absolute right-2.5 top-3 pointer-events-none"
+                            />
+                          )}
+                        </div>
+                        <AnimatePresence initial={false}>
+                          {errors.name && (
+                            <motion.p
+                              id="contact-name-error"
+                              role="alert"
+                              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -3 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                              transition={{ duration: prefersReduced ? 0.01 : 0.18 }}
+                              className="text-[11px] text-red-700 font-medium mt-1 text-center"
+                            >
+                              {errors.name}
+                            </motion.p>
+                          )}
+                        </AnimatePresence>
+                      </div>
 
-                  <MagneticButton className="w-full">
-                    <motion.button
-                      whileHover={{ scale: 1.015 }}
-                      whileTap={{ scale: 0.98 }}
-                      type="submit"
-                      aria-describedby="contact-local-notice"
-                      className="btn-primary w-full min-h-[44px] cursor-pointer card-gold-sheen"
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                      <span>Prepare Enquiry Details</span>
-                    </motion.button>
-                  </MagneticButton>
-                </motion.form>
-              )}
+                      <div>
+                        <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                          Mobile Phone Number *
+                        </label>
+                        <div className="relative">
+                          <input
+                            ref={phoneRef}
+                            id="contact-phone"
+                            type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
+                            required
+                            aria-invalid={Boolean(errors.phone)}
+                            aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+                            value={formData.phone}
+                            onChange={(e) => handleFieldChange('phone', e.target.value)}
+                            onBlur={() => handleFieldBlur('phone')}
+                            placeholder="+91 98XXX XXXXX"
+                            className={`w-full px-8 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                              errors.phone
+                                ? 'border-red-500 bg-red-50'
+                                : isFieldValid('phone')
+                                ? 'border-[#15803D]/60'
+                                : 'border-[#EFEAE1]'
+                            }`}
+                          />
+                          {isFieldValid('phone') && (
+                            <CheckCircle2
+                              aria-hidden="true"
+                              className="w-4 h-4 text-[#15803D] absolute right-2.5 top-3 pointer-events-none"
+                            />
+                          )}
+                        </div>
+                        <AnimatePresence initial={false}>
+                          {errors.phone && (
+                            <motion.p
+                              id="contact-phone-error"
+                              role="alert"
+                              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -3 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                              transition={{ duration: prefersReduced ? 0.01 : 0.18 }}
+                              className="text-[11px] text-red-700 font-medium mt-1 text-center"
+                            >
+                              {errors.phone}
+                            </motion.p>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="contact-email" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                          Email Address *
+                        </label>
+                        <div className="relative">
+                          <input
+                            ref={emailRef}
+                            id="contact-email"
+                            type="email"
+                            inputMode="email"
+                            autoComplete="email"
+                            required
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                            value={formData.email}
+                            onChange={(e) => handleFieldChange('email', e.target.value)}
+                            onBlur={() => handleFieldBlur('email')}
+                            placeholder="you@example.com"
+                            className={`w-full px-8 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                              errors.email
+                                ? 'border-red-500 bg-red-50'
+                                : isFieldValid('email')
+                                ? 'border-[#15803D]/60'
+                                : 'border-[#EFEAE1]'
+                            }`}
+                          />
+                          {isFieldValid('email') && (
+                            <CheckCircle2
+                              aria-hidden="true"
+                              className="w-4 h-4 text-[#15803D] absolute right-2.5 top-3 pointer-events-none"
+                            />
+                          )}
+                        </div>
+                        <AnimatePresence initial={false}>
+                          {errors.email && (
+                            <motion.p
+                              id="contact-email-error"
+                              role="alert"
+                              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -3 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                              transition={{ duration: prefersReduced ? 0.01 : 0.18 }}
+                              className="text-[11px] text-red-700 font-medium mt-1 text-center"
+                            >
+                              {errors.email}
+                            </motion.p>
+                          )}
+                        </AnimatePresence>
+                      </div>
+
+                      <div>
+                        <label htmlFor="contact-room" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                          Room Preference
+                        </label>
+                        <select
+                          id="contact-room"
+                          value={formData.preferredRoom}
+                          onChange={(e) => setFormData({ ...formData, preferredRoom: resolveRoomSelection(e.target.value) })}
+                          className="w-full px-3.5 py-2.5 rounded-lg border border-[#EFEAE1] text-sm text-[#102A1C] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5]"
+                        >
+                          {ROOMS_DATA.map((room) => (
+                            <option key={room.id} value={room.name}>
+                              {room.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-message" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                        Message / Special Query
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        rows={3}
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Ask about move-in date, room availability, or fee structure..."
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5]"
+                      />
+                    </div>
+
+                    <p id="contact-local-notice" className="text-[11px] text-[#5B6676] text-center leading-relaxed">
+                      Details are prepared locally in your browser. In the next step, please continue via WhatsApp, email, or phone to reach the hostel — enquiries are not received until you send them.
+                    </p>
+
+                    <MagneticButton className="w-full">
+                      <motion.button
+                        whileHover={prefersReduced ? undefined : { scale: 1.015 }}
+                        whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                        type="submit"
+                        aria-describedby="contact-local-notice"
+                        className="btn-primary w-full min-h-[44px] cursor-pointer card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                      >
+                        <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Prepare Enquiry Details</span>
+                      </motion.button>
+                    </MagneticButton>
+                  </motion.form>
+                )}
               </AnimatePresence>
             </div>
           </motion.div>

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Sun, BookOpen, Users, Moon, CheckCircle2, Sparkles } from 'lucide-react';
 import { DAILY_LIFESTYLE_TIMELINE } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, CinematicBackdrop } from './CinematicReveal';
+import { MaskedWordReveal, CinematicBackdrop, GoldRuleDraw } from './CinematicReveal';
 
 const stageSlideVariants = createDirectionalSlideVariants(24);
 
@@ -15,6 +15,7 @@ interface LifestyleStorySectionProps {
 export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
   sectionId = 'amenities-lifestyle',
 }) => {
+  const prefersReduced = useReducedMotion();
   const [activeStep, setActiveStep] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -71,6 +72,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
           <p className="text-lead mt-2">
             Experience how our curated daily routine keeps you focused, active, and well-rested from morning to night.
           </p>
+          <GoldRuleDraw widthClass="w-20" align="center" delay={0.22} className="mt-4" />
         </motion.div>
 
         {/* Interactive Story Container */}
@@ -86,7 +88,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
               animate={{
                 scaleY: (activeStep + 1) / DAILY_LIFESTYLE_TIMELINE.length,
               }}
-              transition={{ duration: 0.45, ease: LUXURY_EASE }}
+              transition={prefersReduced ? { duration: 0 } : { duration: 0.45, ease: LUXURY_EASE }}
               style={{ transformOrigin: 'top center' }}
               className="hidden lg:block absolute left-1.5 top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#DFB76C] to-[#856626] rounded-full shadow-[0_0_8px_rgba(223,183,108,0.45)]"
             />
@@ -116,8 +118,8 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                   {/* Active Indicator bar */}
                   {isActive && (
                     <motion.div
-                      layoutId="activeTimelineBar"
-                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      layoutId={prefersReduced ? undefined : 'activeTimelineBar'}
+                      transition={prefersReduced ? { duration: 0 } : { duration: 0.35, ease: LUXURY_EASE }}
                       className="absolute inset-x-0 top-0 h-1 bg-[#102A1C]"
                     />
                   )}
@@ -167,10 +169,11 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                 <motion.div
                   key={currentItem.time}
                   custom={direction}
-                  variants={stageSlideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
+                  variants={prefersReduced ? undefined : stageSlideVariants}
+                  initial={prefersReduced ? { opacity: 0 } : 'enter'}
+                  animate={prefersReduced ? { opacity: 1 } : 'center'}
+                  exit={prefersReduced ? { opacity: 0 } : 'exit'}
+                  transition={prefersReduced ? { duration: 0.01 } : undefined}
                   className="space-y-4 sm:space-y-5 text-center"
                 >
                   <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[290px] w-full bg-[#FAF8F5] group">
@@ -180,7 +183,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                           <img
                             src={currentItem.image}
                             alt={currentItem.title}
-                            className="w-full h-full object-cover animate-bg-drift"
+                            className={`w-full h-full object-cover object-center ${prefersReduced ? '' : 'animate-bg-drift'}`}
                             referrerPolicy="no-referrer"
                             loading="lazy"
                             decoding="async"
@@ -209,7 +212,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                         <span className="truncate">{currentItem.time} · {currentItem.tag}</span>
                       </div>
                       {currentItem.badge && (
-                        <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm whitespace-nowrap">
+                        <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm whitespace-nowrap">
                           {currentItem.badge}
                         </span>
                       )}

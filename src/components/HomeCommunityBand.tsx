@@ -6,10 +6,12 @@ import { TiltCard } from './TiltCard';
 import {
   ParallaxFrame,
   ClipRevealFrame,
+  GoldRuleDraw,
   MaskedWordReveal,
   MagneticButton,
   CinematicBackdrop,
 } from './CinematicReveal';
+import { CinematicVideo } from './CinematicVideo';
 
 interface HomeCommunityBandProps {
   onExploreRooms: () => void;
@@ -95,6 +97,7 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
                 wordClassName="italic font-normal text-[#DFB76C]"
               />
             </h2>
+            <GoldRuleDraw tone="dark" widthClass="w-20" delay={0.26} />
             <p className="text-lead !text-[#EAE3D2]/85">
               A grounded hostel experience blends personal quiet, practical upkeep, and respectful shared living—confirm exact common spaces and arrangements during your visit.
             </p>
@@ -123,26 +126,34 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
                 className="w-full rounded-3xl bg-[#112D1E] border border-[#DFB76C]/25 hover:border-[#DFB76C]/70 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col group"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#07170E] card-gold-sheen">
-                  <ClipRevealFrame direction="up" delay={idx * 0.06} className="w-full h-full">
+                  <ClipRevealFrame
+                    direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+                    delay={idx * 0.06}
+                    className="w-full h-full"
+                  >
                     <ParallaxFrame offset={12} scaleRange={[1.08, 1.02]} className="w-full h-full">
-                      <img
-                        src={image}
+                      <CinematicVideo
+                        slotId={id === 'community-evening' ? 'terrace-concept' : undefined}
+                        posterSrc={image}
                         alt={alt}
-                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        decoding="async"
+                        isIllustrative
+                        showBadge={false}
+                        className="w-full h-full"
+                        mediaClassName="transition-transform duration-700 group-hover:scale-105"
                       />
                     </ParallaxFrame>
                   </ClipRevealFrame>
                   <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/70 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
+                  <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
                     Illustrative Concept
                   </span>
                 </div>
 
                 <div className="p-5 sm:p-6 flex-1 flex flex-col space-y-2.5 tilt-depth-layer-sm text-left">
                   <div className="flex items-center gap-2 text-[#DFB76C]">
+                    <span className="font-serif italic text-sm text-[#DFB76C]/85 pr-1 border-r border-[#DFB76C]/35 leading-none">
+                      {idx === 0 ? 'I' : idx === 1 ? 'II' : 'III'}
+                    </span>
                     <Icon className="w-4 h-4 shrink-0" />
                     <span className="text-[11px] font-bold uppercase tracking-[0.14em]">
                       {eyebrow}

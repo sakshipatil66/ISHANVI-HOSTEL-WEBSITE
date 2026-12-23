@@ -46,7 +46,7 @@ export const ScrollProgress: React.FC = () => {
     <div className="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-[#DFB76C] via-[#C5A059] to-[#102A1C]"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#102A1C] shadow-[0_0_10px_rgba(223,183,108,0.45)]"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>

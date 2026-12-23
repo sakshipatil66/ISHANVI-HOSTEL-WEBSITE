@@ -60,19 +60,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                   href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent('Hello ISHANVI Hostel, I would like to enquire about accommodation.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp ISHANVI Hostel"
+                  aria-label={`WhatsApp ISHANVI Hostel at ${HOSTEL_INFO.phonePrimary} (opens in a new tab)`}
                   className="w-10 h-10 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <MessageSquare className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
                   href={HOSTEL_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="View ISHANVI Hostel on Google Maps"
+                  aria-label="View ISHANVI Hostel on Google Maps (opens in a new tab)"
                   className="w-10 h-10 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
                 >
-                  <MapPin className="w-4 h-4" />
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -141,6 +141,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                   href={HOSTEL_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${HOSTEL_INFO.address} on Google Maps (opens in a new tab)`}
                   className="hover:text-[#DFB76C] transition-colors min-w-0 break-words leading-relaxed"
                 >
                   {HOSTEL_INFO.address}

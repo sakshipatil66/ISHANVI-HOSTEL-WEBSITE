@@ -1,16 +1,19 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { TESTIMONIALS_LIST } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, CinematicBackdrop } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw, CinematicBackdrop } from './CinematicReveal';
 
 const cardSlideVariants = createDirectionalSlideVariants(22);
 
 export const TestimonialsSection: React.FC = () => {
   const [startIndex, setStartIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const prefersReduced = useReducedMotion();
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
 
   const prevReview = () => {
     setDirection(-1);
@@ -20,6 +23,26 @@ export const TestimonialsSection: React.FC = () => {
   const nextReview = () => {
     setDirection(1);
     setStartIndex((prev) => (prev < TESTIMONIALS_LIST.length - 1 ? prev + 1 : 0));
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - touchStartXRef.current;
+    const dy = touch.clientY - touchStartYRef.current;
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) nextReview();
+      else prevReview();
+    }
   };
 
   const visibleReviews = [
@@ -53,7 +76,8 @@ export const TestimonialsSection: React.FC = () => {
             <h2 className="heading-section text-[#102A1C]">
               <MaskedWordReveal text="What Our Residents Say" delay={0.05} stagger={0.045} />
             </h2>
-            <p className="text-lead mt-1">
+            <GoldRuleDraw widthClass="w-16" delay={0.2} className="mt-2" />
+            <p className="text-lead mt-2">
               Honest experiences shared by students of ISMS Sankalp & working professionals living at ISHANVI.
             </p>
           </motion.div>
@@ -83,8 +107,12 @@ export const TestimonialsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 Review Cards with AnimatePresence & Subtle 3D Tilt */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 perspective-stage">
+        {/* 3 Review Cards with AnimatePresence, Swipe Support & Subtle 3D Tilt */}
+        <div
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 perspective-stage touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <AnimatePresence mode="popLayout" custom={direction}>
             {visibleReviews.map((t, idx) => {
               const initials = t.author
@@ -96,11 +124,11 @@ export const TestimonialsSection: React.FC = () => {
                 <motion.div
                   key={`${t.id}-${startIndex}`}
                   custom={direction}
-                  variants={cardSlideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ delay: idx * 0.04 }}
+                  variants={prefersReduced ? undefined : cardSlideVariants}
+                  initial={prefersReduced ? { opacity: 0 } : 'enter'}
+                  animate={prefersReduced ? { opacity: 1 } : 'center'}
+                  exit={prefersReduced ? { opacity: 0 } : 'exit'}
+                  transition={prefersReduced ? { duration: 0.01 } : { delay: idx * 0.04 }}
                   className="flex"
                 >
                   <TiltCard
@@ -152,7 +180,8 @@ export const TestimonialsSection: React.FC = () => {
                   setStartIndex(idx);
                 }}
                 aria-label={`Show reviews starting from ${t.author}`}
-                className={`transition-all duration-300 cursor-pointer rounded-full ${
+                aria-current={isActive ? 'true' : undefined}
+                className={`relative before:content-[''] before:absolute before:top-1/2 before:-translate-y-1/2 before:h-9 before:-inset-x-1 transition-all duration-300 cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2 ${
                   isActive
                     ? 'w-6 h-2 bg-[#102A1C]'
                     : 'w-2 h-2 bg-[#C5A059]/40 hover:bg-[#C5A059]'
@@ -162,8 +191,8 @@ export const TestimonialsSection: React.FC = () => {
           })}
         </div>
 
-        <p className="mt-3 text-center text-[11px] uppercase tracking-[0.14em] text-[#5B6676]">
-          Showing 3 of {TESTIMONIALS_LIST.length} resident &amp; parent voices
+        <p aria-live="polite" className="mt-3 text-center text-[11px] uppercase tracking-[0.14em] text-[#5B6676]">
+          Showing 3 of {TESTIMONIALS_LIST.length} resident &amp; parent voices · Starting with {visibleReviews[0].author}
         </p>
       </div>
     </section>

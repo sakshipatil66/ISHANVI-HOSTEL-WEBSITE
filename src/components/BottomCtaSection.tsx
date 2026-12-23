@@ -7,6 +7,8 @@ import { TiltCard } from './TiltCard';
 import {
   ParallaxFrame,
   ParallaxDepthOffset,
+  ClipRevealFrame,
+  GoldRuleDraw,
   MaskedWordReveal,
   MagneticButton,
   CinematicBackdrop,
@@ -33,7 +35,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.65, ease: LUXURY_EASE }}
-          className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#FAF6ED] via-[#F4EFE6] to-[#EAE3D2] border border-[#EFEAE1] shadow-xl p-5 sm:p-7 lg:p-8"
+          className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#FAF6ED] via-[#F4EFE6] to-[#EAE3D2] border border-[#EFEAE1] shadow-xl p-5 pb-8 sm:p-7 lg:p-8"
         >
           <CinematicBackdrop
             src="/assets/images/cta_room_hd_1793946882156.jpg"
@@ -60,6 +62,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
                 <br />
                 <MaskedWordReveal text="Tomorrow With ISHANVI" delay={0.18} stagger={0.05} />
               </h2>
+              <GoldRuleDraw widthClass="w-20" align={centered ? 'center' : 'left'} delay={0.28} />
 
               <p className={`text-lead ${centered ? 'mx-auto' : ''}`}>
                 {HOSTEL_INFO.tagline} — Secure, serene and well-managed student accommodation walking distance from ISMS Sankalp Business School, Ambegaon Bk, Pune.
@@ -128,16 +131,18 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               >
                 <TiltCard maxTilt={4} className="rounded-2xl gold-frame-offset">
                   <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] max-h-[260px] bg-[#FAF8F5] group card-gold-sheen">
-                    <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
-                      <img
-                        src="/assets/images/room_single_deluxe_1793879539915.jpg"
-                        alt="Illustrative sunlit single bedroom concept with study desk, wardrobe, and calm interiors for ISHANVI Hostel"
-                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </ParallaxFrame>
+                    <ClipRevealFrame direction="right" className="absolute inset-0 w-full h-full">
+                      <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
+                        <img
+                          src="/assets/images/room_single_deluxe_1793879539915.jpg"
+                          alt="Illustrative sunlit single bedroom concept with study desk, wardrobe, and calm interiors for ISHANVI Hostel"
+                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </ParallaxFrame>
+                    </ClipRevealFrame>
                     {/* Illustrative Concept placed bottom-right so it never collides with Admissions Open */}
                     <span className="absolute bottom-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/95 shadow-sm pointer-events-none">
                       Illustrative Concept
@@ -155,7 +160,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.6, delay: 0.12, ease: LUXURY_EASE }}
-          className={`mt-5 bg-[#102A1C] rounded-2xl p-4 sm:p-6 text-white flex flex-col md:flex-row gap-4 sm:gap-5 shadow-xl border border-[#DFB76C]/30 relative overflow-hidden ${
+          className={`mt-5 bg-[#102A1C] rounded-2xl p-4 pb-8 sm:p-6 text-white flex flex-col md:flex-row gap-4 sm:gap-5 shadow-xl border border-[#DFB76C]/30 relative overflow-hidden ${
             centered
               ? 'items-center justify-center md:justify-around text-center'
               : 'items-start md:items-center justify-between'
@@ -167,6 +172,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
             tone="emerald"
             opacityClass="opacity-[0.26]"
             drift="b"
+            label="Illustrative Concept Background"
           />
           {/* Subtle pulse background aura */}
           <div className="absolute right-0 top-0 w-48 h-48 bg-[#DFB76C]/10 rounded-full blur-2xl pointer-events-none" />

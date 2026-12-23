@@ -4,7 +4,7 @@ import { ShieldCheck, Camera, ClipboardCheck, Clock, PhoneCall, FileCheck2 } fro
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame, MaskedWordReveal, CinematicBackdrop } from './CinematicReveal';
+import { ParallaxFrame, ClipRevealFrame, MaskedWordReveal, CinematicBackdrop, GoldRuleDraw } from './CinematicReveal';
 
 interface HomeSafetySectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -64,16 +64,18 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
           >
             <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
               <div className="relative z-10 rounded-2xl overflow-hidden aspect-[16/10] max-h-[245px] border-4 border-white shadow-xl bg-[#0A1D12] group card-gold-sheen">
-                <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
-                  <img
-                    src="/assets/images/hero_student_clean_hd.jpg"
-                    alt="Illustrative welcome lobby visual representing supervised entry at ISHANVI Hostel"
-                    className="w-full h-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </ParallaxFrame>
+                <ClipRevealFrame direction="left" className="absolute inset-0 w-full h-full">
+                  <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
+                    <img
+                      src="/assets/images/hero_student_clean_hd.jpg"
+                      alt="Illustrative welcome lobby visual representing supervised entry at ISHANVI Hostel"
+                      className="w-full h-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </ParallaxFrame>
+                </ClipRevealFrame>
                 <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
                   Illustrative Concept
                 </span>
@@ -140,6 +142,7 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
                   stagger={0.04}
                 />
               </h2>
+              <GoldRuleDraw widthClass="w-20" delay={0.22} />
               <p className="text-lead">
                 Whether parents live across Maharashtra or outside the state, ISHANVI maintains clear physical security, documented visitor checks, and approachable on-site supervision.
               </p>

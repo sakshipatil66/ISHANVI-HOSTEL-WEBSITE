@@ -4,7 +4,7 @@ import { BookOpen, Sparkles, ShieldCheck, Zap } from 'lucide-react';
 import { ISHANVI_EXPERIENCE_PILLARS } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { CinematicBackdrop } from './CinematicReveal';
+import { CinematicBackdrop, MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
 
 export const ExperiencePillarsSection: React.FC = () => {
   const getIcon = (name: string) => {
@@ -48,9 +48,14 @@ export const ExperiencePillarsSection: React.FC = () => {
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            Designed for Scholars &amp; Professionals: What Sets Us Apart
+            <MaskedWordReveal
+              text="Designed for Scholars & Professionals: What Sets Us Apart"
+              delay={0.04}
+              stagger={0.038}
+            />
           </h2>
-          <p className="text-lead mt-2">
+          <GoldRuleDraw widthClass="w-20" align="center" delay={0.22} className="mt-2.5" />
+          <p className="text-lead mt-2.5">
             At ISHANVI, every focus area—from calm study hours and housekeeping support to security—is designed so you can concentrate on your goals.
           </p>
         </motion.div>

@@ -1,10 +1,11 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
-import { ParallaxFrame, MaskedWordReveal } from './CinematicReveal';
+import { ParallaxFrame, MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
 
 export const EditorialInterlude: React.FC = () => {
+  const prefersReduced = useReducedMotion();
   const metrics = [
     { value: 'Prime', label: 'Near ISMS Sankalp' },
     { value: '3 Types', label: 'Furnished Room Options' },
@@ -21,7 +22,7 @@ export const EditorialInterlude: React.FC = () => {
             src="/assets/images/community_terrace_hd_1793946912508.jpg"
             alt=""
             aria-hidden="true"
-            className="w-full h-full object-cover object-center opacity-28 animate-bg-drift"
+            className={`w-full h-full object-cover object-center opacity-28 ${prefersReduced ? '' : 'animate-bg-drift'}`}
             loading="lazy"
             decoding="async"
           />
@@ -32,12 +33,12 @@ export const EditorialInterlude: React.FC = () => {
             background:
               'radial-gradient(ellipse 65% 55% at 50% 45%, rgba(223,183,108,0.18), transparent 72%)',
           }}
-          className="absolute inset-0 animate-veil-drift"
+          className={`absolute inset-0 ${prefersReduced ? '' : 'animate-veil-drift'}`}
         />
         <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full border border-[#DFB76C]/15" />
         <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full border border-[#DFB76C]/12" />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-[#DFB76C]/12 rounded-full blur-3xl animate-float-ambient" />
-        <span className="absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.12em] text-white/55">
+        <span className="absolute bottom-2 right-3 sm:bottom-3 sm:right-4 max-w-[calc(100%-24px)] text-right text-[10px] leading-tight uppercase tracking-[0.09em] sm:tracking-[0.12em] text-white/75">
           Illustrative Concept Background
         </span>
       </div>
@@ -63,6 +64,7 @@ export const EditorialInterlude: React.FC = () => {
               stagger={0.028}
             />
           </h2>
+          <GoldRuleDraw tone="dark" widthClass="w-24" align="center" delay={0.28} />
 
           <p className="text-lead text-[#E2E8F0] max-w-2xl mx-auto text-on-photo">
             Located in Ambegaon Bk, Pune near campus, ISHANVI supports calm everyday living. Please confirm housekeeping, laundry, and included services during your visit.

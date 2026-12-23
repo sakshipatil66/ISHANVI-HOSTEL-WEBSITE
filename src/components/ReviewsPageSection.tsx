@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   Star,
   Quote,
@@ -20,6 +20,7 @@ import {
   ParallaxFrame,
   ClipRevealFrame,
   ChapterLabel,
+  GoldRuleDraw,
   MaskedWordReveal,
   CinematicBackdrop,
 } from './CinematicReveal';
@@ -29,6 +30,7 @@ interface ReviewsPageSectionProps {
 }
 
 export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEnquiry }) => {
+  const prefersReduced = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'students' | 'parents' | 'professionals'>('all');
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [reviewsList, setReviewsList] = useState<TestimonialItem[]>(TESTIMONIALS_LIST);
@@ -155,6 +157,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               <div className="flex items-baseline justify-center gap-3">
                 <span className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">Shared Voices</span>
               </div>
+              <GoldRuleDraw tone="dark" widthClass="w-20" align="center" delay={0.18} className="mt-3" />
               <p className="text-xs sm:text-sm text-slate-200 mt-3 leading-relaxed max-w-md mx-auto">
                 Feedback shared by students, parents, and working professionals regarding their stay at ISHANVI Hostel near ISMS Sankalp Business School.
               </p>
@@ -182,24 +185,25 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           </motion.div>
 
           {/* 4 Living Highlights */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 perspective-stage">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: 0.05, ease: LUXURY_EASE }}
-              whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center"
+              className="flex"
             >
-              <div className="w-full">
-                <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
-                  <ShieldCheck className="w-5 h-5 text-[#8C6D2D]" />
+              <TiltCard maxTilt={2.5} className="w-full p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center">
+                <div className="w-full">
+                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
+                    <ShieldCheck className="w-5 h-5 text-[#8C6D2D]" />
+                  </div>
+                  <h3 className="heading-card text-base text-[#102A1C]">Safety &amp; Security</h3>
+                  <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
+                    24/7 security focus, gate entry guidelines, and accessible warden support. Confirm on-site measures during your visit.
+                  </p>
                 </div>
-                <h3 className="heading-card text-base text-[#102A1C]">Safety &amp; Security</h3>
-                <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  24/7 security focus, gate entry guidelines, and accessible warden support. Confirm on-site measures during your visit.
-                </p>
-              </div>
+              </TiltCard>
             </motion.div>
 
             <motion.div
@@ -207,18 +211,19 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: 0.12, ease: LUXURY_EASE }}
-              whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center"
+              className="flex"
             >
-              <div className="w-full">
-                <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
-                  <Heart className="w-5 h-5 text-[#8C6D2D]" />
+              <TiltCard maxTilt={2.5} className="w-full p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center">
+                <div className="w-full">
+                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
+                    <Heart className="w-5 h-5 text-[#8C6D2D]" />
+                  </div>
+                  <h3 className="heading-card text-base text-[#102A1C]">Wi-Fi &amp; Power Backup</h3>
+                  <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
+                    Wi-Fi connectivity and power backup support designed for everyday convenience. Confirm plan details during your visit.
+                  </p>
                 </div>
-                <h3 className="heading-card text-base text-[#102A1C]">Wi-Fi &amp; Power Backup</h3>
-                <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  Wi-Fi connectivity and power backup support designed for everyday convenience. Confirm plan details during your visit.
-                </p>
-              </div>
+              </TiltCard>
             </motion.div>
 
             <motion.div
@@ -226,18 +231,19 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: 0.19, ease: LUXURY_EASE }}
-              whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center"
+              className="flex"
             >
-              <div className="w-full">
-                <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
-                  <GraduationCap className="w-5 h-5 text-[#8C6D2D]" />
+              <TiltCard maxTilt={2.5} className="w-full p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center">
+                <div className="w-full">
+                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
+                    <GraduationCap className="w-5 h-5 text-[#8C6D2D]" />
+                  </div>
+                  <h3 className="heading-card text-base text-[#102A1C]">Study Environment</h3>
+                  <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
+                    Calm atmosphere supporting exam preparation and coursework. Confirm dedicated study spaces during your campus visit.
+                  </p>
                 </div>
-                <h3 className="heading-card text-base text-[#102A1C]">Study Environment</h3>
-                <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  Calm atmosphere supporting exam preparation and coursework. Confirm dedicated study spaces during your campus visit.
-                </p>
-              </div>
+              </TiltCard>
             </motion.div>
 
             <motion.div
@@ -245,18 +251,19 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: 0.26, ease: LUXURY_EASE }}
-              whileHover={{ y: -3 }}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center"
+              className="flex"
             >
-              <div className="w-full">
-                <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
-                  <Building className="w-5 h-5 text-[#8C6D2D]" />
+              <TiltCard maxTilt={2.5} className="w-full p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center">
+                <div className="w-full">
+                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
+                    <Building className="w-5 h-5 text-[#8C6D2D]" />
+                  </div>
+                  <h3 className="heading-card text-base text-[#102A1C]">Housekeeping Support</h3>
+                  <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
+                    Regular cleaning support for common areas and rooms. Confirm housekeeping and laundry schedules during your visit.
+                  </p>
                 </div>
-                <h3 className="heading-card text-base text-[#102A1C]">Housekeeping Support</h3>
-                <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                  Regular cleaning support for common areas and rooms. Confirm housekeeping and laundry schedules during your visit.
-                </p>
-              </div>
+              </TiltCard>
             </motion.div>
           </div>
         </div>
@@ -276,7 +283,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                 <img
                   src="/assets/images/community_terrace_hd_1793946912508.jpg"
                   alt="Illustrative evening community terrace concept overlooking Pune hills"
-                  className="w-full h-full object-cover object-center animate-bg-drift"
+                  className={`w-full h-full object-cover object-center ${prefersReduced ? '' : 'animate-bg-drift'}`}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
@@ -289,7 +296,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                 background:
                   'radial-gradient(ellipse 55% 65% at 22% 50%, rgba(223,183,108,0.16), transparent 70%)',
               }}
-              className="absolute inset-0 animate-veil-drift pointer-events-none"
+              className={`absolute inset-0 pointer-events-none ${prefersReduced ? '' : 'animate-veil-drift'}`}
             />
           </div>
           <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
@@ -344,8 +351,8 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                 >
                   {isSelected && (
                     <motion.span
-                      layoutId="activeReviewTab"
-                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      layoutId={prefersReduced ? undefined : 'activeReviewTab'}
+                      transition={prefersReduced ? { duration: 0 } : { duration: 0.35, ease: LUXURY_EASE }}
                       className="absolute inset-0 rounded-full bg-[#102A1C] shadow-md border border-[#DFB76C]/40"
                     />
                   )}
@@ -372,11 +379,11 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               return (
                 <motion.div
                   key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.42, delay: idx * 0.04, ease: LUXURY_EASE }}
+                  layout={!prefersReduced}
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                  animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+                  transition={{ duration: prefersReduced ? 0.01 : 0.42, delay: prefersReduced ? 0 : idx * 0.04, ease: LUXURY_EASE }}
                   className="flex"
                 >
                   <TiltCard
@@ -444,8 +451,9 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center items-start text-left space-y-3">
             <ChapterLabel chapter="02" label="SEE IT FIRSTHAND" />
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#102A1C]">
-              Experience ISHANVI in Person Before You Decide
+              <MaskedWordReveal text="Experience ISHANVI in Person Before You Decide" delay={0.05} stagger={0.04} />
             </h3>
+            <GoldRuleDraw widthClass="w-16" delay={0.2} />
             <p className="text-body-sm text-[#4A5568] leading-relaxed max-w-xl">
               Stories from students and parents offer helpful perspective, and nothing replaces walking through available rooms, meeting the warden, and checking surroundings near ISMS Sankalp directly.
             </p>

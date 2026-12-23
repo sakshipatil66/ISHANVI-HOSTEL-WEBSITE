@@ -59,7 +59,8 @@ export class ErrorBoundary extends React.Component<
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-colors"
+              aria-label={`Continue via WhatsApp to ${HOSTEL_INFO.phonePrimary} (opens in a new tab)`}
+              className="w-full min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
             >
               Continue via WhatsApp
             </a>

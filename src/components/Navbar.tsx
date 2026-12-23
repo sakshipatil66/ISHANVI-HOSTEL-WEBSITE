@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { MessageSquare, ArrowRight, Menu, X, Phone } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE } from '../lib/motion';
@@ -18,6 +18,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
+  const prefersReduced = useReducedMotion();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -29,7 +32,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -78,6 +84,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'bg-[#FDFBF7]/92 border-[#EFEAE1] shadow-2xs'
       }`}
     >
+      <a
+        href="#main-content"
+        onClick={(e) => {
+          e.preventDefault();
+          const main = document.getElementById('main-content');
+          if (main) {
+            main.focus({ preventScroll: true });
+            main.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#102A1C] focus:text-[#DFB76C] focus:text-xs focus:font-bold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#DFB76C]"
+      >
+        Skip to main content
+      </a>
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div
           className={`flex items-center justify-between gap-2 lg:gap-4 transition-all duration-300 ${
@@ -98,6 +118,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 src={HOSTEL_INFO.logoUrl}
                 alt="ISHANVI Hostel & Accommodation"
                 className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain max-w-[132px] xs:max-w-[155px] sm:max-w-[180px] lg:max-w-[185px] xl:max-w-[215px] mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.01]"
+                fetchPriority="high"
+                decoding="async"
               />
             </a>
           </div>
@@ -105,28 +127,41 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Center Column: Desktop Navigation Menu */}
           <nav
             aria-label="Primary Navigation"
+            onMouseLeave={() => setHoveredNavId(null)}
             className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 h-full shrink-0 relative z-10"
           >
             {navLinks.map((link) => {
               const isActive = activePage === link.id;
+              const isHovered = hoveredNavId === link.id;
               return (
                 <a
                   key={link.id}
                   href={link.path}
                   onClick={(e) => handleLinkClick(e, link.id)}
+                  onMouseEnter={() => setHoveredNavId(link.id)}
+                  onFocus={() => setHoveredNavId(link.id)}
+                  onBlur={() => setHoveredNavId(null)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative flex items-center h-full px-2 xl:px-3 text-[13px] xl:text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative flex items-center h-full px-2 xl:px-3 text-[13px] xl:text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102A1C] ${
                     isActive
                       ? 'text-[#102A1C] font-bold'
                       : 'text-[#4A5568] hover:text-[#102A1C]'
                   }`}
                 >
-                  <span>{link.label}</span>
+                  {isHovered && !isActive && (
+                    <motion.span
+                      layoutId={prefersReduced ? undefined : 'navHoverPill'}
+                      aria-hidden="true"
+                      className="absolute inset-x-1 top-1/2 -translate-y-1/2 h-9 rounded-full bg-[#FAF3E3] -z-10"
+                      transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
                   {isActive && (
                     <motion.span
-                      layoutId="activeNavIndicator"
+                      layoutId={prefersReduced ? undefined : 'activeNavIndicator'}
                       className="absolute bottom-0 left-2 right-2 xl:left-2.5 xl:right-2.5 h-[2.5px] bg-[#C5A059] rounded-full shadow-[0_0_6px_rgba(197,160,89,0.7)]"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                      transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}
                 </a>
@@ -180,6 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="h-10 w-10 inline-flex items-center justify-center text-[#102A1C] bg-white/80 hover:bg-[#F4EFE6] rounded-full border border-[#EFEAE1] transition-colors cursor-pointer shrink-0 active:scale-95"
@@ -220,16 +256,26 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Animated Mobile & Tablet Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.nav
-            id="mobile-navigation-drawer"
-            aria-label="Mobile Navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: LUXURY_EASE }}
-            className="lg:hidden bg-[#FDFBF7] border-b border-[#EFEAE1] overflow-hidden shadow-xl"
-          >
-            <div className="px-4 py-4 space-y-1.5 max-h-[calc(100dvh-64px)] overflow-y-auto no-scrollbar">
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="lg:hidden fixed inset-x-0 top-full h-[100dvh] bg-[#07170E]/35 backdrop-blur-[2px] z-40"
+            />
+            <motion.nav
+              id="mobile-navigation-drawer"
+              aria-label="Mobile Navigation"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.28, ease: LUXURY_EASE }}
+              className="lg:hidden relative z-50 bg-[#FDFBF7] border-b border-[#EFEAE1] overflow-hidden shadow-xl"
+            >
+              <div className="px-4 py-4 space-y-1.5 max-h-[calc(100dvh-64px)] overflow-y-auto no-scrollbar">
               {navLinks.map((link, idx) => {
                 const isActive = activePage === link.id;
                 return (
@@ -280,7 +326,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               </motion.div>
             </div>
-          </motion.nav>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </motion.header>

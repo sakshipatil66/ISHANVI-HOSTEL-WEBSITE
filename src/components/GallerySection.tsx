@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion, type PanInfo } from 'motion/react';
 import { ArrowRight, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { GALLERY_PHOTOS } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
@@ -9,9 +9,11 @@ import {
   ParallaxFrame,
   ClipRevealFrame,
   EditorialDivider,
+  GoldRuleDraw,
   MaskedWordReveal,
   CinematicBackdrop,
 } from './CinematicReveal';
+import { CinematicVideo } from './CinematicVideo';
 
 const lightboxSlideVariants = createDirectionalSlideVariants(44);
 
@@ -28,8 +30,10 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [lightboxDirection, setLightboxDirection] = useState<number>(1);
   const [isInitialLightboxOpen, setIsInitialLightboxOpen] = useState<boolean>(false);
+  const prefersReduced = useReducedMotion();
   const lightboxRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
 
@@ -92,14 +96,41 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
     );
   }, [displayPhotos.length]);
 
+  const jumpToPhoto = useCallback(
+    (idx: number) => {
+      if (idx < 0 || idx >= displayPhotos.length) return;
+      setIsInitialLightboxOpen(false);
+      setLightboxDirection((prevDir) => {
+        if (lightboxIndex === null) return prevDir;
+        return idx >= lightboxIndex ? 1 : -1;
+      });
+      setLightboxIndex(idx);
+    },
+    [displayPhotos.length, lightboxIndex]
+  );
+
+  const handleLightboxDragEnd = useCallback(
+    (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+      if (displayPhotos.length <= 1) return;
+      const offsetThreshold = 52;
+      const velocityThreshold = 320;
+      if (info.offset.x < -offsetThreshold || info.velocity.x < -velocityThreshold) {
+        nextPhoto();
+      } else if (info.offset.x > offsetThreshold || info.velocity.x > velocityThreshold) {
+        prevPhoto();
+      }
+    },
+    [displayPhotos.length, nextPhoto, prevPhoto]
+  );
+
   const handleLightboxTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length !== 1) return;
+    if (!prefersReduced || e.touches.length !== 1) return;
     touchStartXRef.current = e.touches[0].clientX;
     touchStartYRef.current = e.touches[0].clientY;
   };
 
   const handleLightboxTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    if (!prefersReduced || touchStartXRef.current === null || touchStartYRef.current === null) return;
     const touch = e.changedTouches[0];
     if (!touch) return;
     const dx = touch.clientX - touchStartXRef.current;
@@ -131,11 +162,42 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
         e.preventDefault();
         e.stopPropagation();
         prevPhoto();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        e.stopPropagation();
+        jumpToPhoto(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        e.stopPropagation();
+        jumpToPhoto(displayPhotos.length - 1);
       }
     };
     window.addEventListener('keydown', handleKeyDown, true);
     return () => window.removeEventListener('keydown', handleKeyDown, true);
-  }, [lightboxIndex, nextPhoto, prevPhoto]);
+  }, [lightboxIndex, nextPhoto, prevPhoto, jumpToPhoto, displayPhotos.length]);
+
+  useEffect(() => {
+    if (lightboxIndex === null || displayPhotos.length <= 1) return;
+    const prevIdx = (lightboxIndex - 1 + displayPhotos.length) % displayPhotos.length;
+    const nextIdx = (lightboxIndex + 1) % displayPhotos.length;
+    [displayPhotos[prevIdx], displayPhotos[nextIdx]].forEach((photo) => {
+      if (!photo) return;
+      const img = new Image();
+      img.src = photo.image;
+    });
+  }, [lightboxIndex, displayPhotos]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const thumb = thumbRefs.current[lightboxIndex];
+    if (thumb) {
+      thumb.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+  }, [lightboxIndex, prefersReduced]);
 
   const activePhoto =
     lightboxIndex !== null && displayPhotos[lightboxIndex]
@@ -173,6 +235,13 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             <h2 className="heading-section text-[#FDFBF7]">
               <MaskedWordReveal text="A Glimpse Of Our Spaces" delay={0.05} stagger={0.045} />
             </h2>
+            <GoldRuleDraw
+              tone="dark"
+              widthClass="w-20"
+              align={isStandalonePage ? 'center' : 'left'}
+              delay={0.22}
+              className="mt-3"
+            />
             {isStandalonePage && (
               <p className="text-lead text-[#EFEAE1]/90 mt-2 max-w-xl mx-auto">
                 Browse available ISHANVI room views and illustrative student living imagery for Ambegaon Bk, Pune. Please confirm exact room furnishings and facilities during your campus visit.
@@ -207,15 +276,16 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
               <figure className="md:col-span-7 flex flex-col gap-2">
                 <div className="relative overflow-hidden rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl flex-1">
-                  <ClipRevealFrame direction="up" className="w-full h-full">
+                  <ClipRevealFrame direction="left" className="w-full h-full">
                     <ParallaxFrame offset={12} className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[300px] w-full">
-                      <img
-                        src="/assets/images/room_single_auth.jpg"
+                      <CinematicVideo
+                        slotId="room-single-real"
+                        posterSrc="/assets/images/room_single_auth.jpg"
                         alt="Single room with wooden wardrobe, study desk, and daylight window at ISHANVI Hostel"
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
-                        loading="eager"
-                        decoding="async"
+                        priority
+                        allowMobileTapToPlay
+                        showPlaybackToggle
+                        className="w-full h-full"
                       />
                     </ParallaxFrame>
                   </ClipRevealFrame>
@@ -231,15 +301,16 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
               <figure className="md:col-span-5 flex flex-col gap-2">
                 <div className="relative overflow-hidden rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl flex-1">
-                  <ClipRevealFrame direction="up" delay={0.12} className="w-full h-full">
+                  <ClipRevealFrame direction="right" delay={0.12} className="w-full h-full">
                     <ParallaxFrame offset={14} className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[300px] w-full">
-                      <img
-                        src="/assets/images/room_double_auth_clean.jpg"
+                      <CinematicVideo
+                        slotId="room-double-real"
+                        posterSrc="/assets/images/room_double_auth_clean.jpg"
                         alt="Double sharing room with individual beds and wardrobe storage at ISHANVI Hostel"
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
-                        loading="eager"
-                        decoding="async"
+                        priority
+                        allowMobileTapToPlay
+                        showPlaybackToggle
+                        className="w-full h-full"
                       />
                     </ParallaxFrame>
                   </ClipRevealFrame>
@@ -279,8 +350,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 >
                   {isSelected && (
                     <motion.span
-                      layoutId="activeGalleryTab"
-                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      layoutId={prefersReduced ? undefined : 'activeGalleryTab'}
+                      transition={prefersReduced ? { duration: 0 } : { duration: 0.35, ease: LUXURY_EASE }}
                       className="absolute inset-0 rounded-full bg-[#DFB76C] shadow-md"
                     />
                   )}
@@ -315,15 +386,16 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 return (
                 <motion.div
                   key={photo.id}
-                  layout
-                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.42, delay: index * 0.05, ease: LUXURY_EASE }}
+                  layout={!prefersReduced}
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
+                  animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+                  transition={{ duration: prefersReduced ? 0.01 : 0.42, delay: prefersReduced ? 0 : index * 0.05, ease: LUXURY_EASE }}
                   className={`flex ${colSpanClass}`}
                 >
                   <TiltCard
                     maxTilt={3}
+                    depth3d={true}
                     className="w-full group bg-[#143322] rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl border border-[#DFB76C]/25 hover:border-[#DFB76C]/70 transition-all duration-300 cursor-pointer flex flex-col"
                   >
                     <article className="relative flex flex-col flex-1">
@@ -335,7 +407,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                       />
                       <div className={`relative ${isTallPairedRow ? 'aspect-[16/10] lg:aspect-auto lg:h-[300px] xl:h-[330px]' : 'aspect-[16/10]'} overflow-hidden bg-[#08160E] card-gold-sheen`}>
                         <motion.img
-                          layoutId={`gallery-photo-${photo.id}`}
+                          layoutId={prefersReduced ? undefined : `gallery-photo-${photo.id}`}
                           src={photo.image}
                           alt={`${photo.title} - ${photo.caption}`}
                           className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
@@ -398,7 +470,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 }`}
               >
                 <TiltCard
-                  maxTilt={4}
+                  maxTilt={3.5}
+                  depth3d={true}
                   className="group relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-black/20 border border-white/15 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 card-gold-sheen"
                 >
                   <button
@@ -409,12 +482,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                     title={photo.title}
                   >
                     <motion.img
-                      layoutId={`gallery-photo-${photo.id}`}
+                      layoutId={prefersReduced ? undefined : `gallery-photo-${photo.id}`}
                       src={photo.image}
                       alt={photo.title}
                       className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-110`}
                       referrerPolicy="no-referrer"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-[#07170E]/85 via-[#07170E]/20 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -458,74 +531,113 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: LUXURY_EASE }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            transition={{ duration: prefersReduced ? 0.01 : 0.25, ease: LUXURY_EASE }}
+            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6 gap-3"
             onClick={closeLightbox}
           >
+            <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+              Photo {lightboxIndex + 1} of {displayPhotos.length}: {activePhoto.title}
+              {activePhoto.badge ? `, ${activePhoto.badge}` : ''}
+            </div>
             <motion.button
               ref={closeButtonRef}
               type="button"
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
+              whileHover={prefersReduced ? undefined : { scale: 1.08 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.92 }}
               onClick={closeLightbox}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer z-50"
+              className="absolute top-3 right-3 sm:top-5 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C]"
               aria-label="Close photo"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </motion.button>
 
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
-              onClick={(e) => {
-                e.stopPropagation();
-                prevPhoto();
-              }}
-              className="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer z-50"
-              aria-label="Previous photo"
-            >
-              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-            </motion.button>
+            {displayPhotos.length > 1 && (
+              <>
+                <motion.button
+                  type="button"
+                  whileHover={prefersReduced ? undefined : { scale: 1.08 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    prevPhoto();
+                  }}
+                  className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/65 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C]"
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+                </motion.button>
 
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
-              onClick={(e) => {
-                e.stopPropagation();
-                nextPhoto();
-              }}
-              className="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer z-50"
-              aria-label="Next photo"
-            >
-              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-            </motion.button>
+                <motion.button
+                  type="button"
+                  whileHover={prefersReduced ? undefined : { scale: 1.08 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    nextPhoto();
+                  }}
+                  className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/65 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C]"
+                  aria-label="Next photo"
+                >
+                  <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+                </motion.button>
+              </>
+            )}
 
             <AnimatePresence mode="wait" custom={lightboxDirection}>
               <motion.div
                 key={activePhoto.id}
                 custom={lightboxDirection}
-                variants={isInitialLightboxOpen ? undefined : lightboxSlideVariants}
-                initial={isInitialLightboxOpen ? { opacity: 0 } : 'enter'}
-                animate={isInitialLightboxOpen ? { opacity: 1 } : 'center'}
-                exit={isInitialLightboxOpen ? { opacity: 0, scale: 0.96 } : 'exit'}
-                transition={{ duration: 0.28, ease: LUXURY_EASE }}
-                className="max-w-4xl w-full max-h-[85vh] flex flex-col items-center justify-center px-8 sm:px-14 touch-pan-y"
+                variants={
+                  prefersReduced || isInitialLightboxOpen ? undefined : lightboxSlideVariants
+                }
+                initial={
+                  prefersReduced
+                    ? { opacity: 0 }
+                    : isInitialLightboxOpen
+                    ? { opacity: 0 }
+                    : 'enter'
+                }
+                animate={prefersReduced || isInitialLightboxOpen ? { opacity: 1 } : 'center'}
+                exit={
+                  prefersReduced
+                    ? { opacity: 0 }
+                    : isInitialLightboxOpen
+                    ? { opacity: 0, scale: 0.96 }
+                    : 'exit'
+                }
+                transition={{ duration: prefersReduced ? 0.01 : 0.28, ease: LUXURY_EASE }}
+                drag={prefersReduced || displayPhotos.length <= 1 ? false : 'x'}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.18}
+                onDragEnd={handleLightboxDragEnd}
+                className="max-w-4xl w-full flex flex-col items-center justify-center px-12 sm:px-16 touch-pan-y cursor-grab active:cursor-grabbing"
                 onClick={(e) => e.stopPropagation()}
                 onTouchStart={handleLightboxTouchStart}
                 onTouchEnd={handleLightboxTouchEnd}
               >
-                <motion.img
-                  layoutId={isInitialLightboxOpen ? `gallery-photo-${activePhoto.id}` : undefined}
-                  src={activePhoto.image}
-                  alt={activePhoto.title}
-                  transition={{ duration: 0.4, ease: LUXURY_EASE }}
-                  className="max-w-full max-h-[68vh] rounded-lg object-contain shadow-2xl border border-white/10 select-none"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="text-center mt-4 text-white space-y-1">
-                  <h3 id="gallery-lightbox-title" className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
+                <div className="relative flex items-center justify-center">
+                  <motion.img
+                    layoutId={
+                      !prefersReduced && isInitialLightboxOpen
+                        ? `gallery-photo-${activePhoto.id}`
+                        : undefined
+                    }
+                    src={activePhoto.image}
+                    alt={activePhoto.title}
+                    draggable={false}
+                    transition={{ duration: prefersReduced ? 0.01 : 0.4, ease: LUXURY_EASE }}
+                    className="max-w-full max-h-[54vh] sm:max-h-[60vh] rounded-lg object-contain shadow-2xl border border-white/10 select-none"
+                    referrerPolicy="no-referrer"
+                  />
+                  {activePhoto.badge && (
+                    <span className="absolute top-2.5 right-2.5 max-w-[calc(100%-20px)] text-center leading-tight px-2.5 py-1 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                      {activePhoto.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div className="text-center mt-3 sm:mt-4 text-white space-y-1 max-w-2xl">
+                  <h3 id="gallery-lightbox-title" className="font-serif text-base sm:text-xl font-bold text-[#DFB76C]">
                     {activePhoto.title}
                   </h3>
                   <p id="gallery-lightbox-caption" className="text-xs sm:text-sm text-slate-300">
@@ -537,6 +649,46 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 </div>
               </motion.div>
             </AnimatePresence>
+
+            {displayPhotos.length > 1 && (
+              <nav
+                aria-label="Gallery thumbnails"
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-3xl overflow-x-auto px-2 py-1 mt-1"
+              >
+                <div className="flex items-center justify-start sm:justify-center gap-2 min-w-max mx-auto">
+                  {displayPhotos.map((photo, idx) => {
+                    const isActive = idx === lightboxIndex;
+                    return (
+                      <button
+                        key={photo.id}
+                        ref={(el) => {
+                          thumbRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        onClick={() => jumpToPhoto(idx)}
+                        aria-current={isActive ? 'true' : undefined}
+                        aria-label={`View photo ${idx + 1} of ${displayPhotos.length}: ${photo.title}`}
+                        className={`relative shrink-0 w-14 h-10 sm:w-16 sm:h-11 rounded-md overflow-hidden border-2 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+                          isActive
+                            ? 'border-[#DFB76C] opacity-100 scale-105 shadow-lg'
+                            : 'border-white/20 opacity-55 hover:opacity-90'
+                        }`}
+                      >
+                        <img
+                          src={photo.image}
+                          alt=""
+                          aria-hidden="true"
+                          className="w-full h-full object-cover"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </nav>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

@@ -22,11 +22,17 @@ import {
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE } from '../lib/motion';
 import { isOverlayDialogOpen, isEditableEventTarget } from '../lib/useDialogFocus';
-import { MaskedWordReveal, MagneticButton, useIsCoarsePointer } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw, MagneticButton, useIsCoarsePointer } from './CinematicReveal';
 
 interface HeroSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
   onExploreRooms?: () => void;
+}
+
+interface HeroVideoSources {
+  mobileMp4: string;
+  desktopWebm: string;
+  desktopMp4: string;
 }
 
 interface HeroSlide {
@@ -35,6 +41,7 @@ interface HeroSlide {
   alt: string;
   objectPosition?: string;
   badge?: string;
+  video?: HeroVideoSources;
 }
 
 const SLIDE_DURATION_MS = 5000;
@@ -46,6 +53,11 @@ const HERO_SLIDES: HeroSlide[] = [
     alt: 'Illustrative welcome hero showing a smiling student at ISHANVI Hostel & Accommodation',
     objectPosition: 'object-[60%_20%] md:object-center',
     badge: 'Illustrative Concept',
+    video: {
+      mobileMp4: '/assets/videos/hero_cinematic_mobile.mp4',
+      desktopWebm: '/assets/videos/hero_cinematic_loop.webm',
+      desktopMp4: '/assets/videos/hero_cinematic_loop.mp4',
+    },
   },
   {
     id: 1,
@@ -90,19 +102,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [isTabHidden, setIsTabHidden] = useState<boolean>(() =>
     typeof document !== 'undefined' ? document.hidden : false
   );
+  const [videoReady, setVideoReady] = useState<boolean>(false);
+  const [videoFailed, setVideoFailed] = useState<boolean>(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const pointerStartXRef = useRef<number | null>(null);
   const pointerStartYRef = useRef<number | null>(null);
   const swipeHandledRef = useRef<boolean>(false);
 
-  // Subtle desktop fine-pointer mouse counter-parallax (photo vs foreground editorial block)
+  // Subtle desktop fine-pointer mouse counter-parallax (photo/video vs foreground editorial block)
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24, mass: 0.6 });
   const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24, mass: 0.6 });
 
-  const bgShiftX = useTransform(smoothX, [-1, 1], [10, -10]);
-  const bgShiftY = useTransform(smoothY, [-1, 1], [7, -7]);
+  const bgShiftX = useTransform(smoothX, [-1, 1], [12, -12]);
+  const bgShiftY = useTransform(smoothY, [-1, 1], [8, -8]);
+  const bgRotateY = useTransform(smoothX, [-1, 1], [-1.15, 1.15]);
+  const bgRotateX = useTransform(smoothY, [-1, 1], [0.85, -0.85]);
+  const frameShiftX = useTransform(smoothX, [-1, 1], [-8, 8]);
+  const frameShiftY = useTransform(smoothY, [-1, 1], [-5, 5]);
   const copyShiftX = useTransform(smoothX, [-1, 1], [-4, 4]);
   const copyShiftY = useTransform(smoothY, [-1, 1], [-3, 3]);
 
@@ -208,6 +227,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     };
   }, [clearTimer, restartCycle]);
 
+  const activeSlide = HERO_SLIDES[currentSlide];
+  const shouldPlaySlideVideo = Boolean(activeSlide.video) && !prefersReduced && !videoFailed;
+
+  // Keep optional Slide 1 video synced with slide visibility and browser tab state
+  useEffect(() => {
+    if (!shouldPlaySlideVideo) {
+      setVideoReady(false);
+      return;
+    }
+
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    if (videoEl.readyState >= 2) {
+      setVideoReady(true);
+    }
+
+    if (isTabHidden) {
+      videoEl.pause();
+    } else {
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Static poster remains cleanly visible if autoplay is blocked
+        });
+      }
+    }
+  }, [shouldPlaySlideVideo, isTabHidden, currentSlide]);
+
   const handleNext = () => {
     nextSlide();
     restartCycle();
@@ -266,8 +314,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [nextSlide, prevSlide, restartCycle]);
 
-  const activeSlide = HERO_SLIDES[currentSlide];
-
   return (
     <section
       className="hero-shell"
@@ -281,64 +327,158 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        {/* BACKGROUND SLIDES WITH DEPTH PUSH & DIRECTIONAL CLIP */}
-        <motion.div
-          style={parallaxActive ? { x: bgShiftX, y: bgShiftY, scale: 1.04 } : undefined}
-          className="absolute inset-0 w-full h-full overflow-hidden will-change-transform"
+        {/* BACKGROUND SLIDES WITH 3D PERSPECTIVE DEPTH, ALTERNATING PUSH-IN / PULL-BACK & DIRECTIONAL CLIP */}
+        <div
+          style={parallaxActive ? { perspective: '1200px' } : undefined}
+          className="absolute inset-0 w-full h-full overflow-hidden"
         >
-          <AnimatePresence initial={false} custom={slideDirection}>
-            <motion.div
-              key={activeSlide.id}
-              custom={slideDirection}
-              initial={
-                prefersReduced
-                  ? { opacity: 0 }
-                  : {
-                      opacity: 0,
-                      scale: 1.07,
-                      clipPath:
-                        slideDirection >= 0
-                          ? 'inset(0% 0% 0% 6%)'
-                          : 'inset(0% 6% 0% 0%)',
-                    }
-              }
-              animate={
-                prefersReduced
-                  ? { opacity: 1 }
-                  : {
-                      opacity: 1,
-                      scale: 1,
-                      clipPath: 'inset(0% 0% 0% 0%)',
-                    }
-              }
-              exit={{ opacity: 0 }}
-              transition={{
-                opacity: { duration: 0.72, ease: LUXURY_EASE },
-                clipPath: { duration: 0.85, ease: LUXURY_EASE },
-                scale: { duration: 5.4, ease: 'easeOut' },
-              }}
-              className="absolute inset-0 w-full h-full flex items-center justify-center"
-            >
-              <img
-                src={activeSlide.image}
-                alt={activeSlide.alt}
-                className={`w-full h-full object-cover ${
-                  activeSlide.objectPosition || 'object-center'
-                } select-none`}
-                fetchPriority={activeSlide.id === 0 ? 'high' : 'auto'}
-                loading="eager"
-                decoding="async"
-              />
+          <motion.div
+            style={
+              parallaxActive
+                ? {
+                    x: bgShiftX,
+                    y: bgShiftY,
+                    rotateX: bgRotateX,
+                    rotateY: bgRotateY,
+                    scale: 1.05,
+                    transformStyle: 'preserve-3d',
+                  }
+                : undefined
+            }
+            className="absolute inset-0 w-full h-full overflow-hidden will-change-transform bg-[#05130B]"
+          >
+            <AnimatePresence initial={false} custom={slideDirection}>
+              <motion.div
+                key={activeSlide.id}
+                custom={slideDirection}
+                initial={
+                  prefersReduced
+                    ? { opacity: 0 }
+                    : {
+                        opacity: 0,
+                        scale: activeSlide.id % 2 === 0 ? 1.0 : 1.08,
+                        x: slideDirection >= 0 ? '1.8%' : '-1.8%',
+                        clipPath:
+                          slideDirection >= 0
+                            ? 'inset(0% 0% 0% 6%)'
+                            : 'inset(0% 6% 0% 0%)',
+                      }
+                }
+                animate={
+                  prefersReduced
+                    ? { opacity: 1 }
+                    : {
+                        opacity: 1,
+                        scale: activeSlide.id % 2 === 0 ? 1.07 : 1.01,
+                        x: '0%',
+                        clipPath: 'inset(0% 0% 0% 0%)',
+                      }
+                }
+                exit={{ opacity: 0 }}
+                transition={{
+                  opacity: { duration: 0.78, ease: LUXURY_EASE },
+                  clipPath: { duration: 0.9, ease: LUXURY_EASE },
+                  x: { duration: 5.2, ease: 'easeOut' },
+                  scale: { duration: 5.4, ease: 'easeOut' },
+                }}
+                className="absolute inset-0 w-full h-full flex items-center justify-center"
+              >
+                <img
+                  src={activeSlide.image}
+                  alt={activeSlide.alt}
+                  className={`w-full h-full object-cover ${
+                    activeSlide.objectPosition || 'object-center'
+                  } select-none`}
+                  fetchPriority={activeSlide.id === 0 ? 'high' : 'auto'}
+                  loading="eager"
+                  decoding="async"
+                />
 
-              {/* ORIGINAL EDITORIAL GRADIENT OVERLAYS */}
-              <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#05130B]/95 via-[#05130B]/80 md:via-[#05130B]/70 to-[#05130B]/45 md:to-[#05130B]/25" />
-                <div className="absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[#040E08]/95 via-[#040E08]/45 to-transparent" />
-                <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/50 to-transparent" />
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </motion.div>
+                {/* Optional looping cinematic video layered seamlessly on Slide 1 over its poster image */}
+                {activeSlide.video && !prefersReduced && !videoFailed && (
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster={activeSlide.image}
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    onCanPlay={() => setVideoReady(true)}
+                    onLoadedData={() => setVideoReady(true)}
+                    onError={() => setVideoFailed(true)}
+                    className={`absolute inset-0 w-full h-full object-cover ${
+                      activeSlide.objectPosition || 'object-center'
+                    } select-none pointer-events-none transition-opacity duration-700 ${
+                      videoReady ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <source
+                      src={activeSlide.video.mobileMp4}
+                      type="video/mp4"
+                      media="(max-width: 767px)"
+                    />
+                    <source src={activeSlide.video.desktopWebm} type="video/webm" />
+                    <source
+                      src={activeSlide.video.desktopMp4}
+                      type="video/mp4"
+                      onError={() => setVideoFailed(true)}
+                    />
+                  </video>
+                )}
+
+                {/* ORIGINAL EDITORIAL GRADIENT OVERLAYS */}
+                <div className="absolute inset-0 pointer-events-none">
+                  <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#05130B]/95 via-[#05130B]/80 md:via-[#05130B]/70 to-[#05130B]/45 md:to-[#05130B]/25" />
+                  <div className="absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[#040E08]/95 via-[#040E08]/45 to-transparent" />
+                  <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/50 to-transparent" />
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Subtle golden atmospheric veil, diagonal rays & single-shot transition lens sweep (desktop fine-pointer only) */}
+            {parallaxActive && (
+              <>
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 58% 50% at 32% 42%, rgba(223,183,108,0.16), transparent 72%)',
+                  }}
+                  className="absolute inset-0 pointer-events-none animate-veil-drift"
+                />
+                <div
+                  aria-hidden="true"
+                  className="hero-light-ray -top-24 left-[18%] w-[26%] h-[160%]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="hero-light-ray hero-light-ray-delayed -top-28 left-[56%] w-[18%] h-[165%]"
+                />
+                <div
+                  key={`lens-sweep-${activeSlide.id}`}
+                  aria-hidden="true"
+                  className="animate-hero-lens-sweep absolute inset-y-0 left-0 w-[55%] pointer-events-none"
+                />
+              </>
+            )}
+          </motion.div>
+        </div>
+
+        {/* Subtle foreground optical aperture hairlines (desktop depth separation only) */}
+        {parallaxActive && (
+          <motion.div
+            aria-hidden="true"
+            style={{ x: frameShiftX, y: frameShiftY }}
+            className="hidden lg:block absolute inset-5 z-20 pointer-events-none will-change-transform"
+          >
+            <span className="cinema-aperture-corner top-0 left-0 border-t border-l rounded-tl-md" />
+            <span className="cinema-aperture-corner bottom-8 left-0 border-b border-l rounded-bl-md" />
+            <span className="cinema-aperture-corner bottom-8 right-0 border-b border-r rounded-br-md" />
+          </motion.div>
+        )}
 
         {/* Accessible background enquiry trigger */}
         <button
@@ -355,7 +495,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="absolute inset-0 z-10 w-full h-full cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
         />
 
-        {/* ILLUSTRATIVE BADGE (Top Right — only on conceptual slides) */}
+        {/* ILLUSTRATIVE BADGE (Top Right — visible on conceptual image/video slides) */}
         <AnimatePresence mode="wait">
           {activeSlide.badge && (
             <motion.div
@@ -366,7 +506,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
               className="absolute top-3.5 right-3.5 sm:top-4 sm:right-6 z-30 pointer-events-none"
             >
-              <span className="px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95 shadow-sm">
+              <span className="inline-block max-w-full leading-tight px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95 shadow-sm">
                 {activeSlide.badge}
               </span>
             </motion.div>
@@ -386,8 +526,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
                 className="flex min-w-0 items-center gap-2 sm:gap-2.5"
               >
-                <span className="w-5 sm:w-7 h-[1.5px] bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] shrink-0" />
-                <span className="hero-kicker min-w-0">{HERO_COPY.kicker}</span>
+                <motion.span
+                  aria-hidden="true"
+                  initial={prefersReduced ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.6, delay: 0.08, ease: LUXURY_EASE }}
+                  className="w-5 sm:w-7 h-[1.5px] bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] shrink-0 origin-left"
+                />
+                <span className={`hero-kicker min-w-0 ${prefersReduced ? '' : 'animate-kicker-settle'}`}>
+                  {HERO_COPY.kicker}
+                </span>
               </motion.div>
 
               <h1 className="title-page text-white max-w-full break-words">
@@ -404,6 +552,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   />
                 </span>
               </h1>
+              <GoldRuleDraw widthClass="w-20 sm:w-24" tone="dark" immediate delay={0.44} />
 
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
@@ -452,7 +601,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </motion.button>
             </motion.div>
 
-            {/* 3 Compact Trust Indicators (matching Reference 6 below Hero CTAs) */}
+            {/* 3 Compact Trust Indicators (below Hero CTAs) */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -481,49 +630,70 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </motion.div>
 
-        {/* ORIGINAL CENTERED DOT INDICATORS */}
-        <div className="absolute bottom-9 sm:bottom-11 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-lg pointer-events-auto">
-          {HERO_SLIDES.map((s, idx) => {
-            const isActive = currentSlide === idx;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleDot(idx);
-                }}
-                aria-label={`Switch to slide ${idx + 1}`}
-                aria-current={isActive ? 'true' : undefined}
-                className={`relative before:content-[''] before:absolute before:top-1/2 before:-translate-y-1/2 before:h-10 before:-inset-x-[3px] sm:before:-inset-x-[5px] transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'w-6 sm:w-7 h-1.5 sm:h-2 rounded-full bg-white/30'
-                    : 'w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-white/60 hover:bg-white'
-                }`}
+        {/* ORIGINAL CENTERED DOT INDICATORS + QUIET FILM-REEL FRAME INDEX */}
+        <div className="absolute bottom-9 sm:bottom-11 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 sm:gap-3 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-lg pointer-events-auto">
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em] tabular-nums text-[#DFB76C]/95 pr-2 border-r border-white/20 overflow-hidden h-3.5"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={`frame-${currentSlide}`}
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: LUXURY_EASE }}
+                className="inline-block leading-none"
               >
-                {isActive && (
-                  <span className="absolute inset-0 overflow-hidden rounded-full pointer-events-none">
-                    {prefersReduced ? (
-                      <span
-                        aria-hidden="true"
-                        className="block w-full h-full rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C]"
-                      />
-                    ) : (
-                      <span
-                        key={`progress-${currentSlide}-${progressKey}`}
-                        aria-hidden="true"
-                        style={{
-                          ['--slide-duration' as string]: `${SLIDE_DURATION_MS}ms`,
-                          animationPlayState: isTabHidden ? 'paused' : 'running',
-                        }}
-                        className="block w-full h-full rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] animate-hero-progress"
-                      />
-                    )}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+                0{currentSlide + 1}
+              </motion.span>
+            </AnimatePresence>
+            <span className="text-white/45">/</span>
+            <span className="text-white/60">0{HERO_SLIDES.length}</span>
+          </span>
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            {HERO_SLIDES.map((s, idx) => {
+              const isActive = currentSlide === idx;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDot(idx);
+                  }}
+                  aria-label={`Switch to slide ${idx + 1}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`relative before:content-[''] before:absolute before:top-1/2 before:-translate-y-1/2 before:h-10 before:-inset-x-[3px] sm:before:-inset-x-[5px] transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'w-6 sm:w-7 h-1.5 sm:h-2 rounded-full bg-white/30'
+                      : 'w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-white/60 hover:bg-white'
+                  }`}
+                >
+                  {isActive && (
+                    <span className="absolute inset-0 overflow-hidden rounded-full pointer-events-none">
+                      {prefersReduced ? (
+                        <span
+                          aria-hidden="true"
+                          className="block w-full h-full rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C]"
+                        />
+                      ) : (
+                        <span
+                          key={`progress-${currentSlide}-${progressKey}`}
+                          aria-hidden="true"
+                          style={{
+                            ['--slide-duration' as string]: `${SLIDE_DURATION_MS}ms`,
+                            animationPlayState: isTabHidden ? 'paused' : 'running',
+                          }}
+                          className="block w-full h-full rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] animate-hero-progress"
+                        />
+                      )}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* ORIGINAL SIDE PREVIOUS / NEXT ARROWS */}
@@ -552,7 +722,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </button>
       </div>
 
-      {/* ELEVATED FLOATING IVORY FEATURE CARD (matching Reference 6, 6 non-food items) */}
+      {/* ELEVATED FLOATING IVORY FEATURE CARD (6 non-food items) */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

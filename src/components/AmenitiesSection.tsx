@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Wifi,
   ShieldCheck,
@@ -20,9 +20,11 @@ import {
   ClipRevealFrame,
   ChapterLabel,
   EditorialDivider,
+  GoldRuleDraw,
   MaskedWordReveal,
   CinematicBackdrop,
 } from './CinematicReveal';
+import { CinematicVideo } from './CinematicVideo';
 
 interface AmenitiesSectionProps {
   isStandalonePage?: boolean;
@@ -31,6 +33,7 @@ interface AmenitiesSectionProps {
 export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
   isStandalonePage = false,
 }) => {
+  const prefersReduced = useReducedMotion();
   const getAmenityIcon = (name: string) => {
     switch (name) {
       case 'Wifi':
@@ -89,6 +92,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
             <br className="hidden sm:block" />{' '}
             <MaskedWordReveal text="For A Comfortable Stay" delay={0.16} stagger={0.05} />
           </h2>
+          <GoldRuleDraw widthClass="w-20" align="center" delay={0.28} className="mt-3" />
 
           {isStandalonePage && (
             <p className="mt-3 text-lead max-w-xl mx-auto">
@@ -141,8 +145,9 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
             >
               <ChapterLabel chapter="01" label="RESIDENCE HIGHLIGHTS" centered />
               <h2 className="heading-section text-[#102A1C]">
-                Focused Living &amp; Resident Support
+                <MaskedWordReveal text="Focused Living & Resident Support" delay={0.05} stagger={0.045} />
               </h2>
+              <GoldRuleDraw widthClass="w-20" align="center" delay={0.2} />
               <p className="text-lead text-[#5B6676]">
                 Every conceptual atmosphere image below is labeled clearly. Confirm exact facilities, common areas, and schedules during your visit.
               </p>
@@ -161,17 +166,19 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <div className="relative z-10 overflow-hidden rounded-3xl aspect-[16/10] bg-[#FAF8F5] border-4 border-white shadow-xl card-gold-sheen">
                     <ClipRevealFrame direction="left" className="w-full h-full">
                       <ParallaxFrame offset={16} scaleRange={[1.09, 1.03]} className="w-full h-full">
-                        <img
-                          src="/assets/images/amenity_study_lounge_1793879542441.jpg"
+                        <CinematicVideo
+                          slotId="study-lounge-concept"
+                          posterSrc="/assets/images/amenity_study_lounge_1793879542441.jpg"
                           alt="Illustrative quiet study lounge visual for ISHANVI Hostel Ambegaon Bk Pune"
-                          className="w-full h-full object-cover object-center animate-bg-drift"
-                          referrerPolicy="no-referrer"
-                          loading="eager"
-                          decoding="async"
+                          isIllustrative
+                          showBadge={false}
+                          priority
+                          className="w-full h-full"
+                          mediaClassName={prefersReduced ? '' : 'animate-bg-drift'}
                         />
                       </ParallaxFrame>
                     </ClipRevealFrame>
-                    <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+                    <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
                       Illustrative Concept
                     </span>
                   </div>
@@ -183,8 +190,9 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <span>Study &amp; Focus</span>
                 </div>
                 <h3 className="heading-section text-[#102A1C]">
-                  A Quiet Rhythm for Exams &amp; Work
+                  <MaskedWordReveal text="A Quiet Rhythm for Exams & Work" delay={0.05} stagger={0.045} />
                 </h3>
+                <GoldRuleDraw widthClass="w-16" delay={0.2} />
                 <p className="text-body text-[#4A5568] leading-relaxed">
                   Residents balancing MBA assignments, technical preparation, or remote workdays benefit from a calm residential atmosphere paired with Wi-Fi connectivity and power backup support.
                 </p>
@@ -208,8 +216,9 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <span>Community &amp; Balance</span>
                 </div>
                 <h3 className="heading-section text-[#102A1C]">
-                  Relaxing Spaces Between Busy Days
+                  <MaskedWordReveal text="Relaxing Spaces Between Busy Days" delay={0.05} stagger={0.045} />
                 </h3>
+                <GoldRuleDraw widthClass="w-16" delay={0.2} />
                 <p className="text-body text-[#4A5568] leading-relaxed">
                   Living alongside focused peers makes settling into Pune easier. Shared community spaces encourage respectful conversation, study breaks, and a welcoming routine after lectures.
                 </p>
@@ -225,7 +234,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                         <img
                           src="/assets/images/amenity_recreation_hub_1793879542921.jpg"
                           alt="Illustrative community lounge and recreation concept visual for ISHANVI Hostel"
-                          className="w-full h-full object-cover object-center animate-bg-drift-alt"
+                          className={`w-full h-full object-cover object-center ${prefersReduced ? '' : 'animate-bg-drift-alt'}`}
                           referrerPolicy="no-referrer"
                           loading="lazy"
                           decoding="async"
@@ -249,16 +258,18 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 transition={{ duration: 0.55, delay: 0.06, ease: LUXURY_EASE }}
                 className="flex"
               >
-                <TiltCard maxTilt={3} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                <TiltCard maxTilt={2.8} depth3d={true} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
                   <div className="aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
-                    <img
-                      src="/assets/images/hero_student_clean_hd.jpg"
-                      alt="Illustrative welcome reception visual representing admissions support at ISHANVI Hostel"
-                      className="w-full h-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <ClipRevealFrame direction="up" className="w-full h-full">
+                      <img
+                        src="/assets/images/hero_student_clean_hd.jpg"
+                        alt="Illustrative welcome reception visual representing admissions support at ISHANVI Hostel"
+                        className="w-full h-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ClipRevealFrame>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/55 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
                       Illustrative Concept
@@ -285,16 +296,18 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 transition={{ duration: 0.55, delay: 0.14, ease: LUXURY_EASE }}
                 className="flex"
               >
-                <TiltCard maxTilt={3} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                <TiltCard maxTilt={2.8} depth3d={true} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
                   <div className="aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
-                    <img
-                      src="/assets/images/amenity_fitness_hd_1793946898388.jpg"
-                      alt="Illustrative wellness and fitness area concept — confirm available facilities on visit"
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <ClipRevealFrame direction="up" delay={0.08} className="w-full h-full">
+                      <img
+                        src="/assets/images/amenity_fitness_hd_1793946898388.jpg"
+                        alt="Illustrative wellness and fitness area concept — confirm available facilities on visit"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ClipRevealFrame>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
                       Illustrative Concept
@@ -324,16 +337,18 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 transition={{ duration: 0.55, delay: 0.06, ease: LUXURY_EASE }}
                 className="flex"
               >
-                <TiltCard maxTilt={3} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                <TiltCard maxTilt={2.8} depth3d={true} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
                   <div className="aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
-                    <img
-                      src="/assets/images/cta_room_hd_1793946882156.jpg"
-                      alt="Illustrative tidy sunlit room representing housekeeping and upkeep focus at ISHANVI Hostel"
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <ClipRevealFrame direction="up" className="w-full h-full">
+                      <img
+                        src="/assets/images/cta_room_hd_1793946882156.jpg"
+                        alt="Illustrative tidy sunlit room representing housekeeping and upkeep focus at ISHANVI Hostel"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ClipRevealFrame>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
                       Illustrative Concept
@@ -360,16 +375,18 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 transition={{ duration: 0.55, delay: 0.14, ease: LUXURY_EASE }}
                 className="flex"
               >
-                <TiltCard maxTilt={3} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                <TiltCard maxTilt={2.8} depth3d={true} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
                   <div className="aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
-                    <img
-                      src="/assets/images/room_single_deluxe_1793879539915.jpg"
-                      alt="Illustrative study-ready room representing Wi-Fi connectivity and power backup support"
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <ClipRevealFrame direction="up" delay={0.08} className="w-full h-full">
+                      <img
+                        src="/assets/images/room_single_deluxe_1793879539915.jpg"
+                        alt="Illustrative study-ready room representing Wi-Fi connectivity and power backup support"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ClipRevealFrame>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
                       Illustrative Concept

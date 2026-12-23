@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { GraduationCap, Briefcase, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, CinematicBackdrop } from './CinematicReveal';
+import { MaskedWordReveal, CinematicBackdrop, GoldRuleDraw, ClipRevealFrame } from './CinematicReveal';
 
 interface HomeResidentProfilesSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -56,7 +56,7 @@ const RESIDENT_TRACKS = [
     Icon: ShieldCheck,
     image: '/assets/images/hero_slide_flyer_clean.jpg',
     imageAlt: 'ISHANVI Hostel room showcase collage highlighting student accommodation',
-    objectPosition: 'object-[72%_center]',
+    objectPosition: 'object-[72%_44%]',
     placeholderLabel: 'ISHANVI Family Support',
     points: [
       '24×7 security monitoring & visitor entry register',
@@ -103,6 +103,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
               stagger={0.04}
             />
           </h2>
+          <GoldRuleDraw tone="dark" widthClass="w-20" align="center" delay={0.24} />
           <p className="text-lead text-[#CBD5E0]">
             Whether you are pursuing management and technical degrees, building your career in Pune, or seeking parent-trusted outstation stay, every routine is supported smoothly.
           </p>
@@ -127,18 +128,24 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
                   className="w-full bg-[#143322] rounded-3xl border border-[#DFB76C]/25 hover:border-[#DFB76C]/65 shadow-xl transition-colors duration-300 flex flex-col justify-between group"
                 >
                 <div>
-                  <div className={`relative aspect-[16/10] w-full ${idx === 2 ? 'max-h-[220px] md:max-h-[260px] lg:max-h-[210px]' : 'max-h-[220px] lg:max-h-[210px]'}`}>
+                  <div className={`relative aspect-[16/10] w-full ${idx === 2 ? 'max-h-[220px] md:max-h-[340px] lg:max-h-[210px]' : 'max-h-[220px] lg:max-h-[210px]'}`}>
                     <div className="absolute inset-0 overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#0E2016] card-gold-sheen">
                       {track.image ? (
                         <>
-                          <img
-                            src={track.image}
-                            alt={track.imageAlt}
-                            className={`w-full h-full object-cover ${track.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
-                            referrerPolicy="no-referrer"
-                            loading="lazy"
-                            decoding="async"
-                          />
+                          <ClipRevealFrame
+                            direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+                            delay={idx * 0.07}
+                            className="w-full h-full"
+                          >
+                            <img
+                              src={track.image}
+                              alt={track.imageAlt}
+                              className={`w-full h-full object-cover ${track.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
+                              referrerPolicy="no-referrer"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </ClipRevealFrame>
                           {track.badge && (
                             <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
                               {track.badge}

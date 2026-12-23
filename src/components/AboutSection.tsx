@@ -7,11 +7,14 @@ import {
   ParallaxFrame,
   ParallaxDepthOffset,
   ClipRevealFrame,
+  CinemaIrisReveal,
   ChapterLabel,
   EditorialDivider,
+  GoldRuleDraw,
   MaskedWordReveal,
   MagneticButton,
 } from './CinematicReveal';
+import { CinematicVideo } from './CinematicVideo';
 
 interface AboutSectionProps {
   onLearnMore?: () => void;
@@ -78,16 +81,20 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               className="arch-editorial-frame gold-frame-offset"
             >
               <div className="relative z-10 arch-editorial-frame overflow-hidden shadow-xl border-4 border-white aspect-[4/3] max-h-[390px] w-full bg-[#FAF8F5] group card-gold-sheen">
-                <ParallaxFrame offset={14} className="w-full h-full">
-                  <img
-                    src={primarySrc}
-                    alt={primaryAlt}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </ParallaxFrame>
+                <CinemaIrisReveal className="w-full h-full" initialScale={1.07}>
+                  <ParallaxFrame offset={14} className="w-full h-full">
+                    <CinematicVideo
+                      slotId={isStandalonePage ? 'room-double-real' : 'room-single-real'}
+                      posterSrc={primarySrc}
+                      alt={primaryAlt}
+                      priority
+                      allowMobileTapToPlay
+                      showPlaybackToggle
+                      className="w-full h-full"
+                      mediaClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </ParallaxFrame>
+                </CinemaIrisReveal>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3.5 left-4 z-10 px-3 py-1 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7]">
                   {isStandalonePage ? 'Twin Sharing View' : 'Single Room View'}
@@ -109,17 +116,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 className="rounded-2xl overflow-hidden bg-white p-1.5 shadow-2xl border border-[#DFB76C]/45 transition-shadow hover:shadow-[0_24px_45px_-12px_rgba(16,42,28,0.28)]"
               >
                 <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#102A1C] card-gold-sheen">
-                  <img
-                    src={insetSrc}
+                  <CinematicVideo
+                    slotId={isStandalonePage ? 'hero-facade-concept' : 'about-room-concept'}
+                    posterSrc={insetSrc}
                     alt={insetAlt}
-                    className="w-full h-full object-cover object-center"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
+                    isIllustrative
+                    badge="Illustrative Concept"
+                    className="w-full h-full"
                   />
-                  <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7]">
-                    Illustrative Concept
-                  </span>
                 </div>
                 <figcaption className="px-1.5 pt-1.5 pb-0.5 text-[10px] font-medium text-[#4A5568] flex items-center justify-between gap-2">
                   <span className="truncate">
@@ -166,6 +170,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               <br className="hidden sm:block" />{' '}
               <MaskedWordReveal text="A Stay — A Better Tomorrow" delay={0.18} stagger={0.045} />
             </h2>
+            <GoldRuleDraw
+              widthClass="w-20"
+              delay={0.28}
+              align={isStandalonePage ? 'center' : 'left'}
+              className={isStandalonePage ? 'lg:mx-0' : ''}
+            />
 
             <p className={`text-lead ${isStandalonePage ? 'mx-auto lg:mx-0' : ''}`}>
               At ISHANVI Hostel &amp; Accommodation, we provide a safe, comfortable and homely environment for students and working professionals near ISMS Sankalp Business School, Ambegaon Bk, Pune. Our focus is on creating a supportive community where you can live, learn and grow with confidence.
@@ -240,8 +250,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               <div className="space-y-1.5">
                 <ChapterLabel chapter="02" label="SPACE & TRANSPARENCY" />
                 <h3 className="heading-section text-[#102A1C]">
-                  Showcase &amp; Concept Clarity
+                  <MaskedWordReveal text="Showcase & Concept Clarity" delay={0.06} stagger={0.045} />
                 </h3>
+                <GoldRuleDraw widthClass="w-16" delay={0.2} />
               </div>
               <p className="text-body-sm text-[#5B6676] max-w-md">
                 Every illustrative mood visual is labeled clearly across the site so families know exactly what to verify in person during a tour.
@@ -251,7 +262,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
               <figure className="md:col-span-7 flex flex-col gap-2">
                 <div className="relative overflow-hidden rounded-3xl border border-[#EFEAE1] shadow-md bg-[#FAF8F5] flex-1">
-                  <ClipRevealFrame direction="up" className="w-full h-full">
+                  <ClipRevealFrame direction="left" className="w-full h-full">
                     <ParallaxFrame
                       offset={12}
                       className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[300px] w-full"
@@ -277,22 +288,22 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
               <figure className="md:col-span-5 flex flex-col gap-2">
                 <div className="relative overflow-hidden rounded-3xl bg-[#102A1C] border border-[#EFEAE1] shadow-md flex-1">
-                  <ClipRevealFrame direction="up" delay={0.12} className="w-full h-full">
+                  <ClipRevealFrame direction="right" delay={0.12} className="w-full h-full">
                     <ParallaxFrame
                       offset={14}
                       className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[300px] w-full"
                     >
-                      <img
-                        src="/assets/images/about_room_hd_1793946868308.jpg"
+                      <CinematicVideo
+                        slotId="about-room-concept"
+                        posterSrc="/assets/images/about_room_hd_1793946868308.jpg"
                         alt="Illustrative study bedroom concept representing quiet academic living"
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        decoding="async"
+                        isIllustrative
+                        showBadge={false}
+                        className="w-full h-full"
                       />
                     </ParallaxFrame>
                   </ClipRevealFrame>
-                  <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+                  <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
                     Illustrative Concept
                   </span>
                 </div>
@@ -320,8 +331,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <ChapterLabel chapter="03" label="VISION & PHILOSOPHY" centered />
               <h3 className="heading-section text-[#102A1C]">
-                Comfort, Independence &amp; Calm Community
+                <MaskedWordReveal text="Comfort, Independence & Calm Community" delay={0.05} stagger={0.042} />
               </h3>
+              <GoldRuleDraw widthClass="w-20" align="center" delay={0.22} />
               <p className="text-lead text-[#5B6676]">
                 A supportive residence respects both personal quiet time and the friendships that shape student and early-career life in Pune.
               </p>
@@ -378,17 +390,17 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#102A1C] card-gold-sheen">
                     <ClipRevealFrame direction="right" className="w-full h-full">
                       <ParallaxFrame offset={12} className="w-full h-full">
-                        <img
-                          src="/assets/images/amenity_study_lounge_1793879542441.jpg"
+                        <CinematicVideo
+                          slotId="study-lounge-concept"
+                          posterSrc="/assets/images/amenity_study_lounge_1793879542441.jpg"
                           alt="Illustrative quiet reading and study room concept supporting academic discipline"
-                          className="w-full h-full object-cover object-center"
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
-                          decoding="async"
+                          isIllustrative
+                          showBadge={false}
+                          className="w-full h-full"
                         />
                       </ParallaxFrame>
                     </ClipRevealFrame>
-                    <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
+                    <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
                       Illustrative Concept
                     </span>
                   </div>

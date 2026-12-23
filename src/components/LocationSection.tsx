@@ -3,7 +3,13 @@ import { motion } from 'motion/react';
 import { MapPin, Navigation, Clock, Building, Train, BookOpen, Stethoscope, ShoppingBag, ExternalLink, Sparkles } from 'lucide-react';
 import { HOSTEL_INFO, NEARBY_CONNECTIVITY } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
-import { CinematicBackdrop } from './CinematicReveal';
+import {
+  CinematicBackdrop,
+  MaskedWordReveal,
+  GoldRuleDraw,
+  ClipRevealFrame,
+  ParallaxFrame,
+} from './CinematicReveal';
 
 export const LocationSection: React.FC = () => {
   const getIcon = (type: string) => {
@@ -50,9 +56,14 @@ export const LocationSection: React.FC = () => {
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            Prime Campus Location: Ambegaon Bk, Pune
+            <MaskedWordReveal
+              text="Prime Campus Location: Ambegaon Bk, Pune"
+              delay={0.05}
+              stagger={0.042}
+            />
           </h2>
-          <p className="text-lead mt-2">
+          <GoldRuleDraw widthClass="w-20" align="center" delay={0.22} className="mt-2.5" />
+          <p className="text-lead mt-2.5">
             Conveniently positioned right near ISMS Sankalp Business School with immediate access to public transit, grocery markets, libraries, and healthcare clinics.
           </p>
         </motion.div>
@@ -139,14 +150,18 @@ export const LocationSection: React.FC = () => {
 
                 {/* Banner Photo Matched to 16:9 Ratio to Avoid Cropping */}
                 <div className="relative rounded-2xl overflow-hidden aspect-[16/9] w-full bg-[#0E2016] border border-[#EFEAE1] mb-3.5 group shadow-sm">
-                  <img
-                    src={HOSTEL_INFO.bannerUrl}
-                    alt="ISHANVI Hostel and Accommodation room showcase visual near ISMS Sankalp, Ambegaon Bk, Pune"
-                    className="w-full h-full object-cover object-[72%_center] transition-transform duration-700 group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <ClipRevealFrame direction="right" className="w-full h-full">
+                    <ParallaxFrame offset={10} className="w-full h-full">
+                      <img
+                        src={HOSTEL_INFO.bannerUrl}
+                        alt="ISHANVI Hostel and Accommodation room showcase visual near ISMS Sankalp, Ambegaon Bk, Pune"
+                        className="w-full h-full object-cover object-[72%_center] transition-transform duration-700 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ParallaxFrame>
+                  </ClipRevealFrame>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/20 pointer-events-none" />
                   <div className="absolute bottom-3 left-4 right-4 text-white text-xs text-center z-10 text-on-photo">
                     <p className="font-serif font-bold text-sm text-[#DFB76C]">Ambegaon Bk, Pune</p>

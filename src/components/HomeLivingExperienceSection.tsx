@@ -1,9 +1,9 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Sun, Zap, Sparkles, Wifi, ShieldCheck } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, ParallaxFrame, CinematicBackdrop } from './CinematicReveal';
+import { MaskedWordReveal, ParallaxFrame, CinematicBackdrop, GoldRuleDraw } from './CinematicReveal';
 
 const LIVING_STANDARDS = [
   {
@@ -37,6 +37,7 @@ const LIVING_STANDARDS = [
 ];
 
 export const HomeLivingExperienceSection: React.FC = () => {
+  const prefersReduced = useReducedMotion();
   return (
     <section className="section-space bg-[#F4EFE6]/70 border-y border-[#EFEAE1] relative overflow-hidden">
       <CinematicBackdrop
@@ -68,6 +69,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
                 stagger={0.045}
               />
             </h2>
+            <GoldRuleDraw widthClass="w-20" delay={0.22} />
             <p className="text-lead">
               Everyday essentials—from upkeep support and quiet living to Wi-Fi and backup power—structured for calm, dependable student life.
             </p>
@@ -91,7 +93,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
           >
             <TiltCard
               maxTilt={3.5}
-              className="w-full rounded-3xl bg-gradient-to-br from-[#0A1E13] via-[#102A1C] to-[#173A27] text-white p-6 sm:p-7 border border-[#DFB76C]/35 shadow-xl flex flex-col justify-between overflow-hidden relative"
+              className="w-full rounded-3xl bg-gradient-to-br from-[#0A1E13] via-[#102A1C] to-[#173A27] text-white p-6 pb-9 sm:p-7 border border-[#DFB76C]/35 shadow-xl flex flex-col justify-between overflow-hidden relative"
             >
               <ParallaxFrame
                 offset={16}
@@ -102,7 +104,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
                   src="/assets/images/about_room_hd_1793946868308.jpg"
                   alt=""
                   aria-hidden="true"
-                  className="w-full h-full object-cover object-center opacity-22 animate-bg-drift"
+                  className={`w-full h-full object-cover object-center opacity-22 ${prefersReduced ? '' : 'animate-bg-drift'}`}
                   loading="lazy"
                   decoding="async"
                 />
@@ -110,7 +112,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/92 via-[#102A1C]/86 to-[#0A1E13]/92 pointer-events-none" />
               <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
               <div className="absolute -bottom-24 -left-16 w-48 h-48 rounded-full bg-[#DFB76C]/10 blur-2xl pointer-events-none" />
-              <span className="absolute bottom-3 right-4 z-10 text-[10px] uppercase tracking-[0.12em] text-white/50 pointer-events-none">
+              <span className="absolute bottom-2.5 right-3.5 sm:bottom-3 sm:right-4 z-10 max-w-[calc(100%-28px)] text-right text-[10px] leading-tight uppercase tracking-[0.09em] sm:tracking-[0.12em] text-white/75 pointer-events-none">
                 Illustrative Concept Background
               </span>
 

@@ -4,7 +4,7 @@ import { CheckCircle2, HeartHandshake, ArrowRight } from 'lucide-react';
 import { WHY_CHOOSE_ISHANVI } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MagneticButton, CinematicBackdrop } from './CinematicReveal';
+import { MagneticButton, CinematicBackdrop, MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
 
 interface WhyChooseSectionProps {
   onOpenEnquiry: () => void;
@@ -38,8 +38,13 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquir
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            Where Every Detail is Built to Support Your Success.
+            <MaskedWordReveal
+              text="Where Every Detail is Built to Support Your Success."
+              delay={0.04}
+              stagger={0.04}
+            />
           </h2>
+          <GoldRuleDraw widthClass="w-20" align="center" delay={0.22} />
           <p className="text-lead mx-auto">
             Choose a calm, well-managed residence close to campus. Please confirm housekeeping, laundry arrangements, and included services during your visit.
           </p>

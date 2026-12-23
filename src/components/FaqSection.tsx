@@ -1,8 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ChevronDown, Search, MessageSquare, Phone, HelpCircle, Sparkles } from 'lucide-react';
 import { FAQS_DATA, HOSTEL_INFO, FaqItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
 
 interface FaqSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -14,6 +15,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
   );
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const prefersReduced = useReducedMotion();
 
   const categories = [
     { id: 'all', label: 'All Questions' },
@@ -60,9 +62,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
             <span className="w-5 h-[1.5px] bg-[#C5A059]" />
           </div>
           <h2 className="heading-section text-[#102A1C]">
-            Frequently Asked Questions
+            <MaskedWordReveal text="Frequently Asked Questions" delay={0.04} stagger={0.045} />
           </h2>
-          <p className="text-lead mt-2 max-w-xl mx-auto">
+          <GoldRuleDraw widthClass="w-20" align="center" delay={0.2} className="mt-2.5" />
+          <p className="text-lead mt-2.5 max-w-xl mx-auto">
             Everything students and parents need to know about tariffs, housekeeping, study hours, security, and room bookings in Ambegaon Bk, Pune.
           </p>
         </motion.div>
@@ -120,8 +123,12 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                 >
                   {isSelected && (
                     <motion.span
-                      layoutId="activeFaqCategory"
-                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      layoutId={prefersReduced ? undefined : 'activeFaqCategory'}
+                      transition={
+                        prefersReduced
+                          ? { duration: 0.01 }
+                          : { duration: 0.35, ease: LUXURY_EASE }
+                      }
                       className="absolute inset-0 rounded-full bg-[#102A1C] shadow-md border border-[#DFB76C]/40"
                     />
                   )}
@@ -131,6 +138,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
             })}
           </div>
         </div>
+
+        <p role="status" aria-live="polite" className="sr-only">
+          {filteredFaqs.length} {filteredFaqs.length === 1 ? 'question' : 'questions'} shown
+        </p>
 
         {/* Structured Questions Accordion */}
         {filteredFaqs.length === 0 ? (
@@ -261,9 +272,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
               href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent('Hello ISHANVI, I have a query regarding hostel admissions.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary !py-2.5 !px-4 text-xs !text-[#102A1C] hover:!border-[#16A34A] min-h-[44px]"
+              aria-label={`Chat on WhatsApp with ISHANVI Hostel (${HOSTEL_INFO.phonePrimary}), opens in a new tab`}
+              className="btn-secondary !py-2.5 !px-4 text-xs !text-[#102A1C] hover:!border-[#15803D] min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-[#16A34A]" />
+              <MessageSquare aria-hidden="true" className="w-3.5 h-3.5 text-[#15803D]" />
               <span>Chat on WhatsApp</span>
             </motion.a>
           </div>

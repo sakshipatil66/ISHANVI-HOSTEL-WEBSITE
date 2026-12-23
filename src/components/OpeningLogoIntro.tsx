@@ -11,6 +11,11 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
   // Phase: 'intro' -> 'revealing'
   const [phase, setPhase] = useState<'intro' | 'revealing'>('intro');
   const [barStarted, setBarStarted] = useState(false);
+  const [prefersReducedMotion] = useState<boolean>(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const circleRef = useRef<SVGCircleElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -78,10 +83,6 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
   }, [finishIntro]);
 
   useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     if (prefersReducedMotion) {
       const quickTimer = setTimeout(() => {
         finishIntro();
@@ -123,7 +124,7 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
       }
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [finishIntro, triggerReveal]);
+  }, [finishIntro, triggerReveal, prefersReducedMotion]);
 
   const isRevealing = phase === 'revealing';
 
@@ -133,8 +134,9 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
         isRevealing ? 'pointer-events-none' : 'cursor-pointer'
       }`}
       onClick={triggerReveal}
-      role="banner"
-      aria-label="ISHANVI Opening Intro with Expanding Circular Reveal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="ISHANVI Opening Intro"
     >
       {/* 
         ========================================================================
@@ -181,26 +183,28 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
         <div className="absolute inset-0 bg-[radial-gradient(#DFB76C_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.06] pointer-events-none" />
 
         {/* Floating Golden Dust Particles (Hardware accelerated CSS animation) */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {[
-            { left: '12%', top: '25%', delay: '0s', duration: '3.2s' },
-            { left: '28%', top: '65%', delay: '0.8s', duration: '3.6s' },
-            { left: '45%', top: '35%', delay: '0.3s', duration: '3.0s' },
-            { left: '68%', top: '75%', delay: '1.2s', duration: '3.4s' },
-            { left: '82%', top: '30%', delay: '0.5s', duration: '3.8s' },
-            { left: '92%', top: '60%', delay: '1.5s', duration: '3.1s' },
-          ].map((p, i) => (
-            <span
-              key={i}
-              style={{
-                left: p.left,
-                top: p.top,
-                animation: `pulse ${p.duration} ease-in-out infinite ${p.delay}`,
-              }}
-              className="intro-particle absolute w-1.5 h-1.5 rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] pointer-events-none opacity-60"
-            />
-          ))}
-        </div>
+        {!prefersReducedMotion && (
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            {[
+              { left: '12%', top: '25%', delay: '0s', duration: '3.2s' },
+              { left: '28%', top: '65%', delay: '0.8s', duration: '3.6s' },
+              { left: '45%', top: '35%', delay: '0.3s', duration: '3.0s' },
+              { left: '68%', top: '75%', delay: '1.2s', duration: '3.4s' },
+              { left: '82%', top: '30%', delay: '0.5s', duration: '3.8s' },
+              { left: '92%', top: '60%', delay: '1.5s', duration: '3.1s' },
+            ].map((p, i) => (
+              <span
+                key={i}
+                style={{
+                  left: p.left,
+                  top: p.top,
+                  animation: `pulse ${p.duration} ease-in-out infinite ${p.delay}`,
+                }}
+                className="intro-particle absolute w-1.5 h-1.5 rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] pointer-events-none opacity-60"
+              />
+            ))}
+          </div>
+        )}
 
         {/* 
           ========================================================================
@@ -209,15 +213,19 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
         */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4 pointer-events-none">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 16, filter: 'blur(8px)' }}
-            animate={{
-              opacity: isRevealing ? 0 : 1,
-              scale: isRevealing ? 1.08 : 1,
-              y: isRevealing ? -12 : 0,
-              filter: isRevealing ? 'blur(6px)' : 'blur(0px)',
-            }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.9, y: 16, filter: 'blur(8px)' }}
+            animate={
+              prefersReducedMotion
+                ? { opacity: isRevealing ? 0 : 1 }
+                : {
+                    opacity: isRevealing ? 0 : 1,
+                    scale: isRevealing ? 1.08 : 1,
+                    y: isRevealing ? -12 : 0,
+                    filter: isRevealing ? 'blur(6px)' : 'blur(0px)',
+                  }
+            }
             transition={{
-              duration: isRevealing ? 0.4 : 0.8,
+              duration: prefersReducedMotion ? 0.01 : isRevealing ? 0.4 : 0.8,
               ease: [0.16, 1, 0.3, 1],
             }}
             className="relative z-50 max-w-xl w-full flex flex-col items-center text-center"
@@ -249,12 +257,14 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
                 />
 
                 {/* Shimmer Light Reflection Sweep Across Logo */}
-                <motion.div
-                  initial={{ x: '-150%', opacity: 0 }}
-                  animate={{ x: '250%', opacity: [0, 0.9, 0] }}
-                  transition={{ duration: 1.4, delay: 0.35, ease: 'easeInOut' }}
-                  className="absolute inset-y-0 w-44 bg-gradient-to-r from-transparent via-white/90 to-transparent skew-x-[-22deg] pointer-events-none"
-                />
+                {!prefersReducedMotion && (
+                  <motion.div
+                    initial={{ x: '-150%', opacity: 0 }}
+                    animate={{ x: '250%', opacity: [0, 0.9, 0] }}
+                    transition={{ duration: 1.4, delay: 0.35, ease: 'easeInOut' }}
+                    className="absolute inset-y-0 w-44 bg-gradient-to-r from-transparent via-white/90 to-transparent skew-x-[-22deg] pointer-events-none"
+                  />
+                )}
               </div>
             </div>
 

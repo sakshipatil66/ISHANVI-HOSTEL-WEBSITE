@@ -194,6 +194,112 @@ export const ClipRevealFrame: React.FC<ClipRevealFrameProps> = ({
   );
 };
 
+interface CameraTrackFrameProps {
+  children: React.ReactNode;
+  className?: string;
+  /** Horizontal pixel pan amplitude driven by scroll progress. */
+  panX?: number;
+  /** Slight base scale so edges never show during horizontal tracking. */
+  scale?: number;
+}
+
+const CameraTrackMotion: React.FC<{
+  children: React.ReactNode;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+  panX: number;
+  scale: number;
+}> = ({ children, containerRef, panX, scale }) => {
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+  const x = useTransform(scrollYProgress, [0, 1], [-panX, panX]);
+
+  return (
+    <motion.div
+      style={{ x, scale }}
+      className="w-full h-full will-change-transform"
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+/**
+ * Scroll-linked horizontal camera slider/tracking wrapper for architectural
+ * photographs. Disabled on coarse pointers/mobile and prefers-reduced-motion.
+ */
+export const CameraTrackFrame: React.FC<CameraTrackFrameProps> = ({
+  children,
+  className = '',
+  panX = 12,
+  scale = 1.1,
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const isCoarsePointer = useIsCoarsePointer();
+
+  if (prefersReduced || isCoarsePointer) {
+    return (
+      <div className={`overflow-hidden ${className}`}>
+        <div className="w-full h-full">{children}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div ref={containerRef} className={`overflow-hidden ${className}`}>
+      <CameraTrackMotion containerRef={containerRef} panX={panX} scale={scale}>
+        {children}
+      </CameraTrackMotion>
+    </div>
+  );
+};
+
+interface CinemaIrisRevealProps {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  initialScale?: number;
+}
+
+/**
+ * Editorial vertical curtain reveal paired with a restrained dolly-out scale
+ * settle on the interior image. Badges remain outside this container.
+ */
+export const CinemaIrisReveal: React.FC<CinemaIrisRevealProps> = ({
+  children,
+  className = '',
+  delay = 0,
+  initialScale = 1.08,
+}) => {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={`overflow-hidden ${className}`}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ clipPath: 'inset(6% 0% 6% 0%)', opacity: 0.55 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+      viewport={VIEWPORT_CONFIG}
+      transition={{ duration: 0.85, delay, ease: LUXURY_EASE }}
+      className={`overflow-hidden rounded-[inherit] ${className}`}
+    >
+      <motion.div
+        initial={{ scale: initialScale }}
+        whileInView={{ scale: 1 }}
+        viewport={VIEWPORT_CONFIG}
+        transition={{ duration: 1.15, delay, ease: LUXURY_EASE }}
+        className="w-full h-full will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+};
+
 interface MaskedLineRevealProps {
   children: React.ReactNode;
   className?: string;
@@ -400,17 +506,17 @@ export const AmbientGlowBridge: React.FC<AmbientGlowBridgeProps> = ({
 
   const seamBg =
     from === 'ivory' && to === 'emerald'
-      ? 'bg-gradient-to-b from-[#FDFBF7] via-[#102A1C]/12 to-[#102A1C]'
-      : 'bg-gradient-to-b from-[#102A1C] via-[#102A1C]/12 to-[#FDFBF7]';
+      ? 'bg-gradient-to-b from-[#FDFBF7] via-[#0E2417]/28 to-[#0B1F14]'
+      : 'bg-gradient-to-b from-[#102A1C] via-[#0E2417]/24 to-[#FDFBF7]';
 
   return (
     <div
       ref={bridgeRef}
       aria-hidden="true"
-      className={`relative h-8 sm:h-11 w-full overflow-hidden pointer-events-none ${seamBg} ${className}`}
+      className={`relative h-10 sm:h-14 w-full overflow-hidden pointer-events-none ${seamBg} ${className}`}
     >
       <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-center">
-        <span className="h-px w-2/3 max-w-xl bg-gradient-to-r from-transparent via-[#DFB76C]/45 to-transparent" />
+        <span className="h-px w-2/3 max-w-2xl bg-gradient-to-r from-transparent via-[#DFB76C]/50 to-transparent" />
       </div>
       {!prefersReduced && !isCoarsePointer && (
         <GlowBridgeMotion targetRef={bridgeRef} from={from} to={to} />
@@ -628,6 +734,65 @@ export const EditorialDivider: React.FC<EditorialDividerProps> = ({
   );
 };
 
+interface GoldRuleDrawProps {
+  className?: string;
+  delay?: number;
+  widthClass?: string;
+  align?: 'left' | 'center' | 'right';
+  tone?: 'light' | 'dark';
+  immediate?: boolean;
+}
+
+/**
+ * Subtle gold underline/accent rule that draws smoothly via scaleX on reveal.
+ * Renders statically when prefers-reduced-motion is active.
+ */
+export const GoldRuleDraw: React.FC<GoldRuleDrawProps> = ({
+  className = '',
+  delay = 0.14,
+  widthClass = 'w-16',
+  align = 'left',
+  tone = 'light',
+  immediate = false,
+}) => {
+  const prefersReduced = useReducedMotion();
+  const alignClass =
+    align === 'center' ? 'mx-auto' : align === 'right' ? 'ml-auto' : '';
+  const originClass =
+    align === 'center'
+      ? 'origin-center'
+      : align === 'right'
+        ? 'origin-right'
+        : 'origin-left';
+  const gradientClass =
+    tone === 'dark'
+      ? 'bg-gradient-to-r from-[#DFB76C]/85 via-[#FFF3D6]/90 to-[#DFB76C]/35'
+      : 'bg-gradient-to-r from-[#C5A059] via-[#DFB76C] to-[#C5A059]/30';
+
+  if (prefersReduced) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`block h-[1.5px] rounded-full ${widthClass} ${alignClass} ${gradientClass} ${className}`}
+      />
+    );
+  }
+
+  const motionProps = immediate
+    ? { animate: { scaleX: 1, opacity: 1 } }
+    : { whileInView: { scaleX: 1, opacity: 1 }, viewport: VIEWPORT_CONFIG };
+
+  return (
+    <motion.span
+      aria-hidden="true"
+      initial={{ scaleX: 0, opacity: 0.35 }}
+      {...motionProps}
+      transition={{ duration: 0.72, delay, ease: LUXURY_EASE }}
+      className={`block h-[1.5px] rounded-full ${widthClass} ${alignClass} ${originClass} ${gradientClass} ${className}`}
+    />
+  );
+};
+
 interface ChapterLabelProps {
   chapter: string;
   label: string;
@@ -646,22 +811,57 @@ export const ChapterLabel: React.FC<ChapterLabelProps> = ({
   centered = false,
   className = '',
 }) => {
+  const prefersReduced = useReducedMotion();
   const textColor = tone === 'dark' ? 'text-[#DFB76C]' : 'text-[#856626]';
   const mutedColor = tone === 'dark' ? 'text-[#EAE3D2]/65' : 'text-[#64748B]';
   const ruleColor = tone === 'dark' ? 'bg-[#DFB76C]' : 'bg-[#C5A059]';
 
+  if (prefersReduced) {
+    return (
+      <div
+        className={`inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase ${
+          centered ? 'justify-center' : ''
+        } ${className}`}
+      >
+        <span className={`w-5 h-[1.5px] ${ruleColor} shrink-0`} />
+        <span className={`tabular-nums ${mutedColor}`}>{chapter}</span>
+        <span aria-hidden="true" className={mutedColor}>·</span>
+        <span className={textColor}>{label}</span>
+        {centered && <span className={`w-5 h-[1.5px] ${ruleColor} shrink-0`} />}
+      </div>
+    );
+  }
+
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={VIEWPORT_CONFIG}
+      transition={{ duration: 0.48, ease: LUXURY_EASE }}
       className={`inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase ${
         centered ? 'justify-center' : ''
       } ${className}`}
     >
-      <span className={`w-5 h-[1.5px] ${ruleColor} shrink-0`} />
+      <motion.span
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={VIEWPORT_CONFIG}
+        transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
+        className={`w-5 h-[1.5px] ${ruleColor} shrink-0 ${centered ? 'origin-right' : 'origin-left'}`}
+      />
       <span className={`tabular-nums ${mutedColor}`}>{chapter}</span>
       <span aria-hidden="true" className={mutedColor}>·</span>
       <span className={textColor}>{label}</span>
-      {centered && <span className={`w-5 h-[1.5px] ${ruleColor} shrink-0`} />}
-    </div>
+      {centered && (
+        <motion.span
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={VIEWPORT_CONFIG}
+          transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
+          className={`w-5 h-[1.5px] ${ruleColor} shrink-0 origin-left`}
+        />
+      )}
+    </motion.div>
   );
 };
 
@@ -678,6 +878,7 @@ interface CinematicBackdropProps {
 /**
  * Full-bleed atmospheric background photograph with slow compositor-only Ken Burns
  * motion, animated golden light veil, and strong readability scrims.
+ * Automatically disables drift/veil animations under prefers-reduced-motion.
  */
 export const CinematicBackdrop: React.FC<CinematicBackdropProps> = ({
   src,
@@ -688,12 +889,14 @@ export const CinematicBackdrop: React.FC<CinematicBackdropProps> = ({
   label,
   className = '',
 }) => {
-  const driftClass =
-    drift === 'a'
+  const prefersReduced = useReducedMotion();
+  const driftClass = prefersReduced
+    ? ''
+    : drift === 'a'
       ? 'animate-bg-drift'
       : drift === 'b'
-      ? 'animate-bg-drift-alt'
-      : '';
+        ? 'animate-bg-drift-alt'
+        : '';
 
   const scrimClass =
     tone === 'emerald'
@@ -722,12 +925,12 @@ export const CinematicBackdrop: React.FC<CinematicBackdropProps> = ({
       <div className={`absolute inset-0 ${scrimClass}`} />
       <div
         style={{ background: veilGradient }}
-        className="absolute inset-0 animate-veil-drift"
+        className={`absolute inset-0 ${prefersReduced ? '' : 'animate-veil-drift'}`}
       />
       {label && (
         <span
-          className={`hidden sm:inline-block absolute bottom-2.5 right-4 text-[10px] uppercase tracking-[0.12em] ${
-            tone === 'emerald' ? 'text-white/55' : 'text-[#5B6676]/85'
+          className={`inline-block absolute bottom-2 right-3 sm:bottom-2.5 sm:right-4 max-w-[calc(100%-24px)] text-right text-[10px] leading-tight uppercase tracking-[0.09em] sm:tracking-[0.12em] ${
+            tone === 'emerald' ? 'text-white/75' : 'text-[#4A5568]'
           }`}
         >
           {label}
