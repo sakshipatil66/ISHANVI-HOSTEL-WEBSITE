@@ -26,6 +26,7 @@ import {
   MaskedWordReveal,
   CinematicBackdrop,
 } from './CinematicReveal';
+import { BrandedArchitecturalPanel, type ArchitecturalMotif } from './BrandedArchitecturalPanel';
 
 interface RoomsSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -858,37 +859,60 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     aria-label={`Enquire about ${room.name}`}
                     className="absolute inset-0 z-30 cursor-pointer rounded-3xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102A1C]"
                   />
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#FAF8F5] card-gold-sheen">
-                      {room.image ? (
-                        <>
-                          <img
-                            src={room.image}
-                            alt={`${room.name} — ${room.tagline} at ISHANVI Hostel Ambegaon Bk Pune${room.badge ? ` (${room.badge})` : ''}`}
-                            className={`w-full h-full object-cover ${getRoomObjectPosition(room.id)} transition-transform duration-700 ease-out group-hover:scale-105`}
-                            referrerPolicy="no-referrer"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          {room.badge && (
-                            <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
-                              {room.badge}
-                            </span>
-                          )}
-                        </>
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-                          <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
-                          <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/45 flex items-center justify-center mb-3 transition-transform duration-500 group-hover:scale-105 shadow-[0_0_20px_rgba(223,183,108,0.18)]">
-                            <Crown className="w-7 h-7 text-[#DFB76C]" />
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#07170E] card-gold-sheen">
+                      {(() => {
+                        const cardMeta: Record<
+                          string,
+                          {
+                            motif: ArchitecturalMotif;
+                            kicker: string;
+                            subtitle: string;
+                            tone: 'emerald' | 'deep';
+                            Icon: typeof Bed;
+                          }
+                        > = {
+                          'single-room': {
+                            motif: 'arch',
+                            kicker: 'Privacy & Peace',
+                            subtitle: 'Private study-ready occupancy · Confirm layout on visit',
+                            tone: 'emerald',
+                            Icon: Bed,
+                          },
+                          'sharing-room': {
+                            motif: 'pillars',
+                            kicker: 'Companionship',
+                            subtitle: 'Twin-sharing layout · Confirm furnishings on visit',
+                            tone: 'deep',
+                            Icon: Users,
+                          },
+                          'premium-room': {
+                            motif: 'compass',
+                            kicker: 'Extra Space',
+                            subtitle: 'Upgraded category · Confirm unit details on visit',
+                            tone: 'emerald',
+                            Icon: Crown,
+                          },
+                        };
+                        const meta = cardMeta[room.id] ?? {
+                          motif: 'arch' as ArchitecturalMotif,
+                          kicker: 'Residence',
+                          subtitle: 'Confirm exact unit details during your visit',
+                          tone: 'emerald' as const,
+                          Icon: Crown,
+                        };
+                        return (
+                          <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                            <BrandedArchitecturalPanel
+                              motif={meta.motif}
+                              Icon={meta.Icon}
+                              kicker={meta.kicker}
+                              title={room.name}
+                              subtitle={meta.subtitle}
+                              tone={meta.tone}
+                            />
                           </div>
-                          <p className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
-                            {room.name}
-                          </p>
-                          <p className="text-[11px] uppercase tracking-[0.14em] text-[#EAE3D2]/85 mt-1.5">
-                            View Room on Campus Visit
-                          </p>
-                        </div>
-                      )}
+                        );
+                      })()}
                     </div>
 
                     {/* Card Footer Bar */}
@@ -916,7 +940,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
           </div>
 
           <p className="mt-4 text-center image-source-note">
-            Single and Double room views shown above · Premium Room displays a clearly labeled illustrative preview. Confirm exact layouts during your visit.
+            Three accommodation categories available · Visit in person during 9:00 AM – 8:00 PM to view actual room units and furnishings.
           </p>
         </div>
     </section>

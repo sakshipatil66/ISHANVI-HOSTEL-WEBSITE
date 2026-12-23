@@ -22,9 +22,9 @@ import {
   EditorialDivider,
   GoldRuleDraw,
   MaskedWordReveal,
-  CinematicBackdrop,
 } from './CinematicReveal';
 import { CinematicVideo } from './CinematicVideo';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 interface AmenitiesSectionProps {
   isStandalonePage?: boolean;
@@ -64,13 +64,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
         isStandalonePage ? 'section-space-lg' : 'section-space'
       } bg-[#FDFBF7] relative overflow-hidden scroll-mt-24`}
     >
-      <CinematicBackdrop
-        src="/assets/images/amenity_recreation_hub_1793879542921.jpg"
-        tone="ivory"
-        opacityClass="opacity-[0.18]"
-        drift="b"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="ivory" motif="grid" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* SECTION HEADER */}

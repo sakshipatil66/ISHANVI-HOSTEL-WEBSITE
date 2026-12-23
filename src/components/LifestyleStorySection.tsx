@@ -4,7 +4,12 @@ import { Sun, BookOpen, Users, Moon, CheckCircle2, Sparkles } from 'lucide-react
 import { DAILY_LIFESTYLE_TIMELINE } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, CinematicBackdrop, GoldRuleDraw } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
+import {
+  BrandedArchitecturalBackdrop,
+  BrandedArchitecturalPanel,
+  type ArchitecturalMotif,
+} from './BrandedArchitecturalPanel';
 
 const stageSlideVariants = createDirectionalSlideVariants(24);
 
@@ -36,15 +41,15 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
 
   const currentItem = DAILY_LIFESTYLE_TIMELINE[activeStep];
 
+  const isHomepage = sectionId === 'home-daily-life';
+  const STEP_MOTIFS: ArchitecturalMotif[] = ['arch', 'grid', 'horizon', 'compass'];
+  const STEP_TONES: Array<'emerald' | 'deep'> = ['emerald', 'deep', 'emerald', 'deep'];
+  const STEP_ICONS = [Sun, BookOpen, Users, Moon];
+  const ActiveIcon = STEP_ICONS[activeStep] ?? Sun;
+
   return (
     <section id={sectionId} className="section-space bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
-      <CinematicBackdrop
-        src="/assets/images/amenity_study_lounge_1793879542441.jpg"
-        tone="ivory"
-        opacityClass="opacity-[0.2]"
-        drift="b"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="ivory" motif="grid" />
       {/* Ambient background accent */}
       <div className="absolute top-10 right-0 w-96 h-96 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -176,8 +181,8 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                   transition={prefersReduced ? { duration: 0.01 } : undefined}
                   className="space-y-4 sm:space-y-5 text-center"
                 >
-                  <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[290px] w-full bg-[#FAF8F5] group">
-                    {currentItem.image ? (
+                  <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[290px] w-full bg-[#07170E] group">
+                    {!isHomepage && currentItem.image ? (
                       <>
                         <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
                           <img
@@ -192,17 +197,16 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
                       </>
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative">
-                        <div className="absolute -bottom-14 -right-14 w-44 h-44 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
-                        <div className="w-16 h-16 rounded-2xl bg-[#DFB76C]/12 border border-[#DFB76C]/40 flex items-center justify-center mb-3">
-                          {getStepIcon(activeStep)}
-                        </div>
-                        <p className="font-serif text-lg sm:text-xl font-bold text-[#DFB76C]">
-                          {currentItem.tag}
-                        </p>
-                        <p className="text-[11px] uppercase tracking-[0.14em] text-[#EAE3D2]/80 mt-1">
-                          Confirm available spaces on campus visit
-                        </p>
+                      <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.02]">
+                        <BrandedArchitecturalPanel
+                          motif={STEP_MOTIFS[activeStep] ?? 'arch'}
+                          Icon={ActiveIcon}
+                          kicker={currentItem.tag}
+                          title={currentItem.title}
+                          subtitle="Confirm available spaces during your campus visit"
+                          tone={STEP_TONES[activeStep] ?? 'emerald'}
+                          className="pt-12"
+                        />
                       </div>
                     )}
                     {/* Non-overlapping responsive top badge row */}
@@ -211,7 +215,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                         <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
                         <span className="truncate">{currentItem.time} · {currentItem.tag}</span>
                       </div>
-                      {currentItem.badge && (
+                      {!isHomepage && currentItem.badge && (
                         <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm whitespace-nowrap">
                           {currentItem.badge}
                         </span>

@@ -1,10 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, MapPin, Compass, CheckCircle2 } from 'lucide-react';
-import courtyardTwilightImg from '../assets/images/editorial_courtyard_twilight_1797999884661.jpg';
-import readingCorridorImg from '../assets/images/editorial_reading_corridor_1797999888079.jpg';
-import windowLightStudyImg from '../assets/images/editorial_window_light_study_1797999887245.jpg';
-import eveningArchwayImg from '../assets/images/editorial_evening_archway_1797999888470.jpg';
+import { ArrowRight, MapPin, Compass, BookOpen, Sun, Moon, CheckCircle2 } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
@@ -17,25 +13,14 @@ import {
   MaskedWordReveal,
   GoldRuleDraw,
   MagneticButton,
-  CinematicBackdrop,
   EditorialDivider,
 } from './CinematicReveal';
+import {
+  BrandedArchitecturalPanel,
+  BrandedArchitecturalBackdrop,
+} from './BrandedArchitecturalPanel';
 
-interface ConceptBadgeProps {
-  label: string;
-  positionClass?: string;
-}
 
-const ConceptBadge: React.FC<ConceptBadgeProps> = ({
-  label,
-  positionClass = 'bottom-2.5 right-2.5',
-}) => (
-  <span
-    className={`absolute ${positionClass} z-20 inline-block max-w-[calc(100%-20px)] px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] leading-tight font-medium uppercase tracking-[0.09em] text-[#FDFBF7] shadow-sm pointer-events-none`}
-  >
-    {label}
-  </span>
-);
 
 /**
  * A. The ISHANVI Experience — Full-width dark-emerald editorial diptych
@@ -99,22 +84,17 @@ export const TheIshanviExperienceInterlude: React.FC<{
                 <div className="relative z-10 aspect-[16/10] w-full rounded-3xl overflow-hidden border border-[#DFB76C]/30 shadow-2xl bg-[#07170E] card-gold-sheen">
                   <ClipRevealFrame direction="left" className="absolute inset-0 w-full h-full">
                     <ParallaxFrame offset={14} className="absolute inset-0 w-full h-full">
-                      <img
-                        src={courtyardTwilightImg}
-                        alt="Illustrative twilight courtyard concept with cream plaster walls, dark emerald shutters, and soft warm brass lanterns"
-                        className="w-full h-full object-cover object-center"
-                        loading="lazy"
-                        decoding="async"
+                      <BrandedArchitecturalPanel
+                        motif="horizon"
+                        Icon={Moon}
+                        kicker="ISHANVI Atmosphere"
+                        title="Evening Stillness & Composed Atmosphere"
+                        subtitle="Peaceful residential order shaped around study, rest, and predictable daily routines."
+                        footnote="Ambegaon Bk · Pune 411066"
+                        tone="emerald"
                       />
                     </ParallaxFrame>
                   </ClipRevealFrame>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/60 via-transparent to-transparent pointer-events-none" />
-                  <ConceptBadge label="Illustrative Concept" positionClass="top-3 right-3" />
-                  <div className="absolute bottom-3 left-3.5 right-3.5 z-20 pointer-events-none">
-                    <p className="font-serif text-base sm:text-lg text-white leading-snug">
-                      Evening Stillness &amp; Composed Atmosphere
-                    </p>
-                  </div>
                 </div>
               </TiltCard>
             </motion.div>
@@ -131,17 +111,18 @@ export const TheIshanviExperienceInterlude: React.FC<{
               <TiltCard maxTilt={3} className="rounded-2xl">
                 <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#DFB76C]/28 shadow-xl bg-[#07170E] card-gold-sheen">
                   <ClipRevealFrame direction="right" delay={0.1} className="absolute inset-0 w-full h-full">
-                    <CameraTrackFrame panX={12} scale={1.11} className="absolute inset-0 w-full h-full">
-                      <img
-                        src={readingCorridorImg}
-                        alt="Illustrative sunlit interior hallway and warm wooden reading alcove concept"
-                        className="w-full h-full object-cover object-center"
-                        loading="lazy"
-                        decoding="async"
+                    <CameraTrackFrame panX={12} scale={1.06} className="absolute inset-0 w-full h-full">
+                      <BrandedArchitecturalPanel
+                        motif="grid"
+                        Icon={BookOpen}
+                        kicker="Academic Order"
+                        title="Quiet Residential Rhythm"
+                        subtitle="Walkable distance from ISMS Sankalp Business School."
+                        tone="deep"
+                        compact
                       />
                     </CameraTrackFrame>
                   </ClipRevealFrame>
-                  <ConceptBadge label="Illustrative Concept" positionClass="top-2.5 right-2.5" />
                 </div>
               </TiltCard>
             </motion.div>
@@ -166,7 +147,7 @@ export const TheIshanviExperienceInterlude: React.FC<{
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
                 <span className="text-[10px] uppercase tracking-[0.1em] text-white/65">
-                  Concept imagery for mood only
+                  Actual spaces shown on visit
                 </span>
               </div>
             </motion.div>
@@ -226,7 +207,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
             <div className="space-y-2 pt-0.5 text-xs sm:text-sm text-[#3F4A43]">
               <p className="flex items-start gap-2.5">
                 <span aria-hidden="true" className="mt-2 w-3.5 h-[1.5px] bg-[#C5A059] shrink-0" />
-                <span>Genuine room photography clearly separated from labeled mood concepts.</span>
+                <span>Supplied room collage paired with clear, visit-first transparency.</span>
               </p>
               <p className="flex items-start gap-2.5">
                 <span aria-hidden="true" className="mt-2 w-3.5 h-[1.5px] bg-[#C5A059] shrink-0" />
@@ -250,7 +231,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
           {/* Right Asymmetric 3-Image Floating Composition */}
           <div className="lg:col-span-7 relative perspective-stage">
             <div className="grid grid-cols-12 gap-3.5 sm:gap-5 items-end">
-              {/* Primary Genuine Single Room Photograph */}
+              {/* Primary Supplied Showcase Collage */}
               <ParallaxDepthOffset offset={-8} className="col-span-12 sm:col-span-7">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -263,9 +244,9 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                       <CinemaIrisReveal className="absolute inset-0 w-full h-full" initialScale={1.07}>
                         <ParallaxFrame offset={10} className="absolute inset-0 w-full h-full">
                           <img
-                            src="/assets/images/room_single_auth.jpg"
-                            alt="Actual Single Room photograph with wooden wardrobe and daylight window at ISHANVI Hostel"
-                            className="w-full h-full object-cover object-center"
+                            src="/assets/images/hero_slide_flyer_clean.jpg"
+                            alt="Showcase collage featuring supplied room photographs from ISHANVI Hostel"
+                            className="w-full h-full object-cover object-[72%_center]"
                             loading="lazy"
                             decoding="async"
                           />
@@ -273,14 +254,14 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                       </CinemaIrisReveal>
                       <span className="absolute bottom-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 max-w-[calc(100%-20px)] px-2.5 py-1 rounded-full bg-white/95 border border-[#102A1C]/20 text-[10px] leading-tight font-bold uppercase tracking-[0.07em] text-[#102A1C] shadow-md pointer-events-none">
                         <CheckCircle2 className="w-3 h-3 text-[#102A1C] shrink-0" aria-hidden="true" />
-                        <span>Actual Room Photo · Single</span>
+                        <span>Showcase Collage · Supplied Room Photos</span>
                       </span>
                     </div>
                   </TiltCard>
                 </motion.div>
               </ParallaxDepthOffset>
 
-              {/* Stacked Floating Illustrative Concept Panels (distinct non-repeated imagery) */}
+              {/* Stacked Branded Architectural Panels */}
               <div className="col-span-12 sm:col-span-5 grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-1 gap-3.5 sm:gap-4">
                 <ParallaxDepthOffset offset={12}>
                   <motion.div
@@ -290,19 +271,20 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                     transition={{ duration: 0.6, delay: 0.08, ease: LUXURY_EASE }}
                   >
                     <TiltCard maxTilt={3.6} className="rounded-2xl">
-                      <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#FAF8F5] card-gold-sheen">
+                      <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#0B2216] card-gold-sheen">
                         <ClipRevealFrame direction="right" delay={0.08} className="absolute inset-0 w-full h-full">
-                          <CameraTrackFrame panX={7} scale={1.1} className="absolute inset-0 w-full h-full">
-                            <img
-                              src={windowLightStudyImg}
-                              alt="Illustrative morning sunlight study desk concept with oak desk and linen curtain"
-                              className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                              loading="lazy"
-                              decoding="async"
+                          <CameraTrackFrame panX={7} scale={1.06} className="absolute inset-0 w-full h-full">
+                            <BrandedArchitecturalPanel
+                              motif="arch"
+                              Icon={Sun}
+                              kicker="Morning Light"
+                              title="Daylight & Calm Focus"
+                              subtitle="Ventilated spaces suited for daily study."
+                              tone="emerald"
+                              compact
                             />
                           </CameraTrackFrame>
                         </ClipRevealFrame>
-                        <ConceptBadge label="Illustrative Concept" positionClass="bottom-2 right-2" />
                       </div>
                     </TiltCard>
                   </motion.div>
@@ -316,17 +298,18 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                     transition={{ duration: 0.6, delay: 0.16, ease: LUXURY_EASE }}
                   >
                     <TiltCard maxTilt={3.6} className="rounded-2xl">
-                      <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#FAF8F5] card-gold-sheen">
+                      <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#F5EFE2] card-gold-sheen">
                         <ClipRevealFrame direction="right" delay={0.14} className="absolute inset-0 w-full h-full">
-                          <img
-                            src="/assets/images/amenity_study_lounge_1793879542441.jpg"
-                            alt="Illustrative quiet study lounge concept for focused academic preparation"
-                            className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                            loading="lazy"
-                            decoding="async"
+                          <BrandedArchitecturalPanel
+                            motif="pillars"
+                            Icon={BookOpen}
+                            kicker="Quiet Hours"
+                            title="Study-Friendly Routine"
+                            subtitle="Confirm room setup on visit."
+                            tone="ivory"
+                            compact
                           />
                         </ClipRevealFrame>
-                        <ConceptBadge label="Illustrative Concept" positionClass="bottom-2 right-2" />
                       </div>
                     </TiltCard>
                   </motion.div>
@@ -335,7 +318,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
             </div>
 
             <p className="mt-3 text-left sm:text-right image-source-note">
-              Actual Single Room photograph shown alongside labeled mood concepts · Confirm exact room unit on visit.
+              Supplied room collage shown alongside branded architectural summaries · Confirm exact room unit on visit.
             </p>
           </div>
         </div>
@@ -356,18 +339,8 @@ export const ACloserLookInterlude: React.FC = () => {
       aria-labelledby="closer-look-heading"
       className="relative w-full min-h-[360px] sm:min-h-[420px] lg:min-h-[470px] flex items-center justify-center overflow-hidden bg-[#102A1C] text-white"
     >
-      {/* Background image inside ParallaxFrame (badge pinned OUTSIDE) */}
-      <ParallaxFrame offset={20} scaleRange={[1.07, 1.02]} className="absolute inset-0 w-full h-full">
-        <img
-          src={eveningArchwayImg}
-          alt="Illustrative dusk architectural archway overlooking tranquil green hills near Pune"
-          className={`w-full h-full object-cover object-[50%_46%] ${
-            prefersReduced ? '' : 'animate-bg-drift'
-          }`}
-          loading="lazy"
-          decoding="async"
-        />
-      </ParallaxFrame>
+      {/* Branded emerald-and-gold architectural backdrop */}
+      <BrandedArchitecturalBackdrop tone="emerald" motif="arch" />
 
       {/* Atmospheric emerald scrims + soft champagne-gold center lens glow */}
       <div
@@ -423,12 +396,6 @@ export const ACloserLookInterlude: React.FC = () => {
           Ambegaon Bk · Pune
         </motion.p>
       </div>
-
-      {/* Permanent mobile-readable illustrative disclaimer outside ParallaxFrame */}
-      <ConceptBadge
-        label="Illustrative Concept"
-        positionClass="bottom-3 right-3 sm:bottom-4 sm:right-5"
-      />
     </section>
   );
 };
@@ -446,14 +413,7 @@ export const CinematicClosingScene: React.FC<{
       aria-labelledby="cinematic-closing-heading"
       className="relative bg-gradient-to-b from-[#081A10] via-[#0B1F14] to-[#0E2016] text-[#EFEAE1] pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden"
     >
-      <CinematicBackdrop
-        src={courtyardTwilightImg}
-        tone="emerald"
-        opacityClass="opacity-[0.18]"
-        objectPosition="object-[50%_38%]"
-        drift="b"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="emerald" motif="compass" />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4 sm:space-y-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DFB76C]">

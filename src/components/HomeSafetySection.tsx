@@ -4,7 +4,8 @@ import { ShieldCheck, Camera, ClipboardCheck, Clock, PhoneCall, FileCheck2 } fro
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame, ClipRevealFrame, MaskedWordReveal, CinematicBackdrop, GoldRuleDraw } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
+import { BrandedArchitecturalBackdrop, BrandedArchitecturalPanel } from './BrandedArchitecturalPanel';
 
 interface HomeSafetySectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -43,13 +44,7 @@ const ADMISSION_KYC = [
 export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnquiry }) => {
   return (
     <section className="section-space bg-[#FDFBF7] relative overflow-hidden">
-      <CinematicBackdrop
-        src="/assets/images/hero_facade_clean_hd.jpg"
-        tone="ivory"
-        opacityClass="opacity-[0.18]"
-        drift="a"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="ivory" motif="compass" />
       <div className="absolute top-12 -left-24 w-80 h-80 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -64,22 +59,14 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
           >
             <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
               <div className="relative z-10 rounded-2xl overflow-hidden aspect-[16/10] max-h-[245px] border-4 border-white shadow-xl bg-[#0A1D12] group card-gold-sheen">
-                <ClipRevealFrame direction="left" className="absolute inset-0 w-full h-full">
-                  <ParallaxFrame className="absolute inset-0 w-full h-full" offset={18}>
-                    <img
-                      src="/assets/images/hero_student_clean_hd.jpg"
-                      alt="Illustrative welcome lobby visual representing supervised entry at ISHANVI Hostel"
-                      className="w-full h-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </ParallaxFrame>
-                </ClipRevealFrame>
-                <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
-                  Illustrative Concept
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/90 via-[#07170E]/40 to-[#07170E]/15 pointer-events-none" />
+                <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
+                  <BrandedArchitecturalPanel
+                    motif="compass"
+                    tone="deep"
+                    className="pb-12"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/90 via-[#07170E]/25 to-transparent pointer-events-none" />
                 <div className="absolute bottom-3.5 left-4 right-4 text-white z-10 text-on-photo flex items-end gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#0A1D12]/85 border border-[#DFB76C]/50 flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-5 h-5 text-[#DFB76C]" />

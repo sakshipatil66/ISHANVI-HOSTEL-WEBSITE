@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type PanInfo } from 'motion/react';
-import { ArrowRight, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { ArrowRight, X, ChevronLeft, ChevronRight, Maximize2, BedDouble, BookOpen, ShieldCheck, MapPin } from 'lucide-react';
 import { GALLERY_PHOTOS } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { useDialogFocus, isEditableEventTarget } from '../lib/useDialogFocus';
@@ -11,9 +11,13 @@ import {
   EditorialDivider,
   GoldRuleDraw,
   MaskedWordReveal,
-  CinematicBackdrop,
 } from './CinematicReveal';
 import { CinematicVideo } from './CinematicVideo';
+import {
+  BrandedArchitecturalBackdrop,
+  BrandedArchitecturalPanel,
+  type ArchitecturalMotif,
+} from './BrandedArchitecturalPanel';
 
 const lightboxSlideVariants = createDirectionalSlideVariants(44);
 
@@ -55,23 +59,35 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
     }))
     .filter((cat) => cat.id === 'all' || cat.count > 0);
 
-  const HOME_FEATURED_IDS = [
-    'student-living-concept',    // 1. Reception
-    'recreation-lounge-concept', // 2. Lounge
-    'study-lounge-concept',      // 3. Study Room
-    'premium-room-preview',      // 4. Premium Suite
-    'community-terrace-concept', // 5. Terrace
-  ];
+  const HOME_COLLAGE_PHOTO: (typeof GALLERY_PHOTOS)[number] = {
+    id: 'supplied-room-collage',
+    title: 'Room Showcase Collage',
+    category: 'rooms',
+    image: '/assets/images/hero_slide_flyer_clean.jpg',
+    caption: 'Supplied showcase collage featuring ISHANVI room layouts. Confirm exact furnishings and available units during your in-person visit.',
+    badge: 'Showcase Collage · Supplied Room Photos',
+    objectPosition: 'object-[68%_center]',
+  };
 
-  const homeFeaturedPhotos = HOME_FEATURED_IDS.map((id) =>
-    GALLERY_PHOTOS.find((p) => p.id === id)
-  ).filter((p): p is (typeof GALLERY_PHOTOS)[number] => Boolean(p));
+  const HOME_ARCH_TILES: Array<{
+    id: string;
+    title: string;
+    kicker: string;
+    motif: ArchitecturalMotif;
+    tone: 'emerald' | 'deep';
+    Icon: typeof BedDouble;
+  }> = [
+    { id: 'arch-rooms', title: 'Rooms', kicker: 'Single · Double · Premium', motif: 'arch', tone: 'deep', Icon: BedDouble },
+    { id: 'arch-study', title: 'Study Spaces', kicker: 'Quiet Daily Focus', motif: 'grid', tone: 'emerald', Icon: BookOpen },
+    { id: 'arch-security', title: 'Security & Support', kicker: '24×7 Monitored Entry', motif: 'compass', tone: 'deep', Icon: ShieldCheck },
+    { id: 'arch-location', title: 'Campus Location', kicker: 'Near ISMS Sankalp', motif: 'horizon', tone: 'emerald', Icon: MapPin },
+  ];
 
   const displayPhotos = isStandalonePage
     ? selectedCategory === 'all'
       ? GALLERY_PHOTOS
       : GALLERY_PHOTOS.filter((p) => p.category === selectedCategory)
-    : homeFeaturedPhotos;
+    : [HOME_COLLAGE_PHOTO];
 
   const openLightbox = (idx: number) => {
     setIsInitialLightboxOpen(true);
@@ -206,13 +222,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
   return (
     <section id="gallery" className={`${isStandalonePage ? 'section-space-lg' : 'section-space'} bg-[#102A1C] text-white relative overflow-hidden`}>
-      <CinematicBackdrop
-        src="/assets/images/community_terrace_hd_1793946912508.jpg"
-        tone="emerald"
-        opacityClass="opacity-[0.24]"
-        drift="a"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="emerald" motif="grid" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <motion.div
@@ -451,61 +461,86 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             </AnimatePresence>
           </div>
         ) : (
-          <div className={`grid gap-3 sm:gap-4 perspective-stage ${displayPhotos.length <= 3 ? 'grid-cols-1 sm:grid-cols-3' : displayPhotos.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : displayPhotos.length === 5 ? 'grid-cols-2 sm:grid-cols-6 lg:grid-cols-5' : 'grid-cols-2 md:grid-cols-4'}`}>
-            {displayPhotos.map((photo, index) => (
+          <div className="grid gap-3 sm:gap-4 perspective-stage grid-cols-2 sm:grid-cols-6 lg:grid-cols-5">
+            {/* Tile 1: Approved Supplied Room Collage (opens in lightbox) */}
+            <motion.div
+              key={HOME_COLLAGE_PHOTO.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.45, delay: 0, ease: LUXURY_EASE }}
+              className="flex flex-col col-span-2 sm:col-span-2 lg:col-span-1"
+            >
+              <TiltCard
+                maxTilt={3.5}
+                depth3d={true}
+                className="group relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-black/20 border border-[#DFB76C]/45 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 card-gold-sheen"
+              >
+                <button
+                  type="button"
+                  onClick={() => openLightbox(0)}
+                  aria-label={`Open ${HOME_COLLAGE_PHOTO.title} in lightbox`}
+                  className="w-full h-full relative block cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
+                  title={HOME_COLLAGE_PHOTO.title}
+                >
+                  <motion.img
+                    layoutId={prefersReduced ? undefined : `gallery-photo-${HOME_COLLAGE_PHOTO.id}`}
+                    src={HOME_COLLAGE_PHOTO.image}
+                    alt="Showcase collage of supplied ISHANVI room photographs"
+                    className={`w-full h-full object-cover ${HOME_COLLAGE_PHOTO.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-110`}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="absolute inset-0 bg-gradient-to-t from-[#07170E]/85 via-[#07170E]/20 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  <span className="absolute bottom-2.5 left-3 right-3 z-10 text-xs font-serif font-semibold text-[#FDFBF7] truncate opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 text-on-photo pointer-events-none text-left">
+                    {HOME_COLLAGE_PHOTO.title}
+                  </span>
+                  <span className="hidden sm:inline-flex absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none max-w-[calc(100%-20px)] truncate">
+                    {HOME_COLLAGE_PHOTO.badge}
+                  </span>
+                </button>
+              </TiltCard>
+              <p className="sm:hidden mt-1.5 px-1 text-[10px] font-medium uppercase tracking-[0.08em] text-[#EAE3D2]/85 truncate text-left">
+                {HOME_COLLAGE_PHOTO.badge}
+              </p>
+            </motion.div>
+
+            {/* Tiles 2–5: Distinct Branded Architectural Overview Panels */}
+            {HOME_ARCH_TILES.map(({ id, title, kicker, motif, tone, Icon }, idx) => (
               <motion.div
-                key={photo.id}
+                key={id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.45, delay: Math.min(index, 5) * 0.04, ease: LUXURY_EASE }}
+                transition={{ duration: 0.45, delay: (idx + 1) * 0.04, ease: LUXURY_EASE }}
                 className={`flex flex-col ${
-                  displayPhotos.length === 5
-                    ? index < 3
-                      ? 'sm:col-span-2 lg:col-span-1'
-                      : index === 3
-                      ? 'sm:col-span-3 lg:col-span-1'
-                      : 'col-span-2 sm:col-span-3 lg:col-span-1'
-                    : ''
+                  idx < 2 ? 'sm:col-span-2 lg:col-span-1' : 'sm:col-span-3 lg:col-span-1'
                 }`}
               >
                 <TiltCard
                   maxTilt={3.5}
                   depth3d={true}
-                  className="group relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-black/20 border border-white/15 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 card-gold-sheen"
+                  className="group relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-[#07170E] border border-[#DFB76C]/25 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 card-gold-sheen"
                 >
                   <button
                     type="button"
-                    onClick={() => openLightbox(index)}
-                    aria-label={`Open ${photo.title} in lightbox`}
+                    onClick={() => onViewAllGallery?.()}
+                    aria-label={`Explore ${title} in gallery`}
                     className="w-full h-full relative block cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
-                    title={photo.title}
                   >
-                    <motion.img
-                      layoutId={prefersReduced ? undefined : `gallery-photo-${photo.id}`}
-                      src={photo.image}
-                      alt={photo.title}
-                      className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-110`}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="absolute inset-0 bg-gradient-to-t from-[#07170E]/85 via-[#07170E]/20 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                    <span className="absolute bottom-2.5 left-3 right-3 z-10 text-xs font-serif font-semibold text-[#FDFBF7] truncate opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 text-on-photo pointer-events-none text-left">
-                      {photo.title}
-                    </span>
-                    {photo.badge && (
-                      <span className="hidden sm:inline-flex absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none max-w-[calc(100%-20px)] truncate">
-                        {photo.badge}
-                      </span>
-                    )}
+                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
+                      <BrandedArchitecturalPanel
+                        motif={motif}
+                        Icon={Icon}
+                        kicker={kicker}
+                        title={title}
+                        tone={tone}
+                        compact
+                      />
+                    </div>
                   </button>
                 </TiltCard>
-                {photo.badge && (
-                  <p className="sm:hidden mt-1.5 px-1 text-[10px] font-medium uppercase tracking-[0.08em] text-[#EAE3D2]/80 truncate text-left">
-                    {photo.badge}
-                  </p>
-                )}
               </motion.div>
             ))}
           </div>
@@ -513,7 +548,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
         {!isStandalonePage && (
           <p className="mt-4 text-center text-[11px] text-[#EAE3D2]/75 tracking-[0.03em]">
-            Click any frame to inspect · Clearly labeled illustrative concepts &amp; room previews. View Gallery for all 10 frames including room views.
+            Click the supplied showcase collage to inspect full frame · Visit in person during 9:00 AM – 8:00 PM to view actual spaces.
           </p>
         )}
       </div>

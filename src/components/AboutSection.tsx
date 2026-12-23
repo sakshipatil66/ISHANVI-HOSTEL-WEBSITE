@@ -15,6 +15,8 @@ import {
   MagneticButton,
 } from './CinematicReveal';
 import { CinematicVideo } from './CinematicVideo';
+import { BrandedArchitecturalPanel } from './BrandedArchitecturalPanel';
+import { Home, MapPin } from 'lucide-react';
 
 interface AboutSectionProps {
   onLearnMore?: () => void;
@@ -83,26 +85,39 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               <div className="relative z-10 arch-editorial-frame overflow-hidden shadow-xl border-4 border-white aspect-[4/3] max-h-[390px] w-full bg-[#FAF8F5] group card-gold-sheen">
                 <CinemaIrisReveal className="w-full h-full" initialScale={1.07}>
                   <ParallaxFrame offset={14} className="w-full h-full">
-                    <CinematicVideo
-                      slotId={isStandalonePage ? 'room-double-real' : 'room-single-real'}
-                      posterSrc={primarySrc}
-                      alt={primaryAlt}
-                      priority
-                      allowMobileTapToPlay
-                      showPlaybackToggle
-                      className="w-full h-full"
-                      mediaClassName="transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
+                    {isStandalonePage ? (
+                      <CinematicVideo
+                        slotId="room-double-real"
+                        posterSrc={primarySrc}
+                        alt={primaryAlt}
+                        priority
+                        allowMobileTapToPlay
+                        showPlaybackToggle
+                        className="w-full h-full"
+                        mediaClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <BrandedArchitecturalPanel
+                        motif="arch"
+                        Icon={Home}
+                        kicker="Ambegaon Bk · Pune"
+                        title="Calm & Homely Residence"
+                        subtitle="Thoughtfully managed Single, Double & Premium living near ISMS Sankalp Business School."
+                        footnote="Actual rooms shown on visit"
+                        tone="emerald"
+                        className="pb-12"
+                      />
+                    )}
                   </ParallaxFrame>
                 </CinemaIrisReveal>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3.5 left-4 z-10 px-3 py-1 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7]">
-                  {isStandalonePage ? 'Twin Sharing View' : 'Single Room View'}
+                  {isStandalonePage ? 'Twin Sharing View' : 'Ambegaon Bk Residence'}
                 </div>
               </div>
             </TiltCard>
 
-            {/* Layered Secondary Concept Inset with Opposing Scroll Parallax */}
+            {/* Layered Secondary Inset with Opposing Scroll Parallax */}
             <ParallaxDepthOffset
               offset={14}
               className="hidden sm:block absolute -bottom-2 right-2 lg:-right-3 z-20 w-[44%] max-w-[235px]"
@@ -116,28 +131,48 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 className="rounded-2xl overflow-hidden bg-white p-1.5 shadow-2xl border border-[#DFB76C]/45 transition-shadow hover:shadow-[0_24px_45px_-12px_rgba(16,42,28,0.28)]"
               >
                 <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#102A1C] card-gold-sheen">
-                  <CinematicVideo
-                    slotId={isStandalonePage ? 'hero-facade-concept' : 'about-room-concept'}
-                    posterSrc={insetSrc}
-                    alt={insetAlt}
-                    isIllustrative
-                    badge="Illustrative Concept"
-                    className="w-full h-full"
-                  />
+                  {isStandalonePage ? (
+                    <CinematicVideo
+                      slotId="hero-facade-concept"
+                      posterSrc={insetSrc}
+                      alt={insetAlt}
+                      isIllustrative
+                      badge="Illustrative Concept"
+                      className="w-full h-full"
+                    />
+                  ) : (
+                    <BrandedArchitecturalPanel
+                      motif="pillars"
+                      Icon={MapPin}
+                      kicker="Near Campus"
+                      title="ISMS Sankalp"
+                      subtitle="Ambegaon Bk · 411066"
+                      tone="ivory"
+                      compact
+                    />
+                  )}
                 </div>
                 <figcaption className="px-1.5 pt-1.5 pb-0.5 text-[10px] font-medium text-[#4A5568] flex items-center justify-between gap-2">
                   <span className="truncate">
-                    {isStandalonePage ? 'Exterior Concept' : 'Study-Calm Atmosphere'}
+                    {isStandalonePage ? 'Exterior Concept' : 'Prime Location'}
                   </span>
-                  <span className="text-[#856626] shrink-0">Concept</span>
+                  <span className="text-[#856626] shrink-0">
+                    {isStandalonePage ? 'Concept' : 'Pune'}
+                  </span>
                 </figcaption>
               </motion.figure>
             </ParallaxDepthOffset>
 
             {/* Editorial Location Anchor */}
             <p className="mt-3 image-source-note text-center sm:text-left">
-              Primary frame: {isStandalonePage ? 'Twin sharing room view' : 'Single room view'}
-              <span className="hidden sm:inline"> · Inset concept visual is illustrative only.</span>
+              {isStandalonePage ? (
+                <>
+                  Primary frame: Twin sharing room view
+                  <span className="hidden sm:inline"> · Inset concept visual is illustrative only.</span>
+                </>
+              ) : (
+                <>Visit in person during 9:00 AM – 8:00 PM to view actual rooms and layouts.</>
+              )}
             </p>
 
             <div className="absolute -bottom-8 -left-8 w-56 h-56 bg-[#C5A059]/20 rounded-full blur-3xl pointer-events-none animate-float-ambient -z-10" />

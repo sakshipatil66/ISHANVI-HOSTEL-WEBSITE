@@ -24,25 +24,22 @@ import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE } from '../lib/motion';
 import { isOverlayDialogOpen, isEditableEventTarget } from '../lib/useDialogFocus';
 import { MaskedWordReveal, GoldRuleDraw, MagneticButton, useIsCoarsePointer } from './CinematicReveal';
+import { HeroArchitecturalCanvas } from './BrandedArchitecturalPanel';
 
 interface HeroSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
   onExploreRooms?: () => void;
 }
 
-interface HeroVideoSources {
-  mobileMp4: string;
-  desktopWebm: string;
-  desktopMp4: string;
-}
+type HeroCanvasVariant = 'hero-sanctuary' | 'hero-atelier' | 'hero-beacon';
 
 interface HeroSlide {
   id: number;
-  image: string;
+  image?: string;
+  canvasVariant?: HeroCanvasVariant;
   alt: string;
   objectPosition?: string;
   badge?: string;
-  video?: HeroVideoSources;
 }
 
 const SLIDE_DURATION_MS = 5000;
@@ -50,34 +47,28 @@ const SLIDE_DURATION_MS = 5000;
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: 0,
-    image: '/assets/images/hero_student_clean_hd.jpg',
-    alt: 'Illustrative welcome hero showing a smiling student at ISHANVI Hostel & Accommodation',
-    objectPosition: 'object-[60%_20%] md:object-center 2xl:object-[50%_18%]',
-    badge: 'Illustrative Concept',
-    video: {
-      mobileMp4: '/assets/videos/hero_cinematic_mobile.mp4',
-      desktopWebm: '/assets/videos/hero_cinematic_loop.webm',
-      desktopMp4: '/assets/videos/hero_cinematic_loop.mp4',
-    },
+    canvasVariant: 'hero-sanctuary',
+    alt: 'Branded emerald-and-gold architectural canvas representing ISHANVI Hostel & Accommodation in Ambegaon Bk, Pune',
+    badge: 'Ambegaon Bk · Pune',
   },
   {
     id: 1,
     image: '/assets/images/hero_slide_flyer_clean.jpg',
-    alt: 'ISHANVI Hostel and Accommodation room showcase visual',
+    alt: 'Showcase collage featuring supplied room photographs from ISHANVI Hostel & Accommodation',
     objectPosition: 'object-[68%_center] md:object-[72%_center]',
+    badge: 'Showcase Collage · Supplied Room Photos',
   },
   {
     id: 2,
-    image: '/assets/images/room_double_sharing_1793879541459.jpg',
-    alt: 'Illustrative twin sharing student bedroom with study desks and natural light for ISHANVI Hostel',
-    objectPosition: 'object-center',
-    badge: 'Illustrative Concept',
+    canvasVariant: 'hero-atelier',
+    alt: 'Branded emerald-and-gold architectural colonnade highlighting Single, Double, and Premium room categories',
+    badge: 'Single · Double · Premium',
   },
   {
     id: 3,
-    image: '/assets/images/room_single_auth.jpg',
-    alt: 'Single Room with wooden wardrobe, study desk, and daylight window at ISHANVI Hostel',
-    objectPosition: 'object-center',
+    canvasVariant: 'hero-beacon',
+    alt: 'Distinct branded emerald-and-gold architectural compass canvas inviting daily in-person visits',
+    badge: 'Walkthroughs · 9 AM – 8 PM',
   },
 ];
 
@@ -99,9 +90,6 @@ interface HeroSlideLayerProps {
   transitionToken: number;
   resetToken: number;
   prefersReduced: boolean;
-  isTabHidden: boolean;
-  videoFailed: boolean;
-  onVideoFailed: () => void;
 }
 
 const SLIDE_REVEAL_SETTLE_MS = 980;
@@ -112,8 +100,8 @@ const SLIDE_ODD_SCALE_END = 1.035;
 const SLIDE_ENTER_X_PERCENT = 1.35;
 
 /**
- * Persistent slide layer that prevents black/dark dips, poster flicker,
- * abrupt zoom resets, and video remount flashes across all 4 Hero slides.
+ * Persistent slide layer that prevents black/dark dips and abrupt zoom resets
+ * across all 4 Hero slides.
  */
 const HeroSlideLayer: React.FC<HeroSlideLayerProps> = ({
   slide,
@@ -123,57 +111,15 @@ const HeroSlideLayer: React.FC<HeroSlideLayerProps> = ({
   transitionToken,
   resetToken,
   prefersReduced,
-  isTabHidden,
-  videoFailed,
-  onVideoFailed,
 }) => {
   const controls = useAnimation();
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const frameCallbackRef = useRef<number | null>(null);
   const hasMountedRef = useRef<boolean>(false);
   const lastTransitionRef = useRef<number>(0);
   const lastResetRef = useRef<number>(0);
-  const [videoReady, setVideoReady] = useState<boolean>(false);
 
   const isEven = slide.id % 2 === 0;
   const enterScale = isEven ? SLIDE_EVEN_SCALE_START : SLIDE_ODD_SCALE_START;
   const endScale = isEven ? SLIDE_EVEN_SCALE_END : SLIDE_ODD_SCALE_END;
-  const shouldMountVideo = Boolean(slide.video) && !prefersReduced && !videoFailed;
-
-  // Cancel any pending requestVideoFrameCallback on unmount or deactivation
-  const clearVideoFrameCallback = useCallback(() => {
-    const videoEl = videoRef.current as
-      | (HTMLVideoElement & { cancelVideoFrameCallback?: (id: number) => void })
-      | null;
-    if (
-      frameCallbackRef.current !== null &&
-      videoEl &&
-      typeof videoEl.cancelVideoFrameCallback === 'function'
-    ) {
-      videoEl.cancelVideoFrameCallback(frameCallbackRef.current);
-      frameCallbackRef.current = null;
-    }
-  }, []);
-
-  // Reveal video only after a decoded frame is actually painted (prevents poster/black flicker)
-  const markVideoFrameReady = useCallback(() => {
-    const videoEl = videoRef.current as
-      | (HTMLVideoElement & {
-          requestVideoFrameCallback?: (cb: () => void) => number;
-        })
-      | null;
-    if (!videoEl) return;
-
-    clearVideoFrameCallback();
-    if (typeof videoEl.requestVideoFrameCallback === 'function') {
-      frameCallbackRef.current = videoEl.requestVideoFrameCallback(() => {
-        frameCallbackRef.current = null;
-        setVideoReady(true);
-      });
-    } else if (videoEl.readyState >= 2) {
-      setVideoReady(true);
-    }
-  }, [clearVideoFrameCallback]);
 
   // Initial mount setup — Slide 1 starts immediately opaque with zero fade-in delay
   useEffect(() => {
@@ -286,47 +232,6 @@ const HeroSlideLayer: React.FC<HeroSlideLayerProps> = ({
     });
   }, [controls, isActive, prefersReduced]);
 
-  // Strictly synchronize Slide 1 video playback: pause IMMEDIATELY when inactive or hidden,
-  // and preserve the last decoded paused frame during exit crossfades (no poster flicker).
-  useEffect(() => {
-    const videoEl = videoRef.current;
-
-    if (!shouldMountVideo) {
-      clearVideoFrameCallback();
-      if (videoEl) {
-        videoEl.pause();
-      }
-      setVideoReady(false);
-      return;
-    }
-
-    if (!videoEl) return;
-
-    if (!isActive || isTabHidden) {
-      clearVideoFrameCallback();
-      videoEl.pause();
-      return;
-    }
-
-    videoEl.muted = true;
-    videoEl.defaultMuted = true;
-
-    const playPromise = videoEl.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Static poster image remains cleanly visible if autoplay is blocked
-      });
-    }
-  }, [clearVideoFrameCallback, isActive, isTabHidden, shouldMountVideo]);
-
-  // Pause cleanly on unmount
-  useEffect(() => {
-    return () => {
-      clearVideoFrameCallback();
-      videoRef.current?.pause();
-    };
-  }, [clearVideoFrameCallback]);
-
   return (
     <motion.div
       initial={{
@@ -340,63 +245,22 @@ const HeroSlideLayer: React.FC<HeroSlideLayerProps> = ({
       aria-hidden={!isActive}
       className="absolute inset-0 w-full h-full flex items-center justify-center will-change-transform"
     >
-      <img
-        src={slide.image}
-        alt={slide.alt}
-        className={`w-full h-full object-cover ${
-          slide.objectPosition || 'object-center'
-        } select-none`}
-        fetchPriority={slide.id === 0 ? 'high' : 'auto'}
-        loading="eager"
-        decoding="async"
-      />
-
-      {shouldMountVideo && slide.video && (
-        <video
-          ref={videoRef}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          disablePictureInPicture
-          disableRemotePlayback
-          aria-hidden="true"
-          tabIndex={-1}
-          onPlaying={markVideoFrameReady}
-          onError={(e) => {
-            if (e.target === e.currentTarget && e.currentTarget.error) {
-              setVideoReady(false);
-              onVideoFailed();
-            }
-          }}
-          className={`absolute inset-0 w-full h-full object-cover ${
+      {slide.image ? (
+        <img
+          src={slide.image}
+          alt={slide.alt}
+          className={`w-full h-full object-cover ${
             slide.objectPosition || 'object-center'
-          } select-none pointer-events-none transition-opacity duration-700 ease-out ${
-            videoReady ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          <source
-            src={slide.video.mobileMp4}
-            type="video/mp4"
-            media="(max-width: 767px)"
-          />
-          <source src={slide.video.desktopWebm} type="video/webm" />
-          <source
-            src={slide.video.desktopMp4}
-            type="video/mp4"
-            onError={() => {
-              const videoEl = videoRef.current;
-              if (
-                videoEl &&
-                (videoEl.error || videoEl.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)
-              ) {
-                setVideoReady(false);
-                onVideoFailed();
-              }
-            }}
-          />
-        </video>
-      )}
+          } select-none`}
+          fetchPriority="auto"
+          loading="eager"
+          decoding="async"
+        />
+      ) : slide.canvasVariant ? (
+        <div role="img" aria-label={slide.alt} className="w-full h-full">
+          <HeroArchitecturalCanvas variant={slide.canvasVariant} />
+        </div>
+      ) : null}
     </motion.div>
   );
 };
@@ -417,7 +281,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [isTabHidden, setIsTabHidden] = useState<boolean>(() =>
     typeof document !== 'undefined' ? document.hidden : false
   );
-  const [videoFailed, setVideoFailed] = useState<boolean>(false);
   const currentSlideRef = useRef<number>(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -519,34 +382,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }, SLIDE_DURATION_MS);
   }, [clearTimer, nextSlide, prefersReduced]);
 
-  // Preload slide 1 promptly after mount and defer slides 2-3 to ease initial mobile bandwidth
+  // Preload supplied collage image slide (Slide 2) promptly after mount
   useEffect(() => {
+    const collageSlide = HERO_SLIDES.find((s) => Boolean(s.image));
+    if (!collageSlide?.image) return;
     const nextImg = new Image();
-    nextImg.src = HERO_SLIDES[1].image;
-
-    const preloadRest = () => {
-      HERO_SLIDES.slice(2).forEach((heroSlide) => {
-        const img = new Image();
-        img.src = heroSlide.image;
-      });
-    };
-
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (typeof win.requestIdleCallback === 'function') {
-      const idleId = win.requestIdleCallback(preloadRest, { timeout: 1500 });
-      return () => {
-        if (typeof win.cancelIdleCallback === 'function') {
-          win.cancelIdleCallback(idleId);
-        }
-      };
-    }
-
-    const timeoutId = window.setTimeout(preloadRest, 1000);
-    return () => window.clearTimeout(timeoutId);
+    nextImg.src = collageSlide.image;
   }, []);
 
   useEffect(() => {
@@ -572,9 +413,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, [clearTimer, restartCycle]);
 
   const activeSlide = HERO_SLIDES[currentSlide];
-  const handleVideoFailed = useCallback(() => {
-    setVideoFailed(true);
-  }, []);
 
   const handleNext = () => {
     nextSlide();
@@ -683,16 +521,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           >
             <div className="relative w-full h-full">
               {/* Solid settled fallback keeps rapid 4-slide wrap clicks completely free of dark background dips */}
-              <img
-                src={HERO_SLIDES[settledBackdropId].image}
-                alt=""
-                aria-hidden="true"
-                className={`absolute inset-0 z-0 w-full h-full object-cover ${
-                  HERO_SLIDES[settledBackdropId].objectPosition || 'object-center'
-                } select-none pointer-events-none ${
-                  prefersReduced ? '' : 'scale-[1.035]'
-                }`}
-              />
+              {HERO_SLIDES[settledBackdropId].image ? (
+                <img
+                  src={HERO_SLIDES[settledBackdropId].image}
+                  alt=""
+                  aria-hidden="true"
+                  className={`absolute inset-0 z-0 w-full h-full object-cover ${
+                    HERO_SLIDES[settledBackdropId].objectPosition || 'object-center'
+                  } select-none pointer-events-none ${
+                    prefersReduced ? '' : 'scale-[1.035]'
+                  }`}
+                />
+              ) : HERO_SLIDES[settledBackdropId].canvasVariant ? (
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-0 z-0 w-full h-full pointer-events-none ${
+                    prefersReduced ? '' : 'scale-[1.035]'
+                  }`}
+                >
+                  <HeroArchitecturalCanvas variant={HERO_SLIDES[settledBackdropId].canvasVariant!} />
+                </div>
+              ) : null}
               {HERO_SLIDES.map((slide) => (
                 <HeroSlideLayer
                   key={slide.id}
@@ -703,9 +552,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   transitionToken={transitionToken}
                   resetToken={resetToken}
                   prefersReduced={prefersReduced}
-                  isTabHidden={isTabHidden}
-                  videoFailed={videoFailed}
-                  onVideoFailed={handleVideoFailed}
                 />
               ))}
             </div>
@@ -776,7 +622,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="absolute inset-0 z-10 w-full h-full cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
         />
 
-        {/* ILLUSTRATIVE BADGE (Top Right — visible on conceptual image/video slides) */}
+        {/* SLIDE LABEL BADGE (Top Right — labels collage vs architectural canvases accurately) */}
         <AnimatePresence mode="wait">
           {activeSlide.badge && (
             <motion.div

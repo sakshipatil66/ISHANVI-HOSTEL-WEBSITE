@@ -1,9 +1,10 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { Sun, Zap, Sparkles, Wifi, ShieldCheck } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, ParallaxFrame, CinematicBackdrop, GoldRuleDraw } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 const LIVING_STANDARDS = [
   {
@@ -37,16 +38,9 @@ const LIVING_STANDARDS = [
 ];
 
 export const HomeLivingExperienceSection: React.FC = () => {
-  const prefersReduced = useReducedMotion();
   return (
     <section className="section-space bg-[#F4EFE6]/70 border-y border-[#EFEAE1] relative overflow-hidden">
-      <CinematicBackdrop
-        src="/assets/images/hero_facade_clean_hd.jpg"
-        tone="warm-ivory"
-        opacityClass="opacity-[0.2]"
-        drift="b"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="warm-ivory" motif="grid" />
       <div className="absolute inset-0 editorial-grid-pattern opacity-35 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -95,26 +89,9 @@ export const HomeLivingExperienceSection: React.FC = () => {
               maxTilt={3.5}
               className="w-full rounded-3xl bg-gradient-to-br from-[#0A1E13] via-[#102A1C] to-[#173A27] text-white p-6 pb-9 sm:p-7 border border-[#DFB76C]/35 shadow-xl flex flex-col justify-between overflow-hidden relative"
             >
-              <ParallaxFrame
-                offset={16}
-                scaleRange={[1.08, 1.02]}
-                className="absolute inset-0 w-full h-full pointer-events-none"
-              >
-                <img
-                  src="/assets/images/about_room_hd_1793946868308.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  className={`w-full h-full object-cover object-center opacity-22 ${prefersReduced ? '' : 'animate-bg-drift'}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </ParallaxFrame>
-              <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/92 via-[#102A1C]/86 to-[#0A1E13]/92 pointer-events-none" />
+              <BrandedArchitecturalBackdrop tone="emerald" motif="arch" className="opacity-70" />
               <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
               <div className="absolute -bottom-24 -left-16 w-48 h-48 rounded-full bg-[#DFB76C]/10 blur-2xl pointer-events-none" />
-              <span className="absolute bottom-2.5 right-3.5 sm:bottom-3 sm:right-4 z-10 max-w-[calc(100%-28px)] text-right text-[10px] leading-tight uppercase tracking-[0.09em] sm:tracking-[0.12em] text-white/75 pointer-events-none">
-                Illustrative Concept Background
-              </span>
 
               <div className="relative z-10 space-y-3">
                 <span className="inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-[#DFB76C]">

@@ -4,7 +4,8 @@ import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { TESTIMONIALS_LIST } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, GoldRuleDraw, CinematicBackdrop } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 const cardSlideVariants = createDirectionalSlideVariants(22);
 
@@ -53,13 +54,7 @@ export const TestimonialsSection: React.FC = () => {
 
   return (
     <section id="testimonials" className="section-space bg-[#FDFBF7] relative overflow-hidden">
-      <CinematicBackdrop
-        src="/assets/images/cta_room_hd_1793946882156.jpg"
-        tone="ivory"
-        opacityClass="opacity-[0.18]"
-        drift="a"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="ivory" motif="arch" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4">

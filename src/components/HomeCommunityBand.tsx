@@ -4,29 +4,38 @@ import { ArrowRight, Compass, Sparkles, Sun, Users } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
 import {
-  ParallaxFrame,
-  ClipRevealFrame,
   GoldRuleDraw,
   MaskedWordReveal,
   MagneticButton,
-  CinematicBackdrop,
 } from './CinematicReveal';
-import { CinematicVideo } from './CinematicVideo';
+import {
+  BrandedArchitecturalBackdrop,
+  BrandedArchitecturalPanel,
+  type ArchitecturalMotif,
+} from './BrandedArchitecturalPanel';
 
 interface HomeCommunityBandProps {
   onExploreRooms: () => void;
   onOpenEnquiry: (roomName?: string) => void;
 }
 
-const COMMUNITY_STORIES = [
+const COMMUNITY_STORIES: Array<{
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  motif: ArchitecturalMotif;
+  tone: 'emerald' | 'deep';
+  Icon: typeof Sun;
+}> = [
   {
     id: 'everyday-calm',
     eyebrow: 'Personal Calm',
     title: 'Restful Corner for Everyday Routine',
     description:
       'Daylit spaces and uncluttered room layouts help students transition easily from morning lectures to quiet evening study.',
-    image: '/assets/images/cta_room_hd_1793946882156.jpg',
-    alt: 'Illustrative sunlit study bedroom concept with bookshelf and warm window light',
+    motif: 'arch',
+    tone: 'emerald',
     Icon: Sun,
   },
   {
@@ -35,8 +44,8 @@ const COMMUNITY_STORIES = [
     title: 'Side-by-Side Academic Focus',
     description:
       'Twin-sharing setups keep individual beds and desk space distinct so peers can study comfortably while feeling at home in Pune.',
-    image: '/assets/images/room_double_sharing_1793879541459.jpg',
-    alt: 'Illustrative twin-sharing room concept with dual study desks and daylight window',
+    motif: 'grid',
+    tone: 'deep',
     Icon: Compass,
   },
   {
@@ -45,8 +54,8 @@ const COMMUNITY_STORIES = [
     title: 'Breathable Shared Moments',
     description:
       'Outside study hours, calm shared areas and a welcoming peer community turn a stay in Ambegaon Bk into a supportive home base.',
-    image: '/assets/images/community_terrace_hd_1793946912508.jpg',
-    alt: 'Illustrative sunset rooftop terrace concept overlooking Pune hills',
+    motif: 'horizon',
+    tone: 'emerald',
     Icon: Users,
   },
 ];
@@ -60,13 +69,7 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
       id="home-life-beyond"
       className="section-space bg-[#0B1F14] text-white relative overflow-hidden scroll-mt-24"
     >
-      <CinematicBackdrop
-        src="/assets/images/amenity_recreation_hub_1793879542921.jpg"
-        tone="emerald"
-        opacityClass="opacity-[0.3]"
-        drift="b"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="emerald" motif="grid" />
       <div className="absolute -top-24 left-1/4 w-96 h-96 bg-[#DFB76C]/8 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#1B3B2B]/50 rounded-full blur-3xl pointer-events-none" />
 
@@ -105,13 +108,13 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
 
           <div className="inline-flex items-center gap-2 text-xs text-[#DFB76C] font-semibold tracking-[0.06em] shrink-0">
             <Sparkles className="w-4 h-4" />
-            <span>Illustrative concept visuals · Verify on visit</span>
+            <span>Architectural overview · Verify actual spaces on visit</span>
           </div>
         </motion.div>
 
-        {/* 3 Image-Led Editorial Storytelling Cards */}
+        {/* 3 Architectural Editorial Storytelling Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 perspective-stage">
-          {COMMUNITY_STORIES.map(({ id, eyebrow, title, description, image, alt, Icon }, idx) => (
+          {COMMUNITY_STORIES.map(({ id, eyebrow, title, description, motif, tone, Icon }, idx) => (
             <motion.div
               key={id}
               initial={{ opacity: 0, y: 22 }}
@@ -126,27 +129,16 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
                 className="w-full rounded-3xl bg-[#112D1E] border border-[#DFB76C]/25 hover:border-[#DFB76C]/70 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col group"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#07170E] card-gold-sheen">
-                  <ClipRevealFrame
-                    direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
-                    delay={idx * 0.06}
-                    className="w-full h-full"
-                  >
-                    <ParallaxFrame offset={12} scaleRange={[1.08, 1.02]} className="w-full h-full">
-                      <CinematicVideo
-                        slotId={id === 'community-evening' ? 'terrace-concept' : undefined}
-                        posterSrc={image}
-                        alt={alt}
-                        isIllustrative
-                        showBadge={false}
-                        className="w-full h-full"
-                        mediaClassName="transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </ParallaxFrame>
-                  </ClipRevealFrame>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/70 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
-                    Illustrative Concept
-                  </span>
+                  <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
+                    <BrandedArchitecturalPanel
+                      motif={motif}
+                      Icon={Icon}
+                      kicker={eyebrow}
+                      subtitle="Verify actual common areas on campus visit"
+                      tone={tone}
+                      compact
+                    />
+                  </div>
                 </div>
 
                 <div className="p-5 sm:p-6 flex-1 flex flex-col space-y-2.5 tilt-depth-layer-sm text-left">

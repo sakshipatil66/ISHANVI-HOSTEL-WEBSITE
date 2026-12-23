@@ -3,7 +3,12 @@ import { motion } from 'motion/react';
 import { GraduationCap, Briefcase, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, CinematicBackdrop, GoldRuleDraw, ClipRevealFrame } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw, ClipRevealFrame } from './CinematicReveal';
+import {
+  BrandedArchitecturalPanel,
+  BrandedArchitecturalBackdrop,
+  type ArchitecturalMotif,
+} from './BrandedArchitecturalPanel';
 
 interface HomeResidentProfilesSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -16,10 +21,11 @@ const RESIDENT_TRACKS = [
     title: 'Focused Academic Living',
     subtitle: 'Ideal for scholars at ISMS Sankalp Business School, Sinhgad Campus, and nearby Pune colleges.',
     Icon: GraduationCap,
-    image: '/assets/images/hero_student_hd_1793946854530.jpg',
-    imageAlt: 'Illustrative student living visual representing focused academic life at ISHANVI Hostel',
-    objectPosition: 'object-[50%_18%]',
-    badge: 'Illustrative Concept',
+    image: '',
+    imageAlt: '',
+    objectPosition: '',
+    motif: 'arch' as ArchitecturalMotif,
+    placeholderKicker: 'Scholars & Aspirants',
     placeholderLabel: 'ISHANVI Student Living',
     points: [
       'Convenient location near ISMS Sankalp Business School',
@@ -35,10 +41,11 @@ const RESIDENT_TRACKS = [
     title: 'Calm Workweek Retreat',
     subtitle: 'Designed for young professionals seeking quiet rest, reliable connectivity, and clean spaces in Pune.',
     Icon: Briefcase,
-    image: '/assets/images/room_single_deluxe_1793879539915.jpg',
-    imageAlt: 'Illustrative calm single room concept with study desk, wardrobe, and natural light for ISHANVI Hostel',
-    objectPosition: 'object-center',
-    badge: 'Illustrative Concept',
+    image: '',
+    imageAlt: '',
+    objectPosition: '',
+    motif: 'grid' as ArchitecturalMotif,
+    placeholderKicker: 'Focused Rest',
     placeholderLabel: 'ISHANVI Professional Stay',
     points: [
       'Private Single & Premium room options for calm evenings',
@@ -55,8 +62,11 @@ const RESIDENT_TRACKS = [
     subtitle: 'Structured safety, approachable warden support, and clean living spaces for outstation residents.',
     Icon: ShieldCheck,
     image: '/assets/images/hero_slide_flyer_clean.jpg',
-    imageAlt: 'ISHANVI Hostel room showcase collage highlighting student accommodation',
+    imageAlt: 'Showcase collage featuring supplied room photographs from ISHANVI Hostel',
     objectPosition: 'object-[72%_44%]',
+    badge: 'Showcase Collage · Supplied Room Photos',
+    motif: 'compass' as ArchitecturalMotif,
+    placeholderKicker: 'Trusted Care',
     placeholderLabel: 'ISHANVI Family Support',
     points: [
       '24×7 security monitoring & visitor entry register',
@@ -73,13 +83,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
 }) => {
   return (
     <section className="section-space bg-[#102A1C] text-white relative overflow-hidden">
-      <CinematicBackdrop
-        src="/assets/images/hero_ishanvi_facade_1793879538556.jpg"
-        tone="emerald"
-        opacityClass="opacity-[0.28]"
-        drift="a"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="emerald" motif="grid" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[220px] bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -153,14 +157,14 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
                           )}
                         </>
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-[#0B1F14] via-[#133221] to-[#08150E] flex flex-col items-center justify-center relative">
-                          <div className="w-20 h-20 rounded-full border border-[#DFB76C]/25 flex items-center justify-center -mt-4">
-                            <Icon className="w-8 h-8 text-[#DFB76C]/70" />
-                          </div>
-                          <span className="text-[11px] uppercase tracking-[0.14em] text-[#DFB76C]/70 mt-2">
-                            {track.placeholderLabel}
-                          </span>
-                        </div>
+                        <BrandedArchitecturalPanel
+                          motif={track.motif}
+                          kicker={track.placeholderKicker}
+                          title={track.placeholderLabel}
+                          tone="deep"
+                          compact
+                          className="pb-10"
+                        />
                       )}
                       {track.image && (
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0D2316] via-[#0D2316]/60 to-black/25 pointer-events-none" />
