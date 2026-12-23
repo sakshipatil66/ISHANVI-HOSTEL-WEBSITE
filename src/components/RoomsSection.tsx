@@ -180,7 +180,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
       <section className="section-space-lg bg-[#FDFBF7]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 lg:space-y-20">
           {/* Quick-Jump Room Category Bar */}
-          <nav aria-label="Jump to room category" className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 -mb-4 sm:-mb-6">
+          <nav aria-label="Jump to room category" className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             {ROOMS_DATA.map((room, i) => (
               <motion.a
                 key={room.id}
@@ -493,7 +493,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="relative overflow-hidden rounded-3xl bg-[#FAF8F5] border border-[#EFEAE1] p-5 pb-8 sm:p-7 lg:p-8 space-y-6 sm:space-y-7 scroll-mt-24 shadow-sm"
+            className="relative overflow-hidden rounded-3xl bg-[#FAF8F5] border border-[#EFEAE1] p-5 pb-10 sm:p-7 sm:pb-11 lg:p-8 lg:pb-11 space-y-6 sm:space-y-7 scroll-mt-24 shadow-sm"
           >
             <CinematicBackdrop
               src="/assets/images/room_premium_suite_1793879541092.jpg"

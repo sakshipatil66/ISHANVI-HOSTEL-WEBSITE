@@ -913,7 +913,7 @@ export const CinematicBackdrop: React.FC<CinematicBackdropProps> = ({
   return (
     <div
       aria-hidden="true"
-      className={`absolute inset-0 overflow-hidden pointer-events-none select-none z-0 [contain:paint] ${className}`}
+      className={`absolute inset-0 m-0! overflow-hidden pointer-events-none select-none z-0 [contain:paint] ${className}`}
     >
       <img
         src={src}

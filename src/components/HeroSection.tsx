@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   motion,
   AnimatePresence,
+  useAnimation,
   useReducedMotion,
   useMotionValue,
   useSpring,
@@ -51,7 +52,7 @@ const HERO_SLIDES: HeroSlide[] = [
     id: 0,
     image: '/assets/images/hero_student_clean_hd.jpg',
     alt: 'Illustrative welcome hero showing a smiling student at ISHANVI Hostel & Accommodation',
-    objectPosition: 'object-[60%_20%] md:object-center',
+    objectPosition: 'object-[60%_20%] md:object-center 2xl:object-[50%_18%]',
     badge: 'Illustrative Concept',
     video: {
       mobileMp4: '/assets/videos/hero_cinematic_mobile.mp4',
@@ -90,22 +91,336 @@ const HERO_COPY = {
   secondaryCta: 'Enquire for Admission',
 };
 
+interface HeroSlideLayerProps {
+  slide: HeroSlide;
+  isActive: boolean;
+  zIndex: number;
+  direction: number;
+  transitionToken: number;
+  resetToken: number;
+  prefersReduced: boolean;
+  isTabHidden: boolean;
+  videoFailed: boolean;
+  onVideoFailed: () => void;
+}
+
+const SLIDE_REVEAL_SETTLE_MS = 980;
+const SLIDE_EVEN_SCALE_START = 1.035;
+const SLIDE_EVEN_SCALE_END = 1.09;
+const SLIDE_ODD_SCALE_START = 1.09;
+const SLIDE_ODD_SCALE_END = 1.035;
+const SLIDE_ENTER_X_PERCENT = 1.35;
+
+/**
+ * Persistent slide layer that prevents black/dark dips, poster flicker,
+ * abrupt zoom resets, and video remount flashes across all 4 Hero slides.
+ */
+const HeroSlideLayer: React.FC<HeroSlideLayerProps> = ({
+  slide,
+  isActive,
+  zIndex,
+  direction,
+  transitionToken,
+  resetToken,
+  prefersReduced,
+  isTabHidden,
+  videoFailed,
+  onVideoFailed,
+}) => {
+  const controls = useAnimation();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const frameCallbackRef = useRef<number | null>(null);
+  const hasMountedRef = useRef<boolean>(false);
+  const lastTransitionRef = useRef<number>(0);
+  const lastResetRef = useRef<number>(0);
+  const [videoReady, setVideoReady] = useState<boolean>(false);
+
+  const isEven = slide.id % 2 === 0;
+  const enterScale = isEven ? SLIDE_EVEN_SCALE_START : SLIDE_ODD_SCALE_START;
+  const endScale = isEven ? SLIDE_EVEN_SCALE_END : SLIDE_ODD_SCALE_END;
+  const shouldMountVideo = Boolean(slide.video) && !prefersReduced && !videoFailed;
+
+  // Cancel any pending requestVideoFrameCallback on unmount or deactivation
+  const clearVideoFrameCallback = useCallback(() => {
+    const videoEl = videoRef.current as
+      | (HTMLVideoElement & { cancelVideoFrameCallback?: (id: number) => void })
+      | null;
+    if (
+      frameCallbackRef.current !== null &&
+      videoEl &&
+      typeof videoEl.cancelVideoFrameCallback === 'function'
+    ) {
+      videoEl.cancelVideoFrameCallback(frameCallbackRef.current);
+      frameCallbackRef.current = null;
+    }
+  }, []);
+
+  // Reveal video only after a decoded frame is actually painted (prevents poster/black flicker)
+  const markVideoFrameReady = useCallback(() => {
+    const videoEl = videoRef.current as
+      | (HTMLVideoElement & {
+          requestVideoFrameCallback?: (cb: () => void) => number;
+        })
+      | null;
+    if (!videoEl) return;
+
+    clearVideoFrameCallback();
+    if (typeof videoEl.requestVideoFrameCallback === 'function') {
+      frameCallbackRef.current = videoEl.requestVideoFrameCallback(() => {
+        frameCallbackRef.current = null;
+        setVideoReady(true);
+      });
+    } else if (videoEl.readyState >= 2) {
+      setVideoReady(true);
+    }
+  }, [clearVideoFrameCallback]);
+
+  // Initial mount setup — Slide 1 starts immediately opaque with zero fade-in delay
+  useEffect(() => {
+    if (hasMountedRef.current) return;
+    hasMountedRef.current = true;
+
+    if (isActive) {
+      if (prefersReduced) {
+        controls.set({
+          opacity: 1,
+          scale: 1,
+          x: '0%',
+          clipPath: 'inset(0% 0% 0% 0%)',
+        });
+      } else {
+        controls.set({
+          opacity: 1,
+          scale: enterScale,
+          x: '0%',
+          clipPath: 'inset(0% 0% 0% 0%)',
+        });
+        void controls.start({
+          scale: endScale,
+          transition: {
+            scale: { duration: 5.4, ease: 'easeOut' },
+          },
+        });
+      }
+    } else {
+      controls.set({
+        opacity: 0,
+        scale: prefersReduced ? 1 : enterScale,
+        x: '0%',
+        clipPath: 'inset(0% 0% 0% 0%)',
+      });
+    }
+  }, [controls, endScale, enterScale, isActive, prefersReduced]);
+
+  // Trigger incoming slide choreography without disturbing the outgoing opaque layer underneath
+  useEffect(() => {
+    if (!hasMountedRef.current) return;
+    if (transitionToken === lastTransitionRef.current) return;
+    lastTransitionRef.current = transitionToken;
+
+    if (!isActive) return;
+
+    controls.stop();
+    if (prefersReduced) {
+      controls.set({
+        opacity: 0,
+        scale: 1,
+        x: '0%',
+        clipPath: 'inset(0% 0% 0% 0%)',
+      });
+      void controls.start({
+        opacity: 1,
+        transition: { duration: 0.2, ease: 'easeOut' },
+      });
+      return;
+    }
+
+    controls.set({
+      opacity: 0,
+      scale: enterScale,
+      x: direction >= 0 ? `${SLIDE_ENTER_X_PERCENT}%` : `-${SLIDE_ENTER_X_PERCENT}%`,
+      clipPath: direction >= 0 ? 'inset(0% 0% 0% 5%)' : 'inset(0% 5% 0% 0%)',
+    });
+
+    void controls.start({
+      opacity: 1,
+      scale: endScale,
+      x: '0%',
+      clipPath: 'inset(0% 0% 0% 0%)',
+      transition: {
+        opacity: { duration: 0.82, ease: LUXURY_EASE },
+        clipPath: { duration: 0.92, ease: LUXURY_EASE },
+        x: { duration: 5.2, ease: 'easeOut' },
+        scale: { duration: 5.4, ease: 'easeOut' },
+      },
+    });
+  }, [controls, direction, endScale, enterScale, isActive, prefersReduced, transitionToken]);
+
+  // Invisibly reset covered inactive slides only after the active slide is fully opaque
+  useEffect(() => {
+    if (!hasMountedRef.current) return;
+    if (resetToken === lastResetRef.current) return;
+    lastResetRef.current = resetToken;
+
+    if (isActive) return;
+    controls.stop();
+    controls.set({
+      opacity: 0,
+      scale: prefersReduced ? 1 : enterScale,
+      x: '0%',
+      clipPath: 'inset(0% 0% 0% 0%)',
+    });
+  }, [controls, enterScale, isActive, prefersReduced, resetToken]);
+
+  // React immediately if the user toggles prefers-reduced-motion dynamically
+  useEffect(() => {
+    if (!hasMountedRef.current) return;
+    if (!prefersReduced) return;
+
+    controls.stop();
+    controls.set({
+      opacity: isActive ? 1 : 0,
+      scale: 1,
+      x: '0%',
+      clipPath: 'inset(0% 0% 0% 0%)',
+    });
+  }, [controls, isActive, prefersReduced]);
+
+  // Strictly synchronize Slide 1 video playback: pause IMMEDIATELY when inactive or hidden,
+  // and preserve the last decoded paused frame during exit crossfades (no poster flicker).
+  useEffect(() => {
+    const videoEl = videoRef.current;
+
+    if (!shouldMountVideo) {
+      clearVideoFrameCallback();
+      if (videoEl) {
+        videoEl.pause();
+      }
+      setVideoReady(false);
+      return;
+    }
+
+    if (!videoEl) return;
+
+    if (!isActive || isTabHidden) {
+      clearVideoFrameCallback();
+      videoEl.pause();
+      return;
+    }
+
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Static poster image remains cleanly visible if autoplay is blocked
+      });
+    }
+  }, [clearVideoFrameCallback, isActive, isTabHidden, shouldMountVideo]);
+
+  // Pause cleanly on unmount
+  useEffect(() => {
+    return () => {
+      clearVideoFrameCallback();
+      videoRef.current?.pause();
+    };
+  }, [clearVideoFrameCallback]);
+
+  return (
+    <motion.div
+      initial={{
+        opacity: slide.id === 0 ? 1 : 0,
+        scale: prefersReduced ? 1 : enterScale,
+        x: '0%',
+        clipPath: 'inset(0% 0% 0% 0%)',
+      }}
+      animate={controls}
+      style={{ zIndex }}
+      aria-hidden={!isActive}
+      className="absolute inset-0 w-full h-full flex items-center justify-center will-change-transform"
+    >
+      <img
+        src={slide.image}
+        alt={slide.alt}
+        className={`w-full h-full object-cover ${
+          slide.objectPosition || 'object-center'
+        } select-none`}
+        fetchPriority={slide.id === 0 ? 'high' : 'auto'}
+        loading="eager"
+        decoding="async"
+      />
+
+      {shouldMountVideo && slide.video && (
+        <video
+          ref={videoRef}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          disablePictureInPicture
+          disableRemotePlayback
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlaying={markVideoFrameReady}
+          onError={(e) => {
+            if (e.target === e.currentTarget && e.currentTarget.error) {
+              setVideoReady(false);
+              onVideoFailed();
+            }
+          }}
+          className={`absolute inset-0 w-full h-full object-cover ${
+            slide.objectPosition || 'object-center'
+          } select-none pointer-events-none transition-opacity duration-700 ease-out ${
+            videoReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <source
+            src={slide.video.mobileMp4}
+            type="video/mp4"
+            media="(max-width: 767px)"
+          />
+          <source src={slide.video.desktopWebm} type="video/webm" />
+          <source
+            src={slide.video.desktopMp4}
+            type="video/mp4"
+            onError={() => {
+              const videoEl = videoRef.current;
+              if (
+                videoEl &&
+                (videoEl.error || videoEl.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)
+              ) {
+                setVideoReady(false);
+                onVideoFailed();
+              }
+            }}
+          />
+        </video>
+      )}
+    </motion.div>
+  );
+};
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenEnquiry,
   onExploreRooms,
 }) => {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = Boolean(useReducedMotion());
   const isCoarsePointer = useIsCoarsePointer();
   const [currentSlide, setCurrentSlide] = useState<number>(0);
+  const [layerOrder, setLayerOrder] = useState<number[]>([3, 2, 1, 0]);
   const [slideDirection, setSlideDirection] = useState<number>(1);
+  const [transitionToken, setTransitionToken] = useState<number>(0);
+  const [resetToken, setResetToken] = useState<number>(0);
+  const [settledBackdropId, setSettledBackdropId] = useState<number>(0);
   const [progressKey, setProgressKey] = useState<number>(0);
   const [isTabHidden, setIsTabHidden] = useState<boolean>(() =>
     typeof document !== 'undefined' ? document.hidden : false
   );
-  const [videoReady, setVideoReady] = useState<boolean>(false);
   const [videoFailed, setVideoFailed] = useState<boolean>(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const currentSlideRef = useRef<number>(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointerStartXRef = useRef<number | null>(null);
   const pointerStartYRef = useRef<number | null>(null);
   const swipeHandledRef = useRef<boolean>(false);
@@ -149,22 +464,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }
   }, []);
 
-  const nextSlide = useCallback(() => {
-    setSlideDirection(1);
-    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  const scheduleInactiveReset = useCallback(() => {
+    if (settleTimerRef.current) {
+      clearTimeout(settleTimerRef.current);
+    }
+    settleTimerRef.current = setTimeout(() => {
+      settleTimerRef.current = null;
+      setSettledBackdropId(currentSlideRef.current);
+      setResetToken((prev) => prev + 1);
+    }, SLIDE_REVEAL_SETTLE_MS);
   }, []);
+
+  const commitSlide = useCallback(
+    (target: number, direction: number) => {
+      if (currentSlideRef.current === target) return;
+      currentSlideRef.current = target;
+      setSlideDirection(direction);
+      setLayerOrder((order) => [...order.filter((id) => id !== target), target]);
+      setTransitionToken((tok) => tok + 1);
+      setCurrentSlide(target);
+      scheduleInactiveReset();
+    },
+    [scheduleInactiveReset]
+  );
+
+  const nextSlide = useCallback(() => {
+    const target = (currentSlideRef.current + 1) % HERO_SLIDES.length;
+    commitSlide(target, 1);
+  }, [commitSlide]);
 
   const prevSlide = useCallback(() => {
-    setSlideDirection(-1);
-    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  }, []);
+    const target = (currentSlideRef.current - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+    commitSlide(target, -1);
+  }, [commitSlide]);
 
-  const goToSlide = useCallback((index: number) => {
-    setCurrentSlide((prev) => {
-      setSlideDirection(index >= prev ? 1 : -1);
-      return index;
-    });
-  }, []);
+  const goToSlide = useCallback(
+    (index: number) => {
+      const current = currentSlideRef.current;
+      if (index === current) return;
+      commitSlide(index, index > current ? 1 : -1);
+    },
+    [commitSlide]
+  );
 
   const restartCycle = useCallback(() => {
     clearTimer();
@@ -173,11 +514,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       return;
     }
     timerRef.current = setInterval(() => {
-      setSlideDirection(1);
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      nextSlide();
       setProgressKey((prev) => prev + 1);
     }, SLIDE_DURATION_MS);
-  }, [clearTimer, prefersReduced]);
+  }, [clearTimer, nextSlide, prefersReduced]);
 
   // Preload slide 1 promptly after mount and defer slides 2-3 to ease initial mobile bandwidth
   useEffect(() => {
@@ -223,38 +563,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
       clearTimer();
+      if (settleTimerRef.current) {
+        clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = null;
+      }
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [clearTimer, restartCycle]);
 
   const activeSlide = HERO_SLIDES[currentSlide];
-  const shouldPlaySlideVideo = Boolean(activeSlide.video) && !prefersReduced && !videoFailed;
-
-  // Keep optional Slide 1 video synced with slide visibility and browser tab state
-  useEffect(() => {
-    if (!shouldPlaySlideVideo) {
-      setVideoReady(false);
-      return;
-    }
-
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-
-    if (videoEl.readyState >= 2) {
-      setVideoReady(true);
-    }
-
-    if (isTabHidden) {
-      videoEl.pause();
-    } else {
-      const playPromise = videoEl.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          // Static poster remains cleanly visible if autoplay is blocked
-        });
-      }
-    }
-  }, [shouldPlaySlideVideo, isTabHidden, currentSlide]);
+  const handleVideoFailed = useCallback(() => {
+    setVideoFailed(true);
+  }, []);
 
   const handleNext = () => {
     nextSlide();
@@ -273,22 +593,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   // Touch-swipe navigation that never blocks vertical scrolling
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length !== 1) return;
+    if (e.touches.length !== 1) {
+      pointerStartXRef.current = null;
+      pointerStartYRef.current = null;
+      return;
+    }
     pointerStartXRef.current = e.touches[0].clientX;
     pointerStartYRef.current = e.touches[0].clientY;
     swipeHandledRef.current = false;
   };
 
+  const handleTouchCancel = () => {
+    pointerStartXRef.current = null;
+    pointerStartYRef.current = null;
+  };
+
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (pointerStartXRef.current === null || pointerStartYRef.current === null) return;
     const touch = e.changedTouches[0];
-    if (!touch) return;
+    if (!touch) {
+      pointerStartXRef.current = null;
+      pointerStartYRef.current = null;
+      return;
+    }
     const dx = touch.clientX - pointerStartXRef.current;
     const dy = touch.clientY - pointerStartYRef.current;
     pointerStartXRef.current = null;
     pointerStartYRef.current = null;
 
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       swipeHandledRef.current = true;
       if (dx < 0) {
         handleNext();
@@ -326,6 +659,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="hero-viewport touch-pan-y"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
       >
         {/* BACKGROUND SLIDES WITH 3D PERSPECTIVE DEPTH, ALTERNATING PUSH-IN / PULL-BACK & DIRECTIONAL CLIP */}
         <div
@@ -347,96 +681,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             }
             className="absolute inset-0 w-full h-full overflow-hidden will-change-transform bg-[#05130B]"
           >
-            <AnimatePresence initial={false} custom={slideDirection}>
-              <motion.div
-                key={activeSlide.id}
-                custom={slideDirection}
-                initial={
-                  prefersReduced
-                    ? { opacity: 0 }
-                    : {
-                        opacity: 0,
-                        scale: activeSlide.id % 2 === 0 ? 1.0 : 1.08,
-                        x: slideDirection >= 0 ? '1.8%' : '-1.8%',
-                        clipPath:
-                          slideDirection >= 0
-                            ? 'inset(0% 0% 0% 6%)'
-                            : 'inset(0% 6% 0% 0%)',
-                      }
-                }
-                animate={
-                  prefersReduced
-                    ? { opacity: 1 }
-                    : {
-                        opacity: 1,
-                        scale: activeSlide.id % 2 === 0 ? 1.07 : 1.01,
-                        x: '0%',
-                        clipPath: 'inset(0% 0% 0% 0%)',
-                      }
-                }
-                exit={{ opacity: 0 }}
-                transition={{
-                  opacity: { duration: 0.78, ease: LUXURY_EASE },
-                  clipPath: { duration: 0.9, ease: LUXURY_EASE },
-                  x: { duration: 5.2, ease: 'easeOut' },
-                  scale: { duration: 5.4, ease: 'easeOut' },
-                }}
-                className="absolute inset-0 w-full h-full flex items-center justify-center"
-              >
-                <img
-                  src={activeSlide.image}
-                  alt={activeSlide.alt}
-                  className={`w-full h-full object-cover ${
-                    activeSlide.objectPosition || 'object-center'
-                  } select-none`}
-                  fetchPriority={activeSlide.id === 0 ? 'high' : 'auto'}
-                  loading="eager"
-                  decoding="async"
+            <div className="relative w-full h-full">
+              {/* Solid settled fallback keeps rapid 4-slide wrap clicks completely free of dark background dips */}
+              <img
+                src={HERO_SLIDES[settledBackdropId].image}
+                alt=""
+                aria-hidden="true"
+                className={`absolute inset-0 z-0 w-full h-full object-cover ${
+                  HERO_SLIDES[settledBackdropId].objectPosition || 'object-center'
+                } select-none pointer-events-none ${
+                  prefersReduced ? '' : 'scale-[1.035]'
+                }`}
+              />
+              {HERO_SLIDES.map((slide) => (
+                <HeroSlideLayer
+                  key={slide.id}
+                  slide={slide}
+                  isActive={slide.id === currentSlide}
+                  zIndex={layerOrder.indexOf(slide.id) + 1}
+                  direction={slideDirection}
+                  transitionToken={transitionToken}
+                  resetToken={resetToken}
+                  prefersReduced={prefersReduced}
+                  isTabHidden={isTabHidden}
+                  videoFailed={videoFailed}
+                  onVideoFailed={handleVideoFailed}
                 />
+              ))}
+            </div>
 
-                {/* Optional looping cinematic video layered seamlessly on Slide 1 over its poster image */}
-                {activeSlide.video && !prefersReduced && !videoFailed && (
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    poster={activeSlide.image}
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    onCanPlay={() => setVideoReady(true)}
-                    onLoadedData={() => setVideoReady(true)}
-                    onError={() => setVideoFailed(true)}
-                    className={`absolute inset-0 w-full h-full object-cover ${
-                      activeSlide.objectPosition || 'object-center'
-                    } select-none pointer-events-none transition-opacity duration-700 ${
-                      videoReady ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  >
-                    <source
-                      src={activeSlide.video.mobileMp4}
-                      type="video/mp4"
-                      media="(max-width: 767px)"
-                    />
-                    <source src={activeSlide.video.desktopWebm} type="video/webm" />
-                    <source
-                      src={activeSlide.video.desktopMp4}
-                      type="video/mp4"
-                      onError={() => setVideoFailed(true)}
-                    />
-                  </video>
-                )}
-
-                {/* ORIGINAL EDITORIAL GRADIENT OVERLAYS */}
-                <div className="absolute inset-0 pointer-events-none">
-                  <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#05130B]/95 via-[#05130B]/80 md:via-[#05130B]/70 to-[#05130B]/45 md:to-[#05130B]/25" />
-                  <div className="absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[#040E08]/95 via-[#040E08]/45 to-transparent" />
-                  <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/50 to-transparent" />
-                </div>
-              </motion.div>
-            </AnimatePresence>
+            {/* ORIGINAL EDITORIAL GRADIENT OVERLAYS (pinned above slides for steady contrast during crossfades) */}
+            <div className="absolute inset-0 z-[5] pointer-events-none">
+              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#05130B]/95 via-[#05130B]/80 md:via-[#05130B]/70 to-[#05130B]/45 md:to-[#05130B]/25" />
+              <div className="absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[#040E08]/95 via-[#040E08]/45 to-transparent" />
+              <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/50 to-transparent" />
+            </div>
 
             {/* Subtle golden atmospheric veil, diagonal rays & single-shot transition lens sweep (desktop fine-pointer only) */}
             {parallaxActive && (
@@ -447,21 +726,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     background:
                       'radial-gradient(ellipse 58% 50% at 32% 42%, rgba(223,183,108,0.16), transparent 72%)',
                   }}
-                  className="absolute inset-0 pointer-events-none animate-veil-drift"
+                  className="absolute inset-0 z-10 pointer-events-none animate-veil-drift"
                 />
                 <div
                   aria-hidden="true"
-                  className="hero-light-ray -top-24 left-[18%] w-[26%] h-[160%]"
+                  className="hero-light-ray z-10 -top-24 left-[18%] w-[26%] h-[160%]"
                 />
                 <div
                   aria-hidden="true"
-                  className="hero-light-ray hero-light-ray-delayed -top-28 left-[56%] w-[18%] h-[165%]"
+                  className="hero-light-ray hero-light-ray-delayed z-10 -top-28 left-[56%] w-[18%] h-[165%]"
                 />
-                <div
-                  key={`lens-sweep-${activeSlide.id}`}
-                  aria-hidden="true"
-                  className="animate-hero-lens-sweep absolute inset-y-0 left-0 w-[55%] pointer-events-none"
-                />
+                {transitionToken > 0 && (
+                  <div
+                    key={`lens-sweep-${activeSlide.id}-${transitionToken}`}
+                    aria-hidden="true"
+                    className="animate-hero-lens-sweep absolute inset-y-0 left-0 z-10 w-[55%] pointer-events-none"
+                  />
+                )}
               </>
             )}
           </motion.div>
@@ -504,7 +785,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
-              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-6 z-30 pointer-events-none"
+              className="absolute top-4 right-3.5 sm:top-4 sm:right-6 z-30 pointer-events-none"
             >
               <span className="inline-block max-w-full leading-tight px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95 shadow-sm">
                 {activeSlide.badge}
@@ -516,7 +797,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* HERO CONTENT */}
         <motion.div
           style={parallaxActive ? { x: copyShiftX, y: copyShiftY } : undefined}
-          className="flex relative z-20 w-full max-w-7xl mx-auto px-9 min-[360px]:px-10 sm:px-14 md:px-16 pt-11 sm:pt-8 pb-18 sm:pb-16 my-auto pointer-events-none"
+          className="flex relative z-20 w-full max-w-7xl mx-auto px-9 min-[360px]:px-10 sm:px-14 md:px-16 pt-16 sm:pt-14 md:pt-8 pb-18 sm:pb-16 my-auto pointer-events-none"
         >
           <div className="w-full min-w-0 max-w-2xl space-y-2.5 sm:space-y-3.5 md:space-y-4 text-left pointer-events-auto">
             <div className="min-w-0 space-y-1.5 sm:space-y-2">
