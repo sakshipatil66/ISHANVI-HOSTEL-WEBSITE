@@ -9,6 +9,7 @@ import {
   ParallaxDepthOffset,
   MaskedWordReveal,
   MagneticButton,
+  CinematicBackdrop,
 } from './CinematicReveal';
 
 interface BottomCtaSectionProps {
@@ -34,6 +35,13 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
           transition={{ duration: 0.65, ease: LUXURY_EASE }}
           className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#FAF6ED] via-[#F4EFE6] to-[#EAE3D2] border border-[#EFEAE1] shadow-xl p-5 sm:p-7 lg:p-8"
         >
+          <CinematicBackdrop
+            src="/assets/images/cta_room_hd_1793946882156.jpg"
+            tone="warm-ivory"
+            opacityClass="opacity-[0.24]"
+            drift="a"
+            label="Illustrative Concept Background"
+          />
           {/* Subtle spinning gold accent in corner */}
           <div className="absolute -top-24 -right-24 w-60 h-60 rounded-full border border-[#DFB76C]/30 animate-aura-slow pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 w-60 h-60 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
@@ -153,6 +161,13 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               : 'items-start md:items-center justify-between'
           }`}
         >
+          {/* Atmospheric facade background behind emerald contact strip */}
+          <CinematicBackdrop
+            src="/assets/images/hero_facade_clean_hd.jpg"
+            tone="emerald"
+            opacityClass="opacity-[0.26]"
+            drift="b"
+          />
           {/* Subtle pulse background aura */}
           <div className="absolute right-0 top-0 w-48 h-48 bg-[#DFB76C]/10 rounded-full blur-2xl pointer-events-none" />
 

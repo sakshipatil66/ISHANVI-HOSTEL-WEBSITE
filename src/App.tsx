@@ -31,6 +31,7 @@ import { ReviewsPageSection } from './components/ReviewsPageSection';
 import { HomeResidentProfilesSection } from './components/HomeResidentProfilesSection';
 import { HomeLivingExperienceSection } from './components/HomeLivingExperienceSection';
 import { HomeSafetySection } from './components/HomeSafetySection';
+import { HomeCommunityBand } from './components/HomeCommunityBand';
 import {
   AmbientGlowBridge,
   ChapterProgressRail,
@@ -46,9 +47,10 @@ const PAGE_CHAPTER_RAILS: Partial<Record<PageRoute, { tone: 'light' | 'dark'; it
     items: [
       { id: 'about', chapter: '01', label: 'Story' },
       { id: 'about-transparency', chapter: '02', label: 'Clarity' },
-      { id: 'about-promise', chapter: '03', label: 'Promise' },
-      { id: 'about-pillars', chapter: '04', label: 'Pillars' },
-      { id: 'about-why', chapter: '05', label: 'Why Us' },
+      { id: 'about-vision', chapter: '03', label: 'Vision' },
+      { id: 'about-promise', chapter: '04', label: 'Promise' },
+      { id: 'about-pillars', chapter: '05', label: 'Pillars' },
+      { id: 'about-why', chapter: '06', label: 'Why Us' },
     ],
   },
   rooms: {
@@ -59,7 +61,8 @@ const PAGE_CHAPTER_RAILS: Partial<Record<PageRoute, { tone: 'light' | 'dark'; it
       { id: 'premium-room', chapter: '03', label: 'Premium' },
       { id: 'rooms-verify', chapter: '04', label: 'Verify' },
       { id: 'rooms-inclusions', chapter: '05', label: 'Included' },
-      { id: 'rooms-compare', chapter: '06', label: 'Compare' },
+      { id: 'rooms-study-storage', chapter: '06', label: 'Study' },
+      { id: 'rooms-compare', chapter: '07', label: 'Compare' },
     ],
   },
   amenities: {
@@ -83,6 +86,7 @@ const PAGE_CHAPTER_RAILS: Partial<Record<PageRoute, { tone: 'light' | 'dark'; it
       { id: 'reviews-summary', chapter: '01', label: 'Overview' },
       { id: 'reviews-community', chapter: '02', label: 'Spotlight' },
       { id: 'reviews-list', chapter: '03', label: 'Feedback' },
+      { id: 'reviews-visit', chapter: '04', label: 'Visit' },
     ],
   },
   contact: {
@@ -452,6 +456,17 @@ export default function App() {
                   <AmenitiesSection isStandalonePage={false} />
 
                   <HomeLivingExperienceSection />
+
+                  <LifestyleStorySection sectionId="home-daily-life" />
+
+                  <AmbientGlowBridge from="ivory" to="emerald" />
+
+                  <HomeCommunityBand
+                    onExploreRooms={() => handlePageChange('rooms')}
+                    onOpenEnquiry={handleOpenEnquiry}
+                  />
+
+                  <AmbientGlowBridge from="emerald" to="ivory" />
 
                   <HomeSafetySection
                     onOpenEnquiry={handleOpenEnquiry}

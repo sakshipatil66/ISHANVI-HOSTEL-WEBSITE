@@ -9,6 +9,7 @@ import {
   ChapterLabel,
   MaskedWordReveal,
   MagneticButton,
+  CinematicBackdrop,
 } from './CinematicReveal';
 
 interface ContactSectionProps {
@@ -96,6 +97,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   return (
     <section id="contact" className={`${isStandalonePage ? 'section-space-lg' : 'section-space'} bg-[#FDFBF7] relative overflow-hidden scroll-mt-24`}>
+      <CinematicBackdrop
+        src="/assets/images/amenity_study_lounge_1793879542441.jpg"
+        tone="ivory"
+        opacityClass="opacity-[0.18]"
+        drift="b"
+        label="Illustrative Concept Background"
+      />
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 -left-20 w-80 h-80 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -130,7 +138,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             className="mb-8 sm:mb-10 rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
             <div className="lg:col-span-5 relative overflow-hidden aspect-[16/10] lg:aspect-auto lg:min-h-[220px] bg-[#07170E]">
-              <ClipRevealFrame direction="left" className="w-full h-full">
+              <ClipRevealFrame direction="left" className="w-full h-full lg:absolute lg:inset-0">
                 <ParallaxFrame offset={10} className="w-full h-full">
                   <img
                     src="/assets/images/hero_slide_flyer_clean.jpg"

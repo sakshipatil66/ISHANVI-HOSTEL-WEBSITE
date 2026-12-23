@@ -21,12 +21,19 @@ export const EditorialInterlude: React.FC = () => {
             src="/assets/images/community_terrace_hd_1793946912508.jpg"
             alt=""
             aria-hidden="true"
-            className="w-full h-full object-cover object-center opacity-25"
+            className="w-full h-full object-cover object-center opacity-28 animate-bg-drift"
             loading="lazy"
             decoding="async"
           />
         </ParallaxFrame>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/92 via-[#102A1C]/86 to-[#0A1E13]/92" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/90 via-[#102A1C]/82 to-[#0A1E13]/90" />
+        <div
+          style={{
+            background:
+              'radial-gradient(ellipse 65% 55% at 50% 45%, rgba(223,183,108,0.18), transparent 72%)',
+          }}
+          className="absolute inset-0 animate-veil-drift"
+        />
         <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full border border-[#DFB76C]/15" />
         <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full border border-[#DFB76C]/12" />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-[#DFB76C]/12 rounded-full blur-3xl animate-float-ambient" />

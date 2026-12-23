@@ -4,7 +4,7 @@ import { Check, Maximize2, Users, Bath, Sparkles, MessageSquare, ArrowRight } fr
 import { ROOMS_DATA, HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal } from './CinematicReveal';
+import { MaskedWordReveal, CinematicBackdrop } from './CinematicReveal';
 
 const tabPanelVariants = createDirectionalSlideVariants(26);
 
@@ -21,6 +21,13 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
 
   return (
     <section id="rooms-compare" className="section-space-lg bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
+      <CinematicBackdrop
+        src="/assets/images/room_double_sharing_1793879541459.jpg"
+        tone="ivory"
+        opacityClass="opacity-[0.18]"
+        drift="a"
+        label="Illustrative Concept Background"
+      />
       {/* Decorative ambient aura */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-[#DFB76C]/12 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -104,14 +111,16 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                   <div className="relative z-10 rounded-2xl overflow-hidden shadow-lg border-4 border-[#FAF8F5] aspect-[16/10] max-h-[310px] w-full bg-[#FAF8F5] group card-gold-sheen">
                     {selectedRoom.image ? (
                       <>
-                        <img
-                          src={selectedRoom.image}
-                          alt={selectedRoom.name}
-                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                          referrerPolicy="no-referrer"
-                          loading="eager"
-                          decoding="async"
-                        />
+                        <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
+                          <img
+                            src={selectedRoom.image}
+                            alt={selectedRoom.name}
+                            className="w-full h-full object-cover object-center animate-bg-drift"
+                            referrerPolicy="no-referrer"
+                            loading="eager"
+                            decoding="async"
+                          />
+                        </div>
                         {selectedRoom.badge && (
                           <span className="absolute bottom-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none">
                             {selectedRoom.badge}

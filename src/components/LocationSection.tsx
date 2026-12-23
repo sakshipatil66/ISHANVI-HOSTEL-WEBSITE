@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { MapPin, Navigation, Clock, Building, Train, BookOpen, Stethoscope, ShoppingBag, ExternalLink, Sparkles } from 'lucide-react';
 import { HOSTEL_INFO, NEARBY_CONNECTIVITY } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
+import { CinematicBackdrop } from './CinematicReveal';
 
 export const LocationSection: React.FC = () => {
   const getIcon = (type: string) => {
@@ -24,6 +25,13 @@ export const LocationSection: React.FC = () => {
 
   return (
     <section id="contact-location" className="section-space bg-[#F4EFE6]/70 border-y border-[#EFEAE1] relative overflow-hidden scroll-mt-24">
+      <CinematicBackdrop
+        src="/assets/images/hero_ishanvi_facade_1793879538556.jpg"
+        tone="warm-ivory"
+        opacityClass="opacity-[0.2]"
+        drift="a"
+        label="Illustrative Concept Background"
+      />
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 -right-24 w-80 h-80 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 

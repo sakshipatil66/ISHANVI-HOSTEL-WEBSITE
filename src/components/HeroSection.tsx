@@ -14,6 +14,7 @@ import {
   MessageSquare,
   Bed,
   Wifi,
+  BookOpen,
   ShieldCheck,
   Users,
   MapPin,
@@ -375,7 +376,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* HERO CONTENT */}
         <motion.div
           style={parallaxActive ? { x: copyShiftX, y: copyShiftY } : undefined}
-          className="flex relative z-20 w-full max-w-7xl mx-auto px-9 min-[360px]:px-10 sm:px-14 md:px-16 pt-6 sm:pt-8 pb-14 sm:pb-12 my-auto pointer-events-none"
+          className="flex relative z-20 w-full max-w-7xl mx-auto px-9 min-[360px]:px-10 sm:px-14 md:px-16 pt-11 sm:pt-8 pb-18 sm:pb-16 my-auto pointer-events-none"
         >
           <div className="w-full min-w-0 max-w-2xl space-y-2.5 sm:space-y-3.5 md:space-y-4 text-left pointer-events-auto">
             <div className="min-w-0 space-y-1.5 sm:space-y-2">
@@ -450,11 +451,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span>{HERO_COPY.secondaryCta}</span>
               </motion.button>
             </motion.div>
+
+            {/* 3 Compact Trust Indicators (matching Reference 6 below Hero CTAs) */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.42, ease: LUXURY_EASE }}
+              className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 pt-1.5 sm:pt-2"
+            >
+              {[
+                { Icon: ShieldCheck, line1: 'Safe & Secure', line2: 'Environment' },
+                { Icon: Users, line1: 'Homely & Friendly', line2: 'Community' },
+                { Icon: MapPin, line1: 'Prime Location', line2: '& Easy Access' },
+              ].map(({ Icon, line1, line2 }) => (
+                <div
+                  key={line1}
+                  className="flex items-center gap-2 text-left text-on-photo"
+                >
+                  <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/45 border border-[#DFB76C]/45 flex items-center justify-center shrink-0 backdrop-blur-xs">
+                    <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DFB76C]" />
+                  </span>
+                  <span className="text-[10.5px] sm:text-[11px] leading-[1.25] font-medium text-[#FDFBF7]/95">
+                    <span className="block font-semibold text-white">{line1}</span>
+                    <span className="block text-[#EAE3D2]/85">{line2}</span>
+                  </span>
+                </div>
+              ))}
+            </motion.div>
           </div>
         </motion.div>
 
         {/* ORIGINAL CENTERED DOT INDICATORS */}
-        <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-lg pointer-events-auto">
+        <div className="absolute bottom-9 sm:bottom-11 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-lg pointer-events-auto">
           {HERO_SLIDES.map((s, idx) => {
             const isActive = currentSlide === idx;
             return (
@@ -524,22 +552,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </button>
       </div>
 
-      {/* ORIGINAL BOTTOM FEATURE STRIP */}
+      {/* ELEVATED FLOATING IVORY FEATURE CARD (matching Reference 6, 6 non-food items) */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
           duration: 0.55,
           delay: 0.4,
           ease: LUXURY_EASE,
         }}
-        className="relative z-20 w-full bg-[#FAF8F5] border-t border-[#DFB76C]/30 text-[#102A1C] py-2 sm:py-2.5 px-3 sm:px-6 lg:px-8 shadow-md shrink-0"
+        className="relative z-30 w-full bg-[#FDFBF7] px-3 sm:px-6 lg:px-8 pb-2.5 sm:pb-3 shrink-0"
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex-1 min-w-0 flex items-center justify-start gap-1.5 sm:gap-3 md:gap-4 text-xs sm:text-sm font-semibold text-[#102A1C] overflow-x-auto no-scrollbar scroll-smooth touch-pan-x py-0.5">
+        <div className="max-w-7xl mx-auto -mt-5 sm:-mt-6 bg-white rounded-2xl border border-[#EAE3D2] shadow-[0_14px_34px_-12px_rgba(7,23,14,0.22)] px-2 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex-1 min-w-0 flex items-center justify-start lg:grid lg:grid-cols-6 gap-1.5 sm:gap-2 lg:gap-0 lg:divide-x lg:divide-[#EFEAE1] text-[#102A1C] overflow-x-auto lg:overflow-visible no-scrollbar scroll-smooth touch-pan-x py-0.5">
             {[
               { label: 'Comfortable Rooms', query: 'Comfortable Rooms', Icon: Bed },
               { label: 'Wi-Fi Connectivity', query: 'Wi-Fi Connectivity', Icon: Wifi },
+              { label: 'Study Lounge', query: 'Study Lounge', Icon: BookOpen },
               { label: '24/7 Security', query: '24/7 Security', Icon: ShieldCheck },
               { label: 'Supportive Community', query: 'Supportive Community', Icon: Users },
               { label: 'Near ISMS Sankalp', query: 'Prime Location', Icon: MapPin },
@@ -550,23 +579,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: 0.42 + idx * 0.04, ease: LUXURY_EASE }}
-                whileHover={{ y: -1 }}
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => onOpenEnquiry(query)}
-                className="flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white border border-[#EAE3D2] hover:border-[#C5A059] hover:shadow-xs text-[#102A1C] text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 shadow-2xs transition-colors cursor-pointer"
+                className="flex lg:flex-col items-center justify-center gap-1.5 lg:gap-1 px-2.5 py-1.5 lg:px-2 lg:py-1 rounded-xl bg-[#FAF8F5] lg:bg-transparent border border-[#EAE3D2] lg:border-0 hover:bg-[#FAF6ED] text-[#102A1C] text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer group"
               >
-                <Icon className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-                <span>{label}</span>
+                <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A059] shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                <span className="lg:text-center lg:leading-tight">{label}</span>
               </motion.button>
             ))}
           </div>
 
           <a
             href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
-            className="text-xs font-bold text-[#102A1C] hover:text-[#8C6D2D] transition-colors items-center gap-1.5 shrink-0 whitespace-nowrap hidden sm:flex"
+            className="text-xs font-bold text-[#102A1C] hover:text-[#8C6D2D] transition-colors items-center gap-1.5 pl-3 border-l border-[#EFEAE1] shrink-0 whitespace-nowrap hidden xl:flex"
             title="Call Admissions Reception"
           >
-            <span>Call Admissions:</span>
+            <span>Call:</span>
             <span className="font-mono text-[#8C6D2D]">
               {HOSTEL_INFO.phonePrimary}
             </span>

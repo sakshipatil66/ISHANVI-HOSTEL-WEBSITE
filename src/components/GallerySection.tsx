@@ -10,6 +10,7 @@ import {
   ClipRevealFrame,
   EditorialDivider,
   MaskedWordReveal,
+  CinematicBackdrop,
 } from './CinematicReveal';
 
 const lightboxSlideVariants = createDirectionalSlideVariants(44);
@@ -50,11 +51,23 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
     }))
     .filter((cat) => cat.id === 'all' || cat.count > 0);
 
+  const HOME_FEATURED_IDS = [
+    'student-living-concept',    // 1. Reception
+    'recreation-lounge-concept', // 2. Lounge
+    'study-lounge-concept',      // 3. Study Room
+    'premium-room-preview',      // 4. Premium Suite
+    'community-terrace-concept', // 5. Terrace
+  ];
+
+  const homeFeaturedPhotos = HOME_FEATURED_IDS.map((id) =>
+    GALLERY_PHOTOS.find((p) => p.id === id)
+  ).filter((p): p is (typeof GALLERY_PHOTOS)[number] => Boolean(p));
+
   const displayPhotos = isStandalonePage
     ? selectedCategory === 'all'
       ? GALLERY_PHOTOS
       : GALLERY_PHOTOS.filter((p) => p.category === selectedCategory)
-    : GALLERY_PHOTOS.slice(0, 5);
+    : homeFeaturedPhotos;
 
   const openLightbox = (idx: number) => {
     setIsInitialLightboxOpen(true);
@@ -130,8 +143,15 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       : null;
 
   return (
-    <section id="gallery" className={`${isStandalonePage ? 'section-space-lg' : 'section-space'} bg-[#102A1C] text-white overflow-hidden`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="gallery" className={`${isStandalonePage ? 'section-space-lg' : 'section-space'} bg-[#102A1C] text-white relative overflow-hidden`}>
+      <CinematicBackdrop
+        src="/assets/images/community_terrace_hd_1793946912508.jpg"
+        tone="emerald"
+        opacityClass="opacity-[0.24]"
+        drift="a"
+        label="Illustrative Concept Background"
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -155,7 +175,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             </h2>
             {isStandalonePage && (
               <p className="text-lead text-[#EFEAE1]/90 mt-2 max-w-xl mx-auto">
-                Browse available ISHANVI room views, our overview showcase visual, and illustrative student living imagery for Ambegaon Bk, Pune. Please confirm exact room furnishings and facilities during your campus visit.
+                Browse available ISHANVI room views and illustrative student living imagery for Ambegaon Bk, Pune. Please confirm exact room furnishings and facilities during your campus visit.
               </p>
             )}
           </div>
@@ -184,11 +204,11 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
             className="mb-10 sm:mb-12 space-y-6 scroll-mt-24"
           >
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-              <figure className="md:col-span-7 space-y-2">
-                <div className="relative overflow-hidden rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+              <figure className="md:col-span-7 flex flex-col gap-2">
+                <div className="relative overflow-hidden rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl flex-1">
                   <ClipRevealFrame direction="up" className="w-full h-full">
-                    <ParallaxFrame offset={12} className="aspect-[16/10] w-full">
+                    <ParallaxFrame offset={12} className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[300px] w-full">
                       <img
                         src="/assets/images/room_single_auth.jpg"
                         alt="Single room with wooden wardrobe, study desk, and daylight window at ISHANVI Hostel"
@@ -209,10 +229,10 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 </figcaption>
               </figure>
 
-              <figure className="md:col-span-5 space-y-2">
-                <div className="relative overflow-hidden rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl md:h-[calc(100%-26px)]">
+              <figure className="md:col-span-5 flex flex-col gap-2">
+                <div className="relative overflow-hidden rounded-3xl bg-[#08160E] border border-[#DFB76C]/35 shadow-2xl flex-1">
                   <ClipRevealFrame direction="up" delay={0.12} className="w-full h-full">
-                    <ParallaxFrame offset={14} className="aspect-[16/10] md:aspect-auto md:h-full min-h-[210px] w-full">
+                    <ParallaxFrame offset={14} className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[300px] w-full">
                       <img
                         src="/assets/images/room_double_auth_clean.jpg"
                         alt="Double sharing room with individual beds and wardrobe storage at ISHANVI Hostel"
@@ -273,9 +293,26 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
         {/* Photos Grid: Distinct Editorial Exhibition Layout on /gallery & Clean Tiles on / */}
         {isStandalonePage ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 perspective-stage">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 perspective-stage">
             <AnimatePresence mode="popLayout">
-              {displayPhotos.map((photo, index) => (
+              {displayPhotos.map((photo, index) => {
+                const isAll = selectedCategory === 'all';
+                const colSpanClass = isAll
+                  ? index === 0
+                    ? 'sm:col-span-2 lg:col-span-7'
+                    : index === 1
+                    ? 'lg:col-span-5'
+                    : index === 5
+                    ? 'lg:col-span-5'
+                    : index === 6
+                    ? 'lg:col-span-7'
+                    : index === 9
+                    ? 'sm:col-span-2 lg:col-span-4'
+                    : 'lg:col-span-4'
+                  : 'lg:col-span-4';
+                const isTallPairedRow =
+                  isAll && (index === 0 || index === 1 || index === 5 || index === 6);
+                return (
                 <motion.div
                   key={photo.id}
                   layout
@@ -283,7 +320,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.42, delay: index * 0.05, ease: LUXURY_EASE }}
-                  className="flex"
+                  className={`flex ${colSpanClass}`}
                 >
                   <TiltCard
                     maxTilt={3}
@@ -296,7 +333,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                         aria-label={`Open ${photo.title} in lightbox`}
                         className="absolute inset-0 z-20 rounded-3xl cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
                       />
-                      <div className="relative aspect-[16/10] overflow-hidden bg-[#08160E] card-gold-sheen">
+                      <div className={`relative ${isTallPairedRow ? 'aspect-[16/10] lg:aspect-auto lg:h-[300px] xl:h-[330px]' : 'aspect-[16/10]'} overflow-hidden bg-[#08160E] card-gold-sheen`}>
                         <motion.img
                           layoutId={`gallery-photo-${photo.id}`}
                           src={photo.image}
@@ -337,11 +374,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                     </article>
                   </TiltCard>
                 </motion.div>
-              ))}
+                );
+              })}
             </AnimatePresence>
           </div>
         ) : (
-          <div className={`grid gap-3 sm:gap-4 perspective-stage ${displayPhotos.length <= 3 ? 'grid-cols-1 sm:grid-cols-3' : displayPhotos.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : displayPhotos.length === 5 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' : 'grid-cols-2 md:grid-cols-4'}`}>
+          <div className={`grid gap-3 sm:gap-4 perspective-stage ${displayPhotos.length <= 3 ? 'grid-cols-1 sm:grid-cols-3' : displayPhotos.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : displayPhotos.length === 5 ? 'grid-cols-2 sm:grid-cols-6 lg:grid-cols-5' : 'grid-cols-2 md:grid-cols-4'}`}>
             {displayPhotos.map((photo, index) => (
               <motion.div
                 key={photo.id}
@@ -349,11 +387,19 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.45, delay: Math.min(index, 5) * 0.04, ease: LUXURY_EASE }}
-                className={`flex flex-col ${displayPhotos.length === 5 && index === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
+                className={`flex flex-col ${
+                  displayPhotos.length === 5
+                    ? index < 3
+                      ? 'sm:col-span-2 lg:col-span-1'
+                      : index === 3
+                      ? 'sm:col-span-3 lg:col-span-1'
+                      : 'col-span-2 sm:col-span-3 lg:col-span-1'
+                    : ''
+                }`}
               >
                 <TiltCard
                   maxTilt={4}
-                  className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-black/20 border border-white/15 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 card-gold-sheen"
+                  className="group relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-black/20 border border-white/15 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 card-gold-sheen"
                 >
                   <button
                     type="button"
@@ -394,7 +440,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
         {!isStandalonePage && (
           <p className="mt-4 text-center text-[11px] text-[#EAE3D2]/75 tracking-[0.03em]">
-            Click any frame to inspect · Room showcase views and clearly labeled illustrative concepts.
+            Click any frame to inspect · Clearly labeled illustrative concepts &amp; room previews. View Gallery for all 10 frames including room views.
           </p>
         )}
       </div>

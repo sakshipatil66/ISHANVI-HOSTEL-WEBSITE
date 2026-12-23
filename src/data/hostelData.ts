@@ -212,6 +212,13 @@ export const AMENITIES_LIST: AmenityItem[] = [
     description: 'Near ISMS Sankalp Business School in Ambegaon Bk with access to local transit.',
     category: 'daily',
   },
+  {
+    id: 'power-backup',
+    title: 'Power Backup',
+    iconName: 'Zap',
+    description: 'Backup power support for everyday study and living needs. Confirm exact backup scope during your visit.',
+    category: 'daily',
+  },
 ];
 
 export const ISHANVI_EXPERIENCE_PILLARS = [
@@ -356,14 +363,6 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     badge: 'Illustrative Preview',
   },
   {
-    id: 'ishanvi-overview-showcase',
-    title: 'ISHANVI Overview Showcase',
-    category: 'campus',
-    image: '/assets/images/hero_slide_flyer_clean.jpg',
-    caption: 'ISHANVI promotional visual highlighting room views and student accommodation',
-    objectPosition: 'object-[70%_center]',
-  },
-  {
     id: 'twin-study-room-concept',
     title: 'Twin Room with Study Desks',
     category: 'rooms',
@@ -393,14 +392,6 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: 'amenities',
     image: '/assets/images/amenity_recreation_hub_1793879542921.jpg',
     caption: 'Illustrative community lounge visual — please confirm available common areas during your visit',
-    badge: 'Illustrative Concept',
-  },
-  {
-    id: 'fitness-wellness-concept',
-    title: 'Wellness & Fitness Concept',
-    category: 'amenities',
-    image: '/assets/images/amenity_fitness_hd_1793946898388.jpg',
-    caption: 'Illustrative wellness area visual — confirm available fitness or recreation facilities during your visit',
     badge: 'Illustrative Concept',
   },
   {

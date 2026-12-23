@@ -8,6 +8,9 @@ import {
   MessageSquare,
   Maximize2,
   X,
+  Zap,
+  Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
 import { ROOMS_DATA, HOSTEL_INFO, RoomItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
@@ -18,6 +21,7 @@ import {
   ClipRevealFrame,
   ChapterLabel,
   MaskedWordReveal,
+  CinematicBackdrop,
 } from './CinematicReveal';
 
 interface RoomsSectionProps {
@@ -338,7 +342,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     <img
                       src="/assets/images/room_double_sharing_1793879541459.jpg"
                       alt="Illustrative twin-sharing room with study desks concept"
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-cover object-center animate-bg-drift"
                       referrerPolicy="no-referrer"
                       loading="lazy"
                       decoding="async"
@@ -371,9 +375,16 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="rounded-3xl bg-[#FAF8F5] border border-[#EFEAE1] p-5 sm:p-7 lg:p-8 space-y-6 sm:space-y-7 scroll-mt-24"
+            className="relative overflow-hidden rounded-3xl bg-[#FAF8F5] border border-[#EFEAE1] p-5 sm:p-7 lg:p-8 space-y-6 sm:space-y-7 scroll-mt-24 shadow-sm"
           >
-            <div className="text-center max-w-2xl mx-auto space-y-2">
+            <CinematicBackdrop
+              src="/assets/images/room_premium_suite_1793879541092.jpg"
+              tone="warm-ivory"
+              opacityClass="opacity-[0.22]"
+              drift="b"
+              label="Illustrative Concept Background"
+            />
+            <div className="relative z-10 text-center max-w-2xl mx-auto space-y-2">
               <div className="kicker-label justify-center mb-1">
                 <span className="w-5 h-[1.5px] bg-[#C5A059]" />
                 <span>TRANSPARENT AMENITIES</span>
@@ -385,26 +396,26 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {[
                 {
-                  emoji: '⚡',
+                  Icon: Zap,
                   title: 'Power & Wi-Fi Support',
                   desc: 'Wi-Fi connectivity and backup power support for everyday study needs. Please confirm exact specifications during your visit.',
                 },
                 {
-                  emoji: '🧹',
+                  Icon: Sparkles,
                   title: 'Housekeeping Support',
                   desc: 'Housekeeping and upkeep support for rooms and shared areas — confirm cleaning schedules during your visit.',
                 },
                 {
-                  emoji: '🛡️',
+                  Icon: ShieldCheck,
                   title: '24/7 Security & Warden',
                   desc: 'Monitored entry gate, visitor register records, and approachable on-site warden support.',
                 },
-              ].map((inc, idx) => (
+              ].map(({ Icon, title, desc }, idx) => (
                 <motion.div
-                  key={inc.title}
+                  key={title}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
@@ -412,13 +423,99 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   whileHover={{ y: -4 }}
                   className="p-5 bg-white rounded-2xl border border-[#EFEAE1] hover:border-[#DFB76C]/80 hover:shadow-md transition-all duration-300 shadow-2xs space-y-2 text-center flex flex-col items-center"
                 >
-                  <div className="w-9 h-9 rounded-full bg-[#FAF8F5] text-[#C5A059] flex items-center justify-center font-bold text-sm mx-auto">
-                    {inc.emoji}
+                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#EFEAE1] text-[#C5A059] flex items-center justify-center mx-auto">
+                    <Icon className="w-4 h-4" />
                   </div>
-                  <h3 className="heading-card text-sm sm:text-base text-[#102A1C]">{inc.title}</h3>
-                  <p className="text-xs text-[#5B6676] leading-relaxed">{inc.desc}</p>
+                  <h3 className="heading-card text-sm sm:text-base text-[#102A1C]">{title}</h3>
+                  <p className="text-xs text-[#5B6676] leading-relaxed">{desc}</p>
                 </motion.div>
               ))}
+            </div>
+          </motion.div>
+
+          {/* Study & Storage Storytelling Band */}
+          <motion.div
+            id="rooms-study-storage"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: 0.6, ease: LUXURY_EASE }}
+            className="space-y-6 scroll-mt-24"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div className="space-y-1.5 text-left">
+                <ChapterLabel chapter="03" label="STUDY & STORAGE DETAILS" />
+                <h2 className="heading-section text-[#102A1C]">
+                  Everyday Space for Books, Work &amp; Rest
+                </h2>
+              </div>
+              <p className="text-body-sm text-[#5B6676] max-w-md text-left sm:text-right">
+                Concept visuals illustrate typical study-friendly and wardrobe arrangements — confirm exact furnishings per room on visit.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 perspective-stage">
+              <TiltCard maxTilt={2.8} className="rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md flex flex-col">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#102A1C] card-gold-sheen">
+                  <ClipRevealFrame direction="left" className="w-full h-full">
+                    <ParallaxFrame offset={12} className="w-full h-full">
+                      <img
+                        src="/assets/images/cta_room_hd_1793946882156.jpg"
+                        alt="Illustrative sunlit room corner with bookshelf and quiet reading atmosphere"
+                        className="w-full h-full object-cover object-center animate-bg-drift"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ParallaxFrame>
+                  </ClipRevealFrame>
+                  <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
+                    Illustrative Concept
+                  </span>
+                </div>
+                <div className="p-5 sm:p-6 space-y-1.5 text-left">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#856626] block">
+                    Reading &amp; Calm
+                  </span>
+                  <h3 className="heading-card text-lg text-[#102A1C]">
+                    Daylit Corners for Focused Preparation
+                  </h3>
+                  <p className="text-body-sm text-[#4A5568] leading-relaxed">
+                    A calm personal corner helps residents stay organized during exam seasons, online classes, or hybrid workdays. Confirm desk availability for your chosen room category.
+                  </p>
+                </div>
+              </TiltCard>
+
+              <TiltCard maxTilt={2.8} className="rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md flex flex-col">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#102A1C] card-gold-sheen">
+                  <ClipRevealFrame direction="right" className="w-full h-full">
+                    <ParallaxFrame offset={12} className="w-full h-full">
+                      <img
+                        src="/assets/images/room_single_deluxe_1793879539915.jpg"
+                        alt="Illustrative single bedroom layout showing tall wooden wardrobe and compact desk"
+                        className="w-full h-full object-cover object-center animate-bg-drift-alt"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </ParallaxFrame>
+                  </ClipRevealFrame>
+                  <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
+                    Illustrative Concept
+                  </span>
+                </div>
+                <div className="p-5 sm:p-6 space-y-1.5 text-left">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#856626] block">
+                    Storage &amp; Order
+                  </span>
+                  <h3 className="heading-card text-lg text-[#102A1C]">
+                    Practical Wardrobe &amp; Daily Organization
+                  </h3>
+                  <p className="text-body-sm text-[#4A5568] leading-relaxed">
+                    Dedicated cupboard space keeps academic essentials and luggage tucked neatly away. Verify cupboard size, locks, and layout directly during your walkthrough.
+                  </p>
+                </div>
+              </TiltCard>
             </div>
           </motion.div>
         </div>
@@ -565,7 +662,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               <TiltCard
                 maxTilt={4}
                 depth3d={true}
-                className="w-full bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:border-[#DFB76C]/85 transition-all duration-300 border border-[#EFEAE1] group cursor-pointer flex flex-col"
+                className="w-full bg-white rounded-3xl shadow-md hover:shadow-2xl hover:border-[#DFB76C]/85 transition-all duration-300 border border-[#EFEAE1] group cursor-pointer flex flex-col"
               >
                 <article className="relative flex flex-col flex-1">
                   <button
@@ -574,7 +671,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     aria-label={`Enquire about ${room.name}`}
                     className="absolute inset-0 z-30 cursor-pointer rounded-3xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102A1C]"
                   />
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5] card-gold-sheen">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#FAF8F5] card-gold-sheen">
                       {room.image ? (
                         <>
                           <img
@@ -608,7 +705,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     </div>
 
                     {/* Card Footer Bar */}
-                    <div className="p-4 sm:p-5 flex items-center justify-between gap-3 bg-white border-t border-[#EFEAE1]/60 mt-auto tilt-depth-layer-sm">
+                    <div className="p-4 sm:p-5 flex items-center justify-between gap-3 bg-white rounded-b-[calc(1.5rem-1px)] border-t border-[#EFEAE1]/60 mt-auto tilt-depth-layer-sm">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-10 h-10 rounded-full bg-[#FAF8F5] flex items-center justify-center shrink-0 group-hover:bg-[#102A1C] group-hover:text-white transition-colors duration-300">
                           {getRoomIcon(room.iconType)}

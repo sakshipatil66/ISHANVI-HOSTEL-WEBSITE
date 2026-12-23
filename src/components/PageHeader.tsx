@@ -58,24 +58,35 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       aria-label={`${breadcrumb} Hero Header`}
     >
       <div className="hero-viewport">
-        {/* Full-bleed photographic background with original dark overlays */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Full-bleed photographic background with gentle Ken Burns drift and readability overlays */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden [contain:paint]">
           {imageSrc && (
-            <motion.img
-              initial={{ scale: 1.05, opacity: 0.2 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1.1, ease: LUXURY_EASE }}
-              src={imageSrc}
-              alt={imageAlt || breadcrumb}
-              className={`w-full h-full object-cover ${imagePosition || 'object-center'} select-none`}
-              fetchPriority="high"
-              loading="eager"
-              decoding="async"
-            />
+            <motion.div
+              initial={{ opacity: 0.72 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, ease: LUXURY_EASE }}
+              className="w-full h-full"
+            >
+              <img
+                src={imageSrc}
+                alt={imageAlt || breadcrumb}
+                className={`w-full h-full object-cover ${imagePosition || 'object-center'} select-none animate-bg-drift`}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
+              />
+            </motion.div>
           )}
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-[#05130B]/75" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#040E08]/92 via-[#05130B]/55 to-[#040E08]/75" />
+            <div className="absolute inset-0 bg-[#05130B]/74" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#040E08]/92 via-[#05130B]/52 to-[#040E08]/74" />
+            <div
+              style={{
+                background:
+                  'radial-gradient(ellipse 60% 50% at 50% 35%, rgba(223,183,108,0.16), transparent 72%)',
+              }}
+              className="absolute inset-0 animate-veil-drift"
+            />
           </div>
         </div>
 
@@ -89,7 +100,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         )}
 
         {/* Centered Editorial Header Content */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 my-auto">
+        <div
+          className={`relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 sm:py-8 my-auto ${
+            badge ? 'pt-11 pb-6' : 'py-6'
+          }`}
+        >
           <div className="max-w-3xl mx-auto space-y-2.5 sm:space-y-3 text-center">
             <motion.nav
               initial={{ opacity: 0, y: 8 }}

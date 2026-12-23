@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { GraduationCap, Briefcase, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal } from './CinematicReveal';
+import { MaskedWordReveal, CinematicBackdrop } from './CinematicReveal';
 
 interface HomeResidentProfilesSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -19,7 +19,7 @@ const RESIDENT_TRACKS = [
     image: '/assets/images/hero_student_hd_1793946854530.jpg',
     imageAlt: 'Illustrative student living visual representing focused academic life at ISHANVI Hostel',
     objectPosition: 'object-[50%_18%]',
-    badge: 'Illustrative',
+    badge: 'Illustrative Concept',
     placeholderLabel: 'ISHANVI Student Living',
     points: [
       'Convenient location near ISMS Sankalp Business School',
@@ -73,6 +73,13 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
 }) => {
   return (
     <section className="section-space bg-[#102A1C] text-white relative overflow-hidden">
+      <CinematicBackdrop
+        src="/assets/images/hero_ishanvi_facade_1793879538556.jpg"
+        tone="emerald"
+        opacityClass="opacity-[0.28]"
+        drift="a"
+        label="Illustrative Concept Background"
+      />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[220px] bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -117,39 +124,41 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
                 <TiltCard
                   maxTilt={3.5}
                   depth3d={true}
-                  className="w-full bg-[#143322] rounded-3xl overflow-hidden border border-[#DFB76C]/25 hover:border-[#DFB76C]/65 shadow-xl transition-colors duration-300 flex flex-col justify-between group"
+                  className="w-full bg-[#143322] rounded-3xl border border-[#DFB76C]/25 hover:border-[#DFB76C]/65 shadow-xl transition-colors duration-300 flex flex-col justify-between group"
                 >
                 <div>
-                  <div className="relative aspect-[16/10] max-h-[200px] w-full overflow-hidden bg-[#0E2016] card-gold-sheen">
-                    {track.image ? (
-                      <>
-                        <img
-                          src={track.image}
-                          alt={track.imageAlt}
-                          className={`w-full h-full object-cover ${track.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        {track.badge && (
-                          <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
-                            {track.badge}
+                  <div className={`relative aspect-[16/10] w-full ${idx === 2 ? 'max-h-[220px] md:max-h-[260px] lg:max-h-[210px]' : 'max-h-[220px] lg:max-h-[210px]'}`}>
+                    <div className="absolute inset-0 overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#0E2016] card-gold-sheen">
+                      {track.image ? (
+                        <>
+                          <img
+                            src={track.image}
+                            alt={track.imageAlt}
+                            className={`w-full h-full object-cover ${track.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          {track.badge && (
+                            <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95 shadow-sm">
+                              {track.badge}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-[#0B1F14] via-[#133221] to-[#08150E] flex flex-col items-center justify-center relative">
+                          <div className="w-20 h-20 rounded-full border border-[#DFB76C]/25 flex items-center justify-center -mt-4">
+                            <Icon className="w-8 h-8 text-[#DFB76C]/70" />
+                          </div>
+                          <span className="text-[11px] uppercase tracking-[0.14em] text-[#DFB76C]/70 mt-2">
+                            {track.placeholderLabel}
                           </span>
-                        )}
-                      </>
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#0B1F14] via-[#133221] to-[#08150E] flex flex-col items-center justify-center relative">
-                        <div className="w-20 h-20 rounded-full border border-[#DFB76C]/25 flex items-center justify-center -mt-4">
-                          <Icon className="w-8 h-8 text-[#DFB76C]/70" />
                         </div>
-                        <span className="text-[11px] uppercase tracking-[0.14em] text-[#DFB76C]/70 mt-2">
-                          {track.placeholderLabel}
-                        </span>
-                      </div>
-                    )}
-                    {track.image && (
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0D2316] via-[#0D2316]/60 to-black/25 pointer-events-none" />
-                    )}
+                      )}
+                      {track.image && (
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0D2316] via-[#0D2316]/60 to-black/25 pointer-events-none" />
+                      )}
+                    </div>
                     <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2.5 z-10 tilt-depth-layer">
                       <div className="w-9 h-9 rounded-xl bg-[#0D2316]/90 border border-[#DFB76C]/50 text-[#DFB76C] flex items-center justify-center shadow-md shrink-0">
                         <Icon className="w-4 h-4" />

@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Sun, Zap, Sparkles, Wifi, ShieldCheck } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, ParallaxFrame } from './CinematicReveal';
+import { MaskedWordReveal, ParallaxFrame, CinematicBackdrop } from './CinematicReveal';
 
 const LIVING_STANDARDS = [
   {
@@ -39,7 +39,14 @@ const LIVING_STANDARDS = [
 export const HomeLivingExperienceSection: React.FC = () => {
   return (
     <section className="section-space bg-[#F4EFE6]/70 border-y border-[#EFEAE1] relative overflow-hidden">
-      <div className="absolute inset-0 editorial-grid-pattern opacity-40 pointer-events-none" />
+      <CinematicBackdrop
+        src="/assets/images/hero_facade_clean_hd.jpg"
+        tone="warm-ivory"
+        opacityClass="opacity-[0.2]"
+        drift="b"
+        label="Illustrative Concept Background"
+      />
+      <div className="absolute inset-0 editorial-grid-pattern opacity-35 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <motion.div
@@ -84,7 +91,6 @@ export const HomeLivingExperienceSection: React.FC = () => {
           >
             <TiltCard
               maxTilt={3.5}
-              depth3d={true}
               className="w-full rounded-3xl bg-gradient-to-br from-[#0A1E13] via-[#102A1C] to-[#173A27] text-white p-6 sm:p-7 border border-[#DFB76C]/35 shadow-xl flex flex-col justify-between overflow-hidden relative"
             >
               <ParallaxFrame
@@ -96,7 +102,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
                   src="/assets/images/about_room_hd_1793946868308.jpg"
                   alt=""
                   aria-hidden="true"
-                  className="w-full h-full object-cover object-center opacity-18"
+                  className="w-full h-full object-cover object-center opacity-22 animate-bg-drift"
                   loading="lazy"
                   decoding="async"
                 />

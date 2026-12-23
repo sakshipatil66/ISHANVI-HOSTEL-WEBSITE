@@ -147,12 +147,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             transition={{ duration: 0.65, delay: 0.08, ease: LUXURY_EASE }}
             className={`lg:col-span-6 space-y-4 ${isStandalonePage ? 'text-center lg:text-left' : ''}`}
           >
-            <ChapterLabel
-              chapter="01"
-              label="ABOUT ISHANVI"
-              centered={isStandalonePage}
-              className={isStandalonePage ? 'lg:justify-start' : ''}
-            />
+            {isStandalonePage ? (
+              <ChapterLabel
+                chapter="01"
+                label="ABOUT ISHANVI"
+                centered={true}
+                className="lg:justify-start"
+              />
+            ) : (
+              <div className="kicker-label">
+                <span className="w-5 h-[1.5px] bg-[#C5A059]" />
+                <span>ABOUT ISHANVI</span>
+              </div>
+            )}
 
             <h2 className="heading-section text-[#102A1C]">
               <MaskedWordReveal text="More Than Just" delay={0.04} stagger={0.045} />
@@ -241,13 +248,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-              <figure className="md:col-span-7 space-y-2">
-                <div className="relative overflow-hidden rounded-3xl border border-[#EFEAE1] shadow-md bg-[#FAF8F5]">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+              <figure className="md:col-span-7 flex flex-col gap-2">
+                <div className="relative overflow-hidden rounded-3xl border border-[#EFEAE1] shadow-md bg-[#FAF8F5] flex-1">
                   <ClipRevealFrame direction="up" className="w-full h-full">
                     <ParallaxFrame
                       offset={12}
-                      className="aspect-[16/10] w-full"
+                      className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[300px] w-full"
                     >
                       <img
                         src="/assets/images/hero_slide_flyer_clean.jpg"
@@ -268,12 +275,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 </figcaption>
               </figure>
 
-              <figure className="md:col-span-5 space-y-2">
-                <div className="relative overflow-hidden rounded-3xl bg-[#102A1C] border border-[#EFEAE1] shadow-md md:h-[calc(100%-26px)]">
+              <figure className="md:col-span-5 flex flex-col gap-2">
+                <div className="relative overflow-hidden rounded-3xl bg-[#102A1C] border border-[#EFEAE1] shadow-md flex-1">
                   <ClipRevealFrame direction="up" delay={0.12} className="w-full h-full">
                     <ParallaxFrame
                       offset={14}
-                      className="aspect-[16/10] md:aspect-auto md:h-full min-h-[220px] w-full"
+                      className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[300px] w-full"
                     >
                       <img
                         src="/assets/images/about_room_hd_1793946868308.jpg"
@@ -296,6 +303,108 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   <span>Illustrative Concept Only</span>
                 </figcaption>
               </figure>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Dedicated /about Vision & Student-Ready Spaces Band */}
+        {isStandalonePage && (
+          <motion.div
+            id="about-vision"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: 0.65, ease: LUXURY_EASE }}
+            className="mt-12 sm:mt-16 pt-10 border-t border-[#EFEAE1] space-y-6 scroll-mt-24"
+          >
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <ChapterLabel chapter="03" label="VISION & PHILOSOPHY" centered />
+              <h3 className="heading-section text-[#102A1C]">
+                Comfort, Independence &amp; Calm Community
+              </h3>
+              <p className="text-lead text-[#5B6676]">
+                A supportive residence respects both personal quiet time and the friendships that shape student and early-career life in Pune.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 perspective-stage">
+              <motion.figure
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, delay: 0.05, ease: LUXURY_EASE }}
+                className="flex flex-col"
+              >
+                <TiltCard maxTilt={2.8} className="w-full flex-1 flex flex-col rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#102A1C] card-gold-sheen">
+                    <ClipRevealFrame direction="left" className="w-full h-full">
+                      <ParallaxFrame offset={12} className="w-full h-full">
+                        <img
+                          src="/assets/images/cta_room_hd_1793946882156.jpg"
+                          alt="Illustrative sunlit personal study bedroom concept representing calm independent living"
+                          className="w-full h-full object-cover object-center"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </ParallaxFrame>
+                    </ClipRevealFrame>
+                    <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
+                      Illustrative Concept
+                    </span>
+                  </div>
+                  <figcaption className="p-5 sm:p-6 space-y-1.5 text-left">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#856626] block">
+                      Personal Independence
+                    </span>
+                    <h4 className="heading-card text-lg text-[#102A1C]">
+                      A Quiet Corner to Unwind &amp; Focus
+                    </h4>
+                    <p className="text-body-sm text-[#4A5568] leading-relaxed">
+                      Designed for students and professionals who appreciate an orderly, well-lit personal space after demanding classes or workdays.
+                    </p>
+                  </figcaption>
+                </TiltCard>
+              </motion.figure>
+
+              <motion.figure
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, delay: 0.12, ease: LUXURY_EASE }}
+                className="flex flex-col"
+              >
+                <TiltCard maxTilt={2.8} className="w-full flex-1 flex flex-col rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#102A1C] card-gold-sheen">
+                    <ClipRevealFrame direction="right" className="w-full h-full">
+                      <ParallaxFrame offset={12} className="w-full h-full">
+                        <img
+                          src="/assets/images/amenity_study_lounge_1793879542441.jpg"
+                          alt="Illustrative quiet reading and study room concept supporting academic discipline"
+                          className="w-full h-full object-cover object-center"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </ParallaxFrame>
+                    </ClipRevealFrame>
+                    <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
+                      Illustrative Concept
+                    </span>
+                  </div>
+                  <figcaption className="p-5 sm:p-6 space-y-1.5 text-left">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#856626] block">
+                      Thoughtful Environments
+                    </span>
+                    <h4 className="heading-card text-lg text-[#102A1C]">
+                      Guided by Academic Rhythm
+                    </h4>
+                    <p className="text-body-sm text-[#4A5568] leading-relaxed">
+                      From quiet hours to Wi-Fi and backup power support, daily living is structured around exams, projects, and steady routines. Confirm exact spaces on visit.
+                    </p>
+                  </figcaption>
+                </TiltCard>
+              </motion.figure>
             </div>
           </motion.div>
         )}

@@ -83,11 +83,11 @@ img {
 @layer components {
   /* Master Hero Section Height & Viewport System (Shared Across All 7 Pages) */
   .hero-shell {
-    @apply relative w-full flex flex-col justify-between bg-[#07170E] text-white overflow-hidden select-none md:h-[490px] lg:h-[530px] xl:h-[560px];
+    @apply relative w-full flex flex-col justify-between bg-[#07170E] text-white overflow-hidden select-none md:h-[520px] lg:h-[560px] xl:h-[590px];
   }
 
   .hero-viewport {
-    @apply relative w-full min-h-[360px] sm:min-h-[410px] md:min-h-0 md:flex-1 md:h-full overflow-hidden bg-[#07170E] flex flex-col justify-center;
+    @apply relative w-full min-h-[410px] sm:min-h-[450px] md:min-h-0 md:flex-1 md:h-full overflow-hidden bg-[#07170E] flex flex-col justify-center;
   }
 
   /* H1: Main Page & Hero Display Title (Unified Across ALL 7 Pages) */
@@ -336,13 +336,65 @@ img {
   animation: auraSpinSlow 26s linear infinite;
 }
 
-/* Mobile / touch GPU relief: keep ambient orbs and subtle accents statically rendered */
+/* Continuous gentle Ken Burns drift for atmospheric backdrops */
+@keyframes kenBurnsDrift {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.4%, -1.1%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(1%, -0.5%, 0);
+  }
+}
+
+@keyframes kenBurnsDriftAlt {
+  0% {
+    transform: scale(1.05) translate3d(-0.8%, -0.6%, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(1.2%, 0.8%, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(-0.8%, -0.6%, 0);
+  }
+}
+
+@keyframes cinematicVeilDrift {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(-2%, 0%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(2%, -1.5%, 0) scale(1.05);
+  }
+}
+
+.animate-bg-drift {
+  animation: kenBurnsDrift 24s ease-in-out infinite alternate;
+}
+
+.animate-bg-drift-alt {
+  animation: kenBurnsDriftAlt 28s ease-in-out infinite alternate;
+}
+
+.animate-veil-drift {
+  animation: cinematicVeilDrift 15s ease-in-out infinite;
+}
+
+/* Mobile / touch GPU relief: keep ambient orbs and continuous background drifts statically rendered */
 @media (max-width: 767px), (pointer: coarse) {
   .animate-float-slow,
   .animate-float-ambient,
   .animate-float-delay,
-  .animate-aura-slow {
+  .animate-aura-slow,
+  .animate-bg-drift,
+  .animate-bg-drift-alt,
+  .animate-veil-drift {
     animation: none;
+    will-change: auto;
   }
 }
 
@@ -558,6 +610,12 @@ img {
   .intro-particle {
     animation: none !important;
     opacity: 0.35 !important;
+  }
+  .animate-bg-drift,
+  .animate-bg-drift-alt,
+  .animate-veil-drift {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

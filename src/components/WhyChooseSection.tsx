@@ -4,7 +4,7 @@ import { CheckCircle2, HeartHandshake, ArrowRight } from 'lucide-react';
 import { WHY_CHOOSE_ISHANVI } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MagneticButton } from './CinematicReveal';
+import { MagneticButton, CinematicBackdrop } from './CinematicReveal';
 
 interface WhyChooseSectionProps {
   onOpenEnquiry: () => void;
@@ -13,6 +13,13 @@ interface WhyChooseSectionProps {
 export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquiry }) => {
   return (
     <section id="about-why" className="section-space bg-[#F4EFE6]/60 border-y border-[#EFEAE1] relative overflow-hidden scroll-mt-24">
+      <CinematicBackdrop
+        src="/assets/images/about_room_hd_1793946868308.jpg"
+        tone="warm-ivory"
+        opacityClass="opacity-[0.22]"
+        drift="b"
+        label="Illustrative Concept Background"
+      />
       {/* Background ambient light */}
       <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#DFB76C]/12 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 

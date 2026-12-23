@@ -4,7 +4,7 @@ import { ShieldCheck, Camera, ClipboardCheck, Clock, PhoneCall, FileCheck2 } fro
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { ParallaxFrame, MaskedWordReveal } from './CinematicReveal';
+import { ParallaxFrame, MaskedWordReveal, CinematicBackdrop } from './CinematicReveal';
 
 interface HomeSafetySectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -43,6 +43,13 @@ const ADMISSION_KYC = [
 export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnquiry }) => {
   return (
     <section className="section-space bg-[#FDFBF7] relative overflow-hidden">
+      <CinematicBackdrop
+        src="/assets/images/hero_facade_clean_hd.jpg"
+        tone="ivory"
+        opacityClass="opacity-[0.18]"
+        drift="a"
+        label="Illustrative Concept Background"
+      />
       <div className="absolute top-12 -left-24 w-80 h-80 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

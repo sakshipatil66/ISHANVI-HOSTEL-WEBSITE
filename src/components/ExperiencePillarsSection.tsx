@@ -4,6 +4,7 @@ import { BookOpen, Sparkles, ShieldCheck, Zap } from 'lucide-react';
 import { ISHANVI_EXPERIENCE_PILLARS } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
+import { CinematicBackdrop } from './CinematicReveal';
 
 export const ExperiencePillarsSection: React.FC = () => {
   const getIcon = (name: string) => {
@@ -23,6 +24,13 @@ export const ExperiencePillarsSection: React.FC = () => {
 
   return (
     <section id="about-pillars" className="section-space bg-[#F4EFE6]/70 border-y border-[#EFEAE1] relative overflow-hidden scroll-mt-24">
+      <CinematicBackdrop
+        src="/assets/images/amenity_study_lounge_1793879542441.jpg"
+        tone="warm-ivory"
+        opacityClass="opacity-[0.22]"
+        drift="a"
+        label="Illustrative Concept Background"
+      />
       <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -61,10 +69,10 @@ export const ExperiencePillarsSection: React.FC = () => {
               <TiltCard
                 maxTilt={4}
                 depth3d={true}
-                className="w-full bg-white rounded-2xl p-5 border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col justify-between space-y-4 group cursor-default relative overflow-hidden"
+                className="w-full bg-white rounded-2xl p-5 border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col justify-between space-y-4 group cursor-default relative"
               >
                 {/* Subtle gold corner highlight */}
-                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#DFB76C]/15 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#DFB76C]/15 to-transparent rounded-tr-2xl rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
                 <div className="space-y-3 relative z-10 text-center">
                   <div className="flex flex-col items-center gap-1.5 tilt-depth-layer">

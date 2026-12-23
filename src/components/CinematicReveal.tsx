@@ -508,16 +508,16 @@ export const ChapterProgressRail: React.FC<ChapterProgressRailProps> = ({
   return (
     <aside
       aria-label="Page section progress"
-      className={`hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 ${
+      className={`group/rail hidden xl:flex fixed right-2.5 min-[1640px]:right-4 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 ${
         railVisible
           ? 'opacity-100 translate-x-0 pointer-events-auto'
           : 'opacity-0 translate-x-3 pointer-events-none'
       }`}
     >
       <div
-        className={`relative rounded-2xl border backdrop-blur-md shadow-xl px-2.5 py-3 flex flex-col gap-2.5 ${surfaceClasses}`}
+        className={`relative rounded-2xl border backdrop-blur-md shadow-xl px-2 min-[1640px]:px-2.5 py-3 flex flex-col gap-2.5 ${surfaceClasses}`}
       >
-        <div className="relative pl-3 flex flex-col gap-2">
+        <div className="relative pl-2.5 min-[1640px]:pl-3 flex flex-col gap-2">
           {/* Background vertical rail */}
           <span
             aria-hidden="true"
@@ -542,8 +542,9 @@ export const ChapterProgressRail: React.FC<ChapterProgressRailProps> = ({
                 type="button"
                 onClick={() => jumpTo(item.id)}
                 title={item.label}
+                aria-label={`${item.chapter} ${item.label}`}
                 aria-current={isActive ? 'location' : undefined}
-                className="group flex items-center gap-2 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] rounded-md pr-1"
+                className="group flex items-center gap-0 group-hover/rail:gap-2 group-focus-within/rail:gap-2 min-[1640px]:gap-2 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] rounded-md pr-0.5 min-[1640px]:pr-1 transition-all duration-200"
               >
                 <span
                   className={`font-mono text-[10px] tabular-nums transition-colors ${
@@ -559,12 +560,12 @@ export const ChapterProgressRail: React.FC<ChapterProgressRailProps> = ({
                   {item.chapter}
                 </span>
                 <span
-                  className={`text-[10px] font-semibold tracking-[0.06em] uppercase whitespace-nowrap max-w-[104px] truncate transition-all duration-200 ${
+                  className={`text-[10px] font-semibold tracking-[0.06em] uppercase whitespace-nowrap overflow-hidden max-w-0 group-hover/rail:max-w-[104px] group-focus-within/rail:max-w-[104px] min-[1640px]:max-w-[104px] truncate transition-all duration-200 ${
                     isActive
                       ? tone === 'dark'
                         ? 'text-white opacity-100'
                         : 'text-[#102A1C] opacity-100'
-                      : 'opacity-60 group-hover:opacity-100'
+                      : 'opacity-0 group-hover/rail:opacity-65 group-focus-within/rail:opacity-65 min-[1640px]:opacity-60 group-hover:!opacity-100'
                   }`}
                 >
                   {item.label}
@@ -663,3 +664,76 @@ export const ChapterLabel: React.FC<ChapterLabelProps> = ({
     </div>
   );
 };
+
+interface CinematicBackdropProps {
+  src: string;
+  tone?: 'emerald' | 'ivory' | 'warm-ivory';
+  opacityClass?: string;
+  drift?: 'a' | 'b' | 'none';
+  objectPosition?: string;
+  label?: string;
+  className?: string;
+}
+
+/**
+ * Full-bleed atmospheric background photograph with slow compositor-only Ken Burns
+ * motion, animated golden light veil, and strong readability scrims.
+ */
+export const CinematicBackdrop: React.FC<CinematicBackdropProps> = ({
+  src,
+  tone = 'emerald',
+  opacityClass = 'opacity-[0.14]',
+  drift = 'a',
+  objectPosition = 'object-center',
+  label,
+  className = '',
+}) => {
+  const driftClass =
+    drift === 'a'
+      ? 'animate-bg-drift'
+      : drift === 'b'
+      ? 'animate-bg-drift-alt'
+      : '';
+
+  const scrimClass =
+    tone === 'emerald'
+      ? 'bg-gradient-to-b from-[#07170E]/82 via-[#0D2417]/64 to-[#07170E]/86'
+      : tone === 'warm-ivory'
+      ? 'bg-gradient-to-br from-[#FAF6ED]/88 via-[#F4EFE6]/74 to-[#EFE7D8]/88'
+      : 'bg-gradient-to-b from-[#FDFBF7]/90 via-[#FDFBF7]/76 to-[#FDFBF7]/90';
+
+  const veilGradient =
+    tone === 'emerald'
+      ? 'radial-gradient(ellipse 65% 55% at 50% 45%, rgba(223,183,108,0.14), transparent 70%)'
+      : 'radial-gradient(ellipse 62% 52% at 50% 40%, rgba(223,183,108,0.11), transparent 72%)';
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`absolute inset-0 overflow-hidden pointer-events-none select-none z-0 [contain:paint] ${className}`}
+    >
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={`w-full h-full object-cover ${objectPosition} ${opacityClass} ${driftClass}`}
+      />
+      <div className={`absolute inset-0 ${scrimClass}`} />
+      <div
+        style={{ background: veilGradient }}
+        className="absolute inset-0 animate-veil-drift"
+      />
+      {label && (
+        <span
+          className={`hidden sm:inline-block absolute bottom-2.5 right-4 text-[10px] uppercase tracking-[0.12em] ${
+            tone === 'emerald' ? 'text-white/55' : 'text-[#5B6676]/85'
+          }`}
+        >
+          {label}
+        </span>
+      )}
+    </div>
+  );
+};
+

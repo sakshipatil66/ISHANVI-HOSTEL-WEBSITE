@@ -301,10 +301,10 @@ I am enquiring about room booking:
                             if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
                           }}
                           placeholder="Resident or Parent Name"
-                          className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-white ${
+                          className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
                             errors.name
                               ? 'border-red-400 bg-red-50'
-                              : 'border-[#CBD5E1]'
+                              : 'border-[#EFEAE1]'
                           }`}
                         />
                       </div>
@@ -343,10 +343,10 @@ I am enquiring about room booking:
                               if (errors.phone) setErrors((prev) => ({ ...prev, phone: '' }));
                             }}
                             placeholder="+91 98XXX XXXXX"
-                            className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-white ${
+                            className={`w-full pl-9 pr-3 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] ${
                               errors.phone
                                 ? 'border-red-400 bg-red-50'
-                                : 'border-[#CBD5E1]'
+                                : 'border-[#EFEAE1]'
                             }`}
                           />
                         </div>

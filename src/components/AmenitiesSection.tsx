@@ -9,6 +9,7 @@ import {
   BookOpen,
   Dumbbell,
   MapPin,
+  Zap,
   Sparkles,
 } from 'lucide-react';
 import { AMENITIES_LIST } from '../data/hostelData';
@@ -20,6 +21,7 @@ import {
   ChapterLabel,
   EditorialDivider,
   MaskedWordReveal,
+  CinematicBackdrop,
 } from './CinematicReveal';
 
 interface AmenitiesSectionProps {
@@ -45,6 +47,8 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
         return <Dumbbell className="w-6 h-6 text-[#C5A059]" />;
       case 'MapPin':
         return <MapPin className="w-6 h-6 text-[#C5A059]" />;
+      case 'Zap':
+        return <Zap className="w-6 h-6 text-[#C5A059]" />;
       default:
         return <ShieldCheck className="w-6 h-6 text-[#C5A059]" />;
     }
@@ -55,9 +59,16 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
       id="amenities"
       className={`${
         isStandalonePage ? 'section-space-lg' : 'section-space'
-      } bg-[#FDFBF7] scroll-mt-24`}
+      } bg-[#FDFBF7] relative overflow-hidden scroll-mt-24`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <CinematicBackdrop
+        src="/assets/images/amenity_recreation_hub_1793879542921.jpg"
+        tone="ivory"
+        opacityClass="opacity-[0.18]"
+        drift="b"
+        label="Illustrative Concept Background"
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* SECTION HEADER */}
         <motion.div
@@ -87,9 +98,9 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
           )}
         </motion.div>
 
-        {/* 7 AMENITIES — refined ivory band echoing Reference #6 */}
+        {/* 8 SUPPORTED NON-FOOD AMENITIES — refined ivory band matching Reference 6 */}
         <div className="bg-white/90 rounded-3xl border border-[#EFEAE1] shadow-sm px-3 py-5 sm:px-6 sm:py-6">
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-5 gap-x-2 lg:gap-x-0 lg:divide-x lg:divide-[#EFEAE1]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-y-5 gap-x-2 lg:gap-x-0 lg:divide-x lg:divide-[#EFEAE1]">
             {AMENITIES_LIST.map((item, idx) => (
               <motion.div
                 key={item.id}
@@ -153,7 +164,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                         <img
                           src="/assets/images/amenity_study_lounge_1793879542441.jpg"
                           alt="Illustrative quiet study lounge visual for ISHANVI Hostel Ambegaon Bk Pune"
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-cover object-center animate-bg-drift"
                           referrerPolicy="no-referrer"
                           loading="eager"
                           decoding="async"
@@ -214,7 +225,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                         <img
                           src="/assets/images/amenity_recreation_hub_1793879542921.jpg"
                           alt="Illustrative community lounge and recreation concept visual for ISHANVI Hostel"
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-cover object-center animate-bg-drift-alt"
                           referrerPolicy="no-referrer"
                           loading="lazy"
                           decoding="async"
@@ -298,6 +309,81 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                     </h3>
                     <p className="text-body-sm text-[#5A655F] leading-relaxed">
                       Illustrative concept only — please confirm available wellness, fitness, or recreation facilities during your campus visit.
+                    </p>
+                  </div>
+                </TiltCard>
+              </motion.div>
+            </div>
+
+            {/* Practical Living Pair: Housekeeping & Power Backup */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 perspective-stage">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, delay: 0.06, ease: LUXURY_EASE }}
+                className="flex"
+              >
+                <TiltCard maxTilt={3} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                  <div className="aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
+                    <img
+                      src="/assets/images/cta_room_hd_1793946882156.jpg"
+                      alt="Illustrative tidy sunlit room representing housekeeping and upkeep focus at ISHANVI Hostel"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
+                    <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                      Illustrative Concept
+                    </span>
+                  </div>
+                  <div className="p-5 sm:p-6 space-y-1.5 flex-1 text-left">
+                    <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
+                      Housekeeping &amp; Laundry
+                    </span>
+                    <h3 className="heading-card text-lg text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
+                      Orderly Upkeep for Everyday Ease
+                    </h3>
+                    <p className="text-body-sm text-[#5A655F] leading-relaxed">
+                      Regular upkeep focus across rooms and common areas helps residents keep attention on coursework and work. Please confirm housekeeping and laundry schedules during your visit.
+                    </p>
+                  </div>
+                </TiltCard>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, delay: 0.14, ease: LUXURY_EASE }}
+                className="flex"
+              >
+                <TiltCard maxTilt={3} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-sm hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
+                  <div className="aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
+                    <img
+                      src="/assets/images/room_single_deluxe_1793879539915.jpg"
+                      alt="Illustrative study-ready room representing Wi-Fi connectivity and power backup support"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
+                    <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
+                      Illustrative Concept
+                    </span>
+                  </div>
+                  <div className="p-5 sm:p-6 space-y-1.5 flex-1 text-left">
+                    <span className="text-[11px] font-bold text-[#856626] uppercase tracking-wider block">
+                      Power &amp; Connectivity
+                    </span>
+                    <h3 className="heading-card text-lg text-[#102A1C] group-hover:text-[#8C6D2D] transition-colors">
+                      Steady Wi-Fi &amp; Power Backup Focus
+                    </h3>
+                    <p className="text-body-sm text-[#5A655F] leading-relaxed">
+                      Designed to support online classes, assignments, and hybrid work without unnecessary disruption. Confirm Wi-Fi plans and backup coverage directly on tour.
                     </p>
                   </div>
                 </TiltCard>

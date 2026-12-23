@@ -4,11 +4,17 @@ import { Sun, BookOpen, Users, Moon, CheckCircle2, Sparkles } from 'lucide-react
 import { DAILY_LIFESTYLE_TIMELINE } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal } from './CinematicReveal';
+import { MaskedWordReveal, CinematicBackdrop } from './CinematicReveal';
 
 const stageSlideVariants = createDirectionalSlideVariants(24);
 
-export const LifestyleStorySection: React.FC = () => {
+interface LifestyleStorySectionProps {
+  sectionId?: string;
+}
+
+export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
+  sectionId = 'amenities-lifestyle',
+}) => {
   const [activeStep, setActiveStep] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -30,7 +36,14 @@ export const LifestyleStorySection: React.FC = () => {
   const currentItem = DAILY_LIFESTYLE_TIMELINE[activeStep];
 
   return (
-    <section id="amenities-lifestyle" className="section-space bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
+    <section id={sectionId} className="section-space bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
+      <CinematicBackdrop
+        src="/assets/images/amenity_study_lounge_1793879542441.jpg"
+        tone="ivory"
+        opacityClass="opacity-[0.2]"
+        drift="b"
+        label="Illustrative Concept Background"
+      />
       {/* Ambient background accent */}
       <div className="absolute top-10 right-0 w-96 h-96 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -163,14 +176,16 @@ export const LifestyleStorySection: React.FC = () => {
                   <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[290px] w-full bg-[#FAF8F5] group">
                     {currentItem.image ? (
                       <>
-                        <img
-                          src={currentItem.image}
-                          alt={currentItem.title}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
-                          decoding="async"
-                        />
+                        <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
+                          <img
+                            src={currentItem.image}
+                            alt={currentItem.title}
+                            className="w-full h-full object-cover animate-bg-drift"
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
                       </>
                     ) : (
