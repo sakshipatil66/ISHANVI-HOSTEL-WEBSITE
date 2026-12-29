@@ -5,7 +5,7 @@ import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
 import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
-import { BrandedArchitecturalBackdrop, BrandedArchitecturalPanel } from './BrandedArchitecturalPanel';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 interface HomeSafetySectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -57,29 +57,44 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
             transition={{ duration: 0.65, ease: LUXURY_EASE }}
             className="lg:col-span-5 space-y-4 perspective-stage"
           >
-            <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
-              <div className="relative z-10 rounded-2xl overflow-hidden aspect-[16/10] max-h-[245px] border-4 border-white shadow-xl bg-[#0A1D12] group card-gold-sheen">
-                <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
-                  <BrandedArchitecturalPanel
-                    motif="compass"
-                    tone="deep"
-                    className="pb-12"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/90 via-[#07170E]/25 to-transparent pointer-events-none" />
-                <div className="absolute bottom-3.5 left-4 right-4 text-white z-10 text-on-photo flex items-end gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#0A1D12]/85 border border-[#DFB76C]/50 flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5 text-[#DFB76C]" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-[#DFB76C]">
+            <TiltCard maxTilt={2.5} className="rounded-3xl gold-frame-offset">
+              <div className="relative z-10 rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-gradient-to-br from-[#081A10] via-[#102A1C] to-[#0C2115] text-white p-5 sm:p-6 space-y-4">
+                <div className="flex items-start justify-between gap-4 border-b border-[#DFB76C]/25 pb-3.5">
+                  <div className="space-y-1">
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#DFB76C] block">
                       Entry &amp; Visitor Protocol
-                    </p>
-                    <p className="font-serif text-base sm:text-lg font-bold mt-0.5 leading-snug">
+                    </span>
+                    <p className="font-serif text-lg sm:text-xl font-bold text-white leading-snug">
                       On-Site Warden Support &amp; Visitor Log
                     </p>
                   </div>
+                  <span className="font-serif text-3xl sm:text-4xl leading-none text-[#DFB76C] tabular-nums shrink-0 select-none">
+                    24/7
+                  </span>
                 </div>
+
+                <dl className="divide-y divide-white/10 text-xs sm:text-[13px]">
+                  <div className="flex items-center justify-between gap-4 py-2">
+                    <dt className="text-[#D7D2C6]/80">Entrance Access</dt>
+                    <dd className="font-medium text-white text-right">Monitored Entry Gate</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2">
+                    <dt className="text-[#D7D2C6]/80">Visitor Screening</dt>
+                    <dd className="font-medium text-white text-right">Logged Entry Register</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2">
+                    <dt className="text-[#D7D2C6]/80">Standard Night Timing</dt>
+                    <dd className="font-medium text-[#DFB76C] text-right tabular-nums">10:00 PM Curfew</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2">
+                    <dt className="text-[#D7D2C6]/80">Parent Visits</dt>
+                    <dd className="font-medium text-white text-right tabular-nums">9:00 AM – 8:00 PM</dd>
+                  </div>
+                </dl>
+
+                <p className="text-[11px] text-[#D7D2C6]/75 pt-0.5">
+                  Confirm current CCTV coverage and gate-extension details directly during your campus visit.
+                </p>
               </div>
             </TiltCard>
 

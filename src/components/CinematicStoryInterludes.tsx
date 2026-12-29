@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, MapPin, Compass, BookOpen, Sun, Moon, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, MapPin, Compass, BookOpen, Sun, CheckCircle2 } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
@@ -70,9 +70,9 @@ export const TheIshanviExperienceInterlude: React.FC<{
           </p>
         </div>
 
-        {/* Opposing Layered Editorial Diptych */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center perspective-stage">
-          {/* Left Primary Atmospheric Panel */}
+        {/* Opposing Layered Editorial Composition — Genuine Photo Leads (7/5 Split) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-center perspective-stage">
+          {/* Left Dominant Genuine Supplied Photograph (7 Columns) */}
           <ParallaxDepthOffset offset={-10} className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, x: prefersReduced ? 0 : -18 }}
@@ -80,75 +80,90 @@ export const TheIshanviExperienceInterlude: React.FC<{
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.68, ease: LUXURY_EASE }}
             >
-              <TiltCard maxTilt={2.5} className="rounded-3xl gold-frame-offset">
-                <div className="relative z-10 aspect-[16/10] w-full rounded-3xl overflow-hidden border border-[#DFB76C]/30 shadow-2xl bg-[#07170E] card-gold-sheen">
-                  <ClipRevealFrame direction="left" className="absolute inset-0 w-full h-full">
-                    <ParallaxFrame offset={14} className="absolute inset-0 w-full h-full">
-                      <BrandedArchitecturalPanel
-                        motif="horizon"
-                        Icon={Moon}
-                        kicker="ISHANVI Atmosphere"
-                        title="Evening Stillness & Composed Atmosphere"
-                        subtitle="Peaceful residential order shaped around study, rest, and predictable daily routines."
-                        footnote="Ambegaon Bk · Pune 411066"
-                        tone="emerald"
-                      />
-                    </ParallaxFrame>
-                  </ClipRevealFrame>
-                </div>
+              <TiltCard maxTilt={2.2} className="rounded-3xl gold-frame-offset">
+                <figure className="relative z-10 w-full rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-2xl bg-[#07170E]">
+                  <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden card-gold-sheen">
+                    <ClipRevealFrame direction="left" className="absolute inset-0 w-full h-full">
+                      <CameraTrackFrame panX={10} scale={1.06} className="absolute inset-0 w-full h-full">
+                        <img
+                          src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                          alt="Supplied photograph of twin-bed room showing double-door wooden wardrobe with mirror, window curtains, and parallel beds"
+                          className="w-full h-full object-cover object-center"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </CameraTrackFrame>
+                    </ClipRevealFrame>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/68 via-transparent to-transparent pointer-events-none" />
+                    <span className="absolute bottom-3 left-3.5 z-10 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+                      Supplied Twin-Bed Room Photo
+                    </span>
+                  </div>
+                  <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 bg-[#081910] border-t border-[#DFB76C]/20 text-[11px] text-[#EAE3D2]/85">
+                    <span className="font-medium text-[#DFB76C]">Twin-Bed Room · Wardrobe &amp; Daylight View</span>
+                    <span className="text-[#D7D2C6]/75">Ambegaon Bk · Pune 411066</span>
+                  </figcaption>
+                </figure>
               </TiltCard>
             </motion.div>
           </ParallaxDepthOffset>
 
-          {/* Right Offset Secondary Panel + Supporting Editorial Note */}
-          <ParallaxDepthOffset offset={12} className="lg:col-span-5 space-y-4">
+          {/* Right Editorial Manifesto Column (5 Columns) — Replaces Repetitive Green Box */}
+          <ParallaxDepthOffset offset={10} className="lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, x: prefersReduced ? 0 : 18 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.68, delay: 0.1, ease: LUXURY_EASE }}
+              transition={{ duration: 0.68, delay: 0.08, ease: LUXURY_EASE }}
+              className="space-y-5 text-left"
             >
-              <TiltCard maxTilt={3} className="rounded-2xl">
-                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#DFB76C]/28 shadow-xl bg-[#07170E] card-gold-sheen">
-                  <ClipRevealFrame direction="right" delay={0.1} className="absolute inset-0 w-full h-full">
-                    <CameraTrackFrame panX={12} scale={1.06} className="absolute inset-0 w-full h-full">
-                      <BrandedArchitecturalPanel
-                        motif="grid"
-                        Icon={BookOpen}
-                        kicker="Academic Order"
-                        title="Quiet Residential Rhythm"
-                        subtitle="Walkable distance from ISMS Sankalp Business School."
-                        tone="deep"
-                        compact
-                      />
-                    </CameraTrackFrame>
-                  </ClipRevealFrame>
+              <div className="flex items-end gap-4 border-b border-[#DFB76C]/25 pb-4">
+                <span className="font-serif text-5xl sm:text-6xl font-normal leading-none text-[#DFB76C] tabular-nums select-none">
+                  01
+                </span>
+                <div className="space-y-1 pb-0.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#DFB76C] block">
+                    ISHANVI Atmosphere
+                  </span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+                    Evening Stillness &amp; Composed Order
+                  </h3>
                 </div>
-              </TiltCard>
-            </motion.div>
+              </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.58, delay: 0.16, ease: LUXURY_EASE }}
-              className="space-y-2.5 text-left px-1"
-            >
-              <p className="text-xs sm:text-sm text-[#D7D2C6] leading-relaxed">
-                Thoughtful daylighting, quiet corridors, and well-kept shared spaces reflect a calm residential rhythm rather than a crowded dormitory. Exact room layouts and furnishings are confirmed in person during your campus visit.
+              <p className="font-serif italic text-lg sm:text-xl leading-relaxed text-[#F5EFE2]">
+                &ldquo;A calm residential rhythm rather than a crowded dormitory — shaped for focus by day and quiet rest by night.&rdquo;
               </p>
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-0.5">
+
+              <p className="text-xs sm:text-sm text-[#D7D2C6] leading-relaxed">
+                Thoughtful daylighting, quiet corridors, and well-kept shared spaces support students and working professionals near ISMS Sankalp. Exact room layouts and furnishings are confirmed in person during your campus visit.
+              </p>
+
+              {/* Hairline Specification Ledger */}
+              <div className="divide-y divide-white/12 border-t border-b border-white/12 text-xs sm:text-[13px]">
+                <div className="flex items-center justify-between gap-4 py-2.5">
+                  <span className="text-[#D7D2C6]/80">Living Rhythm</span>
+                  <span className="font-medium text-white text-right">Study · Rest · Order</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-2.5">
+                  <span className="text-[#D7D2C6]/80">Visiting Hours</span>
+                  <span className="font-medium text-[#DFB76C] text-right tabular-nums">{HOSTEL_INFO.visitingHours}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-2.5">
+                  <span className="text-[#D7D2C6]/80">Walkthrough Policy</span>
+                  <span className="font-medium text-white text-right">Actual spaces shown on visit</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenEnquiry('Campus Walkthrough Enquiry')}
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#DFB76C] hover:text-white transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] rounded-md py-1"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#DFB76C] hover:text-white transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] rounded-md py-2 min-h-[44px]"
                 >
                   <span>Arrange a Personal Visit</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
-                <span className="text-[10px] uppercase tracking-[0.1em] text-white/65">
-                  Actual spaces shown on visit
-                </span>
               </div>
             </motion.div>
           </ParallaxDepthOffset>

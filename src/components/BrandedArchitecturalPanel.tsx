@@ -312,7 +312,7 @@ export const BrandedArchitecturalBackdrop: React.FC<BrandedArchitecturalBackdrop
       className={`absolute inset-0 m-0! overflow-hidden pointer-events-none select-none z-0 ${className}`}
     >
       <div style={{ background: glowGradient }} className="absolute inset-0" />
-      <div className={isEmerald ? 'opacity-[0.55]' : 'opacity-[0.42]'}>
+      <div className={isEmerald ? 'opacity-[0.55]' : 'opacity-[0.22]'}>
         <ArchitecturalSvgMotif motif={motif} strokeColor={strokeColor} />
       </div>
     </div>
@@ -396,25 +396,37 @@ export const HeroArchitecturalCanvas: React.FC<HeroArchitecturalCanvasProps> = (
           <line x1="1365" y1="96" x2="1365" y2="540" stroke="#DFB76C" strokeWidth="0.7" opacity="0.16" />
         </svg>
 
-        {/* Right-side architectural monogram medallion (desktop/tablet) */}
+        {/* Right-side asymmetrical architectural monogram medallion (desktop/tablet) */}
         <div
           aria-hidden="true"
-          className="hidden md:flex absolute right-[8%] lg:right-[12%] xl:right-[14%] top-1/2 -translate-y-1/2 flex-col items-center text-center pointer-events-none"
+          className="hidden md:flex absolute right-[7%] lg:right-[10%] xl:right-[12%] top-1/2 -translate-y-1/2 flex-col items-center text-center pointer-events-none"
         >
-          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.26em] text-[#DFB76C]/85 mb-2">
+          <span className="font-sans text-[10px] font-bold uppercase tracking-[0.28em] text-[#DFB76C]/85 mb-2.5">
             Ambegaon Bk · Pune
           </span>
-          <div className="px-7 py-6 rounded-t-full rounded-b-2xl border border-[#DFB76C]/40 bg-[#07170E]/55 backdrop-blur-xs shadow-[0_24px_60px_rgba(0,0,0,0.45)] flex flex-col items-center gap-2 min-w-[210px] lg:min-w-[240px]">
-            <span className="font-serif text-3xl lg:text-4xl font-bold tracking-[0.14em] text-[#DFB76C]">
-              ISHANVI
-            </span>
-            <span className="h-px w-16 bg-gradient-to-r from-transparent via-[#DFB76C]/80 to-transparent" />
-            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FDFBF7]/85">
-              Hostel &amp; Accommodation
-            </span>
-            <span className="mt-1 font-serif italic text-xs text-[#DFB76C]/85">
-              Near ISMS Sankalp
-            </span>
+          <div className="relative p-1.5 rounded-t-full rounded-b-2xl border border-[#DFB76C]/35 bg-[#06150C]/35 backdrop-blur-xs shadow-[0_28px_68px_rgba(0,0,0,0.52)]">
+            <div className="px-8 py-8 rounded-t-full rounded-b-xl border border-[#DFB76C]/28 bg-gradient-to-b from-[#0C2618]/80 via-[#081A10]/86 to-[#05120A]/92 flex flex-col items-center gap-2.5 min-w-[230px] lg:min-w-[265px]">
+              <span className="font-sans text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#DFB76C]/75">
+                Student &amp; Pro Living
+              </span>
+              <span className="font-serif text-3xl lg:text-[2.6rem] leading-none font-bold tracking-[0.14em] text-[#DFB76C]">
+                ISHANVI
+              </span>
+              <span className="h-px w-20 bg-gradient-to-r from-transparent via-[#DFB76C]/85 to-transparent my-0.5" />
+              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FDFBF7]/90">
+                Hostel &amp; Accommodation
+              </span>
+              <span className="font-serif italic text-xs text-[#DFB76C]/90">
+                Near ISMS Sankalp
+              </span>
+              <div className="mt-2 pt-2.5 border-t border-[#DFB76C]/22 w-full flex items-center justify-center gap-2 text-[9.5px] uppercase tracking-[0.16em] text-[#EAE3D2]/75">
+                <span>Single</span>
+                <span aria-hidden="true">·</span>
+                <span>Double</span>
+                <span aria-hidden="true">·</span>
+                <span>Premium</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -483,24 +495,24 @@ export const HeroArchitecturalCanvas: React.FC<HeroArchitecturalCanvasProps> = (
           <line x1="785" y1="496" x2="1330" y2="496" stroke="#DFB76C" strokeWidth="0.6" opacity="0.18" />
         </svg>
 
-        {/* Subtle room-category typography anchored neatly inside the portals */}
+        {/* Room-category typography anchored cleanly inside the portals above bottom scrim */}
         <div
           aria-hidden="true"
-          className="hidden lg:grid grid-cols-3 gap-8 absolute right-[7%] xl:right-[9%] bottom-[24%] w-[440px] xl:w-[490px] text-center pointer-events-none"
+          className="hidden lg:grid grid-cols-3 gap-8 absolute right-[7%] xl:right-[9%] bottom-[29%] w-[440px] xl:w-[490px] text-center pointer-events-none"
         >
           {[
             { num: '01', name: 'Single', note: 'Privacy' },
             { num: '02', name: 'Double', note: 'Sharing' },
             { num: '03', name: 'Premium', note: 'Spacious' },
           ].map((item) => (
-            <div key={item.num} className="space-y-1">
-              <span className="font-mono text-[10px] tracking-[0.2em] text-[#DFB76C]/80 block">
+            <div key={item.num} className="space-y-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.22em] text-[#F1D28E] block">
                 {item.num}
               </span>
-              <span className="font-serif text-base font-bold text-[#FDFBF7]/90 block">
+              <span className="font-serif text-lg font-bold text-[#FFFFFF] block">
                 {item.name}
               </span>
-              <span className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#DFB76C]/70 block">
+              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F1D28E]/95 block">
                 {item.note}
               </span>
             </div>
@@ -557,19 +569,19 @@ export const HeroArchitecturalCanvas: React.FC<HeroArchitecturalCanvasProps> = (
       {/* Right-side architectural visit emblem */}
       <div
         aria-hidden="true"
-        className="hidden md:flex absolute right-[9%] lg:right-[13%] xl:right-[15%] top-1/2 -translate-y-1/2 w-[210px] h-[210px] lg:w-[236px] lg:h-[236px] rounded-full border border-[#DFB76C]/40 bg-[#05130B]/60 backdrop-blur-xs shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex-col items-center justify-center text-center px-6 gap-1.5 pointer-events-none"
+        className="hidden md:flex absolute right-[8%] lg:right-[12%] xl:right-[14%] top-[47%] -translate-y-1/2 w-[232px] h-[232px] lg:w-[260px] lg:h-[260px] rounded-full border border-[#F1D28E]/60 bg-[#06180F]/78 backdrop-blur-xs shadow-[0_24px_60px_rgba(0,0,0,0.52)] flex-col items-center justify-center text-center px-5 gap-1.5 pointer-events-none"
       >
-        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#DFB76C]">
+        <span className="font-sans text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#F1D28E]">
           Visit In Person
         </span>
-        <span className="font-serif text-xl lg:text-2xl font-bold text-white leading-tight">
+        <span className="font-serif text-[18px] lg:text-[21px] font-bold text-white leading-tight whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
           9:00 AM – 8:00 PM
         </span>
-        <span className="h-px w-10 bg-[#DFB76C]/50 my-0.5" />
-        <span className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#EAE3D2]/85">
+        <span className="h-px w-12 bg-[#F1D28E]/70 my-0.5" />
+        <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#FDFBF7]">
           Open Every Day
         </span>
-        <span className="font-mono text-[10px] text-[#DFB76C]/90 mt-0.5">
+        <span className="font-mono text-[10.5px] font-medium text-[#F1D28E] mt-0.5">
           Pune · 411066
         </span>
       </div>

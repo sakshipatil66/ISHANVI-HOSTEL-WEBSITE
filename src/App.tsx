@@ -566,10 +566,7 @@ export default function App() {
                     title="About ISHANVI"
                     titleAccent="Residence"
                     subtitle="Discover our philosophy of providing a peaceful sanctuary for scholars and professionals in Ambegaon Bk, Pune."
-                    imageSrc="/assets/images/hero_ishanvi_facade_1793879538556.jpg"
-                    imageAlt="Illustrative exterior concept render for ISHANVI Hostel & Accommodation in Ambegaon Bk, Pune"
-                    imagePosition="object-center"
-                    badge="Illustrative Concept"
+                    backdropMotif="arch"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -607,10 +604,7 @@ export default function App() {
                     title="Rooms Designed"
                     titleAccent="For Your Comfort"
                     subtitle="Explore Single, Double, and Premium room categories at ISHANVI Hostel in Ambegaon Bk, Pune. Please confirm exact furnishings and specifications during your visit."
-                    imageSrc="/assets/images/room_premium_suite_1793879541092.jpg"
-                    imageAlt="Illustrative preview of the Premium Room category with study desk and balcony at ISHANVI Hostel Pune"
-                    imagePosition="object-center"
-                    badge="Illustrative Preview"
+                    backdropMotif="grid"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -641,10 +635,7 @@ export default function App() {
                     title="Comprehensive"
                     titleAccent="Living Amenities"
                     subtitle="Explore everyday living amenities supporting focused study, Wi-Fi connectivity, power backup, and security focus. Confirm specific facilities during your visit."
-                    imageSrc="/assets/images/amenity_recreation_hub_1793879542921.jpg"
-                    imageAlt="Illustrative common lounge concept visual for ISHANVI Hostel & Accommodation"
-                    imagePosition="object-center"
-                    badge="Illustrative Concept"
+                    backdropMotif="compass"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -668,11 +659,8 @@ export default function App() {
                     kicker="IMMERSIVE SPACES"
                     title="A Glimpse"
                     titleAccent="Of Our Spaces"
-                    subtitle="Explore available ISHANVI room views, accommodation showcase visuals, and student living imagery."
-                    imageSrc="/assets/images/community_terrace_hd_1793946912508.jpg"
-                    imageAlt="Illustrative open rooftop terrace concept overlooking Pune hills"
-                    imagePosition="object-center"
-                    badge="Illustrative Concept"
+                    subtitle="Explore supplied ISHANVI twin-bed room views, the disclosed showcase collage, and branded residence overview panels."
+                    backdropMotif="grid"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -698,10 +686,7 @@ export default function App() {
                     title="What Our Residents"
                     titleAccent="& Parents Say"
                     subtitle="Feedback and experiences shared by students, working professionals, and parents regarding ISHANVI Hostel."
-                    imageSrc="/assets/images/amenity_study_lounge_1793879542441.jpg"
-                    imageAlt="Illustrative quiet study lounge concept visual for ISHANVI Hostel"
-                    imagePosition="object-center"
-                    badge="Illustrative Concept"
+                    backdropMotif="arch"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />
@@ -727,10 +712,7 @@ export default function App() {
                     title="Contact &"
                     titleAccent="Admissions Desk"
                     subtitle="We welcome prospective residents and parents for room tours, pricing details, and admissions assistance near ISMS Sankalp."
-                    imageSrc="/assets/images/hero_student_clean_hd.jpg"
-                    imageAlt="Illustrative welcome lobby visual representing admissions support at ISHANVI Hostel"
-                    imagePosition="object-[50%_22%] md:object-center"
-                    badge="Illustrative Concept"
+                    backdropMotif="compass"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
                   />

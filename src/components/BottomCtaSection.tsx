@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { MessageSquare, ArrowRight, Phone, MapPin, Sparkles, CheckCircle2, Building2 } from 'lucide-react';
+import { MessageSquare, ArrowRight, Phone, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
@@ -10,7 +10,7 @@ import {
   MaskedWordReveal,
   MagneticButton,
 } from './CinematicReveal';
-import { BrandedArchitecturalBackdrop, BrandedArchitecturalPanel } from './BrandedArchitecturalPanel';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 interface BottomCtaSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -33,7 +33,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.65, ease: LUXURY_EASE }}
-          className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#FAF6ED] via-[#F4EFE6] to-[#EAE3D2] border border-[#EFEAE1] shadow-xl p-5 pb-8 sm:p-7 lg:p-8"
+          className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#FAF6ED] via-[#F4EFE6] to-[#EAE3D2] border border-[#EFEAE1] shadow-xl p-5 pb-10 sm:p-7 lg:p-8"
         >
           <BrandedArchitecturalBackdrop tone="warm-ivory" motif="arch" />
           {/* Subtle spinning gold accent in corner */}
@@ -123,17 +123,17 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               >
                 <TiltCard maxTilt={4} className="rounded-2xl gold-frame-offset">
                   <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] max-h-[260px] bg-[#07170E] group card-gold-sheen">
-                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
-                      <BrandedArchitecturalPanel
-                        motif="arch"
-                        Icon={Building2}
-                        kicker="ISHANVI Residence"
-                        title="Ambegaon Bk · Pune"
-                        subtitle="Near ISMS Sankalp Business School · Tours 9 AM – 8 PM"
-                        tone="emerald"
-                        className="pt-10"
-                      />
-                    </div>
+                    <img
+                      src="/assets/images/supplied_twin_room_windows.jpg"
+                      alt="Supplied photograph of twin-bed room with wooden wardrobe and two curtained windows at ISHANVI Hostel"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/55 via-transparent to-transparent pointer-events-none" />
+                    <span className="absolute bottom-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#FDFBF7] shadow-sm pointer-events-none max-w-[calc(100%-20px)] leading-tight text-right">
+                      Supplied Twin-Bed Room Photo
+                    </span>
                   </div>
                 </TiltCard>
               </motion.div>
@@ -147,7 +147,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.6, delay: 0.12, ease: LUXURY_EASE }}
-          className={`mt-5 bg-[#102A1C] rounded-2xl p-4 pb-8 sm:p-6 text-white flex flex-col md:flex-row gap-4 sm:gap-5 shadow-xl border border-[#DFB76C]/30 relative overflow-hidden ${
+          className={`mt-5 bg-[#102A1C] rounded-2xl p-5 pb-7 sm:p-6 text-white flex flex-col md:flex-row gap-4 sm:gap-5 shadow-xl border border-[#DFB76C]/30 relative overflow-hidden ${
             centered
               ? 'items-center justify-center md:justify-around text-center'
               : 'items-start md:items-center justify-between'

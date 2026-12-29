@@ -558,9 +558,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* ORIGINAL EDITORIAL GRADIENT OVERLAYS (pinned above slides for steady contrast during crossfades) */}
             <div className="absolute inset-0 z-[5] pointer-events-none">
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#05130B]/95 via-[#05130B]/80 md:via-[#05130B]/70 to-[#05130B]/45 md:to-[#05130B]/25" />
-              <div className="absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[#040E08]/95 via-[#040E08]/45 to-transparent" />
-              <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#05130B]/95 via-[#05130B]/78 md:via-[#05130B]/48 to-[#05130B]/40 md:to-[#05130B]/6" />
+              <div className="absolute inset-x-0 bottom-0 h-24 md:h-28 bg-gradient-to-t from-[#040E08]/78 via-[#040E08]/26 to-transparent" />
+              <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/45 to-transparent" />
             </div>
 
             {/* Subtle golden atmospheric veil, diagonal rays & single-shot transition lens sweep (desktop fine-pointer only) */}

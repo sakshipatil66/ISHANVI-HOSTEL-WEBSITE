@@ -10,8 +10,8 @@ import {
   GoldRuleDraw,
   MaskedWordReveal,
   MagneticButton,
-  CinematicBackdrop,
 } from './CinematicReveal';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 type ContactField = 'name' | 'phone' | 'email';
 
@@ -204,13 +204,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   return (
     <section id="contact" className={`${isStandalonePage ? 'section-space-lg' : 'section-space'} bg-[#FDFBF7] relative overflow-hidden scroll-mt-24`}>
-      <CinematicBackdrop
-        src="/assets/images/amenity_study_lounge_1793879542441.jpg"
-        tone="ivory"
-        opacityClass="opacity-[0.18]"
-        drift="b"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="ivory" motif="grid" />
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 -left-20 w-80 h-80 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -245,25 +239,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
             className="mb-8 sm:mb-10 rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
-            <div className="lg:col-span-5 relative overflow-hidden aspect-[16/10] lg:aspect-auto lg:min-h-[220px] bg-[#07170E]">
-              <ClipRevealFrame direction="left" className="w-full h-full lg:absolute lg:inset-0">
-                <ParallaxFrame offset={10} className="w-full h-full">
-                  <img
-                    src="/assets/images/hero_slide_flyer_clean.jpg"
-                    alt="ISHANVI Hostel room showcase visual near ISMS Sankalp, Ambegaon Bk, Pune"
-                    className="w-full h-full object-cover object-[72%_center]"
-                    referrerPolicy="no-referrer"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </ParallaxFrame>
-              </ClipRevealFrame>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/75 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-3 left-4 right-4 z-10 text-white text-on-photo">
+            <div className="lg:col-span-5 flex flex-col bg-[#0E2619] border-b lg:border-b-0 lg:border-r border-[#EFEAE1]">
+              <div className="relative overflow-hidden aspect-[16/9] w-full bg-[#F7F2E9] flex-1">
+                <ClipRevealFrame direction="left" className="w-full h-full">
+                  <ParallaxFrame offset={8} className="w-full h-full">
+                    <img
+                      src="/assets/images/hero_slide_flyer_clean.jpg"
+                      alt="Showcase collage of supplied twin-bed room photos at ISHANVI Hostel, Ambegaon Bk, Pune"
+                      className="w-full h-full object-contain"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </ParallaxFrame>
+                </ClipRevealFrame>
+                <span className="absolute top-2.5 right-2.5 z-10 max-w-[calc(100%-20px)] px-2.5 py-1 rounded-full bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/55 text-[10px] font-semibold uppercase tracking-[0.06em] leading-tight text-[#FDFBF7] shadow-sm pointer-events-none text-center">
+                  Showcase Collage · Supplied Room Photos
+                </span>
+              </div>
+              <div className="px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2 bg-[#102A1C]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#DFB76C]">
                   Ambegaon Bk, Pune
                 </p>
-                <p className="font-serif text-base font-bold">
+                <p className="font-serif text-sm font-bold text-[#FDFBF7]">
                   Daily Visits · {HOSTEL_INFO.visitingHours}
                 </p>
               </div>

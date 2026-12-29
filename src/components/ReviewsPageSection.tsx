@@ -17,13 +17,11 @@ import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { useDialogFocus } from '../lib/useDialogFocus';
 import { TiltCard } from './TiltCard';
 import {
-  ParallaxFrame,
-  ClipRevealFrame,
   ChapterLabel,
   GoldRuleDraw,
   MaskedWordReveal,
-  CinematicBackdrop,
 } from './CinematicReveal';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 interface ReviewsPageSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -130,13 +128,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
 
   return (
     <section id="reviews-summary" className="section-space bg-[#FDFBF7] text-[#102A1C] relative overflow-hidden scroll-mt-24">
-      <CinematicBackdrop
-        src="/assets/images/about_room_hd_1793946868308.jpg"
-        tone="ivory"
-        opacityClass="opacity-[0.18]"
-        drift="b"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="ivory" motif="arch" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-9 relative z-10">
         <h2 className="sr-only">Resident &amp; Parent Reviews</h2>
         {/* Scorecard & Highlights Grid */}
@@ -268,41 +260,28 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           </div>
         </div>
 
-        {/* Atmospheric Resident Story Spotlight Banner */}
+        {/* Branded Architectural Community Perspective Banner */}
         <motion.div
           id="reviews-community"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.6, ease: LUXURY_EASE }}
-          className="relative rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-[#102A1C] min-h-[250px] sm:min-h-[270px] flex items-center scroll-mt-24"
+          className="relative rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-gradient-to-br from-[#0A2014] via-[#102A1C] to-[#173827] min-h-[240px] sm:min-h-[260px] flex items-center scroll-mt-24"
         >
-          <div className="absolute inset-0 w-full h-full overflow-hidden">
-            <ClipRevealFrame direction="up" className="w-full h-full">
-              <ParallaxFrame offset={14} className="w-full h-full">
-                <img
-                  src="/assets/images/community_terrace_hd_1793946912508.jpg"
-                  alt="Illustrative evening community terrace concept overlooking Pune hills"
-                  className={`w-full h-full object-cover object-center ${prefersReduced ? '' : 'animate-bg-drift'}`}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </ParallaxFrame>
-            </ClipRevealFrame>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#07170E]/92 via-[#07170E]/74 to-[#07170E]/34 pointer-events-none" />
-            <div
-              style={{
-                background:
-                  'radial-gradient(ellipse 55% 65% at 22% 50%, rgba(223,183,108,0.16), transparent 70%)',
-              }}
-              className={`absolute inset-0 pointer-events-none ${prefersReduced ? '' : 'animate-veil-drift'}`}
-            />
-          </div>
-          <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
-            Illustrative Concept
-          </span>
-          <div className="relative z-10 w-full p-6 pt-12 sm:p-10">
+          <BrandedArchitecturalBackdrop tone="emerald" motif="arch" />
+          <div
+            style={{
+              background:
+                'radial-gradient(ellipse 55% 65% at 22% 50%, rgba(223,183,108,0.16), transparent 70%)',
+            }}
+            className={`absolute inset-0 pointer-events-none ${prefersReduced ? '' : 'animate-veil-drift'}`}
+          />
+          <span className="absolute top-3.5 left-3.5 w-4 h-4 border-t border-l border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
+          <span className="absolute top-3.5 right-3.5 w-4 h-4 border-t border-r border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
+          <span className="absolute bottom-3.5 left-3.5 w-4 h-4 border-b border-l border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
+          <span className="absolute bottom-3.5 right-3.5 w-4 h-4 border-b border-r border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
+          <div className="relative z-10 w-full p-6 sm:p-10">
             <div className="max-w-xl space-y-2.5 text-left">
               <ChapterLabel chapter="01" label="COMMUNITY PERSPECTIVE" tone="dark" />
               <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug text-on-photo">
@@ -375,6 +354,14 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                 .split(' ')
                 .map((n) => n[0])
                 .join('');
+              const surfaceTone = idx % 3;
+              const isDarkCard = surfaceTone === 1;
+              const isChampagneCard = surfaceTone === 2;
+              const cardClasses = isDarkCard
+                ? 'w-full bg-gradient-to-br from-[#0F271A] via-[#133121] to-[#0B1E14] text-white rounded-2xl p-5 sm:p-6 border border-[#DFB76C]/35 shadow-md hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group text-left'
+                : isChampagneCard
+                  ? 'w-full bg-gradient-to-br from-[#F7F0E2] via-[#F2E9D5] to-[#EAE0C8] text-[#102A1C] rounded-2xl p-5 sm:p-6 border border-[#DECFA8] shadow-xs hover:shadow-xl hover:border-[#C5A059] transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group text-left'
+                  : 'w-full bg-white text-[#102A1C] rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group text-left';
 
               return (
                 <motion.div
@@ -389,29 +376,83 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   <TiltCard
                     maxTilt={3.5}
                     depth3d={true}
-                    className="w-full bg-white rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group text-left"
+                    className={cardClasses}
                   >
                     <div className="space-y-2.5 sm:space-y-3 w-full">
-                      <Quote className="w-6 h-6 sm:w-7 sm:h-7 text-[#DFB76C]/45 group-hover:text-[#DFB76C] transition-colors" />
-                      <p className="text-body text-[#4A5568] leading-relaxed italic text-left md:min-h-[84px]">
+                      <div className="flex items-center justify-between gap-2">
+                        <Quote
+                          className={`w-6 h-6 sm:w-7 sm:h-7 transition-colors ${
+                            isDarkCard
+                              ? 'text-[#DFB76C]/70 group-hover:text-[#DFB76C]'
+                              : isChampagneCard
+                                ? 'text-[#856626]/55 group-hover:text-[#856626]'
+                                : 'text-[#DFB76C]/55 group-hover:text-[#C5A059]'
+                          }`}
+                        />
+                        <span
+                          className={`font-serif text-lg leading-none tabular-nums select-none ${
+                            isDarkCard ? 'text-[#DFB76C]/45' : 'text-[#102A1C]/18'
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <p
+                        className={`text-body leading-relaxed italic text-left md:min-h-[84px] ${
+                          isDarkCard ? 'text-[#EEF3EF]' : 'text-[#334155]'
+                        }`}
+                      >
                         "{item.quote}"
                       </p>
                     </div>
 
-                    <div className="w-full pt-4 sm:pt-5 border-t border-[#EFEAE1]/70 flex flex-wrap items-center justify-between gap-3 text-left">
+                    <div
+                      className={`w-full pt-4 sm:pt-5 border-t flex flex-wrap items-center justify-between gap-3 text-left ${
+                        isDarkCard
+                          ? 'border-white/15'
+                          : isChampagneCard
+                            ? 'border-[#102A1C]/15'
+                            : 'border-[#EFEAE1]/80'
+                      }`}
+                    >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#102A1C] text-[#DFB76C] font-serif font-bold text-sm flex items-center justify-center border-2 border-[#DFB76C]/40 group-hover:bg-[#1B3B2B] shrink-0 transition-colors shadow-xs">
+                        <div
+                          className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full font-serif font-bold text-sm flex items-center justify-center border-2 shrink-0 transition-colors shadow-xs ${
+                            isDarkCard
+                              ? 'bg-[#DFB76C] text-[#0D2518] border-[#DFB76C]/60'
+                              : 'bg-[#102A1C] text-[#DFB76C] border-[#DFB76C]/40 group-hover:bg-[#1B3B2B]'
+                          }`}
+                        >
                           {initials}
                         </div>
                         <div className="min-w-0">
-                          <h3 className="heading-card text-sm text-[#102A1C]">{item.author}</h3>
-                          <p className="text-caption text-[#5B6676] truncate">{item.institution || item.role}</p>
+                          <h3
+                            className={`heading-card text-sm ${
+                              isDarkCard ? 'text-white' : 'text-[#102A1C]'
+                            }`}
+                          >
+                            {item.author}
+                          </h3>
+                          <p
+                            className={`text-caption truncate ${
+                              isDarkCard ? 'text-[#CBD5CE]' : 'text-[#5B6676]'
+                            }`}
+                          >
+                            {item.institution || item.role}
+                          </p>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-0.5 shrink-0" aria-label={`${item.rating} out of 5 stars`}>
                         {[...Array(item.rating)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-[#DFB76C] text-[#DFB76C]" />
+                          <Star
+                            key={i}
+                            className={`w-3.5 h-3.5 ${
+                              isDarkCard
+                                ? 'fill-[#DFB76C] text-[#DFB76C]'
+                                : 'fill-[#C5A059] text-[#C5A059]'
+                            }`}
+                          />
                         ))}
                       </div>
                     </div>
@@ -431,22 +472,26 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           transition={{ duration: 0.6, ease: LUXURY_EASE }}
           className="rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24"
         >
-          <div className="lg:col-span-5 relative overflow-hidden aspect-[16/10] lg:aspect-auto lg:min-h-[220px] bg-[#102A1C]">
-            <ClipRevealFrame direction="left" className="w-full h-full">
-              <ParallaxFrame offset={10} className="w-full h-full">
-                <img
-                  src="/assets/images/cta_room_hd_1793946882156.jpg"
-                  alt="Illustrative warm sunlit study room concept at ISHANVI Hostel Ambegaon Bk Pune"
-                  className="w-full h-full object-cover object-center"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </ParallaxFrame>
-            </ClipRevealFrame>
-            <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
-              Illustrative Concept
-            </span>
+          <div className="lg:col-span-5 relative overflow-hidden bg-gradient-to-br from-[#F3E9D4] via-[#EAE0C8] to-[#DDD0B2] p-6 sm:p-8 flex flex-col justify-between text-left border-b lg:border-b-0 lg:border-r border-[#D3C099]">
+            <div className="flex items-start justify-between gap-4">
+              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A5D24]">
+                Ambegaon Bk · Pune
+              </p>
+              <span className="font-serif text-5xl leading-none text-[#102A1C]/15 tabular-nums select-none">
+                02
+              </span>
+            </div>
+            <div className="my-4 space-y-1.5">
+              <p className="font-serif text-2xl sm:text-3xl text-[#102A1C] leading-tight">
+                Visit In Person
+              </p>
+              <p className="text-xs sm:text-sm text-[#4F5954]">
+                Near ISMS Sankalp Business School
+              </p>
+            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A5D24] border-t border-[#102A1C]/15 pt-3">
+              Open Daily · 9:00 AM – 8:00 PM
+            </p>
           </div>
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center items-start text-left space-y-3">
             <ChapterLabel chapter="02" label="SEE IT FIRSTHAND" />

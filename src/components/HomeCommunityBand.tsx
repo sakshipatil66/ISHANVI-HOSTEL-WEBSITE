@@ -27,6 +27,9 @@ const COMMUNITY_STORIES: Array<{
   motif: ArchitecturalMotif;
   tone: 'emerald' | 'deep';
   Icon: typeof Sun;
+  image?: string;
+  imageAlt?: string;
+  badge?: string;
 }> = [
   {
     id: 'everyday-calm',
@@ -37,16 +40,22 @@ const COMMUNITY_STORIES: Array<{
     motif: 'arch',
     tone: 'emerald',
     Icon: Sun,
+    image: '/assets/images/supplied_twin_room_windows.jpg',
+    imageAlt: 'Supplied photograph of twin-bed room with wooden wardrobe and two curtained windows',
+    badge: 'Supplied Twin-Bed Room Photo',
   },
   {
     id: 'shared-focus',
     eyebrow: 'Shared Study',
     title: 'Side-by-Side Academic Focus',
     description:
-      'Twin-sharing setups keep individual beds and desk space distinct so peers can study comfortably while feeling at home in Pune.',
+      'Twin-sharing setups keep individual beds distinct so peers can settle comfortably while feeling at home in Pune.',
     motif: 'grid',
     tone: 'deep',
     Icon: Compass,
+    image: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    imageAlt: 'Supplied photograph of twin-bed room with mirrored wooden wardrobe and parallel beds',
+    badge: 'Supplied Twin-Bed Room Photo',
   },
   {
     id: 'community-evening',
@@ -108,13 +117,13 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
 
           <div className="inline-flex items-center gap-2 text-xs text-[#DFB76C] font-semibold tracking-[0.06em] shrink-0">
             <Sparkles className="w-4 h-4" />
-            <span>Architectural overview · Verify actual spaces on visit</span>
+            <span>Supplied twin-bed room photos · Verify on visit</span>
           </div>
         </motion.div>
 
-        {/* 3 Architectural Editorial Storytelling Cards */}
+        {/* 3 Editorial Storytelling Cards (2 genuine photos + 1 architectural panel) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 perspective-stage">
-          {COMMUNITY_STORIES.map(({ id, eyebrow, title, description, motif, tone, Icon }, idx) => (
+          {COMMUNITY_STORIES.map(({ id, eyebrow, title, description, motif, tone, Icon, image, imageAlt, badge }, idx) => (
             <motion.div
               key={id}
               initial={{ opacity: 0, y: 22 }}
@@ -129,16 +138,34 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
                 className="w-full rounded-3xl bg-[#112D1E] border border-[#DFB76C]/25 hover:border-[#DFB76C]/70 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col group"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#07170E] card-gold-sheen">
-                  <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
-                    <BrandedArchitecturalPanel
-                      motif={motif}
-                      Icon={Icon}
-                      kicker={eyebrow}
-                      subtitle="Verify actual common areas on campus visit"
-                      tone={tone}
-                      compact
-                    />
-                  </div>
+                  {image ? (
+                    <>
+                      <img
+                        src={image}
+                        alt={imageAlt || title}
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/55 via-transparent to-transparent pointer-events-none" />
+                      {badge && (
+                        <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none max-w-[calc(100%-24px)] leading-tight text-center">
+                          {badge}
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
+                      <BrandedArchitecturalPanel
+                        motif={motif}
+                        Icon={Icon}
+                        kicker={eyebrow}
+                        subtitle="Confirm shared areas on visit"
+                        tone={tone}
+                        compact
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-5 sm:p-6 flex-1 flex flex-col space-y-2.5 tilt-depth-layer-sm text-left">

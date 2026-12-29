@@ -41,7 +41,6 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
 
   const currentItem = DAILY_LIFESTYLE_TIMELINE[activeStep];
 
-  const isHomepage = sectionId === 'home-daily-life';
   const STEP_MOTIFS: ArchitecturalMotif[] = ['arch', 'grid', 'horizon', 'compass'];
   const STEP_TONES: Array<'emerald' | 'deep'> = ['emerald', 'deep', 'emerald', 'deep'];
   const STEP_ICONS = [Sun, BookOpen, Users, Moon];
@@ -182,19 +181,18 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                   className="space-y-4 sm:space-y-5 text-center"
                 >
                   <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[290px] w-full bg-[#07170E] group">
-                    {!isHomepage && currentItem.image ? (
+                    {activeStep === 0 ? (
                       <>
                         <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
                           <img
-                            src={currentItem.image}
-                            alt={currentItem.title}
-                            className={`w-full h-full object-cover object-center ${prefersReduced ? '' : 'animate-bg-drift'}`}
-                            referrerPolicy="no-referrer"
+                            src="/assets/images/supplied_twin_room_windows.jpg"
+                            alt="Supplied photograph of sunlit twin-bed room with wooden wardrobe and two curtained windows"
+                            className="w-full h-full object-cover object-center"
                             loading="lazy"
                             decoding="async"
                           />
                         </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/55 via-transparent to-transparent pointer-events-none" />
                       </>
                     ) : (
                       <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.02]">
@@ -202,7 +200,6 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                           motif={STEP_MOTIFS[activeStep] ?? 'arch'}
                           Icon={ActiveIcon}
                           kicker={currentItem.tag}
-                          title={currentItem.title}
                           subtitle="Confirm available spaces during your campus visit"
                           tone={STEP_TONES[activeStep] ?? 'emerald'}
                           className="pt-12"
@@ -215,9 +212,9 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                         <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
                         <span className="truncate">{currentItem.time} · {currentItem.tag}</span>
                       </div>
-                      {!isHomepage && currentItem.badge && (
-                        <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm whitespace-nowrap">
-                          {currentItem.badge}
+                      {activeStep === 0 && (
+                        <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm whitespace-nowrap">
+                          Supplied Twin-Bed Room Photo
                         </span>
                       )}
                     </div>

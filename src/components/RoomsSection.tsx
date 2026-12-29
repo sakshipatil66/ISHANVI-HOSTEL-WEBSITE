@@ -24,9 +24,8 @@ import {
   ChapterLabel,
   GoldRuleDraw,
   MaskedWordReveal,
-  CinematicBackdrop,
 } from './CinematicReveal';
-import { BrandedArchitecturalPanel, type ArchitecturalMotif } from './BrandedArchitecturalPanel';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 interface RoomsSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -161,20 +160,6 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
     }
   };
 
-  // Fine-tuned individual object positioning to keep beds, wardrobes, and windows in optimal view
-  const getRoomObjectPosition = (id: string) => {
-    switch (id) {
-      case 'single-room':
-        return 'object-center';
-      case 'sharing-room':
-        return 'object-[center_38%]';
-      case 'premium-room':
-        return 'object-center';
-      default:
-        return 'object-center';
-    }
-  };
-
   // DEDICATED ROOMS PAGE — SIMPLIFIED ALTERNATING LAYOUT MATCHING REFERENCE SCREENSHOTS
   if (isStandalonePage) {
     return (
@@ -211,23 +196,44 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => openInspection(ROOMS_DATA[0])}
-                  aria-label={`Inspect ${ROOMS_DATA[0].name} photo`}
-                  className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer block text-left card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                  aria-label={`Inspect ${ROOMS_DATA[0].name} details`}
+                  className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-[#DFD2B8] aspect-[4/3] w-full bg-gradient-to-br from-[#FAF6EE] via-[#F4ECDD] to-[#E9DFC9] group cursor-pointer block text-left card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
                 >
-                  <ClipRevealFrame direction="left" className="w-full h-full">
-                    <ParallaxFrame offset={10} className="w-full h-full">
-                      <motion.img
-                        layoutId={prefersReduced ? undefined : `room-preview-${ROOMS_DATA[0].id}`}
-                        src={ROOMS_DATA[0].image}
-                        alt="Furnished Single Room with private study desk and wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune"
-                        className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[0].id)} transition-transform duration-700 group-hover:scale-105`}
-                        referrerPolicy="no-referrer"
-                        loading="eager"
-                        decoding="async"
-                      />
-                    </ParallaxFrame>
-                  </ClipRevealFrame>
-                  <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
+                  <div className="w-full h-full p-5 sm:p-7 pb-14 sm:pb-14 flex flex-col justify-between transition-transform duration-500 group-hover:scale-[1.015]">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-1">
+                        <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#856626]">
+                          Private Occupancy · Specification Folio
+                        </p>
+                        <p className="font-serif text-2xl sm:text-3xl text-[#102A1C] leading-tight">
+                          {ROOMS_DATA[0].name}
+                        </p>
+                      </div>
+                      <span className="font-serif text-5xl sm:text-6xl leading-none text-[#856626]/28 tabular-nums select-none">
+                        01
+                      </span>
+                    </div>
+
+                    <dl className="divide-y divide-[#102A1C]/12 border-y border-[#102A1C]/15 text-[11px] sm:text-xs my-2">
+                      <div className="py-1.5 sm:py-2 flex items-center justify-between gap-3">
+                        <dt className="text-[#5B6676] uppercase tracking-[0.08em] text-[10px]">Occupancy</dt>
+                        <dd className="font-semibold text-[#102A1C]">{ROOMS_DATA[0].occupancy}</dd>
+                      </div>
+                      <div className="py-1.5 sm:py-2 flex items-center justify-between gap-3">
+                        <dt className="text-[#5B6676] uppercase tracking-[0.08em] text-[10px]">Bathroom</dt>
+                        <dd className="font-semibold text-[#102A1C]">{ROOMS_DATA[0].bathroom}</dd>
+                      </div>
+                      <div className="py-1.5 sm:py-2 flex items-center justify-between gap-3">
+                        <dt className="text-[#5B6676] uppercase tracking-[0.08em] text-[10px]">Room Size</dt>
+                        <dd className="font-semibold text-[#102A1C]">{ROOMS_DATA[0].dimensions}</dd>
+                      </div>
+                    </dl>
+
+                    <p className="text-[10px] sm:text-[11px] font-medium text-[#6B5A38] pr-28">
+                      Architectural specification · Confirm exact layout on visit
+                    </p>
+                  </div>
+                  <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#102A1C] border border-[#DFB76C]/45 text-[11px] font-medium text-[#FDFBF7] opacity-95 group-hover:opacity-100 transition-opacity pointer-events-none">
                     <Maximize2 className="w-3.5 h-3.5 text-[#DFB76C]" />
                     <span>Inspect Room</span>
                   </span>
@@ -327,15 +333,17 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     <ParallaxFrame offset={10} className="w-full h-full">
                       <motion.img
                         layoutId={prefersReduced ? undefined : `room-preview-${ROOMS_DATA[1].id}`}
-                        src={ROOMS_DATA[1].image}
-                        alt="Furnished Double Sharing Twin Room layout at ISHANVI Hostel Ambegaon Bk Pune"
-                        className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[1].id)} transition-transform duration-700 group-hover:scale-105`}
-                        referrerPolicy="no-referrer"
+                        src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                        alt="Supplied photograph of twin-bed room with wooden wardrobe, mirror, grey curtains, and two individual beds at ISHANVI Hostel Ambegaon Bk Pune"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                         loading="eager"
                         decoding="async"
                       />
                     </ParallaxFrame>
                   </ClipRevealFrame>
+                  <span className="absolute top-3 right-3 z-20 max-w-[calc(100%-24px)] px-2.5 py-1 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.09em] text-[#FDFBF7] shadow-sm pointer-events-none text-center">
+                    Supplied Twin-Bed Room Photo
+                  </span>
                   <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
                     <Maximize2 className="w-3.5 h-3.5 text-[#DFB76C]" />
                     <span>Inspect Room</span>
@@ -359,49 +367,47 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => openInspection(ROOMS_DATA[2])}
-                  aria-label={`Inspect ${ROOMS_DATA[2].name} preview`}
-                  className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-[#EFEAE1] aspect-[4/3] w-full bg-[#FAF8F5] group cursor-pointer block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                  aria-label={`Inspect ${ROOMS_DATA[2].name} details`}
+                  className="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-[#D3C099] aspect-[4/3] w-full bg-gradient-to-br from-[#F3E9D4] via-[#EAE0C8] to-[#DDD0B2] group cursor-pointer block text-left card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
                 >
-                  {ROOMS_DATA[2].image ? (
-                    <>
-                      <ClipRevealFrame direction="left" className="w-full h-full">
-                        <ParallaxFrame offset={10} className="w-full h-full">
-                          <motion.img
-                            layoutId={prefersReduced ? undefined : `room-preview-${ROOMS_DATA[2].id}`}
-                            src={ROOMS_DATA[2].image}
-                            alt="Premium Room illustrative preview with study desk, balcony view, and warm lighting at ISHANVI Hostel Ambegaon Bk Pune"
-                            className={`w-full h-full object-cover ${getRoomObjectPosition(ROOMS_DATA[2].id)} transition-transform duration-500 group-hover:scale-105`}
-                            referrerPolicy="no-referrer"
-                            loading="eager"
-                            decoding="async"
-                          />
-                        </ParallaxFrame>
-                      </ClipRevealFrame>
-                      {ROOMS_DATA[2].badge && (
-                        <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none">
-                          {ROOMS_DATA[2].badge}
-                        </span>
-                      )}
-                      <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07170E]/75 backdrop-blur-sm border border-[#DFB76C]/45 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
-                        <Maximize2 className="w-3.5 h-3.5 text-[#DFB76C]" />
-                        <span>Inspect Room</span>
+                  <div className="w-full h-full p-5 sm:p-7 pb-14 sm:pb-14 flex flex-col justify-between transition-transform duration-500 group-hover:scale-[1.015]">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-1">
+                        <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A5D24]">
+                          Upgraded Category · Specification Folio
+                        </p>
+                        <p className="font-serif text-2xl sm:text-3xl text-[#102A1C] leading-tight">
+                          {ROOMS_DATA[2].name}
+                        </p>
+                      </div>
+                      <span className="font-serif text-5xl sm:text-6xl leading-none text-[#102A1C]/18 tabular-nums select-none">
+                        03
                       </span>
-                    </>
-                  ) : (
-                    <span className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-                      <span className="absolute -top-16 -right-16 w-48 h-48 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
-                      <span className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full border border-[#DFB76C]/15 pointer-events-none" />
-                      <span className="w-20 h-20 rounded-full bg-[#DFB76C]/10 border border-[#DFB76C]/40 flex items-center justify-center mb-3 shadow-[0_0_24px_rgba(223,183,108,0.16)]">
-                        <Crown className="w-9 h-9 text-[#DFB76C]" />
-                      </span>
-                      <span className="block font-serif text-xl sm:text-2xl font-bold text-[#DFB76C]">
-                        {ROOMS_DATA[2].name}
-                      </span>
-                      <span className="block text-[11px] uppercase tracking-[0.16em] text-[#EAE3D2]/85 mt-1.5">
-                        Confirm Room View on Visit
-                      </span>
-                    </span>
-                  )}
+                    </div>
+
+                    <dl className="divide-y divide-[#102A1C]/14 border-y border-[#102A1C]/18 text-[11px] sm:text-xs my-2">
+                      <div className="py-1.5 sm:py-2 flex items-center justify-between gap-3">
+                        <dt className="text-[#4F5954] uppercase tracking-[0.08em] text-[10px]">Occupancy</dt>
+                        <dd className="font-semibold text-[#102A1C]">{ROOMS_DATA[2].occupancy}</dd>
+                      </div>
+                      <div className="py-1.5 sm:py-2 flex items-center justify-between gap-3">
+                        <dt className="text-[#4F5954] uppercase tracking-[0.08em] text-[10px]">Bathroom</dt>
+                        <dd className="font-semibold text-[#102A1C]">{ROOMS_DATA[2].bathroom}</dd>
+                      </div>
+                      <div className="py-1.5 sm:py-2 flex items-center justify-between gap-3">
+                        <dt className="text-[#4F5954] uppercase tracking-[0.08em] text-[10px]">Room Size</dt>
+                        <dd className="font-semibold text-[#102A1C]">{ROOMS_DATA[2].dimensions}</dd>
+                      </div>
+                    </dl>
+
+                    <p className="text-[10px] sm:text-[11px] font-medium text-[#54472A] pr-28">
+                      Architectural specification · Confirm exact unit on visit
+                    </p>
+                  </div>
+                  <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#102A1C] border border-[#DFB76C]/45 text-[11px] font-medium text-[#FDFBF7] opacity-95 group-hover:opacity-100 transition-opacity pointer-events-none">
+                    <Maximize2 className="w-3.5 h-3.5 text-[#DFB76C]" />
+                    <span>Inspect Room</span>
+                  </span>
                 </button>
               </TiltCard>
             </div>
@@ -423,7 +429,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>Bathroom: {ROOMS_DATA[2].bathroom}</span>
                 <span aria-hidden="true">·</span>
-                <span>Illustrative Preview</span>
+                <span>Confirm layout on visit</span>
               </div>
               <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
                 {ROOMS_DATA[2].priceNote}
@@ -454,22 +460,18 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
             <div className="md:col-span-5">
               <div className="relative overflow-hidden rounded-2xl border border-[#EFEAE1] bg-[#FAF8F5]">
                 <ClipRevealFrame direction="left" className="w-full h-full">
-                  <ParallaxFrame
-                    offset={10}
-                    className="aspect-[16/10] w-full"
-                  >
+                  <div className="aspect-[16/9] w-full bg-[#FAF8F5]">
                     <img
-                      src="/assets/images/room_double_sharing_1793879541459.jpg"
-                      alt="Illustrative twin-sharing room with study desks concept"
-                      className={`w-full h-full object-cover object-center ${prefersReduced ? '' : 'animate-bg-drift'}`}
-                      referrerPolicy="no-referrer"
+                      src="/assets/images/hero_slide_flyer_clean.jpg"
+                      alt="ISHANVI Hostel supplied showcase collage displaying two angles of the twin-bed room"
+                      className="w-full h-full object-contain object-center"
                       loading="lazy"
                       decoding="async"
                     />
-                  </ParallaxFrame>
+                  </div>
                 </ClipRevealFrame>
-                <span className="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/80 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
-                  Illustrative Concept
+                <span className="absolute top-2.5 right-2.5 z-10 max-w-[calc(100%-20px)] px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none text-center">
+                  Showcase Collage · Supplied Room Photos
                 </span>
               </div>
             </div>
@@ -482,7 +484,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 Room layouts, natural light, study desk placement, and washroom attachments can vary by unit. Visit our Ambegaon Bk residence during visiting hours ({HOSTEL_INFO.visitingHours}) to inspect available rooms directly with the warden.
               </p>
               <p className="image-source-note">
-                Note: Concept and styled preview images carry clear labels; actual furnishings are confirmed on visit.
+                Note: The showcase collage displays two views of the same supplied twin-bed room. Please inspect Single, Double / Sharing, and Premium units in person during your visit.
               </p>
             </div>
           </motion.div>
@@ -496,13 +498,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
             className="relative overflow-hidden rounded-3xl bg-[#FAF8F5] border border-[#EFEAE1] p-5 pb-10 sm:p-7 sm:pb-11 lg:p-8 lg:pb-11 space-y-6 sm:space-y-7 scroll-mt-24 shadow-sm"
           >
-            <CinematicBackdrop
-              src="/assets/images/room_premium_suite_1793879541092.jpg"
-              tone="warm-ivory"
-              opacityClass="opacity-[0.22]"
-              drift="b"
-              label="Illustrative Concept Background"
-            />
+            <BrandedArchitecturalBackdrop tone="warm-ivory" motif="arch" />
             <div className="relative z-10 text-center max-w-2xl mx-auto space-y-2">
               <div className="kicker-label justify-center mb-1">
                 <span className="w-5 h-[1.5px] bg-[#C5A059]" />
@@ -573,28 +569,31 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 <GoldRuleDraw widthClass="w-16" delay={0.2} />
               </div>
               <p className="text-body-sm text-[#5B6676] max-w-md text-left sm:text-right">
-                Concept visuals illustrate typical study-friendly and wardrobe arrangements — confirm exact furnishings per room on visit.
+                The supplied twin-bed room photograph shows window light and wooden wardrobe storage — confirm exact furnishings per room category on visit.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 perspective-stage">
               <TiltCard maxTilt={2.8} className="rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md flex flex-col">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#102A1C] card-gold-sheen">
-                  <ClipRevealFrame direction="left" className="w-full h-full">
-                    <ParallaxFrame offset={12} className="w-full h-full">
-                      <img
-                        src="/assets/images/cta_room_hd_1793946882156.jpg"
-                        alt="Illustrative sunlit room corner with bookshelf and quiet reading atmosphere"
-                        className={`w-full h-full object-cover object-center ${prefersReduced ? '' : 'animate-bg-drift'}`}
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </ParallaxFrame>
-                  </ClipRevealFrame>
-                  <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
-                    Illustrative Concept
-                  </span>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#FAF5E8] via-[#F2E9D5] to-[#E8DAC0] p-6 sm:p-8 flex flex-col justify-between text-left border-b border-[#E6DEC8]">
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#856626]">
+                      Study Corner · Quiet Rhythm
+                    </p>
+                    <span className="font-serif text-4xl sm:text-5xl leading-none text-[#102A1C]/15 tabular-nums select-none">
+                      01
+                    </span>
+                  </div>
+                  <p className="font-serif italic text-xl sm:text-2xl text-[#102A1C] leading-snug max-w-sm">
+                    &ldquo;Focused light, quiet rhythm, steady daily preparation.&rdquo;
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-[#5B5240] border-t border-[#102A1C]/12 pt-3">
+                    <span>Desk setup</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Wi-Fi &amp; backup power</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Confirm on visit</span>
+                  </div>
                 </div>
                 <div className="p-5 sm:p-6 space-y-1.5 text-left">
                   <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#856626] block">
@@ -614,17 +613,16 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   <ClipRevealFrame direction="right" className="w-full h-full">
                     <ParallaxFrame offset={12} className="w-full h-full">
                       <img
-                        src="/assets/images/room_single_deluxe_1793879539915.jpg"
-                        alt="Illustrative single bedroom layout showing tall wooden wardrobe and compact desk"
-                        className={`w-full h-full object-cover object-center ${prefersReduced ? '' : 'animate-bg-drift-alt'}`}
-                        referrerPolicy="no-referrer"
+                        src="/assets/images/supplied_twin_room_windows.jpg"
+                        alt="Supplied photograph of twin-bed room showing wooden wardrobe storage and curtained daylight windows"
+                        className="w-full h-full object-cover object-center"
                         loading="lazy"
                         decoding="async"
                       />
                     </ParallaxFrame>
                   </ClipRevealFrame>
-                  <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
-                    Illustrative Concept
+                  <span className="absolute top-3 right-3 z-10 max-w-[calc(100%-24px)] px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none text-center">
+                    Supplied Twin-Bed Room Photo
                   </span>
                 </div>
                 <div className="p-5 sm:p-6 space-y-1.5 text-left">
@@ -718,7 +716,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     transition={{ duration: prefersReduced ? 0.14 : 0.28, ease: LUXURY_EASE }}
                     className="w-full flex flex-col items-center"
                   >
-                    <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black max-h-[70vh] flex items-center justify-center">
+                    <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black max-h-[70vh] flex items-center justify-center w-full max-w-[680px]">
                       {inspectingRoom.image ? (
                         <>
                           <motion.img
@@ -731,24 +729,50 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                             alt={inspectingRoom.name}
                             transition={{ duration: prefersReduced ? 0.01 : 0.4, ease: LUXURY_EASE }}
                             className="max-w-full max-h-[70vh] object-contain rounded-2xl select-none"
-                            referrerPolicy="no-referrer"
                           />
                           {inspectingRoom.badge && (
-                            <span className="absolute top-3 left-3 max-w-[calc(100%-24px)] px-2.5 py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-medium uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+                            <span className="absolute top-3 left-3 max-w-[calc(100%-24px)] px-2.5 py-1 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.09em] text-[#FDFBF7] pointer-events-none">
                               {inspectingRoom.badge}
                             </span>
                           )}
                         </>
                       ) : (
-                        <div className="w-full max-w-[540px] aspect-[4/3] bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-8 text-center">
-                          <div className="w-20 h-20 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/40 flex items-center justify-center mb-4">
-                            {getRoomIcon(inspectingRoom.iconType)}
+                        <div
+                          className={`w-full aspect-[4/3] max-h-[68vh] rounded-2xl p-6 sm:p-10 flex flex-col justify-between text-left border ${
+                            inspectingRoom.id === 'premium-room'
+                              ? 'bg-gradient-to-br from-[#F3E9D4] via-[#EAE0C8] to-[#DDD0B2] border-[#D3C099]'
+                              : 'bg-gradient-to-br from-[#FAF6EE] via-[#F4ECDD] to-[#E9DFC9] border-[#DFD2B8]'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-4">
+                            <div>
+                              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#856626]">
+                                {inspectingRoom.kicker}
+                              </p>
+                              <p className="font-serif text-3xl sm:text-4xl text-[#102A1C] mt-1">
+                                {inspectingRoom.name}
+                              </p>
+                            </div>
+                            <span className="font-serif text-6xl sm:text-7xl leading-none text-[#102A1C]/15 tabular-nums select-none">
+                              {inspectingRoom.id === 'premium-room' ? '03' : '01'}
+                            </span>
                           </div>
-                          <p className="font-serif text-2xl font-bold text-[#DFB76C]">
-                            {inspectingRoom.name}
-                          </p>
-                          <p className="text-xs uppercase tracking-[0.16em] text-[#EAE3D2]/85 mt-2">
-                            Confirm room photos during your campus visit
+                          <dl className="divide-y divide-[#102A1C]/15 border-y border-[#102A1C]/18 text-xs sm:text-sm my-4">
+                            <div className="py-2.5 flex items-center justify-between gap-4">
+                              <dt className="text-[#5B6676] uppercase tracking-[0.08em] text-[11px]">Occupancy</dt>
+                              <dd className="font-semibold text-[#102A1C]">{inspectingRoom.occupancy}</dd>
+                            </div>
+                            <div className="py-2.5 flex items-center justify-between gap-4">
+                              <dt className="text-[#5B6676] uppercase tracking-[0.08em] text-[11px]">Bathroom</dt>
+                              <dd className="font-semibold text-[#102A1C]">{inspectingRoom.bathroom}</dd>
+                            </div>
+                            <div className="py-2.5 flex items-center justify-between gap-4">
+                              <dt className="text-[#5B6676] uppercase tracking-[0.08em] text-[11px]">Room Size</dt>
+                              <dd className="font-semibold text-[#102A1C]">{inspectingRoom.dimensions}</dd>
+                            </div>
+                          </dl>
+                          <p className="text-xs text-[#54472A]">
+                            Confirm exact room photos and furnishings during your campus visit ({HOSTEL_INFO.visitingHours}) · Ambegaon Bk, Pune
                           </p>
                         </div>
                       )}
@@ -859,60 +883,51 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                     aria-label={`Enquire about ${room.name}`}
                     className="absolute inset-0 z-30 cursor-pointer rounded-3xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102A1C]"
                   />
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[calc(1.5rem-1px)] bg-[#07170E] card-gold-sheen">
-                      {(() => {
-                        const cardMeta: Record<
-                          string,
-                          {
-                            motif: ArchitecturalMotif;
-                            kicker: string;
-                            subtitle: string;
-                            tone: 'emerald' | 'deep';
-                            Icon: typeof Bed;
-                          }
-                        > = {
-                          'single-room': {
-                            motif: 'arch',
-                            kicker: 'Privacy & Peace',
-                            subtitle: 'Private study-ready occupancy · Confirm layout on visit',
-                            tone: 'emerald',
-                            Icon: Bed,
-                          },
-                          'sharing-room': {
-                            motif: 'pillars',
-                            kicker: 'Companionship',
-                            subtitle: 'Twin-sharing layout · Confirm furnishings on visit',
-                            tone: 'deep',
-                            Icon: Users,
-                          },
-                          'premium-room': {
-                            motif: 'compass',
-                            kicker: 'Extra Space',
-                            subtitle: 'Upgraded category · Confirm unit details on visit',
-                            tone: 'emerald',
-                            Icon: Crown,
-                          },
-                        };
-                        const meta = cardMeta[room.id] ?? {
-                          motif: 'arch' as ArchitecturalMotif,
-                          kicker: 'Residence',
-                          subtitle: 'Confirm exact unit details during your visit',
-                          tone: 'emerald' as const,
-                          Icon: Crown,
-                        };
-                        return (
-                          <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-                            <BrandedArchitecturalPanel
-                              motif={meta.motif}
-                              Icon={meta.Icon}
-                              kicker={meta.kicker}
-                              title={room.name}
-                              subtitle={meta.subtitle}
-                              tone={meta.tone}
-                            />
+                    <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-t-[calc(1.5rem-1px)] ${
+                      room.id === 'sharing-room' ? 'bg-[#07170E] card-gold-sheen' : room.id === 'single-room' ? 'bg-gradient-to-br from-[#FAF6EE] via-[#F4EDE0] to-[#EAE0CC]' : 'bg-gradient-to-br from-[#F2E9D8] via-[#EBE0CA] to-[#E2D3B5]'
+                    }`}>
+                      {room.id === 'sharing-room' ? (
+                        <>
+                          <img
+                            src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                            alt="Supplied photograph of twin-bed room with wooden wardrobe, mirror, grey curtains, and two parallel beds at ISHANVI Hostel"
+                            className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
+                          <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none max-w-[calc(100%-24px)] leading-tight text-center">
+                            Supplied Twin-Bed Room Photo
+                          </span>
+                        </>
+                      ) : (
+                        <div className="relative w-full h-full p-5 sm:p-6 flex flex-col justify-between text-left border-b border-[#C5A059]/25">
+                          <div className="flex items-start justify-between gap-3">
+                            <span className="font-serif text-5xl sm:text-6xl leading-none text-[#8C6D2D]/80 tabular-nums select-none">
+                              0{idx + 1}
+                            </span>
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A5B1F] text-right max-w-[140px] leading-snug">
+                              {room.id === 'single-room' ? 'Private Occupancy' : 'Upgraded Category'}
+                            </span>
                           </div>
-                        );
-                      })()}
+
+                          <div className="space-y-2.5">
+                            <p className="font-serif italic text-lg sm:text-xl text-[#102A1C] leading-snug">
+                              {room.id === 'single-room'
+                                ? 'Quiet Focus & Personal Space'
+                                : 'Extra Comfort & Generous Room'}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-2 border-t border-[#102A1C]/12 text-[11px] text-[#3F4A43]">
+                              <span className="font-semibold text-[#102A1C]">{room.occupancy}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{room.id === 'single-room' ? 'Study Desk Ready' : 'Upgraded Layout'}</span>
+                            </div>
+                            <p className="text-[10px] uppercase tracking-[0.12em] text-[#6B5B3A]">
+                              Architectural Preview · Confirm unit on visit
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Card Footer Bar */}
@@ -940,7 +955,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
           </div>
 
           <p className="mt-4 text-center image-source-note">
-            Three accommodation categories available · Visit in person during 9:00 AM – 8:00 PM to view actual room units and furnishings.
+            Supplied twin-bed room photo shown on Double / Sharing only · Single and Premium room units are confirmed in person during 9:00 AM – 8:00 PM visits.
           </p>
         </div>
     </section>

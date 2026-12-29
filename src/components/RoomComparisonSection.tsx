@@ -14,15 +14,8 @@ import {
 import { ROOMS_DATA, HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, GoldRuleDraw, CinematicBackdrop } from './CinematicReveal';
-import { CinematicVideo } from './CinematicVideo';
-import type { VideoSlotId } from '../data/videoManifest';
-
-const ROOM_VIDEO_SLOTS: Partial<Record<string, VideoSlotId>> = {
-  'single-room': 'room-single-real',
-  'double-room': 'room-double-real',
-  'premium-room': 'room-premium-concept',
-};
+import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 const tabPanelVariants = createDirectionalSlideVariants(26);
 
@@ -92,13 +85,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
 
   return (
     <section id="rooms-compare" className="section-space-lg bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
-      <CinematicBackdrop
-        src="/assets/images/room_double_sharing_1793879541459.jpg"
-        tone="ivory"
-        opacityClass="opacity-[0.18]"
-        drift="a"
-        label="Illustrative Concept Background"
-      />
+      <BrandedArchitecturalBackdrop tone="ivory" motif="grid" />
       {/* Decorative ambient aura */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-[#DFB76C]/12 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
@@ -262,35 +249,56 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                   {/* Left Column: Room Photo with Non-Overlapping Badges */}
                   <div className="w-full min-w-0 perspective-stage">
                     <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
-                      <div className="relative z-10 rounded-2xl overflow-hidden shadow-lg border-4 border-[#FAF8F5] aspect-[16/10] max-h-[310px] w-full bg-[#FAF8F5] group card-gold-sheen">
+                      <div className="relative z-10 rounded-2xl overflow-hidden shadow-lg border-4 border-[#FAF8F5] aspect-[16/10] max-h-[310px] w-full bg-[#07170E] group card-gold-sheen">
                         {selectedRoom.image ? (
                           <>
-                            <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
-                              <CinematicVideo
-                                slotId={ROOM_VIDEO_SLOTS[selectedRoom.id]}
-                                posterSrc={selectedRoom.image}
-                                alt={selectedRoom.name}
-                                badge={selectedRoom.badge}
-                                badgePosition="bottom-right"
-                                priority
-                                allowMobileTapToPlay={Boolean(ROOM_VIDEO_SLOTS[selectedRoom.id])}
-                                showPlaybackToggle={Boolean(ROOM_VIDEO_SLOTS[selectedRoom.id])}
-                                className="w-full h-full"
-                                mediaClassName={prefersReduced ? '' : 'animate-bg-drift'}
-                              />
-                            </div>
+                            <img
+                              src={selectedRoom.image}
+                              alt={`Supplied photograph of twin-bed room (${selectedRoom.name}) at ISHANVI Hostel Ambegaon Bk Pune`}
+                              className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                              loading="eager"
+                              decoding="async"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
+                            {selectedRoom.badge && (
+                              <span className="absolute bottom-2.5 right-2.5 z-10 max-w-[calc(100%-20px)] px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none text-center">
+                                {selectedRoom.badge}
+                              </span>
+                            )}
                           </>
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-[#07170E] via-[#102A1C] to-[#0A1E13] flex flex-col items-center justify-center p-6 text-center">
-                            <div className="w-16 h-16 rounded-full bg-[#DFB76C]/12 border border-[#DFB76C]/40 flex items-center justify-center mb-3 shadow-[0_0_20px_rgba(223,183,108,0.16)]">
-                              <Sparkles className="w-7 h-7 text-[#DFB76C]" />
+                          <div
+                            className={`w-full h-full flex flex-col justify-between p-5 sm:p-6 pt-14 sm:pt-14 text-left ${
+                              selectedRoom.id === 'premium-room'
+                                ? 'bg-gradient-to-br from-[#F3E9D4] via-[#EAE0C8] to-[#DDD0B2]'
+                                : 'bg-gradient-to-br from-[#FAF6EE] via-[#F4ECDD] to-[#E9DFC9]'
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-4">
+                              <div>
+                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#856626]">
+                                  {selectedRoom.kicker}
+                                </p>
+                                <p className="font-serif text-2xl sm:text-3xl text-[#102A1C] leading-tight mt-1">
+                                  {selectedRoom.name}
+                                </p>
+                              </div>
+                              <span className="font-serif text-5xl sm:text-6xl leading-none text-[#102A1C]/15 tabular-nums select-none">
+                                {selectedRoom.id === 'premium-room' ? '03' : '01'}
+                              </span>
                             </div>
-                            <p className="font-serif text-xl sm:text-2xl font-bold text-[#DFB76C]">
-                              {selectedRoom.name}
-                            </p>
-                            <p className="text-[11px] uppercase tracking-[0.16em] text-[#EAE3D2]/85 mt-1.5">
-                              Confirm Exact Layout on Campus Visit
-                            </p>
+                            <div className="space-y-2 border-t border-[#102A1C]/15 pt-3">
+                              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-medium text-[#2C3530]">
+                                <span>{selectedRoom.occupancy}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>{selectedRoom.bathroom}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>{selectedRoom.dimensions}</span>
+                              </div>
+                              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#856626]">
+                                Architectural Specification · Confirm unit on visit
+                              </p>
+                            </div>
                           </div>
                         )}
                         <div className="absolute top-2.5 left-2.5 max-w-[calc(100%-20px)] bg-[#102A1C]/90 backdrop-blur-md px-2.5 sm:px-3 py-1 rounded-full text-white text-[10px] sm:text-xs font-semibold border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md">
@@ -416,21 +424,49 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                         : 'border-[#E2D9C8] shadow-md hover:border-[#DFB76C]/80 hover:shadow-lg'
                     }`}
                   >
-                    <div className="relative aspect-[16/10] bg-[#FAF8F5] overflow-hidden">
-                      <img
-                        src={room.image}
-                        alt={room.name}
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      {room.badge && (
-                        <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7]">
-                          {room.badge}
-                        </span>
+                    <div className="relative aspect-[16/10] bg-[#07170E] overflow-hidden">
+                      {room.image ? (
+                        <>
+                          <img
+                            src={room.image}
+                            alt={`Supplied photograph of twin-bed room (${room.name}) at ISHANVI Hostel`}
+                            className="w-full h-full object-cover object-center"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          {room.badge && (
+                            <span className="absolute top-2.5 right-2.5 max-w-[calc(100%-20px)] px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] text-center">
+                              {room.badge}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <div
+                          className={`w-full h-full flex flex-col justify-between p-4 pb-11 text-left ${
+                            room.id === 'premium-room'
+                              ? 'bg-gradient-to-br from-[#F3E9D4] via-[#EAE0C8] to-[#DDD0B2]'
+                              : 'bg-gradient-to-br from-[#FAF6EE] via-[#F4ECDD] to-[#E9DFC9]'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#856626]">
+                              {room.tagline}
+                            </p>
+                            <span className="font-serif text-4xl leading-none text-[#102A1C]/15 tabular-nums select-none">
+                              0{idx + 1}
+                            </span>
+                          </div>
+                          <div className="border-t border-[#102A1C]/15 pt-2">
+                            <p className="text-[11px] font-semibold text-[#102A1C]">
+                              Architectural Preview
+                            </p>
+                            <p className="text-[10px] text-[#5B6676]">
+                              Confirm exact unit on visit
+                            </p>
+                          </div>
+                        </div>
                       )}
-                      <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#102A1C]/90 text-[10px] font-mono font-bold text-[#DFB76C]">
+                      <span className="absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#102A1C]/90 border border-[#DFB76C]/30 text-[10px] font-mono font-bold text-[#DFB76C]">
                         0{idx + 1}
                       </span>
                     </div>

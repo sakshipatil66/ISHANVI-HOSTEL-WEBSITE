@@ -2,7 +2,8 @@ import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
-import { ParallaxFrame, MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 export const EditorialInterlude: React.FC = () => {
   const prefersReduced = useReducedMotion();
@@ -17,17 +18,8 @@ export const EditorialInterlude: React.FC = () => {
     <section id="about-promise" className="relative py-9 sm:py-12 lg:py-14 bg-[#102A1C] text-white overflow-hidden scroll-mt-24">
       {/* Branded Forest-Green & Gold Atmospheric Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <ParallaxFrame className="absolute inset-0 w-full h-full" offset={22}>
-          <img
-            src="/assets/images/community_terrace_hd_1793946912508.jpg"
-            alt=""
-            aria-hidden="true"
-            className={`w-full h-full object-cover object-center opacity-28 ${prefersReduced ? '' : 'animate-bg-drift'}`}
-            loading="lazy"
-            decoding="async"
-          />
-        </ParallaxFrame>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/90 via-[#102A1C]/82 to-[#0A1E13]/90" />
+        <BrandedArchitecturalBackdrop tone="emerald" motif="compass" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/90 via-[#102A1C]/78 to-[#0A1E13]/90" />
         <div
           style={{
             background:
@@ -38,9 +30,6 @@ export const EditorialInterlude: React.FC = () => {
         <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full border border-[#DFB76C]/15" />
         <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full border border-[#DFB76C]/12" />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-[#DFB76C]/12 rounded-full blur-3xl animate-float-ambient" />
-        <span className="absolute bottom-2 right-3 sm:bottom-3 sm:right-4 max-w-[calc(100%-24px)] text-right text-[10px] leading-tight uppercase tracking-[0.09em] sm:tracking-[0.12em] text-white/75">
-          Illustrative Concept Background
-        </span>
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-7">
