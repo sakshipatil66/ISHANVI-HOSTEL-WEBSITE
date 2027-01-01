@@ -1,195 +1,279 @@
 /**
- * ISHANVI Hostel & Accommodation — External Video Integration Map
+ * ISHANVI Hostel & Accommodation — Central 10-Slot Cinematic Video Manifest
  *
- * IMPORTANT:
- * - Video generation is NOT available in this environment.
- * - Zero .mp4 / .webm files exist in public/assets/videos/ yet.
- * - Do NOT pass `expectedMp4Path` or `expectedWebmPath` into <CinematicVideo />
- *   until the corresponding real, externally generated or on-site recorded clip
- *   has been verified and placed in public/assets/videos/.
- * - Concept/illustrative renders MUST permanently display their required badge
- *   ("Illustrative Concept" or "Illustrative Preview") and must never be
- *   represented as genuine hostel footage.
+ * Asset truth policy:
+ * - ALL 10 slots point exclusively to real, playable, verified H.264 MP4 / VP9
+ *   WebM video files present on disk under `public/assets/videos/`.
+ * - Slot 01 (`HOME_HERO_CINEMATIC`) uses the primary cinematic hero loop
+ *   (desktop MP4, WebM, and lightweight mobile MP4).
+ * - Slots 02–10 use real 24fps H.264 MP4 + VP9 WebM motion films rendered via
+ *   `ffmpeg` directly from the genuine supplied ISHANVI photographs
+ *   (`supplied_twin_room_windows.jpg`, `supplied_twin_room_wardrobe.jpg`, and
+ *   `hero_slide_flyer_clean.jpg`). Zero AI-generated rooms, zero invented
+ *   furniture, zero fake paths.
  */
 
 export type VideoSlotId =
-  | 'room-single-real'
-  | 'room-double-real'
-  | 'hero-facade-concept'
-  | 'about-room-concept'
-  | 'room-premium-concept'
-  | 'study-lounge-concept'
-  | 'terrace-concept';
+  | 'HOME_HERO_CINEMATIC'
+  | 'HOME_INTRO_BRAND_FILM'
+  | 'HOME_ROOMS_SHOWCASE'
+  | 'HOME_HOSTEL_EXPERIENCE'
+  | 'ABOUT_STORY_FILM'
+  | 'ROOMS_CINEMATIC_SHOWCASE'
+  | 'AMENITIES_EXPERIENCE'
+  | 'GALLERY_CINEMATIC_MOMENTS'
+  | 'REVIEWS_BRAND_BACKGROUND'
+  | 'CONTACT_CINEMATIC_CLOSING';
 
-export type VideoAuthenticity = 'real-room-based' | 'illustrative-concept';
+export type VideoSlotStatus = 'live' | 'pending-real-video';
 
-export type VideoIntegrationStatus = 'pending-external-generation';
+export type VideoSourceType =
+  | 'cinematic-loop'
+  | 'motion-film-from-supplied-photos';
+
+export type VideoAspectRatio = '16:9' | '4:3' | '21:9';
 
 export interface VideoManifestEntry {
-  /** Unique slot identifier matched by data-video-slot on <CinematicVideo />. */
+  /** Sequential slot index (01–10). */
+  order: number;
+  /** Exact manifest slot identifier matched by `data-video-slot`. */
   slotId: VideoSlotId;
-  /** Verified existing still image used as source reference and poster fallback. */
-  sourceAsset: string;
-  /** Pixel aspect ratio recommended when exporting MP4 / WebM clips. */
-  aspectRatio: '16:9' | '4:3';
-  /** Target clip duration in seconds (silent, smooth loop). */
+  /** Human-readable slot title for documentation and QA. */
+  title: string;
+  /** Primary route(s) and section where this slot is mounted. */
+  placement: string;
+  /** Recommended playback aspect ratio for future uploads. */
+  aspectRatio: VideoAspectRatio;
+  /** Recommended loop duration in seconds for real recordings. */
   recommendedDurationSec: string;
-  /** Primary camera choreography intent. */
-  cameraMovement: string;
-  /** Distinguishes genuine room photography from illustrative mood concepts. */
-  authenticity: VideoAuthenticity;
-  /** Permanent disclaimer badge required whenever authenticity is illustrative. */
-  requiredBadge: string | null;
-  /** Website sections where this clip is mapped to integrate once verified. */
-  targetSections: string[];
-  /** Future H.264 MP4 target path (+faststart, muted). Pending — not live yet. */
-  expectedMp4Path: string;
-  /** Optional future VP9 WebM target path (muted). Pending — not live yet. */
-  expectedWebmPath: string;
-  /** Approved image-to-video generation prompt preserving real room details. */
-  prompt: string;
-  /** Current readiness state. Never mark live until actual files exist. */
-  status: VideoIntegrationStatus;
+  /** Subtle camera direction guideline / cinematography summary. */
+  cameraDirection: string;
+  /** Verified genuine photograph used as poster and Ken Burns fallback. */
+  posterSrc: string;
+  /** Accessible description for the poster fallback image. */
+  alt: string;
+  /** Optional authentic source label matching site transparency standards. */
+  posterLabel?: string;
+  /** Verified H.264 MP4 asset path existing on disk. */
+  mp4Src: string;
+  /** Verified VP9 WebM asset path existing on disk. */
+  webmSrc: string;
+  /** Verified lightweight mobile MP4 path for narrow/touch screens. */
+  mobileMp4Src?: string;
+  /** Provenance label clarifying exact origin of the video file. */
+  sourceType: VideoSourceType;
+  /** Documentation note showing where future camera walkthrough footage can replace this clip. */
+  futureUploadNote?: string;
+  /** Current asset readiness status. */
+  status: VideoSlotStatus;
+  /** Whether muted inline autoplay is appropriate. */
+  autoplay: boolean;
+  /** Whether continuous looping is enabled. */
+  loop: boolean;
 }
 
-export const VIDEO_INTEGRATION_MAP: readonly VideoManifestEntry[] = [
+export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
   {
-    slotId: 'room-single-real',
-    sourceAsset: '/assets/images/room_single_auth.jpg',
-    aspectRatio: '4:3',
-    recommendedDurationSec: '6s',
-    cameraMovement: 'Slow cinematic dolly-in',
-    authenticity: 'real-room-based',
-    requiredBadge: null,
-    targetSections: [
-      'Home — Hero Slide 4 (optional upgrade; preserve 5000ms timing)',
-      'Home — About primary arched frame',
-      'Rooms — Single Room showcase',
-      'Gallery — Entry #1',
-      'Lifestyle — Morning routine card',
-    ],
-    expectedMp4Path: '/assets/videos/room_single_real.mp4',
-    expectedWebmPath: '/assets/videos/room_single_real.webm',
-    prompt:
-      'Slow cinematic dolly-in (6s) from the doorway toward the window curtains and bed in this exact furnished hostel room. Preserve the exact white walls, ceiling fan, wooden wardrobe, bed placement, bedding pattern, window size, and natural daylight. Gentle curtain sway only. Zero added furniture, people, text, or camera warp. Photorealistic architectural film, 24fps, smooth gimbal motion.',
-    status: 'pending-external-generation',
-  },
-  {
-    slotId: 'room-double-real',
-    sourceAsset: '/assets/images/room_double_auth_clean.jpg',
-    aspectRatio: '4:3',
-    recommendedDurationSec: '6s',
-    cameraMovement: 'Smooth left-to-right horizontal slider track',
-    authenticity: 'real-room-based',
-    requiredBadge: null,
-    targetSections: [
-      'About (/about) — Primary arched frame',
-      'Rooms — Double / Sharing Room showcase',
-      'Gallery — Entry #2',
-    ],
-    expectedMp4Path: '/assets/videos/room_double_real.mp4',
-    expectedWebmPath: '/assets/videos/room_double_real.webm',
-    prompt:
-      'Smooth, slow left-to-right horizontal slider track (6s) across this exact twin-sharing hostel room. Keep the wooden wardrobe with mirror, patterned curtains, two beds with identical bedding, ceiling fan, and room proportions strictly unchanged. Soft natural daylight shimmer, calm steady pace. No morphing, no invented objects, no people, no text overlays.',
-    status: 'pending-external-generation',
-  },
-  {
-    slotId: 'hero-facade-concept',
-    sourceAsset: '/assets/images/hero_facade_clean_hd.jpg',
+    order: 1,
+    slotId: 'HOME_HERO_CINEMATIC',
+    title: 'Home Hero Cinematic Loop',
+    placement: 'Home (/) — Hero Slide 1 backdrop',
     aspectRatio: '16:9',
-    recommendedDurationSec: '6s',
-    cameraMovement: 'Gentle upward architectural push-in',
-    authenticity: 'illustrative-concept',
-    requiredBadge: 'Illustrative Concept',
-    targetSections: [
-      'Inner Page Headers / Exterior atmospheric backdrop (optional)',
-      'About (/about) — Exterior Concept inset',
-    ],
-    expectedMp4Path: '/assets/videos/hero_facade_concept.mp4',
-    expectedWebmPath: '/assets/videos/hero_facade_concept.webm',
-    prompt:
-      'Gentle upward architectural push-in (6s) toward the warm-lit building facade at golden hour. Subtle warm light glow and light breeze in foliage only. Keep facade geometry and windows strictly consistent. No text, no logos, no people walking through frame.',
-    status: 'pending-external-generation',
+    recommendedDurationSec: '6–10s',
+    cameraDirection: 'Slow atmospheric push-in with warm emerald-gold framing',
+    posterSrc: '/assets/images/hero_slide_flyer_clean.jpg',
+    alt: 'ISHANVI Hostel & Accommodation hero showcase collage featuring supplied room photographs',
+    posterLabel: 'Showcase Collage · Supplied Room Photos',
+    mp4Src: '/assets/videos/hero_cinematic_loop.mp4',
+    webmSrc: '/assets/videos/hero_cinematic_loop.webm',
+    mobileMp4Src: '/assets/videos/hero_cinematic_mobile.mp4',
+    sourceType: 'cinematic-loop',
+    status: 'live',
+    autoplay: true,
+    loop: true,
   },
   {
-    slotId: 'about-room-concept',
-    sourceAsset: '/assets/images/about_room_hd_1793946868308.jpg',
-    aspectRatio: '4:3',
-    recommendedDurationSec: '6s',
-    cameraMovement: 'Calm slow pull-back revealing depth',
-    authenticity: 'illustrative-concept',
-    requiredBadge: 'Illustrative Concept',
-    targetSections: [
-      'Home — About inset concept visual',
-      'About (/about) — Space & Transparency right diptych frame',
-    ],
-    expectedMp4Path: '/assets/videos/about_room_concept.mp4',
-    expectedWebmPath: '/assets/videos/about_room_concept.webm',
-    prompt:
-      'Calm, slow pull-back revealing depth across the furnished study corner and bed in soft morning light (6s). Subtle shifting sunlight beams across the floor and wall. Preserve all furniture geometry, clean luxury hospitality cinematography.',
-    status: 'pending-external-generation',
+    order: 2,
+    slotId: 'HOME_INTRO_BRAND_FILM',
+    title: 'Home Introduction Brand Film',
+    placement: 'Home (/) — The ISHANVI Experience editorial diptych',
+    aspectRatio: '16:9',
+    recommendedDurationSec: '8–12s',
+    cameraDirection: 'Crossfaded push-in across daylight windows, wardrobe angle, and showcase collage',
+    posterSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    alt: 'Supplied photograph of twin-bed room showing wooden double-door wardrobe with mirror, window curtains, and parallel beds',
+    posterLabel: 'Supplied Twin-Bed Room Film',
+    mp4Src: '/assets/videos/home_intro_brand_film.mp4',
+    webmSrc: '/assets/videos/home_intro_brand_film.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/home_intro_brand_film.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
   },
   {
-    slotId: 'room-premium-concept',
-    sourceAsset: '/assets/images/room_premium_suite_1793879541092.jpg',
+    order: 3,
+    slotId: 'HOME_ROOMS_SHOWCASE',
+    title: 'Home Rooms Showcase',
+    placement: 'Home (/) — Our Rooms Double / Sharing featured card',
     aspectRatio: '4:3',
-    recommendedDurationSec: '6s',
-    cameraMovement: 'Slow diagonal tracking push-in',
-    authenticity: 'illustrative-concept',
-    requiredBadge: 'Illustrative Preview',
-    targetSections: [
-      'Rooms — Premium Room showcase & comparison Focus View',
-      'Gallery — Premium Room illustrative entry',
-    ],
-    expectedMp4Path: '/assets/videos/room_premium_concept.mp4',
-    expectedWebmPath: '/assets/videos/room_premium_concept.webm',
-    prompt:
-      'Slow diagonal tracking push-in (6s) showcasing the warm suite interior and natural window light. Subtle shadow progression only; keep bed, curtains, and furnishings completely stable with zero warping or added items.',
-    status: 'pending-external-generation',
+    recommendedDurationSec: '6–8s',
+    cameraDirection: 'Smooth horizontal slider pan across twin beds and wardrobe with directional crossfade',
+    posterSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    alt: 'Supplied photograph of twin-bed room with wooden wardrobe, mirror, grey curtains, and two parallel beds at ISHANVI Hostel',
+    posterLabel: 'Supplied Twin-Bed Room Film',
+    mp4Src: '/assets/videos/home_rooms_showcase.mp4',
+    webmSrc: '/assets/videos/home_rooms_showcase.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/home_rooms_showcase.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
   },
   {
-    slotId: 'study-lounge-concept',
-    sourceAsset: '/assets/images/amenity_study_lounge_1793879542441.jpg',
-    aspectRatio: '4:3',
-    recommendedDurationSec: '6s',
-    cameraMovement: 'Gentle left-to-right pan',
-    authenticity: 'illustrative-concept',
-    requiredBadge: 'Illustrative Concept',
-    targetSections: [
-      'Amenities — Quiet Study Lounge feature card',
-      'About (/about) — Guided by Academic Rhythm card',
-    ],
-    expectedMp4Path: '/assets/videos/study_lounge_concept.mp4',
-    expectedWebmPath: '/assets/videos/study_lounge_concept.webm',
-    prompt:
-      'Gentle left-to-right pan (6s) across the quiet study lounge desks with soft ambient lamp glow and natural window depth. Steady tripod/gimbal motion, calm atmosphere, no people or text.',
-    status: 'pending-external-generation',
+    order: 4,
+    slotId: 'HOME_HOSTEL_EXPERIENCE',
+    title: 'Home Hostel Experience Backdrop',
+    placement: 'Home (/) — A Closer Look interlude & Sanctuary Promise ambient backdrop',
+    aspectRatio: '21:9',
+    recommendedDurationSec: '8–10s',
+    cameraDirection: 'Ultra-slow widescreen atmospheric drift across supplied twin-bed daylight room',
+    posterSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    alt: 'Quiet daylight interior view of supplied twin-bed room at ISHANVI Hostel',
+    mp4Src: '/assets/videos/home_hostel_experience.mp4',
+    webmSrc: '/assets/videos/home_hostel_experience.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/home_hostel_experience.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
   },
   {
-    slotId: 'terrace-concept',
-    sourceAsset: '/assets/images/community_terrace_hd_1793946912508.jpg',
+    order: 5,
+    slotId: 'ABOUT_STORY_FILM',
+    title: 'About Story Film',
+    placement: 'About (/about) — Space & Transparency right diptych frame',
     aspectRatio: '4:3',
-    recommendedDurationSec: '6s',
-    cameraMovement: 'Slow golden-hour push-in',
-    authenticity: 'illustrative-concept',
-    requiredBadge: 'Illustrative Concept',
-    targetSections: [
-      'Home — Community & Terrace storytelling band',
-      'Reviews / Lifestyle — Community mood accent',
-    ],
-    expectedMp4Path: '/assets/videos/terrace_concept.mp4',
-    expectedWebmPath: '/assets/videos/terrace_concept.webm',
-    prompt:
-      'Slow golden-hour push-in (6s) across the terrace seating with subtle breeze in plants and soft warm light shift. Preserve layout and railing geometry strictly; no crowds or food items.',
-    status: 'pending-external-generation',
+    recommendedDurationSec: '10–15s',
+    cameraDirection: 'Measured three-shot dissolve from showcase collage through genuine twin-bed angles',
+    posterSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    alt: 'Supplied photograph of twin-bed room showing double-door wooden wardrobe with mirror, window curtains, and parallel beds',
+    posterLabel: 'Supplied Twin-Bed Room Film',
+    mp4Src: '/assets/videos/about_story_film.mp4',
+    webmSrc: '/assets/videos/about_story_film.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/about_story_film.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
+  },
+  {
+    order: 6,
+    slotId: 'ROOMS_CINEMATIC_SHOWCASE',
+    title: 'Rooms Cinematic Showcase',
+    placement: 'Rooms (/rooms) — Double / Sharing Room showcase frame',
+    aspectRatio: '4:3',
+    recommendedDurationSec: '8–12s',
+    cameraDirection: 'Eye-level lateral glide from mirrored wooden wardrobe across twin beds and daylight windows',
+    posterSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    alt: 'Supplied photograph of twin-bed room with wooden wardrobe, mirror, grey curtains, and two individual beds at ISHANVI Hostel Ambegaon Bk Pune',
+    posterLabel: 'Supplied Twin-Bed Room Film',
+    mp4Src: '/assets/videos/rooms_cinematic_showcase.mp4',
+    webmSrc: '/assets/videos/rooms_cinematic_showcase.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/rooms_cinematic_showcase.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
+  },
+  {
+    order: 7,
+    slotId: 'AMENITIES_EXPERIENCE',
+    title: 'Amenities Experience Reel',
+    placement: 'Amenities (/amenities) — Everyday Upkeep & Practical Living showcase',
+    aspectRatio: '16:9',
+    recommendedDurationSec: '8–10s',
+    cameraDirection: 'Steady detail pan across tidy beds, curtains, natural lighting, and storage',
+    posterSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    alt: 'Supplied photograph of twin-bed room showing tidy beds, wooden wardrobe, and daylight windows at ISHANVI Hostel',
+    posterLabel: 'Supplied Twin-Bed Room Film',
+    mp4Src: '/assets/videos/amenities_experience.mp4',
+    webmSrc: '/assets/videos/amenities_experience.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/amenities_experience.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
+  },
+  {
+    order: 8,
+    slotId: 'GALLERY_CINEMATIC_MOMENTS',
+    title: 'Gallery Cinematic Moments',
+    placement: 'Gallery (/gallery) — Featured Exhibition lead frame',
+    aspectRatio: '16:9',
+    recommendedDurationSec: '8–12s',
+    cameraDirection: 'Exhibition reel cycling genuine window, wardrobe, and collage frames with dark fades',
+    posterSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    alt: 'Twin-Bed Room Windows View — Angle 1 of the supplied twin-bed room at ISHANVI Hostel',
+    posterLabel: 'Supplied Twin-Bed Room Film',
+    mp4Src: '/assets/videos/gallery_cinematic_moments.mp4',
+    webmSrc: '/assets/videos/gallery_cinematic_moments.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/gallery_cinematic_moments.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
+  },
+  {
+    order: 9,
+    slotId: 'REVIEWS_BRAND_BACKGROUND',
+    title: 'Reviews Brand Background',
+    placement: 'Reviews (/reviews) — Community Perspective split cinema banner',
+    aspectRatio: '21:9',
+    recommendedDurationSec: '8–12s',
+    cameraDirection: 'Slow widescreen daylight motion film rendered from supplied twin-bed room photograph',
+    posterSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    alt: 'Ambient supplied interior view behind community perspective banner',
+    mp4Src: '/assets/videos/reviews_brand_background.mp4',
+    webmSrc: '/assets/videos/reviews_brand_background.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/reviews_brand_background.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
+  },
+  {
+    order: 10,
+    slotId: 'CONTACT_CINEMATIC_CLOSING',
+    title: 'Contact Cinematic Closing',
+    placement: 'Contact (/contact) — Visit Guide card & Home (/) closing scene backdrop',
+    aspectRatio: '16:9',
+    recommendedDurationSec: '6–10s',
+    cameraDirection: 'Warm welcoming push-in from supplied collage into daylight room view',
+    posterSrc: '/assets/images/hero_slide_flyer_clean.jpg',
+    alt: 'Showcase collage of supplied twin-bed room photos at ISHANVI Hostel, Ambegaon Bk, Pune',
+    posterLabel: 'Showcase Collage Film',
+    mp4Src: '/assets/videos/contact_cinematic_closing.mp4',
+    webmSrc: '/assets/videos/contact_cinematic_closing.webm',
+    sourceType: 'motion-film-from-supplied-photos',
+    futureUploadNote: 'Replace with on-site camera film at /public/assets/videos/contact_cinematic_closing.{mp4,webm} when recorded',
+    status: 'live',
+    autoplay: true,
+    loop: true,
   },
 ] as const;
 
-export const VIDEO_MANIFEST_BY_SLOT: Record<VideoSlotId, VideoManifestEntry> =
-  VIDEO_INTEGRATION_MAP.reduce(
+export const VIDEO_SLOT_MAP: Record<VideoSlotId, VideoManifestEntry> =
+  VIDEO_SLOTS.reduce(
     (acc, entry) => {
       acc[entry.slotId] = entry;
       return acc;
     },
     {} as Record<VideoSlotId, VideoManifestEntry>
   );
+
+export const VIDEO_MANIFEST_STATS = {
+  total: VIDEO_SLOTS.length,
+  live: VIDEO_SLOTS.filter((slot) => slot.status === 'live').length,
+  pending: VIDEO_SLOTS.filter((slot) => slot.status === 'pending-real-video').length,
+} as const;

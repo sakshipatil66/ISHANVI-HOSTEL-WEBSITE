@@ -5,11 +5,7 @@ import { DAILY_LIFESTYLE_TIMELINE } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { TiltCard } from './TiltCard';
 import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
-import {
-  BrandedArchitecturalBackdrop,
-  BrandedArchitecturalPanel,
-  type ArchitecturalMotif,
-} from './BrandedArchitecturalPanel';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 const stageSlideVariants = createDirectionalSlideVariants(24);
 
@@ -41,10 +37,41 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
 
   const currentItem = DAILY_LIFESTYLE_TIMELINE[activeStep];
 
-  const STEP_MOTIFS: ArchitecturalMotif[] = ['arch', 'grid', 'horizon', 'compass'];
-  const STEP_TONES: Array<'emerald' | 'deep'> = ['emerald', 'deep', 'emerald', 'deep'];
-  const STEP_ICONS = [Sun, BookOpen, Users, Moon];
-  const ActiveIcon = STEP_ICONS[activeStep] ?? Sun;
+  const STEP_MEDIA = [
+    {
+      src: '/assets/images/supplied_twin_room_windows.jpg',
+      alt: 'Supplied photograph of sunlit twin-bed room with wooden wardrobe and two curtained windows',
+      position: 'object-center',
+      filter: '',
+      scrim: 'from-[#07170E]/60 via-transparent to-[#07170E]/18',
+      badge: 'Supplied Twin-Bed Room · Daylight',
+    },
+    {
+      src: '/assets/images/supplied_twin_room_windows.jpg',
+      alt: 'Representative daylight corner angle of supplied twin-bed room for quiet study focus',
+      position: 'object-[85%_center]',
+      filter: 'saturate-[0.95] contrast-[1.03]',
+      scrim: 'from-[#07170E]/68 via-[#102A1C]/16 to-[#07170E]/20',
+      badge: 'Representative Daylight Angle',
+    },
+    {
+      src: '/assets/images/hero_slide_flyer_clean.jpg',
+      alt: 'ISHANVI Hostel supplied showcase collage framed for evening balance; confirm shared lounge on visit',
+      position: 'object-[76%_center]',
+      filter: 'brightness-[0.96] contrast-[1.04]',
+      scrim: 'from-[#07170E]/72 via-[#102A1C]/18 to-[#07170E]/22',
+      badge: 'Showcase Collage · Supplied Room Photos',
+    },
+    {
+      src: '/assets/images/supplied_twin_room_wardrobe.jpg',
+      alt: 'Representative twilight-graded view of supplied twin-bed room wardrobe and curtains for quiet hours',
+      position: 'object-center',
+      filter: 'brightness-[0.72] contrast-[1.06] saturate-[0.88]',
+      scrim: 'from-[#07170E]/82 via-[#102A1C]/28 to-[#07170E]/34',
+      badge: 'Representative Room View · Quiet Hours',
+    },
+  ];
+  const activeMedia = STEP_MEDIA[activeStep] ?? STEP_MEDIA[0];
 
   return (
     <section id={sectionId} className="section-space bg-[#FDFBF7] relative overflow-hidden scroll-mt-24">
@@ -81,11 +108,11 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
 
         {/* Interactive Story Container */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center">
-          {/* Left Column: Interactive Timeline Steps with Vertical Gold Rail */}
-          <div className="lg:col-span-5 relative space-y-2.5 lg:pl-5">
+          {/* Left Column: Interactive Timeline Chapters with Vertical Gold Rail */}
+          <div className="lg:col-span-5 relative lg:pl-7">
             <span
               aria-hidden="true"
-              className="hidden lg:block absolute left-1.5 top-4 bottom-4 w-[2px] bg-[#DFB76C]/22 rounded-full"
+              className="hidden lg:block absolute left-1.5 top-3 bottom-3 w-[2px] bg-[#DFB76C]/22 rounded-full"
             />
             <motion.span
               aria-hidden="true"
@@ -94,70 +121,64 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
               }}
               transition={prefersReduced ? { duration: 0 } : { duration: 0.45, ease: LUXURY_EASE }}
               style={{ transformOrigin: 'top center' }}
-              className="hidden lg:block absolute left-1.5 top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#DFB76C] to-[#856626] rounded-full shadow-[0_0_8px_rgba(223,183,108,0.45)]"
+              className="hidden lg:block absolute left-1.5 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#DFB76C] to-[#856626] rounded-full shadow-[0_0_8px_rgba(223,183,108,0.45)]"
             />
-            {DAILY_LIFESTYLE_TIMELINE.map((step, idx) => {
-              const isActive = activeStep === idx;
-              return (
-                <motion.button
-                  key={idx}
-                  type="button"
-                  aria-pressed={isActive}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.45, delay: idx * 0.07, ease: LUXURY_EASE }}
-                  whileHover={{ x: 4 }}
-                  whileTap={{ scale: 0.99 }}
-                  onClick={() => {
-                    setDirection(idx >= activeStep ? 1 : -1);
-                    setActiveStep(idx);
-                  }}
-                  className={`w-full text-center p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col items-center gap-2 relative overflow-hidden ${
-                    isActive
-                      ? 'bg-white border-[#102A1C] shadow-lg ring-1 ring-[#102A1C]/15 sm:scale-[1.01]'
-                      : 'bg-[#FAF8F5] border-[#EFEAE1] hover:bg-white hover:border-[#DFB76C]/60'
-                  }`}
-                >
-                  {/* Active Indicator bar */}
-                  {isActive && (
-                    <motion.div
-                      layoutId={prefersReduced ? undefined : 'activeTimelineBar'}
-                      transition={prefersReduced ? { duration: 0 } : { duration: 0.35, ease: LUXURY_EASE }}
-                      className="absolute inset-x-0 top-0 h-1 bg-[#102A1C]"
-                    />
-                  )}
-
-                  <div
-                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                      isActive ? 'bg-[#102A1C] text-[#DFB76C] shadow-md' : 'bg-[#F4EFE6] text-[#4A5568]'
+            <div className="divide-y divide-[#DFD6C3] border-y border-[#DFD6C3]">
+              {DAILY_LIFESTYLE_TIMELINE.map((step, idx) => {
+                const isActive = activeStep === idx;
+                return (
+                  <motion.button
+                    key={idx}
+                    type="button"
+                    aria-pressed={isActive}
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={VIEWPORT_CONFIG}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: LUXURY_EASE }}
+                    onClick={() => {
+                      setDirection(idx >= activeStep ? 1 : -1);
+                      setActiveStep(idx);
+                    }}
+                    className={`w-full text-left py-4 px-3 sm:px-4 transition-colors cursor-pointer flex items-start gap-3.5 relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-inset ${
+                      isActive ? 'bg-[#102A1C]/[0.04]' : 'hover:bg-[#F4EFE6]/60'
                     }`}
                   >
-                    {getStepIcon(idx)}
-                  </div>
+                    {isActive && (
+                      <motion.div
+                        layoutId={prefersReduced ? undefined : 'activeTimelineBar'}
+                        transition={prefersReduced ? { duration: 0 } : { duration: 0.35, ease: LUXURY_EASE }}
+                        className="absolute inset-y-0 left-0 w-[3px] bg-[#102A1C]"
+                      />
+                    )}
 
-                  <div className="w-full min-w-0">
-                    <div className="flex flex-wrap items-center justify-center gap-2">
-                      <div className="flex items-center gap-1.5">
-                        {isActive && (
-                          <span className="w-2 h-2 rounded-full bg-[#DFB76C] ring-4 ring-[#DFB76C]/20 shrink-0" />
-                        )}
-                        <span className="text-xs font-bold text-[#856626] uppercase tracking-wider tabular-nums">
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors mt-0.5 ${
+                        isActive
+                          ? 'bg-[#102A1C] text-[#DFB76C] shadow-sm'
+                          : 'bg-[#F4EFE6] text-[#102A1C] border border-[#DFD6C3]'
+                      }`}
+                    >
+                      {getStepIcon(idx)}
+                    </div>
+
+                    <div className="w-full min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold text-[#856626] uppercase tracking-[0.14em] tabular-nums">
                           {step.time}
                         </span>
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5B6676]">
+                          {step.tag}
+                        </span>
                       </div>
-                      <span className="text-[11px] font-bold text-[#102A1C] bg-[#FAF8F5] px-2.5 py-0.5 rounded-full border border-[#E2D9C8] whitespace-nowrap">
-                        {step.tag}
-                      </span>
+                      <h3 className={`heading-card text-sm sm:text-base mt-1 transition-colors ${isActive ? 'text-[#102A1C]' : 'text-[#2D3748]'}`}>
+                        {step.title}
+                      </h3>
+                      <p className="text-body-sm text-[#4B5563] mt-0.5 line-clamp-2">{step.subtitle}</p>
                     </div>
-                    <h3 className="heading-card text-sm sm:text-base text-[#102A1C] mt-1">
-                      {step.title}
-                    </h3>
-                    <p className="text-body-sm text-[#4B5563] mt-0.5 line-clamp-2">{step.subtitle}</p>
-                  </div>
-                </motion.button>
-              );
-            })}
+                  </motion.button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Right Column: Visual Stage of the Moment */}
@@ -178,66 +199,49 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
                   animate={prefersReduced ? { opacity: 1 } : 'center'}
                   exit={prefersReduced ? { opacity: 0 } : 'exit'}
                   transition={prefersReduced ? { duration: 0.01 } : undefined}
-                  className="space-y-4 sm:space-y-5 text-center"
+                  className="space-y-4 sm:space-y-5 text-left"
                 >
                   <div className="relative rounded-2xl overflow-hidden aspect-[16/10] max-h-[290px] w-full bg-[#07170E] group">
-                    {activeStep === 0 ? (
-                      <>
-                        <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
-                          <img
-                            src="/assets/images/supplied_twin_room_windows.jpg"
-                            alt="Supplied photograph of sunlit twin-bed room with wooden wardrobe and two curtained windows"
-                            className="w-full h-full object-cover object-center"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/55 via-transparent to-transparent pointer-events-none" />
-                      </>
-                    ) : (
-                      <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.02]">
-                        <BrandedArchitecturalPanel
-                          motif={STEP_MOTIFS[activeStep] ?? 'arch'}
-                          Icon={ActiveIcon}
-                          kicker={currentItem.tag}
-                          subtitle="Confirm available spaces during your campus visit"
-                          tone={STEP_TONES[activeStep] ?? 'emerald'}
-                          className="pt-12"
-                        />
-                      </div>
-                    )}
+                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
+                      <img
+                        src={activeMedia.src}
+                        alt={activeMedia.alt}
+                        className={`w-full h-full object-cover ${activeMedia.position} ${activeMedia.filter}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className={`absolute inset-0 bg-gradient-to-t ${activeMedia.scrim} pointer-events-none`} />
                     {/* Non-overlapping responsive top badge row */}
                     <div className="absolute inset-x-2.5 top-2.5 sm:inset-x-4 sm:top-4 z-10 flex flex-wrap items-start justify-between gap-1.5 pointer-events-none">
                       <div className="bg-[#102A1C]/90 backdrop-blur-md text-white text-[10px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md max-w-full">
                         <Sparkles className="w-3 h-3 text-[#DFB76C] shrink-0" />
                         <span className="truncate">{currentItem.time} · {currentItem.tag}</span>
                       </div>
-                      {activeStep === 0 && (
-                        <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm whitespace-nowrap">
-                          Supplied Twin-Bed Room Photo
-                        </span>
-                      )}
+                      <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm whitespace-nowrap">
+                        {activeMedia.badge}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="space-y-1.5 text-center">
-                    <h3 className="heading-card text-[#102A1C] text-lg sm:text-xl">
-                      {currentItem.title}
-                    </h3>
+                  <div className="space-y-1.5 text-left px-1">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="heading-card text-[#102A1C] text-lg sm:text-xl">
+                        {currentItem.title}
+                      </h3>
+                      <span className="font-serif text-sm font-semibold text-[#856626] tabular-nums shrink-0">
+                        0{activeStep + 1} / 0{DAILY_LIFESTYLE_TIMELINE.length}
+                      </span>
+                    </div>
                     <p className="text-body-sm font-bold text-[#856626]">{currentItem.subtitle}</p>
-                    <p className="text-lead text-[#2D3748] pt-0.5 font-normal mx-auto">
+                    <p className="text-lead text-[#2D3748] pt-0.5 font-normal">
                       {currentItem.description}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#EFEAE1] flex flex-wrap items-center justify-center gap-3 text-xs text-[#4A5568]">
-                    <div className="flex items-center justify-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#856626] shrink-0" />
-                      <span className="font-medium text-[#2D3748]">Please confirm housekeeping and laundry arrangements during your visit</span>
-                    </div>
-                    <span className="font-bold text-[#102A1C] tabular-nums bg-[#FAF8F5] px-2.5 py-1 rounded-full border border-[#EFEAE1] shrink-0">
-                      0{activeStep + 1} / 0{DAILY_LIFESTYLE_TIMELINE.length}
-                    </span>
+                  <div className="pt-3 px-1 border-t border-[#EFEAE1] flex items-center gap-2 text-xs text-[#4A5568]">
+                    <CheckCircle2 className="w-4 h-4 text-[#856626] shrink-0" />
+                    <span className="font-medium text-[#2D3748]">Please confirm housekeeping and laundry arrangements during your visit</span>
                   </div>
                 </motion.div>
               </AnimatePresence>

@@ -401,6 +401,75 @@ export const MaskedWordReveal: React.FC<MaskedWordRevealProps> = ({
   );
 };
 
+interface CharacterRevealProps {
+  text: string;
+  className?: string;
+  charClassName?: string;
+  delay?: number;
+  stagger?: number;
+  immediate?: boolean;
+}
+
+/**
+ * Character-by-character masked display reveal for short luxury titles and kickers.
+ * Respects `prefers-reduced-motion` and preserves accessible screen-reader text.
+ */
+export const CharacterReveal: React.FC<CharacterRevealProps> = ({
+  text,
+  className = '',
+  charClassName = '',
+  delay = 0,
+  stagger = 0.022,
+  immediate = false,
+}) => {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <span className={className}>{text}</span>;
+  }
+
+  const chars = Array.from(text);
+
+  return (
+    <span className={`inline ${className}`} aria-label={text}>
+      {chars.map((char, idx) => {
+        if (char === ' ') {
+          return (
+            <span key={`space-${idx}`} aria-hidden="true">
+              {' '}
+            </span>
+          );
+        }
+
+        const motionProps = immediate
+          ? { animate: { y: '0%', opacity: 1 } }
+          : { whileInView: { y: '0%', opacity: 1 }, viewport: VIEWPORT_CONFIG };
+
+        return (
+          <span
+            key={`${char}-${idx}`}
+            aria-hidden="true"
+            className="inline-block overflow-hidden align-bottom"
+          >
+            <motion.span
+              initial={{ y: '105%', opacity: 0 }}
+              {...motionProps}
+              transition={{
+                duration: 0.48,
+                delay: delay + idx * stagger,
+                ease: LUXURY_EASE,
+              }}
+              className={`inline-block will-change-transform ${charClassName}`}
+            >
+              {char}
+            </motion.span>
+          </span>
+        );
+      })}
+    </span>
+  );
+};
+
 interface MagneticButtonProps {
   children: React.ReactNode;
   className?: string;

@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { motion } from 'motion/react';
 import { HOSTEL_INFO } from '../data/hostelData';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface OpeningLogoIntroProps {
   onComplete: () => void;
@@ -53,7 +53,7 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
     }
 
     const startTime = performance.now();
-    const duration = 1000; // 1s cinematic circular expansion
+    const duration = 950; // smooth cinematic iris reveal
 
     // Guarantee intro unmounts even if requestAnimationFrame is throttled
     fallbackTimeoutRef.current = setTimeout(() => {
@@ -63,11 +63,9 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
     const animateMask = (now: number) => {
       const elapsed = Math.max(0, now - startTime);
       const t = Math.max(0, Math.min(elapsed / duration, 1));
-      // Quintic ease in-out for dramatic cinematic iris feel
       const eased = t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2;
       const calculatedRadius = Math.max(0, Math.min(150, eased * 105));
 
-      // Direct DOM update avoids 60 React re-renders per second
       if (circleRef.current) {
         circleRef.current.setAttribute('r', `${calculatedRadius}%`);
       }
@@ -86,19 +84,18 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
     if (prefersReducedMotion) {
       const quickTimer = setTimeout(() => {
         finishIntro();
-      }, 350);
+      }, 300);
       return () => clearTimeout(quickTimer);
     }
 
-    // Start CSS progress bar transition smoothly on mount
     const startTimer = setTimeout(() => {
       setBarStarted(true);
     }, 50);
 
-    // Auto-reveal after 2.6 seconds presentation
+    // Refined 2.8s sequence so all 8 beats complete without feeling slow
     timeoutRef.current = setTimeout(() => {
       triggerReveal();
-    }, 2600);
+    }, 2800);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -138,13 +135,7 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
       aria-modal="true"
       aria-label="ISHANVI Opening Intro"
     >
-      {/* 
-        ========================================================================
-        FULL-VIEWPORT SVG IRIS MASK (DIRECT GPU ACCELERATED DOM UPDATES)
-        White background = opaque intro mask
-        Black expanding circle = transparent window revealing website underneath
-        ========================================================================
-      */}
+      {/* Expanding circular iris reveal mask */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
           <mask id="ishanvi-iris-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
@@ -160,38 +151,32 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
         </defs>
       </svg>
 
-      {/* 
-        ========================================================================
-        DARK CINEMATIC OVERLAY CUT BY THE EXPANDING IRIS
-        ========================================================================
-      */}
+      {/* Step 1: Full-screen Forest-Green Backdrop (#102A1C) */}
       <div
-        className="absolute inset-0 bg-[#06140B] transition-opacity duration-300"
+        className="absolute inset-0 bg-[#102A1C] transition-opacity duration-300"
         style={{
           mask: isRevealing ? 'url(#ishanvi-iris-mask)' : undefined,
           WebkitMask: isRevealing ? 'url(#ishanvi-iris-mask)' : undefined,
         }}
       >
-        {/* Luxury Background Gradient Layers */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040C07] via-[#091F13] to-[#040C07]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07160D] via-[#102A1C] to-[#06130B]" />
 
-        {/* Ambient Golden Radial Glows */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle,rgba(223,183,108,0.24)_0%,rgba(197,160,89,0.08)_45%,transparent_70%)] blur-3xl pointer-events-none" />
-        <div className="absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-[radial-gradient(circle,rgba(27,59,43,0.35)_0%,transparent_70%)] blur-2xl pointer-events-none" />
+        {/* Ambient Golden Radial Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle,rgba(223,183,108,0.20)_0%,rgba(197,160,89,0.07)_44%,transparent_70%)] blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(#DFB76C_1px,transparent_1px)] [background-size:40px_40px] opacity-[0.045] pointer-events-none" />
 
-        {/* Delicate Golden Grid Watermark Lines */}
-        <div className="absolute inset-0 bg-[radial-gradient(#DFB76C_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.06] pointer-events-none" />
-
-        {/* Floating Golden Dust Particles (Hardware accelerated CSS animation) */}
+        {/* Step 2: Subtle Ambient Champagne-Gold Particles */}
         {!prefersReducedMotion && (
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             {[
-              { left: '12%', top: '25%', delay: '0s', duration: '3.2s' },
-              { left: '28%', top: '65%', delay: '0.8s', duration: '3.6s' },
-              { left: '45%', top: '35%', delay: '0.3s', duration: '3.0s' },
-              { left: '68%', top: '75%', delay: '1.2s', duration: '3.4s' },
-              { left: '82%', top: '30%', delay: '0.5s', duration: '3.8s' },
-              { left: '92%', top: '60%', delay: '1.5s', duration: '3.1s' },
+              { left: '11%', top: '24%', delay: '0s', duration: '3.4s' },
+              { left: '22%', top: '70%', delay: '0.7s', duration: '3.8s' },
+              { left: '38%', top: '19%', delay: '0.3s', duration: '3.1s' },
+              { left: '64%', top: '78%', delay: '1.1s', duration: '3.5s' },
+              { left: '79%', top: '26%', delay: '0.5s', duration: '3.9s' },
+              { left: '89%', top: '62%', delay: '1.4s', duration: '3.2s' },
+              { left: '50%', top: '86%', delay: '0.9s', duration: '3.6s' },
+              { left: '15%', top: '52%', delay: '1.6s', duration: '3.3s' },
             ].map((p, i) => (
               <span
                 key={i}
@@ -200,150 +185,227 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
                   top: p.top,
                   animation: `pulse ${p.duration} ease-in-out infinite ${p.delay}`,
                 }}
-                className="intro-particle absolute w-1.5 h-1.5 rounded-full bg-[#DFB76C] shadow-[0_0_8px_#DFB76C] pointer-events-none opacity-60"
+                className="intro-particle absolute w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#DFB76C] shadow-[0_0_8px_rgba(223,183,108,0.85)] pointer-events-none opacity-55"
               />
             ))}
           </div>
         )}
 
-        {/* 
-          ========================================================================
-          CENTER LOGO PRESENTATION
-          ========================================================================
-        */}
+        {/* Center Logo & Typography Sequence */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4 pointer-events-none">
           <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.9, y: 16, filter: 'blur(8px)' }}
-            animate={
-              prefersReducedMotion
-                ? { opacity: isRevealing ? 0 : 1 }
-                : {
-                    opacity: isRevealing ? 0 : 1,
-                    scale: isRevealing ? 1.08 : 1,
-                    y: isRevealing ? -12 : 0,
-                    filter: isRevealing ? 'blur(6px)' : 'blur(0px)',
-                  }
-            }
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 1 }}
+            animate={{
+              opacity: isRevealing ? 0 : 1,
+              scale: prefersReducedMotion ? 1 : isRevealing ? 1.06 : 1,
+            }}
             transition={{
-              duration: prefersReducedMotion ? 0.01 : isRevealing ? 0.4 : 0.8,
+              duration: prefersReducedMotion ? 0.01 : 0.38,
               ease: [0.16, 1, 0.3, 1],
             }}
             className="relative z-50 max-w-xl w-full flex flex-col items-center text-center"
           >
-            {/* Top Luxury Kicker */}
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#DFB76C]/10 border border-[#DFB76C]/40 text-[11px] sm:text-xs font-bold text-[#DFB76C] uppercase tracking-[0.22em] mb-5 shadow-lg backdrop-blur-md"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#DFB76C]" />
-              <span>Welcome to ISHANVI Residence</span>
-            </motion.div>
+            {/* Step 3 & 4: Golden Circular Outline Drawing Around the Original ISHANVI Logo */}
+            <div className="relative flex items-center justify-center w-[228px] h-[228px] sm:w-[276px] sm:h-[276px]">
+              {/* Soft Ambient Ring Halo */}
+              <div className="absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(223,183,108,0.22)_0%,transparent_72%)] pointer-events-none" />
 
-            {/* Official ISHANVI Logo with Elegant Reveal & Glow */}
-            <div className="relative group">
-              {/* Outer Golden Halo Glow */}
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-[#DFB76C]/40 via-[#F3E3B8]/25 to-[#DFB76C]/40 blur-xl opacity-80 pointer-events-none" />
+              {/* Animated SVG Golden Circle Draw */}
+              <svg
+                viewBox="0 0 280 280"
+                className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="ishanvi-gold-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#B88E3F" />
+                    <stop offset="50%" stopColor="#F5E2B3" />
+                    <stop offset="100%" stopColor="#DFB76C" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="140"
+                  cy="140"
+                  r="130"
+                  fill="none"
+                  stroke="rgba(223,183,108,0.18)"
+                  strokeWidth="1"
+                />
+                <motion.circle
+                  cx="140"
+                  cy="140"
+                  r="130"
+                  fill="none"
+                  stroke="url(#ishanvi-gold-stroke)"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0, opacity: 0.35 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0.01 : 1.05,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                />
+                <motion.circle
+                  cx="140"
+                  cy="140"
+                  r="122"
+                  fill="none"
+                  stroke="rgba(223,183,108,0.35)"
+                  strokeWidth="0.75"
+                  initial={prefersReducedMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0.01 : 0.9,
+                    delay: prefersReducedMotion ? 0 : 0.18,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                />
+              </svg>
 
-              {/* Logo Presentation Frame */}
-              <div className="relative p-3 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.65),0_0_50px_rgba(223,183,108,0.35)] border-2 border-[#DFB76C]/70 w-full max-w-[290px] xs:max-w-[340px] sm:max-w-lg flex items-center justify-center overflow-hidden mx-auto">
+              {/* Original ISHANVI Logo Inside Ivory Medallion (Unaltered & Undistorted) */}
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.88, filter: 'blur(6px)' }
+                }
+                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                transition={{
+                  duration: prefersReducedMotion ? 0.01 : 0.72,
+                  delay: prefersReducedMotion ? 0 : 0.28,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="relative w-[196px] h-[196px] sm:w-[234px] sm:h-[234px] rounded-full bg-[#FDFBF7] shadow-[0_24px_60px_rgba(0,0,0,0.55),0_0_40px_rgba(223,183,108,0.22)] flex items-center justify-center p-4 sm:p-5 overflow-hidden border border-[#DFB76C]/50"
+              >
                 <img
                   src={HOSTEL_INFO.logoUrl}
                   alt="ISHANVI Hostel & Accommodation Official Logo"
-                  className="w-full max-w-[260px] xs:max-w-[310px] sm:max-w-[420px] h-auto object-contain select-none"
+                  className="w-full h-auto object-contain select-none"
                   fetchPriority="high"
                   loading="eager"
                 />
 
-                {/* Shimmer Light Reflection Sweep Across Logo */}
+                {/* Elegant Shimmer Reflection Across Logo */}
                 {!prefersReducedMotion && (
                   <motion.div
-                    initial={{ x: '-150%', opacity: 0 }}
-                    animate={{ x: '250%', opacity: [0, 0.9, 0] }}
-                    transition={{ duration: 1.4, delay: 0.35, ease: 'easeInOut' }}
-                    className="absolute inset-y-0 w-44 bg-gradient-to-r from-transparent via-white/90 to-transparent skew-x-[-22deg] pointer-events-none"
+                    initial={{ x: '-160%', opacity: 0 }}
+                    animate={{ x: '260%', opacity: [0, 0.75, 0] }}
+                    transition={{ duration: 1.2, delay: 0.78, ease: 'easeInOut' }}
+                    className="absolute inset-y-0 w-28 bg-gradient-to-r from-transparent via-white/85 to-transparent skew-x-[-22deg] pointer-events-none"
                   />
                 )}
-              </div>
+              </motion.div>
             </div>
 
-            {/* Expanding Gold Hairline Accent */}
+            {/* Step 5: ISHANVI Wordmark With Elegant Light Sweep */}
+            <div className="relative overflow-hidden mt-5 px-2">
+              <motion.p
+                initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0.01 : 0.6,
+                  delay: prefersReducedMotion ? 0 : 0.62,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="font-serif text-3xl sm:text-4xl font-bold tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-r from-[#C5A059] via-[#FFF4D6] to-[#DFB76C] pl-[0.22em]"
+              >
+                ISHANVI
+              </motion.p>
+              {!prefersReducedMotion && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ x: '-130%', opacity: 0 }}
+                  animate={{ x: '180%', opacity: [0, 0.9, 0] }}
+                  transition={{ duration: 1.05, delay: 0.92, ease: 'easeInOut' }}
+                  className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-[#FFF6DE]/85 to-transparent skew-x-[-22deg] pointer-events-none"
+                />
+              )}
+            </div>
+
+            {/* Step 6: HOSTEL & ACCOMMODATION Fades In */}
+            <motion.p
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0.01 : 0.55,
+                delay: prefersReducedMotion ? 0 : 0.95,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-1.5 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.3em] text-[#EAE3D2] pl-[0.3em]"
+            >
+              HOSTEL &amp; ACCOMMODATION
+            </motion.p>
+
+            {/* Expanding Gold Hairline Rule */}
             <motion.div
-              initial={{ scaleX: 0, opacity: 0 }}
+              initial={prefersReducedMotion ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.35, ease: 'easeOut' }}
-              className="w-48 sm:w-80 h-[1.5px] bg-gradient-to-r from-transparent via-[#DFB76C] to-transparent my-5"
+              transition={{
+                duration: prefersReducedMotion ? 0.01 : 0.65,
+                delay: prefersReducedMotion ? 0 : 1.05,
+                ease: 'easeOut',
+              }}
+              className="w-44 sm:w-64 h-[1px] bg-gradient-to-r from-transparent via-[#DFB76C] to-transparent my-3.5"
             />
 
-            {/* Philosophy Tagline */}
+            {/* Step 7: Tagline */}
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
-              className="font-serif text-xs sm:text-base font-semibold text-[#FAF8F5] tracking-[0.12em] sm:tracking-[0.2em] uppercase"
+              transition={{
+                duration: prefersReducedMotion ? 0.01 : 0.55,
+                delay: prefersReducedMotion ? 0 : 1.22,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="font-sans text-[10.5px] sm:text-xs font-medium text-[#DFB76C] tracking-[0.18em] sm:tracking-[0.22em]"
             >
-              Safe Stay &nbsp;·&nbsp; Better Living &nbsp;·&nbsp; Brighter Tomorrow
-            </motion.p>
-
-            {/* Sub-label */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.55 }}
-              className="text-xs text-[#DFB76C]/90 mt-2 font-sans tracking-widest uppercase"
-            >
-              Near ISMS Sankalp Business School · Ambegaon Bk, Pune
+              SAFE STAY &nbsp;|&nbsp; BETTER LIVING &nbsp;|&nbsp; BRIGHTER TOMORROW
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.65 }}
-              transition={{ duration: 0.5, delay: 0.8 }}
-              className="text-[11px] text-white/50 mt-4 font-sans tracking-wider"
+              initial={prefersReducedMotion ? { opacity: 0.6 } : { opacity: 0 }}
+              animate={{ opacity: 0.6 }}
+              transition={{ duration: 0.5, delay: 1.55 }}
+              className="text-[11px] text-[#FDFBF7]/65 mt-5 font-sans tracking-wider"
             >
-              Click anywhere or press Enter to reveal
+              Click anywhere or press Enter to skip
             </motion.p>
           </motion.div>
         </div>
 
-        {/* Top Right "Enter Website" Button */}
+        {/* Top-Right Skip Control */}
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             triggerReveal();
           }}
-          className="absolute top-5 right-5 z-50 px-4 py-2 min-h-[40px] rounded-full bg-black/60 hover:bg-[#102A1C] border border-[#DFB76C]/40 hover:border-[#DFB76C] text-[#DFB76C] text-xs font-semibold backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 shadow-lg hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C]"
+          className="absolute top-5 right-5 z-50 px-4 py-2 min-h-[40px] rounded-full bg-black/45 hover:bg-[#143322] border border-[#DFB76C]/45 hover:border-[#DFB76C] text-[#DFB76C] text-xs font-semibold backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C]"
           aria-label="Skip intro and enter website"
         >
           <span>Enter Website</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
 
-        {/* Bottom Precision Loading Line (GPU scaleX) */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/10 z-50 overflow-hidden">
+        {/* Bottom Precision Progress Line (GPU scaleX) */}
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10 z-50 overflow-hidden">
           <div
             className="h-full w-full bg-gradient-to-r from-[#DFB76C] via-[#FFF3D6] to-[#DFB76C] shadow-[0_0_14px_#DFB76C] origin-left will-change-transform"
             style={{
               transform: barStarted ? 'scaleX(1)' : 'scaleX(0)',
-              transition: 'transform 2.55s cubic-bezier(0.1, 0.25, 0.25, 1)',
+              transition: 'transform 2.75s cubic-bezier(0.1, 0.25, 0.25, 1)',
             }}
           />
         </div>
       </div>
 
-      {/* 
-        ========================================================================
-        EXPANDING CIRCULAR APERTURE RING (IRIS OPENING)
-        Golden glowing ring that explodes outward from center as the hole opens
-        ========================================================================
-      */}
+      {/* Step 8: Expanding Golden Iris Aperture Ring Transition */}
       {isRevealing && (
         <motion.div
           initial={{ scale: 0.1, opacity: 1 }}
           animate={{ scale: 4.8, opacity: [1, 0.9, 0] }}
-          transition={{ duration: 0.98, ease: [0.77, 0, 0.175, 1] }}
+          transition={{ duration: 0.95, ease: [0.77, 0, 0.175, 1] }}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34vw] h-[34vw] rounded-full border-4 border-[#DFB76C] shadow-[0_0_80px_#DFB76C,inset_0_0_50px_#DFB76C] pointer-events-none z-[105]"
         />
       )}

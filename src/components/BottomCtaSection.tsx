@@ -61,15 +61,17 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               </p>
 
               {/* Residence Highlights */}
-              <div className={`flex flex-wrap items-center gap-3 pt-1 text-xs text-[#102A1C] font-semibold ${centered ? 'justify-center' : ''}`}>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#E2D9C8] shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> 24×7 Security Focus
+              <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-[#102A1C] font-semibold ${centered ? 'justify-center' : ''}`}>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A8833E]" /> 24×7 Security Focus
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#E2D9C8] shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> Wi-Fi Connectivity
+                <span aria-hidden="true" className="text-[#C5A059]">·</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A8833E]" /> Wi-Fi Connectivity
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#E2D9C8] shadow-2xs">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" /> Housekeeping Support
+                <span aria-hidden="true" className="text-[#C5A059]">·</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A8833E]" /> Housekeeping Support
                 </span>
               </div>
 
@@ -141,45 +143,84 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
           </div>
         </motion.div>
 
-        {/* Official Contact & Location Banner Strip matching Banner Image */}
+        {/* Official Contact & Location Architectural Ribbon */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.6, delay: 0.12, ease: LUXURY_EASE }}
-          className={`mt-5 bg-[#102A1C] rounded-2xl p-5 pb-7 sm:p-6 text-white flex flex-col md:flex-row gap-4 sm:gap-5 shadow-xl border border-[#DFB76C]/30 relative overflow-hidden ${
-            centered
-              ? 'items-center justify-center md:justify-around text-center'
-              : 'items-start md:items-center justify-between'
+          className={`mt-5 bg-gradient-to-r from-[#0A1F13] via-[#102A1C] to-[#0C2115] rounded-2xl p-5 sm:p-6 lg:px-8 text-white shadow-xl border border-[#DFB76C]/35 relative overflow-hidden ${
+            centered ? 'text-center' : ''
           }`}
         >
-          {/* Atmospheric facade background behind emerald contact strip */}
+          <img
+            src="/assets/images/supplied_twin_room_wardrobe.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-right opacity-[0.14] pointer-events-none select-none"
+            loading="lazy"
+            decoding="async"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A1F13]/95 via-[#102A1C]/90 to-[#0C2115]/84"
+          />
           <BrandedArchitecturalBackdrop tone="emerald" motif="compass" />
-          {/* Subtle pulse background aura */}
-          <div className="absolute right-0 top-0 w-48 h-48 bg-[#DFB76C]/10 rounded-full blur-2xl pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#DFB76C]/60 to-transparent"
+          />
 
-          <div className={`flex items-center gap-4 relative z-10 ${centered ? 'flex-col sm:flex-row text-center sm:text-left md:flex-col md:text-center lg:flex-row lg:text-center' : ''}`}>
-            <div className="w-12 h-12 rounded-full bg-[#DFB76C] text-[#102A1C] flex items-center justify-center shrink-0 shadow-md animate-pulse-glow">
-              <Phone className="w-6 h-6" />
+          <div
+            className={`relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0 items-center ${
+              centered ? 'text-center' : 'text-left'
+            }`}
+          >
+            {/* Column 1: Direct Enquiry Phone */}
+            <div className={`flex items-center gap-3.5 md:pr-6 ${centered ? 'justify-center' : ''}`}>
+              <div className="w-11 h-11 rounded-full bg-[#DFB76C] text-[#102A1C] flex items-center justify-center shrink-0 shadow-md">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[11px] text-[#DFB76C] font-semibold uppercase tracking-[0.14em]">
+                  Call Now for Enquiry
+                </p>
+                <a
+                  href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
+                  className="text-lg sm:text-xl font-serif font-bold text-white hover:text-[#DFB76C] transition-colors whitespace-nowrap"
+                >
+                  {HOSTEL_INFO.phonePrimary}
+                </a>
+              </div>
             </div>
-            <div>
-              <p className="text-xs text-[#DFB76C] font-semibold uppercase tracking-wider">
-                Call Now for Enquiry
+
+            {/* Column 2: Campus Location */}
+            <div
+              className={`flex items-start gap-3 md:px-6 md:border-l md:border-[#DFB76C]/25 ${
+                centered ? 'justify-center text-center sm:text-left' : ''
+              }`}
+            >
+              <MapPin className="w-4 h-4 text-[#DFB76C] shrink-0 mt-1" />
+              <div className="text-xs text-[#E8E2D5]/90 leading-relaxed">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DFB76C] mb-0.5">
+                  Campus Location
+                </p>
+                <p>{HOSTEL_INFO.address}</p>
+              </div>
+            </div>
+
+            {/* Column 3: Visiting Hours */}
+            <div
+              className={`md:pl-6 md:border-l md:border-[#DFB76C]/25 ${
+                centered ? 'text-center' : 'md:text-right'
+              }`}
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DFB76C] mb-0.5">
+                Visiting Hours
               </p>
-              <a
-                href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
-                className="text-xl sm:text-2xl font-serif font-bold text-white hover:text-[#DFB76C] transition-colors"
-              >
-                {HOSTEL_INFO.phonePrimary}
-              </a>
-            </div>
-          </div>
-
-          <div className={`flex items-center gap-3 relative z-10 ${centered ? 'flex-col text-center' : 'text-left'}`}>
-            <MapPin className="w-5 h-5 text-[#DFB76C] shrink-0" />
-            <div className="text-xs text-slate-200">
-              <p className="font-semibold text-white">Campus Location</p>
-              <p>{HOSTEL_INFO.address}</p>
+              <p className="text-sm font-serif text-white tabular-nums">
+                {HOSTEL_INFO.visitingHours}
+              </p>
             </div>
           </div>
         </motion.div>

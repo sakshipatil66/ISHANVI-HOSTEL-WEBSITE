@@ -21,6 +21,7 @@ import {
   MaskedWordReveal,
 } from './CinematicReveal';
 import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
+import { CinematicVideo } from './CinematicVideo';
 
 interface AmenitiesSectionProps {
   isStandalonePage?: boolean;
@@ -90,33 +91,37 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
             )}
           </motion.div>
 
-          {/* 8 SUPPORTED NON-FOOD AMENITIES */}
-          <div className="bg-white/90 rounded-3xl border border-[#EFEAE1] shadow-sm px-3 py-5 sm:px-6 sm:py-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-y-5 gap-x-2 lg:gap-x-0 lg:divide-x lg:divide-[#EFEAE1]">
-              {AMENITIES_LIST.map((item, idx) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{
-                    duration: 0.45,
-                    delay: idx * 0.05,
-                    ease: LUXURY_EASE,
-                  }}
-                  whileHover={{ y: -4 }}
-                  className="flex min-w-0 flex-col items-center justify-start text-center space-y-2.5 group cursor-default px-2 lg:px-3"
-                >
-                  <div className="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE1] shadow-2xs flex items-center justify-center group-hover:scale-105 group-hover:-rotate-2 group-hover:bg-[#102A1C] group-hover:border-[#102A1C] transition-all duration-300 group-hover:shadow-md">
+          {/* Open 4×2 Hairline-Ruled Architectural Amenities Index */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-[#102A1C]/15">
+            {AMENITIES_LIST.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.04,
+                  ease: LUXURY_EASE,
+                }}
+                className={`py-6 sm:py-7 px-3 sm:px-6 border-b border-[#102A1C]/12 flex flex-col justify-between gap-4 text-left group hover:bg-white/75 transition-colors ${
+                  idx % 2 === 1 ? 'border-l border-[#102A1C]/12' : ''
+                } ${idx % 4 !== 0 ? 'lg:border-l lg:border-[#102A1C]/12' : 'lg:border-l-0'}`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-serif text-xl text-[#C5A059] tabular-nums leading-none">
+                    0{idx + 1}
+                  </span>
+                  <span className="transition-transform duration-300 group-hover:scale-110">
                     {getAmenityIcon(item.iconName)}
-                  </div>
+                  </span>
+                </div>
 
-                  <h3 className="heading-card text-xs sm:text-[13px] text-[#102A1C] leading-snug group-hover:text-[#8C6D2D] transition-colors">
-                    {item.title}
-                  </h3>
-                </motion.div>
-              ))}
-            </div>
+                <h3 className="font-serif text-base sm:text-lg font-bold text-[#102A1C] leading-snug group-hover:text-[#8C6D2D] transition-colors">
+                  {item.title}
+                </h3>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -138,16 +143,13 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
             </div>
           </section>
 
-          {/* Band 01 — Deep Emerald (#0D2518): Study & Focus */}
-          <section className="relative w-full bg-[#0D2518] text-white py-14 sm:py-18 lg:py-20 overflow-hidden">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  'radial-gradient(ellipse 52% 62% at 14% 50%, rgba(223,183,108,0.12), transparent 72%)',
-              }}
-            />
+          {/* Band 01 — Deep Emerald (#0D2518): Study & Focus (Crisp Split Visual + Honest Disclosure) */}
+          <section
+            data-photo-slot="STUDY_SPACES_PHOTO"
+            data-photo-status="representative-supplied"
+            className="relative w-full bg-[#0D2518] text-white py-14 sm:py-16 lg:py-20 overflow-hidden"
+          >
+            <BrandedArchitecturalBackdrop tone="emerald" motif="arch" className="opacity-50" />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
@@ -156,21 +158,41 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 transition={{ duration: 0.62, ease: LUXURY_EASE }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
               >
-                <div className="lg:col-span-4 flex flex-col justify-between gap-4 border-b lg:border-b-0 lg:border-r border-[#DFB76C]/25 pb-6 lg:pb-0 lg:pr-10">
-                  <span className="font-serif text-7xl sm:text-8xl leading-none text-[#DFB76C] tabular-nums select-none">
-                    01
-                  </span>
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFB76C] block">
-                      Study &amp; Focus
-                    </span>
-                    <p className="font-serif italic text-lg text-[#EAE3D2]/90">
-                      Calm Academic Atmosphere
-                    </p>
+                <div className="lg:col-span-5">
+                  <div className="rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-2xl bg-[#07170E] group">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <img
+                        src="/assets/images/supplied_twin_room_windows.jpg"
+                        alt="Supplied photograph of twin-bed room daylight windows at ISHANVI Hostel"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/72 via-transparent to-transparent pointer-events-none" />
+                      <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FDFBF7]">
+                        Supplied Twin-Bed Room · Daylight
+                      </span>
+                      <p className="absolute bottom-3 left-3.5 right-3.5 text-[11px] text-[#EAE3D2]">
+                        Representative daylight room view · Confirm study seating on visit
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="lg:col-span-8 space-y-4 text-left">
+                <div className="lg:col-span-7 space-y-4 text-left">
+                  <div className="flex items-center gap-3">
+                    <span className="font-serif text-4xl sm:text-5xl leading-none text-[#DFB76C] tabular-nums select-none">
+                      01
+                    </span>
+                    <div className="space-y-0.5">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFB76C] block">
+                        Study &amp; Focus
+                      </span>
+                      <p className="font-serif italic text-base text-[#EAE3D2]/90">
+                        Calm Academic Atmosphere
+                      </p>
+                    </div>
+                  </div>
                   <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-bold leading-tight text-white">
                     A Quiet Rhythm for Exams &amp; Work
                   </h3>
@@ -197,7 +219,11 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
           </section>
 
           {/* Band 02 — Warm Ivory (#FAF6EE): Community & Balance */}
-          <section className="relative w-full bg-[#FAF6EE] text-[#102A1C] py-14 sm:py-18 lg:py-20 overflow-hidden">
+          <section
+            data-photo-slot="COMMON_AREAS_PHOTO"
+            data-photo-status="representative-supplied"
+            className="relative w-full bg-[#FAF6EE] text-[#102A1C] py-14 sm:py-16 lg:py-20 overflow-hidden"
+          >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
@@ -206,7 +232,20 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 transition={{ duration: 0.62, ease: LUXURY_EASE }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
               >
-                <div className="lg:col-span-8 order-2 lg:order-1 space-y-4 text-left">
+                <div className="lg:col-span-7 order-2 lg:order-1 space-y-4 text-left">
+                  <div className="flex items-center gap-3">
+                    <span className="font-serif text-4xl sm:text-5xl leading-none text-[#8C6D2D]/90 tabular-nums select-none">
+                      02
+                    </span>
+                    <div className="space-y-0.5">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7A5B1F] block">
+                        Community &amp; Balance
+                      </span>
+                      <p className="font-serif italic text-base text-[#102A1C]">
+                        Shared Living Ethos
+                      </p>
+                    </div>
+                  </div>
                   <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-bold leading-tight text-[#102A1C]">
                     Relaxing Spaces Between Busy Days
                   </h3>
@@ -220,75 +259,116 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 order-1 lg:order-2 flex flex-col justify-between gap-4 border-b lg:border-b-0 lg:border-l border-[#C5A059]/40 pb-6 lg:pb-0 lg:pl-10 lg:text-right lg:items-end">
-                  <span className="font-serif text-7xl sm:text-8xl leading-none text-[#8C6D2D]/85 tabular-nums select-none">
-                    02
-                  </span>
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7A5B1F] block">
-                      Community &amp; Balance
-                    </span>
-                    <p className="font-serif italic text-lg text-[#102A1C]">
-                      Shared Living Ethos
-                    </p>
+                <div className="lg:col-span-5 order-1 lg:order-2">
+                  <div className="rounded-3xl overflow-hidden border border-[#C5A059]/45 shadow-xl bg-[#07170E] group">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <img
+                        src="/assets/images/hero_slide_flyer_clean.jpg"
+                        alt="ISHANVI Hostel supplied room showcase collage; confirm shared lounge areas during visit"
+                        className="w-full h-full object-cover object-[76%_center] transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/78 via-[#07170E]/12 to-transparent pointer-events-none" />
+                      <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FDFBF7]">
+                        Showcase Collage · Confirm Lounge on Visit
+                      </span>
+                      <p className="absolute bottom-3 left-3.5 right-3.5 text-[11px] text-[#EAE3D2]">
+                        Representative residence preview · Verify shared spaces in person
+                      </p>
+                    </div>
                   </div>
                 </div>
               </motion.div>
             </div>
           </section>
 
-          {/* Band 03 — Champagne Stone (#F2E9D8) + Forest Emerald (#102A1C) Asymmetric Pair: Safety & Wellness */}
-          <section className="w-full grid grid-cols-1 lg:grid-cols-2">
+          {/* Band 03 — Structured Safety & Wellness Protocol Ledger (Replaces Empty Half-Screen Slabs) */}
+          <section className="w-full grid grid-cols-1 lg:grid-cols-2 border-y border-[#DFB76C]/28">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.58, ease: LUXURY_EASE }}
-              className="bg-[#102A1C] text-white px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 flex flex-col justify-between gap-6"
+              transition={{ duration: 0.56, ease: LUXURY_EASE }}
+              className="relative overflow-hidden bg-[#102A1C] text-white px-6 py-10 sm:px-10 sm:py-12 lg:px-14 flex flex-col justify-between gap-7"
             >
-              <div className="flex items-start justify-between gap-4">
-                <span className="font-serif text-6xl sm:text-7xl leading-none text-[#DFB76C] tabular-nums select-none">
-                  03
-                </span>
-                <ShieldCheck className="w-7 h-7 text-[#DFB76C] shrink-0 mt-1" aria-hidden="true" />
+              <img
+                src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.18] pointer-events-none select-none"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0A1E13]/94 via-[#102A1C]/88 to-[#102A1C]/84 pointer-events-none" />
+              <div className="relative z-10 flex items-start justify-between gap-4 border-b border-[#DFB76C]/24 pb-5">
+                <div className="space-y-1 text-left">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DFB76C] block">
+                    03 · 24×7 Safety
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#FDFBF7] leading-snug">
+                    Supervised Reception &amp; Entry
+                  </h3>
+                </div>
+                <ShieldCheck className="w-6 h-6 text-[#DFB76C] shrink-0 mt-1" aria-hidden="true" />
               </div>
-              <div className="space-y-3 text-left max-w-lg">
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFB76C] block">
-                  24×7 Safety
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
-                  Supervised Reception &amp; Entry
-                </h3>
-                <p className="text-sm sm:text-[15px] text-[#D7D2C6] leading-relaxed">
-                  Monitored entry, visitor entry register, and on-site warden support. Please confirm security protocols and camera coverage during your visit.
-                </p>
-              </div>
+
+              <dl className="relative z-10 divide-y divide-white/12 text-xs sm:text-sm text-left">
+                {[
+                  { label: 'Entry Gate', value: 'Monitored access & structured timings' },
+                  { label: 'Visitor Policy', value: 'Written entry register maintained' },
+                  { label: 'Support Desk', value: 'On-site warden assistance available' },
+                  { label: 'Verification', value: 'Confirm camera coverage on tour' },
+                ].map((row) => (
+                  <div key={row.label} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                    <dt className="text-[11px] uppercase tracking-[0.14em] text-[#DFB76C] font-semibold">{row.label}</dt>
+                    <dd className="text-[#E6EEE9] sm:text-right">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.58, delay: 0.08, ease: LUXURY_EASE }}
-              className="bg-[#F2E9D8] text-[#102A1C] px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-[#C5A059]/30"
+              transition={{ duration: 0.56, delay: 0.08, ease: LUXURY_EASE }}
+              className="relative overflow-hidden bg-[#F2E9D8] text-[#102A1C] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 flex flex-col justify-between gap-7 border-t lg:border-t-0 lg:border-l border-[#C5A059]/35"
             >
-              <div className="flex items-start justify-between gap-4">
-                <span className="font-serif text-6xl sm:text-7xl leading-none text-[#8C6D2D]/90 tabular-nums select-none">
-                  04
-                </span>
-                <Dumbbell className="w-7 h-7 text-[#8C6D2D] shrink-0 mt-1" aria-hidden="true" />
+              <img
+                src="/assets/images/supplied_twin_room_windows.jpg"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.14] pointer-events-none select-none"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#F6EFE2]/94 via-[#F2E9D8]/88 to-[#EFE3CE]/88 pointer-events-none" />
+              <div className="relative z-10 flex items-start justify-between gap-4 border-b border-[#102A1C]/14 pb-5">
+                <div className="space-y-1 text-left">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A5B1F] block">
+                    04 · Wellness &amp; Recreation
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#102A1C] leading-snug">
+                    Active Lifestyle Balance
+                  </h3>
+                </div>
+                <Dumbbell className="w-6 h-6 text-[#8C6D2D] shrink-0 mt-1" aria-hidden="true" />
               </div>
-              <div className="space-y-3 text-left max-w-lg">
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7A5B1F] block">
-                  Wellness &amp; Recreation
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#102A1C] leading-snug">
-                  Active Lifestyle Inspiration
-                </h3>
-                <p className="text-sm sm:text-[15px] text-[#3F4A43] leading-relaxed">
-                  Please confirm available wellness, fitness, or recreation facilities directly during your campus visit.
-                </p>
-              </div>
+
+              <dl className="relative z-10 divide-y divide-[#102A1C]/12 text-xs sm:text-sm text-left">
+                {[
+                  { label: 'Daily Rhythm', value: 'Calm environment between lectures & work' },
+                  { label: 'Shared Living', value: 'Respectful community quiet hours' },
+                  { label: 'Amenities', value: 'Housekeeping & upkeep focus' },
+                  { label: 'Verification', value: 'Confirm wellness & recreation spaces on visit' },
+                ].map((row) => (
+                  <div key={row.label} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                    <dt className="text-[11px] uppercase tracking-[0.14em] text-[#7A5B1F] font-semibold">{row.label}</dt>
+                    <dd className="text-[#2D3831] sm:text-right">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </motion.div>
           </section>
 
@@ -320,17 +400,19 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <TiltCard maxTilt={2.2} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
                     <div className="aspect-[16/10] lg:aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
                       <ClipRevealFrame direction="up" className="w-full h-full">
-                        <img
-                          src="/assets/images/supplied_twin_room_windows.jpg"
-                          alt="Supplied photograph of twin-bed room showing tidy beds, wooden wardrobe, and daylight windows at ISHANVI Hostel"
-                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                          loading="lazy"
-                          decoding="async"
+                        <CinematicVideo
+                          slotId="AMENITIES_EXPERIENCE"
+                          kenBurns={true}
+                          kenBurnsVariant="a"
+                          showPlaybackToggle={true}
+                          allowMobileTapToPlay={true}
+                          className="w-full h-full"
+                          mediaClassName="transition-transform duration-700 group-hover:scale-105"
                         />
                       </ClipRevealFrame>
                       <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
                       <span className="absolute top-3.5 right-3.5 z-10 max-w-[calc(100%-28px)] px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none text-center">
-                        Supplied Twin-Bed Room Photo
+                        Motion Film · Supplied Room Photos
                       </span>
                     </div>
                     <div className="p-6 sm:p-7 space-y-2 flex-1 text-left">

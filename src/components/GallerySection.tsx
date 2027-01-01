@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion, type PanInfo } from 'motion/react';
 import { ArrowRight, X, ChevronLeft, ChevronRight, Maximize2, BedDouble, ShieldCheck, MapPin, Bed, Crown } from 'lucide-react';
-import { GALLERY_PHOTOS } from '../data/hostelData';
+import { GALLERY_PHOTOS, HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG, createDirectionalSlideVariants } from '../lib/motion';
 import { useDialogFocus, isEditableEventTarget } from '../lib/useDialogFocus';
 import { TiltCard } from './TiltCard';
@@ -17,6 +17,7 @@ import {
   BrandedArchitecturalBackdrop,
   type ArchitecturalMotif,
 } from './BrandedArchitecturalPanel';
+import { CinematicVideo } from './CinematicVideo';
 
 const lightboxSlideVariants = createDirectionalSlideVariants(44);
 
@@ -66,7 +67,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       image: '/assets/images/hero_slide_flyer_clean.jpg',
       caption: 'Supplied showcase collage featuring two twin-bed room views. Confirm exact furnishings and available units during your in-person visit.',
       badge: 'Showcase Collage · Supplied Room Photos',
-      objectPosition: 'object-[68%_center]',
+      objectPosition: 'object-[76%_center]',
     },
     {
       id: 'supplied-twin-windows',
@@ -349,28 +350,44 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                           type="button"
                           onClick={() => openLightbox(index)}
                           aria-label={`Open ${photo.title} in lightbox`}
-                          className="absolute inset-0 z-20 rounded-3xl cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
+                          className="absolute inset-0 z-10 rounded-3xl cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
                         />
-                        <div className={`relative w-full overflow-hidden bg-[#07170E] card-gold-sheen ${index === 0 ? 'aspect-[16/10] lg:aspect-auto lg:h-[380px]' : 'aspect-[4/3] lg:aspect-auto lg:h-[380px]'}`}>
-                          <ClipRevealFrame direction={index === 0 ? 'left' : 'right'} delay={index * 0.08} className="absolute inset-0 w-full h-full">
-                            <ParallaxFrame offset={10} className="absolute inset-0 w-full h-full">
-                              <motion.img
-                                layoutId={prefersReduced ? undefined : `gallery-photo-${photo.id}`}
-                                src={photo.image}
-                                alt={`${photo.title} - ${photo.caption}`}
-                                className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
-                                loading="eager"
-                                decoding="async"
-                              />
-                            </ParallaxFrame>
-                          </ClipRevealFrame>
+                        <div className={`relative w-full overflow-hidden bg-[#07170E] card-gold-sheen ${index === 0 ? 'aspect-[16/10] lg:aspect-auto lg:h-[440px]' : 'aspect-[4/3] lg:aspect-auto lg:h-[440px]'}`}>
+                          {index === 0 ? (
+                            <CinematicVideo
+                              slotId="GALLERY_CINEMATIC_MOMENTS"
+                              posterSrc={photo.image}
+                              alt={`${photo.title} - ${photo.caption}`}
+                              objectPosition={photo.objectPosition || 'object-center'}
+                              priority={true}
+                              kenBurns={true}
+                              kenBurnsVariant="a"
+                              showPlaybackToggle={true}
+                              allowMobileTapToPlay={true}
+                              className="w-full h-full"
+                              mediaClassName="transition-transform duration-700 group-hover:scale-105"
+                            />
+                          ) : (
+                            <ClipRevealFrame direction="right" delay={index * 0.08} className="absolute inset-0 w-full h-full">
+                              <ParallaxFrame offset={10} className="absolute inset-0 w-full h-full">
+                                <motion.img
+                                  layoutId={prefersReduced ? undefined : `gallery-photo-${photo.id}`}
+                                  src={photo.image}
+                                  alt={`${photo.title} - ${photo.caption}`}
+                                  className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
+                                  loading="eager"
+                                  decoding="async"
+                                />
+                              </ParallaxFrame>
+                            </ClipRevealFrame>
+                          )}
                           <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/70 via-transparent to-transparent pointer-events-none" />
                           <span className="absolute top-3.5 left-3.5 z-10 px-2.5 py-0.5 rounded-sm bg-[#07170E]/86 backdrop-blur-sm border border-[#DFB76C]/40 text-[10px] font-mono text-[#DFB76C] pointer-events-none">
                             0{index + 1}
                           </span>
-                          {photo.badge && (
+                          {(index === 0 || photo.badge) && (
                             <span className="absolute top-3.5 right-3.5 z-10 max-w-[calc(100%-76px)] px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.07em] leading-tight text-[#FDFBF7] shadow-sm pointer-events-none text-right">
-                              {photo.badge}
+                              {index === 0 ? 'Motion Film · Supplied Room Photos' : photo.badge}
                             </span>
                           )}
                           <span className="absolute bottom-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#07170E]/80 backdrop-blur-sm border border-white/20 text-[11px] font-medium text-white pointer-events-none">
@@ -462,6 +479,43 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               })()}
             </div>
 
+            {/* Secondary Featured Motion Film Strip */}
+            <motion.div
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
+              whileInView={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: prefersReduced ? 0.01 : 0.56, ease: LUXURY_EASE }}
+              className="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-2xl bg-[#0B2014] items-stretch"
+            >
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3.5 text-left order-2 lg:order-1">
+                <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#DFB76C]">
+                  Motion Showcase · Supplied Media
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FDFBF7] leading-snug">
+                  Atmospheric Room Walkthrough Film
+                </h3>
+                <p className="text-xs sm:text-sm text-[#EAE3D2]/85 leading-relaxed">
+                  A slow-paced motion study crafted directly from the genuine supplied twin-bed room photographs — offering a calm preview before your in-person residence visit near ISMS Sankalp.
+                </p>
+                <p className="text-[11px] text-[#DFB76C]/90 pt-3 border-t border-white/12">
+                  Visiting hours: {HOSTEL_INFO.visitingHours} · Ambegaon Bk, Pune
+                </p>
+              </div>
+              <div className="lg:col-span-7 relative aspect-[16/9] bg-[#07170E] order-1 lg:order-2">
+                <CinematicVideo
+                  slotId="HOME_INTRO_BRAND_FILM"
+                  kenBurns={true}
+                  kenBurnsVariant="b"
+                  showPlaybackToggle={true}
+                  allowMobileTapToPlay={true}
+                  className="w-full h-full"
+                />
+                <span className="absolute top-3.5 right-3.5 z-20 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
+                  Motion Film · Compiled from Supplied Room Photos
+                </span>
+              </div>
+            </motion.div>
+
             <EditorialDivider tone="dark" />
 
             {/* Architectural Directory Index (Replaces 4 Repetitive Green Overview Boxes) */}
@@ -507,7 +561,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                     num: '04',
                     kicker: 'Location Overview',
                     title: 'Ambegaon Bk, Pune',
-                    note: 'Near ISMS Sankalp Business School · Open 9:00 AM – 8:00 PM',
+                    note: `Near ISMS Sankalp Business School · ${HOSTEL_INFO.visitingHours}`,
                     Icon: MapPin,
                   },
                 ].map(({ num, kicker, title, note, Icon }) => (
@@ -556,7 +610,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                       maxTilt={2.5}
                       depth3d={true}
                       className={`group relative rounded-2xl overflow-hidden flex-1 border border-[#DFB76C]/45 hover:border-[#DFB76C] shadow-lg hover:shadow-2xl cursor-pointer transition-all duration-300 ${
-                        isCollage ? 'bg-[#F6F1E7] aspect-[16/10]' : 'bg-[#07170E] aspect-[4/3] md:aspect-auto md:min-h-[240px]'
+                        isCollage ? 'bg-[#F6F1E7] aspect-[16/9] md:min-h-[300px]' : 'bg-[#07170E] aspect-[4/3] md:aspect-auto md:min-h-[300px]'
                       }`}
                     >
                       <button
@@ -625,7 +679,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
         {!isStandalonePage && (
           <p className="mt-4 text-center text-[11px] text-[#EAE3D2]/75 tracking-[0.03em]">
-            Click any of the three supplied photographs to inspect full frame in lightbox · Visit 9:00 AM – 8:00 PM to view all spaces in person.
+            Click any of the three supplied photographs to inspect full frame in lightbox · Visit {HOSTEL_INFO.visitingHours} to view all spaces in person.
           </p>
         )}
       </div>

@@ -59,7 +59,16 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
           >
             <TiltCard maxTilt={2.5} className="rounded-3xl gold-frame-offset">
               <div className="relative z-10 rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-gradient-to-br from-[#081A10] via-[#102A1C] to-[#0C2115] text-white p-5 sm:p-6 space-y-4">
-                <div className="flex items-start justify-between gap-4 border-b border-[#DFB76C]/25 pb-3.5">
+                <img
+                  src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.16] pointer-events-none select-none"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#081A10]/94 via-[#102A1C]/88 to-[#0C2115]/90 pointer-events-none" />
+                <div className="relative z-10 flex items-start justify-between gap-4 border-b border-[#DFB76C]/25 pb-3.5">
                   <div className="space-y-1">
                     <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#DFB76C] block">
                       Entry &amp; Visitor Protocol
@@ -73,7 +82,7 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
                   </span>
                 </div>
 
-                <dl className="divide-y divide-white/10 text-xs sm:text-[13px]">
+                <dl className="relative z-10 divide-y divide-white/10 text-xs sm:text-[13px]">
                   <div className="flex items-center justify-between gap-4 py-2">
                     <dt className="text-[#D7D2C6]/80">Entrance Access</dt>
                     <dd className="font-medium text-white text-right">Monitored Entry Gate</dd>
@@ -88,11 +97,11 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
                   </div>
                   <div className="flex items-center justify-between gap-4 py-2">
                     <dt className="text-[#D7D2C6]/80">Parent Visits</dt>
-                    <dd className="font-medium text-white text-right tabular-nums">9:00 AM – 8:00 PM</dd>
+                    <dd className="font-medium text-white text-right tabular-nums">{HOSTEL_INFO.visitingHours}</dd>
                   </div>
                 </dl>
 
-                <p className="text-[11px] text-[#D7D2C6]/75 pt-0.5">
+                <p className="relative z-10 text-[11px] text-[#D7D2C6]/75 pt-0.5">
                   Confirm current CCTV coverage and gate-extension details directly during your campus visit.
                 </p>
               </div>
@@ -150,25 +159,31 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-b border-[#DFD6C3] divide-y sm:divide-y-0 divide-[#DFD6C3]">
               {SECURITY_MEASURES.map(({ Icon, title, desc }, idx) => (
                 <motion.div
                   key={title}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.48, delay: idx * 0.06, ease: LUXURY_EASE }}
-                  whileHover={{ y: -3 }}
-                  className="relative overflow-hidden bg-white rounded-2xl p-4 sm:p-5 border border-[#EFEAE1] hover:border-[#DFB76C] hover:shadow-md transition-all space-y-2 group"
+                  className={`relative overflow-hidden py-5 sm:py-6 px-1 sm:px-5 space-y-2.5 group transition-colors hover:bg-[#F5EFE2]/55 ${
+                    idx % 2 === 1 ? 'sm:border-l sm:border-[#DFD6C3]' : ''
+                  } ${idx >= 2 ? 'sm:border-t sm:border-[#DFD6C3]' : ''}`}
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#DFB76C] to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+                    className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#DFB76C] via-[#DFB76C] to-transparent scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
                   />
-                  <div className="w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] flex items-center justify-center text-[#102A1C] group-hover:bg-[#102A1C] transition-colors">
-                    <Icon className="w-4 h-4 text-[#C5A059] group-hover:text-[#DFB76C] transition-colors" />
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="w-9 h-9 rounded-full bg-[#102A1C] text-[#DFB76C] flex items-center justify-center shrink-0 group-hover:bg-[#1B3B2B] transition-colors">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className="font-serif text-lg font-semibold text-[#C5A059]/75 tabular-nums select-none">
+                      0{idx + 1}
+                    </span>
                   </div>
-                  <h3 className="heading-card text-sm sm:text-base text-[#102A1C]">{title}</h3>
+                  <h3 className="heading-card text-sm sm:text-base text-[#102A1C] pt-1">{title}</h3>
                   <p className="text-body-sm text-[#4A5568] leading-relaxed">{desc}</p>
                 </motion.div>
               ))}

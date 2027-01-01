@@ -244,12 +244,12 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                   animate={prefersReduced ? { opacity: 1 } : 'center'}
                   exit={prefersReduced ? { opacity: 0 } : 'exit'}
                   transition={{ duration: prefersReduced ? 0.14 : 0.28, ease: LUXURY_EASE }}
-                  className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-7 lg:gap-9 items-center w-full"
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center w-full"
                 >
-                  {/* Left Column: Room Photo with Non-Overlapping Badges */}
-                  <div className="w-full min-w-0 perspective-stage">
-                    <TiltCard maxTilt={3.5} className="rounded-2xl gold-frame-offset">
-                      <div className="relative z-10 rounded-2xl overflow-hidden shadow-lg border-4 border-[#FAF8F5] aspect-[16/10] max-h-[310px] w-full bg-[#07170E] group card-gold-sheen">
+                  {/* Left Column: Larger Unobstructed Media Frame (7 Columns) */}
+                  <div className="lg:col-span-7 w-full min-w-0 perspective-stage">
+                    <TiltCard maxTilt={2.5} className="rounded-2xl gold-frame-offset">
+                      <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border border-[#DFD2B8] aspect-[16/10] w-full bg-[#07170E] group card-gold-sheen">
                         {selectedRoom.image ? (
                           <>
                             <img
@@ -259,50 +259,40 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                               loading="eager"
                               decoding="async"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/55 via-transparent to-transparent pointer-events-none" />
                             {selectedRoom.badge && (
-                              <span className="absolute bottom-2.5 right-2.5 z-10 max-w-[calc(100%-20px)] px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none text-center">
+                              <span className="absolute bottom-3 right-3 z-10 max-w-[calc(100%-24px)] px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none text-center">
                                 {selectedRoom.badge}
                               </span>
                             )}
                           </>
                         ) : (
-                          <div
-                            className={`w-full h-full flex flex-col justify-between p-5 sm:p-6 pt-14 sm:pt-14 text-left ${
-                              selectedRoom.id === 'premium-room'
-                                ? 'bg-gradient-to-br from-[#F3E9D4] via-[#EAE0C8] to-[#DDD0B2]'
-                                : 'bg-gradient-to-br from-[#FAF6EE] via-[#F4ECDD] to-[#E9DFC9]'
-                            }`}
-                          >
-                            <div className="flex items-start justify-between gap-4">
-                              <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#856626]">
-                                  {selectedRoom.kicker}
-                                </p>
-                                <p className="font-serif text-2xl sm:text-3xl text-[#102A1C] leading-tight mt-1">
-                                  {selectedRoom.name}
-                                </p>
-                              </div>
-                              <span className="font-serif text-5xl sm:text-6xl leading-none text-[#102A1C]/15 tabular-nums select-none">
-                                {selectedRoom.id === 'premium-room' ? '03' : '01'}
-                              </span>
-                            </div>
-                            <div className="space-y-2 border-t border-[#102A1C]/15 pt-3">
-                              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-medium text-[#2C3530]">
-                                <span>{selectedRoom.occupancy}</span>
-                                <span aria-hidden="true">·</span>
-                                <span>{selectedRoom.bathroom}</span>
-                                <span aria-hidden="true">·</span>
-                                <span>{selectedRoom.dimensions}</span>
-                              </div>
-                              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#856626]">
-                                Architectural Specification · Confirm unit on visit
-                              </p>
-                            </div>
-                          </div>
+                          <>
+                            <img
+                              src={
+                                selectedRoom.id === 'premium-room'
+                                  ? '/assets/images/hero_slide_flyer_clean.jpg'
+                                  : '/assets/images/supplied_twin_room_windows.jpg'
+                              }
+                              alt={`Representative supplied view for ${selectedRoom.name}; confirm exact unit on visit`}
+                              className={`w-full h-full object-cover ${
+                                selectedRoom.id === 'premium-room'
+                                  ? 'object-[76%_center]'
+                                  : 'object-center'
+                              } transition-transform duration-700 group-hover:scale-105`}
+                              loading="eager"
+                              decoding="async"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/75 via-[#07170E]/12 to-transparent pointer-events-none" />
+                            <span className="absolute bottom-3 right-3 z-10 max-w-[calc(100%-24px)] px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none text-center">
+                              {selectedRoom.id === 'premium-room'
+                                ? 'Showcase Collage · Confirm Premium Unit'
+                                : 'Representative View · Confirm Unit on Visit'}
+                            </span>
+                          </>
                         )}
-                        <div className="absolute top-2.5 left-2.5 max-w-[calc(100%-20px)] bg-[#102A1C]/90 backdrop-blur-md px-2.5 sm:px-3 py-1 rounded-full text-white text-[10px] sm:text-xs font-semibold border border-[#DFB76C]/30 flex items-center gap-1.5 shadow-md">
-                          <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DFB76C] shrink-0" />
+                        <div className="absolute top-3 left-3 max-w-[calc(100%-24px)] bg-[#102A1C]/92 backdrop-blur-md px-3 py-1 rounded-sm text-white text-[10.5px] font-semibold border border-[#DFB76C]/35 flex items-center gap-1.5 shadow-md">
+                          <Sparkles className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
                           <span className="truncate">{selectedRoom.tagline}</span>
                         </div>
                       </div>
@@ -312,82 +302,81 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                     </p>
                   </div>
 
-                  {/* Right Column: In-Depth Specs */}
-                  <div className="w-full min-w-0 space-y-5 text-center">
-                    <div>
-                      <div className="kicker-label justify-center mb-1">
-                        <span className="w-4 h-[1.5px] bg-[#C5A059]" />
+                  {/* Right Column: Left-Aligned Luxury Specification Sheet (5 Columns) */}
+                  <div className="lg:col-span-5 w-full min-w-0 space-y-5 text-left">
+                    <div className="space-y-1.5">
+                      <div className="kicker-label">
+                        <span className="w-5 h-[1.5px] bg-[#C5A059]" />
                         <span>{selectedRoom.kicker}</span>
-                        <span className="w-4 h-[1.5px] bg-[#C5A059]" />
                       </div>
-                      <h3 className="heading-card text-xl sm:text-2xl text-[#102A1C]">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#102A1C]">
                         {selectedRoom.name}
                       </h3>
-                      <p className="text-lead mt-1.5 mx-auto">
+                      <p className="text-sm text-[#4A5568] leading-relaxed">
                         {selectedRoom.description}
                       </p>
                     </div>
 
-                    {/* Specs Matrix */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 py-3.5 border-y border-[#EFEAE1] text-xs text-[#2C3530]">
-                      <motion.div whileHover={{ y: -2 }} className="flex flex-col items-center justify-center text-center gap-1.5 p-3 rounded-xl bg-[#FAF8F5]/70">
-                        <Maximize2 className="w-4 h-4 text-[#C5A059] shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-caption">Room Size</p>
-                          <p className="font-semibold text-xs sm:text-sm text-[#102A1C]">{selectedRoom.dimensions}</p>
-                        </div>
-                      </motion.div>
-                      <motion.div whileHover={{ y: -2 }} className="flex flex-col items-center justify-center text-center gap-1.5 p-3 rounded-xl bg-[#FAF8F5]/70">
-                        <Users className="w-4 h-4 text-[#C5A059] shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-caption">Occupancy</p>
-                          <p className="font-semibold text-xs sm:text-sm text-[#102A1C]">{selectedRoom.occupancy}</p>
-                        </div>
-                      </motion.div>
-                      <motion.div whileHover={{ y: -2 }} className="flex flex-col items-center justify-center text-center gap-1.5 p-3 rounded-xl bg-[#FAF8F5]/70">
-                        <Bath className="w-4 h-4 text-[#C5A059] shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-caption">Bathroom</p>
-                          <p className="font-semibold text-xs sm:text-sm text-[#102A1C]">{selectedRoom.bathroom}</p>
-                        </div>
-                      </motion.div>
-                    </div>
-
-                    {/* In-Room Inclusions Checklist */}
-                    <div className="space-y-2.5">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#102A1C]">
-                        Included In-Room Furnishings &amp; Features:
-                      </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
-                        {selectedRoom.furnishings.map((f, i) => (
-                          <div key={i} className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#2D3748] text-center">
-                            <Check className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-                            <span>{f}</span>
-                          </div>
-                        ))}
+                    {/* Open Hairline-Ruled Specification Ledger */}
+                    <dl className="divide-y divide-[#102A1C]/12 border-y border-[#102A1C]/15 text-xs sm:text-[13px]">
+                      <div className="py-2.5 flex items-center justify-between gap-4">
+                        <dt className="flex items-center gap-2 text-[#5B6676]">
+                          <Maximize2 className="w-3.5 h-3.5 text-[#C5A059]" />
+                          <span>Room Size</span>
+                        </dt>
+                        <dd className="font-semibold text-[#102A1C] text-right">{selectedRoom.dimensions}</dd>
                       </div>
+                      <div className="py-2.5 flex items-center justify-between gap-4">
+                        <dt className="flex items-center gap-2 text-[#5B6676]">
+                          <Users className="w-3.5 h-3.5 text-[#C5A059]" />
+                          <span>Occupancy</span>
+                        </dt>
+                        <dd className="font-semibold text-[#102A1C] text-right">{selectedRoom.occupancy}</dd>
+                      </div>
+                      <div className="py-2.5 flex items-center justify-between gap-4">
+                        <dt className="flex items-center gap-2 text-[#5B6676]">
+                          <Bath className="w-3.5 h-3.5 text-[#C5A059]" />
+                          <span>Bathroom</span>
+                        </dt>
+                        <dd className="font-semibold text-[#102A1C] text-right">{selectedRoom.bathroom}</dd>
+                      </div>
+                    </dl>
+
+                    {/* Left-Aligned Furnishings Checklist */}
+                    <div className="space-y-2.5">
+                      <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#856626]">
+                        Included In-Room Furnishings &amp; Features
+                      </h4>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                        {selectedRoom.furnishings.map((f, i) => (
+                          <li key={i} className="flex items-start gap-2 text-xs font-medium text-[#2D3748]">
+                            <Check className="w-3.5 h-3.5 text-[#C5A059] shrink-0 mt-0.5" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
                     {/* Action Trigger */}
-                    <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
+                    <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
                       <motion.button
                         type="button"
-                        whileHover={{ scale: 1.03 }}
+                        whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={() => onOpenEnquiry(selectedRoom.name)}
                         className="btn-primary group cursor-pointer w-full sm:w-auto justify-center"
                       >
                         <MessageSquare className="w-4 h-4 text-[#DFB76C]" />
-                        <span>Enquire for {selectedRoom.name}</span>
+                        <span>Enquire Now</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </motion.button>
                       <motion.a
-                        whileHover={{ scale: 1.02 }}
+                        whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.98 }}
                         href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
                         className="btn-secondary w-full sm:w-auto justify-center"
                       >
-                        <span>Call Warden: {HOSTEL_INFO.phonePrimary}</span>
+                        <span className="tabular-nums">{HOSTEL_INFO.phonePrimary}</span>
                       </motion.a>
                     </div>
                   </div>
@@ -441,30 +430,29 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                           )}
                         </>
                       ) : (
-                        <div
-                          className={`w-full h-full flex flex-col justify-between p-4 pb-11 text-left ${
-                            room.id === 'premium-room'
-                              ? 'bg-gradient-to-br from-[#F3E9D4] via-[#EAE0C8] to-[#DDD0B2]'
-                              : 'bg-gradient-to-br from-[#FAF6EE] via-[#F4ECDD] to-[#E9DFC9]'
-                          }`}
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#856626]">
-                              {room.tagline}
-                            </p>
-                            <span className="font-serif text-4xl leading-none text-[#102A1C]/15 tabular-nums select-none">
-                              0{idx + 1}
-                            </span>
-                          </div>
-                          <div className="border-t border-[#102A1C]/15 pt-2">
-                            <p className="text-[11px] font-semibold text-[#102A1C]">
-                              Architectural Preview
-                            </p>
-                            <p className="text-[10px] text-[#5B6676]">
-                              Confirm exact unit on visit
-                            </p>
-                          </div>
-                        </div>
+                        <>
+                          <img
+                            src={
+                              room.id === 'premium-room'
+                                ? '/assets/images/hero_slide_flyer_clean.jpg'
+                                : '/assets/images/supplied_twin_room_windows.jpg'
+                            }
+                            alt={`Representative supplied view for ${room.name}; confirm exact unit on visit`}
+                            className={`w-full h-full object-cover ${
+                              room.id === 'premium-room'
+                                ? 'object-[76%_center]'
+                                : 'object-center'
+                            }`}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/68 via-transparent to-transparent pointer-events-none" />
+                          <span className="absolute top-2.5 right-2.5 max-w-[calc(100%-20px)] px-2.5 py-0.5 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] text-center">
+                            {room.id === 'premium-room'
+                              ? 'Collage · Confirm Unit'
+                              : 'Representative · Confirm'}
+                          </span>
+                        </>
                       )}
                       <span className="absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#102A1C]/90 border border-[#DFB76C]/30 text-[10px] font-mono font-bold text-[#DFB76C]">
                         0{idx + 1}

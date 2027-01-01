@@ -1,0 +1,485 @@
+{
+  "phase": "Phase 4",
+  "generatedAt": "2027-01-01T09:14:46.728Z",
+  "overallStatus": "PARTIAL",
+  "summary": {
+    "build": "PASS",
+    "typescript": "PASS",
+    "assetIntegrity": "PASS",
+    "contentAndBrandSafety": "PASS",
+    "videoSlotsLive": "10/10",
+    "videoFilesVerified": "21/21",
+    "genuinePhotoSlotsPending": "4/4 (awaiting unedited owner photos)",
+    "browserQA": "BLOCKED"
+  },
+  "hero": {
+    "slideCount": 4,
+    "slideDurationMs": 5000,
+    "hasSlideCounter": false,
+    "hasPauseButton": false,
+    "controls": "centered champagne-gold dots + side chevrons"
+  },
+  "contactChecks": {
+    "phonePrimary": true,
+    "whatsappNumber": true,
+    "email": true,
+    "website": true,
+    "visitingHours": true
+  },
+  "testimonials": [
+    {
+      "author": "Riya S.",
+      "present": true
+    },
+    {
+      "author": "Aakiv K.",
+      "present": true
+    },
+    {
+      "author": "Neha P.",
+      "present": true
+    },
+    {
+      "author": "Suresh Patil",
+      "present": true
+    },
+    {
+      "author": "Rohan Deshmukh",
+      "present": true
+    },
+    {
+      "author": "Sunita Kulkarni",
+      "present": true
+    }
+  ],
+  "brandTokens": {
+    "#102A1C": true,
+    "#FDFBF7": true,
+    "#DFB76C": true,
+    "Playfair Display": true,
+    "Plus Jakarta Sans": true,
+    "prefers-reduced-motion": true
+  },
+  "routes": [
+    {
+      "route": "/",
+      "registered": true,
+      "status": "PASS (static/code audit; live browser QA BLOCKED)"
+    },
+    {
+      "route": "/about",
+      "registered": true,
+      "status": "PASS (static/code audit; live browser QA BLOCKED)"
+    },
+    {
+      "route": "/rooms",
+      "registered": true,
+      "status": "PASS (static/code audit; live browser QA BLOCKED)"
+    },
+    {
+      "route": "/amenities",
+      "registered": true,
+      "status": "PASS (static/code audit; live browser QA BLOCKED)"
+    },
+    {
+      "route": "/gallery",
+      "registered": true,
+      "status": "PASS (static/code audit; live browser QA BLOCKED)"
+    },
+    {
+      "route": "/reviews",
+      "registered": true,
+      "status": "PASS (static/code audit; live browser QA BLOCKED)"
+    },
+    {
+      "route": "/contact",
+      "registered": true,
+      "status": "PASS (static/code audit; live browser QA BLOCKED)"
+    }
+  ],
+  "assets": {
+    "uniqueReferencesCount": 25,
+    "missingAssets": [],
+    "verifiedGenuinePhotos": [
+      {
+        "path": "/assets/aistudio/WhatsApp_Image_2026-11-05_at_11.09.48_AM_ffe35bd4.jpeg",
+        "exists": true,
+        "status": "live"
+      },
+      {
+        "path": "/assets/images/supplied_twin_room_wardrobe.jpg",
+        "exists": true,
+        "status": "live"
+      },
+      {
+        "path": "/assets/images/supplied_twin_room_windows.jpg",
+        "exists": true,
+        "status": "live"
+      },
+      {
+        "path": "/assets/images/hero_slide_flyer_clean.jpg",
+        "exists": true,
+        "status": "live"
+      }
+    ],
+    "pendingPhotoSlots": [
+      {
+        "slotId": "SINGLE_ROOM_PHOTO",
+        "status": "pending-real-photo",
+        "mountedIn": [
+          "src/components/RoomsSection.tsx"
+        ]
+      },
+      {
+        "slotId": "PREMIUM_ROOM_PHOTO",
+        "status": "pending-real-photo",
+        "mountedIn": [
+          "src/components/RoomsSection.tsx"
+        ]
+      },
+      {
+        "slotId": "STUDY_SPACES_PHOTO",
+        "status": "pending-real-photo",
+        "mountedIn": [
+          "src/components/AmenitiesSection.tsx"
+        ]
+      },
+      {
+        "slotId": "COMMON_AREAS_PHOTO",
+        "status": "pending-real-photo",
+        "mountedIn": [
+          "src/components/AmenitiesSection.tsx"
+        ]
+      }
+    ]
+  },
+  "videos": {
+    "totalFiles": 21,
+    "validFiles": 21,
+    "totalSizeMB": 12.65,
+    "provenanceNote": "Slot 01 uses the primary cinematic loop; Slots 02–10 are real H.264 MP4 + VP9 WebM motion films rendered via ffmpeg from genuine supplied ISHANVI photographs (not on-site camera walkthrough footage).",
+    "slots": [
+      {
+        "slotId": "HOME_HERO_CINEMATIC",
+        "status": "live",
+        "sourceType": "cinematic-loop",
+        "mountedIn": [
+          "src/components/HeroSection.tsx"
+        ]
+      },
+      {
+        "slotId": "HOME_INTRO_BRAND_FILM",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/CinematicStoryInterludes.tsx"
+        ]
+      },
+      {
+        "slotId": "HOME_ROOMS_SHOWCASE",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/RoomsSection.tsx"
+        ]
+      },
+      {
+        "slotId": "HOME_HOSTEL_EXPERIENCE",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/CinematicStoryInterludes.tsx",
+          "src/components/EditorialInterlude.tsx"
+        ]
+      },
+      {
+        "slotId": "ABOUT_STORY_FILM",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/AboutSection.tsx"
+        ]
+      },
+      {
+        "slotId": "ROOMS_CINEMATIC_SHOWCASE",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/RoomsSection.tsx"
+        ]
+      },
+      {
+        "slotId": "AMENITIES_EXPERIENCE",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/AmenitiesSection.tsx"
+        ]
+      },
+      {
+        "slotId": "GALLERY_CINEMATIC_MOMENTS",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/GallerySection.tsx"
+        ]
+      },
+      {
+        "slotId": "REVIEWS_BRAND_BACKGROUND",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/ReviewsPageSection.tsx"
+        ]
+      },
+      {
+        "slotId": "CONTACT_CINEMATIC_CLOSING",
+        "status": "live",
+        "sourceType": "motion-film-from-supplied-photos",
+        "mountedIn": [
+          "src/components/CinematicStoryInterludes.tsx",
+          "src/components/ContactSection.tsx"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "file": "about_story_film.mp4",
+        "path": "/assets/videos/about_story_film.mp4",
+        "sizeKB": 709.9,
+        "codec": "h264",
+        "width": 960,
+        "height": 720,
+        "durationSec": 10.5,
+        "valid": true
+      },
+      {
+        "file": "about_story_film.webm",
+        "path": "/assets/videos/about_story_film.webm",
+        "sizeKB": 605.8,
+        "codec": "vp9",
+        "width": 960,
+        "height": 720,
+        "durationSec": 10.5,
+        "valid": true
+      },
+      {
+        "file": "amenities_experience.mp4",
+        "path": "/assets/videos/amenities_experience.mp4",
+        "sizeKB": 653.1,
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 8.25,
+        "valid": true
+      },
+      {
+        "file": "amenities_experience.webm",
+        "path": "/assets/videos/amenities_experience.webm",
+        "sizeKB": 530.8,
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 8.25,
+        "valid": true
+      },
+      {
+        "file": "contact_cinematic_closing.mp4",
+        "path": "/assets/videos/contact_cinematic_closing.mp4",
+        "sizeKB": 687.2,
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 8.209,
+        "valid": true
+      },
+      {
+        "file": "contact_cinematic_closing.webm",
+        "path": "/assets/videos/contact_cinematic_closing.webm",
+        "sizeKB": 569.4,
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 8.209,
+        "valid": true
+      },
+      {
+        "file": "gallery_cinematic_moments.mp4",
+        "path": "/assets/videos/gallery_cinematic_moments.mp4",
+        "sizeKB": 890.3,
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 10.5,
+        "valid": true
+      },
+      {
+        "file": "gallery_cinematic_moments.webm",
+        "path": "/assets/videos/gallery_cinematic_moments.webm",
+        "sizeKB": 770.2,
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 10.5,
+        "valid": true
+      },
+      {
+        "file": "hero_cinematic_loop.mp4",
+        "path": "/assets/videos/hero_cinematic_loop.mp4",
+        "sizeKB": 1222.6,
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 10,
+        "valid": true
+      },
+      {
+        "file": "hero_cinematic_loop.webm",
+        "path": "/assets/videos/hero_cinematic_loop.webm",
+        "sizeKB": 820.4,
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 10,
+        "valid": true
+      },
+      {
+        "file": "hero_cinematic_mobile.mp4",
+        "path": "/assets/videos/hero_cinematic_mobile.mp4",
+        "sizeKB": 576.9,
+        "codec": "h264",
+        "width": 960,
+        "height": 540,
+        "durationSec": 10,
+        "valid": true
+      },
+      {
+        "file": "home_hostel_experience.mp4",
+        "path": "/assets/videos/home_hostel_experience.mp4",
+        "sizeKB": 530.9,
+        "codec": "h264",
+        "width": 1280,
+        "height": 550,
+        "durationSec": 10,
+        "valid": true
+      },
+      {
+        "file": "home_hostel_experience.webm",
+        "path": "/assets/videos/home_hostel_experience.webm",
+        "sizeKB": 407.7,
+        "codec": "vp9",
+        "width": 1280,
+        "height": 550,
+        "durationSec": 10,
+        "valid": true
+      },
+      {
+        "file": "home_intro_brand_film.mp4",
+        "path": "/assets/videos/home_intro_brand_film.mp4",
+        "sizeKB": 930,
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 10.5,
+        "valid": true
+      },
+      {
+        "file": "home_intro_brand_film.webm",
+        "path": "/assets/videos/home_intro_brand_film.webm",
+        "sizeKB": 767.5,
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "durationSec": 10.5,
+        "valid": true
+      },
+      {
+        "file": "home_rooms_showcase.mp4",
+        "path": "/assets/videos/home_rooms_showcase.mp4",
+        "sizeKB": 446.1,
+        "codec": "h264",
+        "width": 960,
+        "height": 720,
+        "durationSec": 8.209,
+        "valid": true
+      },
+      {
+        "file": "home_rooms_showcase.webm",
+        "path": "/assets/videos/home_rooms_showcase.webm",
+        "sizeKB": 401.7,
+        "codec": "vp9",
+        "width": 960,
+        "height": 720,
+        "durationSec": 8.209,
+        "valid": true
+      },
+      {
+        "file": "reviews_brand_background.mp4",
+        "path": "/assets/videos/reviews_brand_background.mp4",
+        "sizeKB": 315,
+        "codec": "h264",
+        "width": 1280,
+        "height": 550,
+        "durationSec": 9.917,
+        "valid": true
+      },
+      {
+        "file": "reviews_brand_background.webm",
+        "path": "/assets/videos/reviews_brand_background.webm",
+        "sizeKB": 170.6,
+        "codec": "vp9",
+        "width": 1280,
+        "height": 550,
+        "durationSec": 9.917,
+        "valid": true
+      },
+      {
+        "file": "rooms_cinematic_showcase.mp4",
+        "path": "/assets/videos/rooms_cinematic_showcase.mp4",
+        "sizeKB": 507.2,
+        "codec": "h264",
+        "width": 960,
+        "height": 720,
+        "durationSec": 10.084,
+        "valid": true
+      },
+      {
+        "file": "rooms_cinematic_showcase.webm",
+        "path": "/assets/videos/rooms_cinematic_showcase.webm",
+        "sizeKB": 441,
+        "codec": "vp9",
+        "width": 960,
+        "height": 720,
+        "durationSec": 10.084,
+        "valid": true
+      }
+    ]
+  },
+  "safetyChecks": {
+    "forbiddenOrWrongBuildingHits": {},
+    "foodOrMealReferences": [],
+    "oldVisitingHoursReferences": []
+  },
+  "browserQA": {
+    "status": "BLOCKED",
+    "viewportsRequested": [
+      "1440x900",
+      "768x1024",
+      "375x812"
+    ],
+    "systemBinariesFound": "none",
+    "nodePackages": {
+      "playwright": false,
+      "playwright-core": false,
+      "puppeteer": false,
+      "puppeteer-core": false
+    },
+    "screenshotsCaptured": false,
+    "note": "No Chrome/Chromium binary or Playwright/Puppeteer package is available in this container. No screenshots or runtime console/network checks were fabricated."
+  },
+  "blockers": [
+    "Unedited genuine photographs not yet supplied for SINGLE_ROOM_PHOTO, PREMIUM_ROOM_PHOTO, STUDY_SPACES_PHOTO, and COMMON_AREAS_PHOTO.",
+    "Optional on-site camera walkthrough video clips (if replacing the ffmpeg photo-based motion films for slots 02–10).",
+    "Chrome/Chromium + Playwright/Puppeteer unavailable in container for live 1440x900, 768x1024, and 375x812 browser QA and screenshots."
+  ]
+}

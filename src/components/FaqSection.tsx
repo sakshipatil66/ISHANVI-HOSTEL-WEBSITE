@@ -167,41 +167,44 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
             </button>
           </motion.div>
         ) : (
-          <div className="space-y-3">
+          <div className="divide-y divide-[#DFD6C3] border-y border-[#DFD6C3] bg-white/75 rounded-2xl overflow-hidden shadow-xs px-4 sm:px-7">
             {filteredFaqs.map((faq: FaqItem, index: number) => {
               const isOpen = openQuestion === faq.question;
               return (
                 <motion.div
                   key={faq.question}
                   layout
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.035, ease: LUXURY_EASE }}
-                  whileHover={{ y: -2 }}
-                  className="bg-white rounded-2xl border border-[#EFEAE1] overflow-hidden shadow-2xs hover:border-[#DFB76C]/70 hover:shadow-md transition-all"
+                  transition={{ duration: 0.36, delay: Math.min(index, 6) * 0.03, ease: LUXURY_EASE }}
+                  className="transition-colors"
                 >
                   <button
                     type="button"
                     id={`faq-trigger-${index}`}
                     aria-controls={`faq-panel-${index}`}
                     onClick={() => toggleFaq(faq.question)}
-                    className="relative w-full p-4 sm:p-5 sm:px-12 text-center flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[#FAF8F5]/60 transition-colors"
+                    className="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-inset"
                     aria-expanded={isOpen}
                   >
-                    <span className="w-6 h-6 rounded-full bg-[#FAF8F5] border border-[#EFEAE1] text-[#8C6D2D] text-[11px] font-bold flex items-center justify-center shrink-0">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-serif text-sm sm:text-base font-bold text-[#102A1C] leading-snug text-center">
-                      {faq.question}
-                    </span>
+                    <div className="flex items-baseline gap-3.5 sm:gap-5 min-w-0">
+                      <span className={`font-serif text-sm sm:text-base font-bold tabular-nums shrink-0 transition-colors ${isOpen ? 'text-[#102A1C]' : 'text-[#C5A059]'}`}>
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="font-serif text-base sm:text-lg font-bold text-[#102A1C] group-hover:text-[#856626] leading-snug transition-colors">
+                        {faq.question}
+                      </span>
+                    </div>
 
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 sm:absolute sm:right-5 sm:top-1/2 sm:-translate-y-1/2 ${
-                        isOpen ? 'bg-[#102A1C] text-white rotate-180' : 'bg-[#FAF8F5] text-[#102A1C]'
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                        isOpen
+                          ? 'bg-[#102A1C] border-[#102A1C] text-[#DFB76C] rotate-180'
+                          : 'bg-[#FDFBF7] border-[#DFD6C3] text-[#102A1C] group-hover:border-[#C5A059]'
                       }`}
                     >
-                      <ChevronDown className="w-3.5 h-3.5" />
+                      <ChevronDown className="w-4 h-4" />
                     </div>
                   </button>
 
@@ -217,17 +220,17 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                         transition={{ duration: 0.3, ease: LUXURY_EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="px-4 pb-4 pt-3 sm:px-8 sm:pb-5 text-xs sm:text-sm text-[#4A5568] leading-relaxed border-t border-[#EFEAE1]/60 bg-[#FAF8F5]/40 space-y-3 text-center">
-                          <p className="max-w-3xl mx-auto">{faq.answer}</p>
-                          <div className="flex flex-wrap items-center justify-center gap-4 pt-2 border-t border-[#EFEAE1]/40 text-[11px] text-[#5B6676]">
-                            <span className="flex items-center gap-1">
-                              <Sparkles className="w-3 h-3 text-[#C5A059]" />
+                        <div className="pb-6 pl-8 sm:pl-11 pr-2 sm:pr-12 text-sm text-[#4A5568] leading-relaxed space-y-3 text-left">
+                          <p className="max-w-3xl">{faq.answer}</p>
+                          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-[#5B6676]">
+                            <span className="flex items-center gap-1.5 capitalize">
+                              <Sparkles className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
                               Category: {faq.category || 'General Residence'}
                             </span>
                             <button
                               type="button"
                               onClick={() => onOpenEnquiry(faq.question)}
-                              className="text-[#8C6D2D] font-semibold hover:underline cursor-pointer"
+                              className="text-[#856626] font-semibold hover:text-[#102A1C] hover:underline cursor-pointer transition-colors"
                             >
                               Need further clarity? Enquire →
                             </button>

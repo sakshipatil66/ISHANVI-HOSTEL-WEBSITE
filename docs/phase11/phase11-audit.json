@@ -1,0 +1,96 @@
+{
+  "phase": 11,
+  "status": "PASS",
+  "timestamp": "2027-01-01T02:50:00-08:00",
+  "browser": {
+    "engine": "HeadlessChrome/155.0.8059.12",
+    "binary": "/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-linux64/chrome-headless-shell",
+    "protocol": "Chrome DevTools Protocol (CDP) via Node v22 native WebSocket",
+    "server": "Local static dist/ server with HTTP byte-range support"
+  },
+  "build": {
+    "compileApplet": "PASS",
+    "lintAppletTsc": "PASS"
+  },
+  "coverage": {
+    "routes": ["/", "/about", "/rooms", "/amenities", "/gallery", "/reviews", "/contact"],
+    "viewports": ["1440x900", "1366x768", "768x1024", "390x844", "375x812"],
+    "totalCombinations": 35,
+    "screenshotsCapturedInitial": 51,
+    "screenshotsCapturedVerification": 7
+  },
+  "runtimeHealth": {
+    "consoleErrors": 0,
+    "exceptions": 0,
+    "networkErrors": 0,
+    "horizontalOverflows": 0,
+    "boundingBoxCollisions": 0,
+    "videoPlaybackErrors": 0,
+    "brokenImagesAfterEagerDecode": 0
+  },
+  "fixesApplied": [
+    {
+      "file": "src/components/RoomsSection.tsx",
+      "issue": "Premium Room overlay printed duplicated 'Confirm on visit · Confirm on visit' and mobile Single Room caption sat ~2px from 'Inspect Room' chip",
+      "fix": "Rendered 'Upgraded Comfort Category' when occupancy equals dimensions; widened mobile clearance to right-36 sm:right-40 and adjusted mobile type scale"
+    },
+    {
+      "file": "src/components/HeroSection.tsx",
+      "issue": "Hero Slide 0 concept reception video was labeled 'Motion Film · Supplied Room Photos' and backdrop was faint at 1366x768",
+      "fix": "Updated Slide 0 badge to 'Brand Film · Concept Preview' and increased pill contrast to bg-[#07170E]/92 border-[#DFB76C]/50 shadow-md"
+    },
+    {
+      "file": "src/components/FaqSection.tsx",
+      "issue": "FAQ expanded metadata rendered lowercase 'Category: location'",
+      "fix": "Added capitalize utility class and shrink-0 on Sparkles icon"
+    }
+  ],
+  "interactions": {
+    "introShownAndDismissed": true,
+    "heroSlideCount": 4,
+    "heroSlideDurationMs": 5000,
+    "heroAutoAdvance": true,
+    "heroArrowWrap": true,
+    "heroBadges": [
+      "Brand Film · Concept Preview",
+      "Showcase Collage · Supplied Room Photos",
+      "Supplied Twin-Bed Room · Daylight Angle",
+      "Supplied Twin-Bed Room · Wardrobe & Mirror"
+    ],
+    "videoPlayPauseToggle": true,
+    "galleryFilterAndLightboxEscape": true,
+    "mobileNavDrawer": true,
+    "contactFormValidationAndLocalSubmit": {
+      "errorsOnEmpty": 3,
+      "referenceGenerated": true,
+      "whatsappLink": true,
+      "mailtoLink": true,
+      "copyButton": true
+    },
+    "enquiryModalValidationAndEscape": {
+      "opened": true,
+      "errorsOnEmpty": 4,
+      "closedOnEscape": true
+    },
+    "footerContactLinks": {
+      "linkCount": 15,
+      "hasTel": true,
+      "hasMailto": true,
+      "hasWhatsApp": true,
+      "hasOldPhone": false
+    }
+  },
+  "integrity": {
+    "videoFileCount": 21,
+    "videoSlotsLive": 10,
+    "videoTotalBytes": 13265244,
+    "videoCorruptCount": 0,
+    "officialLogoPath": "public/assets/aistudio/WhatsApp_Image_2026-11-05_at_11.09.48_AM_ffe35bd4.jpeg",
+    "chapterRailAnchorsVerified": 25,
+    "verbatimTestimonialsVerified": 6,
+    "forbiddenAssetHits": 0,
+    "oldPhoneHits": 0,
+    "foodCopyHits": 0,
+    "missingLockedBrandStrings": 0
+  }
+}

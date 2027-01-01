@@ -25,6 +25,9 @@ import { LUXURY_EASE } from '../lib/motion';
 import { isOverlayDialogOpen, isEditableEventTarget } from '../lib/useDialogFocus';
 import { MaskedWordReveal, GoldRuleDraw, MagneticButton, useIsCoarsePointer } from './CinematicReveal';
 import { HeroArchitecturalCanvas } from './BrandedArchitecturalPanel';
+import { CinematicVideo } from './CinematicVideo';
+import { ThreeAmbientCanvas } from './ThreeAmbientCanvas';
+import type { VideoSlotId } from '../data/videoManifest';
 
 interface HeroSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -33,9 +36,14 @@ interface HeroSectionProps {
 
 type HeroCanvasVariant = 'hero-sanctuary' | 'hero-atelier' | 'hero-beacon';
 
+type HeroSlideComposition = 'single-framed' | 'dual-diptych';
+
 interface HeroSlide {
   id: number;
   image?: string;
+  secondaryImage?: string;
+  composition?: HeroSlideComposition;
+  videoSlot?: VideoSlotId;
   canvasVariant?: HeroCanvasVariant;
   alt: string;
   objectPosition?: string;
@@ -47,28 +55,35 @@ const SLIDE_DURATION_MS = 5000;
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: 0,
+    videoSlot: 'HOME_HERO_CINEMATIC',
     canvasVariant: 'hero-sanctuary',
-    alt: 'Branded emerald-and-gold architectural canvas representing ISHANVI Hostel & Accommodation in Ambegaon Bk, Pune',
-    badge: 'Ambegaon Bk · Pune',
+    alt: 'Cinematic motion showcase of ISHANVI Hostel & Accommodation built from supplied room photographs in Ambegaon Bk, Pune',
+    objectPosition: 'object-[68%_center] md:object-[74%_center]',
+    badge: 'Brand Film · Concept Preview',
   },
   {
     id: 1,
     image: '/assets/images/hero_slide_flyer_clean.jpg',
     alt: 'Showcase collage featuring supplied room photographs from ISHANVI Hostel & Accommodation',
-    objectPosition: 'object-[68%_center] md:object-[72%_center]',
+    objectPosition: 'object-[72%_center] md:object-[78%_center]',
     badge: 'Showcase Collage · Supplied Room Photos',
   },
   {
     id: 2,
-    canvasVariant: 'hero-atelier',
-    alt: 'Branded emerald-and-gold architectural colonnade highlighting Single, Double, and Premium room categories',
-    badge: 'Single · Double · Premium',
+    image: '/assets/images/supplied_twin_room_windows.jpg',
+    composition: 'single-framed',
+    alt: 'Supplied daylight photograph of twin-bed room with wooden wardrobe edge and two curtained windows at ISHANVI Hostel',
+    objectPosition: 'object-center',
+    badge: 'Supplied Twin-Bed Room · Daylight Angle',
   },
   {
     id: 3,
-    canvasVariant: 'hero-beacon',
-    alt: 'Distinct branded emerald-and-gold architectural compass canvas inviting daily in-person visits',
-    badge: 'Walkthroughs · 9 AM – 8 PM',
+    image: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    secondaryImage: '/assets/images/supplied_twin_room_windows.jpg',
+    composition: 'dual-diptych',
+    alt: 'Supplied dual-angle showcase of twin-bed room featuring mirrored wooden wardrobe and daylight windows at ISHANVI Hostel',
+    objectPosition: 'object-center',
+    badge: 'Supplied Twin-Bed Room · Wardrobe & Mirror',
   },
 ];
 
@@ -245,7 +260,117 @@ const HeroSlideLayer: React.FC<HeroSlideLayerProps> = ({
       aria-hidden={!isActive}
       className="absolute inset-0 w-full h-full flex items-center justify-center will-change-transform"
     >
-      {slide.image ? (
+      {slide.videoSlot ? (
+        <div className="relative w-full h-full">
+          {slide.canvasVariant && (
+            <div aria-hidden="true" className="absolute inset-0 w-full h-full">
+              <HeroArchitecturalCanvas variant={slide.canvasVariant} />
+            </div>
+          )}
+          <CinematicVideo
+            slotId={slide.videoSlot}
+            alt={slide.alt}
+            active={isActive}
+            priority={slide.id === 0}
+            allowMobileAutoPlay={true}
+            kenBurns={true}
+            objectPosition={slide.objectPosition || 'object-center'}
+            className="w-full h-full"
+            mediaClassName="select-none"
+          />
+        </div>
+      ) : slide.image && slide.composition === 'single-framed' ? (
+        <div className="relative w-full h-full bg-[#06150C] overflow-hidden">
+          {/* Soft ambient matching backdrop keeps full viewport photographic without pixelation */}
+          <img
+            src={slide.image}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-[14px] brightness-[0.42] saturate-[0.9] select-none pointer-events-none"
+            loading="eager"
+            decoding="async"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#041109]/92 via-[#071B10]/58 to-[#071B10]/20 pointer-events-none"
+          />
+          {/* Crisp unstretched framed gallery plate positioned on right for desktop */}
+          <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-5 sm:px-14 md:px-16 flex items-center justify-end">
+            <div className="hidden md:block relative w-[47%] lg:w-[46%] xl:w-[48%] aspect-[16/10] rounded-2xl overflow-hidden border border-[#DFB76C]/55 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.75)] bg-[#0A1D12]">
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                className="w-full h-full object-cover object-center select-none"
+                loading="eager"
+                decoding="async"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 ring-1 ring-inset ring-white/12 pointer-events-none"
+              />
+            </div>
+          </div>
+          {/* Crisp mobile focal composition */}
+          <img
+            src={slide.image}
+            alt=""
+            aria-hidden="true"
+            className="md:hidden absolute inset-x-0 bottom-0 h-[56%] w-full object-cover object-center opacity-55 select-none pointer-events-none"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      ) : slide.image && slide.composition === 'dual-diptych' ? (
+        <div className="relative w-full h-full bg-[#06150C] overflow-hidden">
+          <img
+            src={slide.image}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-[16px] brightness-[0.38] saturate-[0.85] select-none pointer-events-none"
+            loading="eager"
+            decoding="async"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#041109]/92 via-[#071B10]/62 to-[#0A2014]/25 pointer-events-none"
+          />
+          {/* Asymmetric dual genuine-photo diptych on right (desktop) */}
+          <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-5 sm:px-14 md:px-16 flex items-center justify-end">
+            <div className="hidden md:block relative w-[48%] lg:w-[47%] h-[68%] max-h-[380px]">
+              <div className="absolute top-0 right-0 w-[82%] aspect-[16/10] rounded-2xl overflow-hidden border border-[#DFB76C]/55 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.75)] bg-[#0A1D12]">
+                <img
+                  src={slide.image}
+                  alt={slide.alt}
+                  className="w-full h-full object-cover object-center select-none"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              {slide.secondaryImage && (
+                <div className="absolute bottom-0 left-0 w-[56%] aspect-[16/10] rounded-xl overflow-hidden border-2 border-[#FDFBF7]/90 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.82)] bg-[#0A1D12]">
+                  <img
+                    src={slide.secondaryImage}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-full object-cover object-center select-none"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+          {/* Crisp mobile focal composition */}
+          <img
+            src={slide.image}
+            alt=""
+            aria-hidden="true"
+            className="md:hidden absolute inset-x-0 bottom-0 h-[56%] w-full object-cover object-center opacity-55 select-none pointer-events-none"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      ) : slide.image ? (
         <img
           src={slide.image}
           alt={slide.alt}
@@ -382,12 +507,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }, SLIDE_DURATION_MS);
   }, [clearTimer, nextSlide, prefersReduced]);
 
-  // Preload supplied collage image slide (Slide 2) promptly after mount
+  // Preload all unique supplied hero image slides promptly after mount
   useEffect(() => {
-    const collageSlide = HERO_SLIDES.find((s) => Boolean(s.image));
-    if (!collageSlide?.image) return;
-    const nextImg = new Image();
-    nextImg.src = collageSlide.image;
+    const urls = new Set<string>();
+    HERO_SLIDES.forEach((s) => {
+      if (s.image) urls.add(s.image);
+      if (s.secondaryImage) urls.add(s.secondaryImage);
+    });
+    urls.forEach((src) => {
+      const nextImg = new Image();
+      nextImg.src = src;
+    });
   }, []);
 
   useEffect(() => {
@@ -527,9 +657,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   alt=""
                   aria-hidden="true"
                   className={`absolute inset-0 z-0 w-full h-full object-cover ${
-                    HERO_SLIDES[settledBackdropId].objectPosition || 'object-center'
+                    HERO_SLIDES[settledBackdropId].composition
+                      ? 'object-center scale-110 blur-[14px] brightness-[0.4]'
+                      : HERO_SLIDES[settledBackdropId].objectPosition || 'object-center'
                   } select-none pointer-events-none ${
-                    prefersReduced ? '' : 'scale-[1.035]'
+                    prefersReduced || HERO_SLIDES[settledBackdropId].composition ? '' : 'scale-[1.035]'
                   }`}
                 />
               ) : HERO_SLIDES[settledBackdropId].canvasVariant ? (
@@ -562,6 +694,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="absolute inset-x-0 bottom-0 h-24 md:h-28 bg-gradient-to-t from-[#040E08]/78 via-[#040E08]/26 to-transparent" />
               <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/45 to-transparent" />
             </div>
+
+            {/* Subtle Three.js floating golden dust & depth rings (desktop fine-pointer only) */}
+            {parallaxActive && (
+              <ThreeAmbientCanvas
+                particleCount={48}
+                showArchitecturalRings={true}
+                className="z-[6] opacity-75"
+              />
+            )}
 
             {/* Subtle golden atmospheric veil, diagonal rays & single-shot transition lens sweep (desktop fine-pointer only) */}
             {parallaxActive && (
@@ -633,7 +774,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
               className="absolute top-4 right-3.5 sm:top-4 sm:right-6 z-30 pointer-events-none"
             >
-              <span className="inline-block max-w-full leading-tight px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95 shadow-sm">
+              <span className="inline-block max-w-full leading-tight px-3 py-1 rounded-sm bg-[#07170E]/92 backdrop-blur-sm border border-[#DFB76C]/50 text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#FDFBF7] shadow-md">
                 {activeSlide.badge}
               </span>
             </motion.div>
@@ -757,28 +898,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </motion.div>
 
-        {/* ORIGINAL CENTERED DOT INDICATORS + QUIET FILM-REEL FRAME INDEX */}
-        <div className="absolute bottom-9 sm:bottom-11 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 sm:gap-3 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-lg pointer-events-auto">
-          <span
-            aria-hidden="true"
-            className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em] tabular-nums text-[#DFB76C]/95 pr-2 border-r border-white/20 overflow-hidden h-3.5"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={`frame-${currentSlide}`}
-                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
-                animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: LUXURY_EASE }}
-                className="inline-block leading-none"
-              >
-                0{currentSlide + 1}
-              </motion.span>
-            </AnimatePresence>
-            <span className="text-white/45">/</span>
-            <span className="text-white/60">0{HERO_SLIDES.length}</span>
-          </span>
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+        {/* CLEAN CENTERED DOT INDICATORS */}
+        <div className="absolute bottom-9 sm:bottom-11 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/18 shadow-lg pointer-events-auto">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {HERO_SLIDES.map((s, idx) => {
               const isActive = currentSlide === idx;
               return (
@@ -863,11 +985,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="max-w-7xl mx-auto -mt-5 sm:-mt-6 bg-white rounded-2xl border border-[#EAE3D2] shadow-[0_14px_34px_-12px_rgba(7,23,14,0.22)] px-2 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex-1 min-w-0 flex items-center justify-start lg:grid lg:grid-cols-6 gap-1.5 sm:gap-2 lg:gap-0 lg:divide-x lg:divide-[#EFEAE1] text-[#102A1C] overflow-x-auto lg:overflow-visible no-scrollbar scroll-smooth touch-pan-x py-0.5">
             {[
-              { label: 'Comfortable Rooms', query: 'Comfortable Rooms', Icon: Bed },
+              { label: 'Furnished Rooms', query: 'Furnished Rooms', Icon: Bed },
               { label: 'Wi-Fi Connectivity', query: 'Wi-Fi Connectivity', Icon: Wifi },
-              { label: 'Study Lounge', query: 'Study Lounge', Icon: BookOpen },
+              { label: 'Study Area', query: 'Study Area', Icon: BookOpen },
               { label: '24/7 Security', query: '24/7 Security', Icon: ShieldCheck },
-              { label: 'Supportive Community', query: 'Supportive Community', Icon: Users },
+              { label: 'Students & Professionals', query: 'Students & Working Professionals', Icon: Users },
               { label: 'Near ISMS Sankalp', query: 'Prime Location', Icon: MapPin },
             ].map(({ label, query, Icon }, idx) => (
               <motion.button

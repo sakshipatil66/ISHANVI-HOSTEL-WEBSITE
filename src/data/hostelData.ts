@@ -58,9 +58,10 @@ export const HOSTEL_INFO = {
   phoneSecondary: '+91 74209 41414',
   whatsappNumber: '917420941414',
   email: 'enquiry@ishanvihostel.com',
+  website: 'https://ishanvihostel.com/',
   address: 'Near ISMS Sankalp Business School, Ambegaon Bk, Pune - 411066',
   googleMapsUrl: 'https://maps.google.com/?q=Near+ISMS+Sankalp+Business+School,+Ambegaon+Bk,+Pune+-+411066',
-  visitingHours: '9:00 AM – 8:00 PM (Every Day)',
+  visitingHours: 'Monday–Sunday, 09:00–20:00',
   gateCurfew: '10:00 PM (Extension with prior warden intimation)',
 };
 
@@ -467,7 +468,7 @@ export const FAQS_DATA: FaqItem[] = [
   },
   {
     question: 'Can parents visit residents at the hostel?',
-    answer: 'Yes! Parents and authorized guardians are welcome during visiting hours (9:00 AM to 8:00 PM every day). Please contact the warden in advance to arrange your visit.',
+    answer: `Yes! Parents and authorized guardians are welcome during visiting hours (${HOSTEL_INFO.visitingHours}). Please contact the warden in advance to arrange your visit.`,
     category: 'admission',
   },
 ];

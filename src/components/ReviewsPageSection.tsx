@@ -12,7 +12,7 @@ import {
   Send,
   Building,
 } from 'lucide-react';
-import { TESTIMONIALS_LIST, TestimonialItem } from '../data/hostelData';
+import { HOSTEL_INFO, TESTIMONIALS_LIST, TestimonialItem } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { useDialogFocus } from '../lib/useDialogFocus';
 import { TiltCard } from './TiltCard';
@@ -22,6 +22,7 @@ import {
   MaskedWordReveal,
 } from './CinematicReveal';
 import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
+import { CinematicVideo } from './CinematicVideo';
 
 interface ReviewsPageSectionProps {
   onOpenEnquiry: (roomName?: string) => void;
@@ -176,115 +177,80 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
             </div>
           </motion.div>
 
-          {/* 4 Living Highlights */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 perspective-stage">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.5, delay: 0.05, ease: LUXURY_EASE }}
-              className="flex"
-            >
-              <TiltCard maxTilt={2.5} className="w-full p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center">
-                <div className="w-full">
-                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
-                    <ShieldCheck className="w-5 h-5 text-[#8C6D2D]" />
-                  </div>
-                  <h3 className="heading-card text-base text-[#102A1C]">Safety &amp; Security</h3>
-                  <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                    24/7 security focus, gate entry guidelines, and accessible warden support. Confirm on-site measures during your visit.
-                  </p>
+          {/* Open 2×2 Hairline-Ruled Living Highlights Ledger */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-[#102A1C]/15">
+            {[
+              {
+                num: '01',
+                Icon: ShieldCheck,
+                title: 'Safety & Security',
+                desc: '24/7 security focus, gate entry guidelines, and accessible warden support. Confirm on-site measures during your visit.',
+              },
+              {
+                num: '02',
+                Icon: Heart,
+                title: 'Wi-Fi & Power Backup',
+                desc: 'Wi-Fi connectivity and power backup support designed for everyday convenience. Confirm plan details during your visit.',
+              },
+              {
+                num: '03',
+                Icon: GraduationCap,
+                title: 'Study Environment',
+                desc: 'Calm atmosphere supporting exam preparation and coursework. Confirm dedicated study spaces during your campus visit.',
+              },
+              {
+                num: '04',
+                Icon: Building,
+                title: 'Housekeeping Support',
+                desc: 'Regular cleaning support for common areas and rooms. Confirm housekeeping and laundry schedules during your visit.',
+              },
+            ].map(({ num, Icon, title, desc }, idx) => (
+              <motion.div
+                key={num}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.48, delay: idx * 0.06, ease: LUXURY_EASE }}
+                className={`py-6 sm:py-7 border-b border-[#102A1C]/14 text-left flex flex-col justify-between gap-3 ${
+                  idx % 2 === 0 ? 'sm:pr-7' : 'sm:pl-7 sm:border-l sm:border-[#102A1C]/14'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-serif text-3xl text-[#C5A059] tabular-nums leading-none">{num}</span>
+                  <Icon className="w-5 h-5 text-[#102A1C]/75 shrink-0" />
                 </div>
-              </TiltCard>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.5, delay: 0.12, ease: LUXURY_EASE }}
-              className="flex"
-            >
-              <TiltCard maxTilt={2.5} className="w-full p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center">
-                <div className="w-full">
-                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
-                    <Heart className="w-5 h-5 text-[#8C6D2D]" />
-                  </div>
-                  <h3 className="heading-card text-base text-[#102A1C]">Wi-Fi &amp; Power Backup</h3>
-                  <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                    Wi-Fi connectivity and power backup support designed for everyday convenience. Confirm plan details during your visit.
-                  </p>
+                <div className="space-y-1.5">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#102A1C]">{title}</h3>
+                  <p className="text-xs sm:text-[13px] text-[#4A5568] leading-relaxed">{desc}</p>
                 </div>
-              </TiltCard>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.5, delay: 0.19, ease: LUXURY_EASE }}
-              className="flex"
-            >
-              <TiltCard maxTilt={2.5} className="w-full p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center">
-                <div className="w-full">
-                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
-                    <GraduationCap className="w-5 h-5 text-[#8C6D2D]" />
-                  </div>
-                  <h3 className="heading-card text-base text-[#102A1C]">Study Environment</h3>
-                  <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                    Calm atmosphere supporting exam preparation and coursework. Confirm dedicated study spaces during your campus visit.
-                  </p>
-                </div>
-              </TiltCard>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.5, delay: 0.26, ease: LUXURY_EASE }}
-              className="flex"
-            >
-              <TiltCard maxTilt={2.5} className="w-full p-4 sm:p-5 rounded-2xl bg-white border border-[#EFEAE1] shadow-2xs hover:shadow-md hover:border-[#DFB76C]/60 transition-all space-y-2 flex flex-col justify-center text-center items-center">
-                <div className="w-full">
-                  <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#8C6D2D] border border-[#EFEAE1] flex items-center justify-center mb-2 mx-auto">
-                    <Building className="w-5 h-5 text-[#8C6D2D]" />
-                  </div>
-                  <h3 className="heading-card text-base text-[#102A1C]">Housekeeping Support</h3>
-                  <p className="text-xs sm:text-[13px] text-[#5B6676] leading-relaxed mt-1.5">
-                    Regular cleaning support for common areas and rooms. Confirm housekeeping and laundry schedules during your visit.
-                  </p>
-                </div>
-              </TiltCard>
-            </motion.div>
+              </motion.div>
+            ))}
           </div>
         </div>
 
-        {/* Branded Architectural Community Perspective Banner */}
+        {/* Split Cinema Community Perspective Banner */}
         <motion.div
           id="reviews-community"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.6, ease: LUXURY_EASE }}
-          className="relative rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-gradient-to-br from-[#0A2014] via-[#102A1C] to-[#173827] min-h-[240px] sm:min-h-[260px] flex items-center scroll-mt-24"
+          className="relative rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-gradient-to-br from-[#0A2014] via-[#102A1C] to-[#173827] grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24"
         >
-          <BrandedArchitecturalBackdrop tone="emerald" motif="arch" />
-          <div
-            style={{
-              background:
-                'radial-gradient(ellipse 55% 65% at 22% 50%, rgba(223,183,108,0.16), transparent 70%)',
-            }}
-            className={`absolute inset-0 pointer-events-none ${prefersReduced ? '' : 'animate-veil-drift'}`}
-          />
-          <span className="absolute top-3.5 left-3.5 w-4 h-4 border-t border-l border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
-          <span className="absolute top-3.5 right-3.5 w-4 h-4 border-t border-r border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
-          <span className="absolute bottom-3.5 left-3.5 w-4 h-4 border-b border-l border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
-          <span className="absolute bottom-3.5 right-3.5 w-4 h-4 border-b border-r border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
-          <div className="relative z-10 w-full p-6 sm:p-10">
-            <div className="max-w-xl space-y-2.5 text-left">
+          <div className="lg:col-span-6 relative p-6 sm:p-9 lg:p-10 flex flex-col justify-center text-left overflow-hidden">
+            <BrandedArchitecturalBackdrop tone="emerald" motif="arch" />
+            <div
+              style={{
+                background:
+                  'radial-gradient(ellipse 65% 70% at 18% 50%, rgba(223,183,108,0.14), transparent 72%)',
+              }}
+              className={`absolute inset-0 pointer-events-none ${prefersReduced ? '' : 'animate-veil-drift'}`}
+            />
+            <span className="absolute top-3.5 left-3.5 w-4 h-4 border-t border-l border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
+            <span className="absolute bottom-3.5 left-3.5 w-4 h-4 border-b border-l border-[#DFB76C]/50 pointer-events-none z-10" aria-hidden="true" />
+            <div className="relative z-10 space-y-3">
               <ChapterLabel chapter="01" label="COMMUNITY PERSPECTIVE" tone="dark" />
-              <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug text-on-photo">
+              <h3 className="font-serif text-xl sm:text-2xl lg:text-[28px] font-bold text-white leading-snug">
                 <MaskedWordReveal
                   text="Calm Routines, Reachable Support, and"
                   delay={0.04}
@@ -297,9 +263,35 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   wordClassName="italic font-normal text-[#DFB76C]"
                 />
               </h3>
-              <p className="text-xs sm:text-sm text-[#EAE3D2]/90 leading-relaxed max-w-md text-on-photo">
+              <GoldRuleDraw widthClass="w-16" delay={0.24} />
+              <p className="text-xs sm:text-sm text-[#EAE3D2]/90 leading-relaxed max-w-md">
                 Explore unedited feedback shared by students, working professionals, and parents below — or filter by resident group.
               </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 relative bg-[#07170E] border-t lg:border-t-0 lg:border-l border-[#DFB76C]/25 flex flex-col">
+            <div className="relative w-full aspect-[16/9] lg:aspect-auto lg:flex-1 min-h-[220px] sm:min-h-[250px] overflow-hidden">
+              <CinematicVideo
+                slotId="REVIEWS_BRAND_BACKGROUND"
+                objectFit="object-cover"
+                kenBurns={true}
+                kenBurnsVariant="b"
+                showPlaybackToggle={true}
+                allowMobileTapToPlay={true}
+                className="w-full h-full"
+              />
+              <span className="absolute top-3 right-3 z-10 max-w-[calc(100%-24px)] px-2.5 py-1 rounded-full bg-[#07170E]/86 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-semibold uppercase tracking-[0.06em] leading-tight text-[#FDFBF7] shadow-sm pointer-events-none">
+                Motion Film · Supplied Daylight Room
+              </span>
+            </div>
+            <div className="px-4 sm:px-5 py-2.5 bg-[#091C12] border-t border-[#DFB76C]/20 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px]">
+              <span className="uppercase tracking-[0.14em] font-semibold text-[#DFB76C]">
+                Twin-Bed Room · Daylight View
+              </span>
+              <span className="text-[#CBD5CE]">
+                Unaltered Resident Feedback Below
+              </span>
             </div>
           </div>
         </motion.div>
@@ -346,22 +338,21 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           </span>
         </div>
 
-        {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 perspective-stage">
+        {/* Editorial Magazine Reviews Spread (2-Col Lead Feature + Staggered Hairline Quotes) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 perspective-stage">
           <AnimatePresence mode="popLayout">
             {displayedReviews.map((item, idx) => {
               const initials = item.author
                 .split(' ')
                 .map((n) => n[0])
                 .join('');
-              const surfaceTone = idx % 3;
-              const isDarkCard = surfaceTone === 1;
-              const isChampagneCard = surfaceTone === 2;
-              const cardClasses = isDarkCard
-                ? 'w-full bg-gradient-to-br from-[#0F271A] via-[#133121] to-[#0B1E14] text-white rounded-2xl p-5 sm:p-6 border border-[#DFB76C]/35 shadow-md hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group text-left'
-                : isChampagneCard
-                  ? 'w-full bg-gradient-to-br from-[#F7F0E2] via-[#F2E9D5] to-[#EAE0C8] text-[#102A1C] rounded-2xl p-5 sm:p-6 border border-[#DECFA8] shadow-xs hover:shadow-xl hover:border-[#C5A059] transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group text-left'
-                  : 'w-full bg-white text-[#102A1C] rounded-2xl p-5 sm:p-6 border border-[#EFEAE1] shadow-xs hover:shadow-xl hover:border-[#DFB76C]/70 transition-all flex flex-col justify-between space-y-4 sm:space-y-5 group text-left';
+              const isLeadFeature = idx === 0 && displayedReviews.length > 1;
+              const isWarmAccent = !isLeadFeature && idx % 3 === 2;
+              const cardClasses = isLeadFeature
+                ? 'w-full bg-gradient-to-br from-[#0F2A1C] via-[#123322] to-[#0A1D13] text-white rounded-[24px] p-7 sm:p-9 border border-[#DFB76C]/42 shadow-xl flex flex-col justify-between space-y-6 group text-left'
+                : isWarmAccent
+                  ? 'w-full bg-[#F5EFE2] text-[#102A1C] rounded-[20px] p-6 sm:p-7 border border-[#D8C7A2] hover:border-[#8C6D2D] transition-colors flex flex-col justify-between space-y-5 group text-left'
+                  : 'w-full bg-white text-[#102A1C] rounded-[20px] p-6 sm:p-7 border border-[#E6DEC8] hover:border-[#C5A059] transition-colors flex flex-col justify-between space-y-5 group text-left';
 
               return (
                 <motion.div
@@ -369,37 +360,44 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   layout={!prefersReduced}
                   initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
                   animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
                   transition={{ duration: prefersReduced ? 0.01 : 0.42, delay: prefersReduced ? 0 : idx * 0.04, ease: LUXURY_EASE }}
-                  className="flex"
+                  className={`flex ${isLeadFeature ? 'md:col-span-2 lg:col-span-2' : ''}`}
                 >
                   <TiltCard
-                    maxTilt={3.5}
-                    depth3d={true}
+                    maxTilt={isLeadFeature ? 1.8 : 2.5}
+                    depth3d={false}
                     className={cardClasses}
                   >
-                    <div className="space-y-2.5 sm:space-y-3 w-full">
+                    <div className="space-y-4 w-full">
                       <div className="flex items-center justify-between gap-2">
-                        <Quote
-                          className={`w-6 h-6 sm:w-7 sm:h-7 transition-colors ${
-                            isDarkCard
-                              ? 'text-[#DFB76C]/70 group-hover:text-[#DFB76C]'
-                              : isChampagneCard
-                                ? 'text-[#856626]/55 group-hover:text-[#856626]'
-                                : 'text-[#DFB76C]/55 group-hover:text-[#C5A059]'
-                          }`}
-                        />
+                        <div className="flex items-center gap-2.5">
+                          <Quote
+                            className={`transition-colors ${
+                              isLeadFeature
+                                ? 'w-8 h-8 text-[#DFB76C]'
+                                : 'w-6 h-6 text-[#C5A059]'
+                            }`}
+                          />
+                          {isLeadFeature && (
+                            <span className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#DFB76C]">
+                              Featured Voice
+                            </span>
+                          )}
+                        </div>
                         <span
-                          className={`font-serif text-lg leading-none tabular-nums select-none ${
-                            isDarkCard ? 'text-[#DFB76C]/45' : 'text-[#102A1C]/18'
+                          className={`font-serif text-xl leading-none tabular-nums select-none ${
+                            isLeadFeature ? 'text-[#DFB76C]/50' : 'text-[#102A1C]/20'
                           }`}
                         >
                           0{idx + 1}
                         </span>
                       </div>
                       <p
-                        className={`text-body leading-relaxed italic text-left md:min-h-[84px] ${
-                          isDarkCard ? 'text-[#EEF3EF]' : 'text-[#334155]'
+                        className={`leading-relaxed italic text-left ${
+                          isLeadFeature
+                            ? 'font-serif text-xl sm:text-2xl lg:text-[1.65rem] text-[#FDFBF7] leading-[1.45]'
+                            : 'text-sm sm:text-[15px] text-[#2F3B34]'
                         }`}
                       >
                         "{item.quote}"
@@ -407,35 +405,31 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                     </div>
 
                     <div
-                      className={`w-full pt-4 sm:pt-5 border-t flex flex-wrap items-center justify-between gap-3 text-left ${
-                        isDarkCard
-                          ? 'border-white/15'
-                          : isChampagneCard
-                            ? 'border-[#102A1C]/15'
-                            : 'border-[#EFEAE1]/80'
+                      className={`w-full pt-5 border-t flex flex-wrap items-center justify-between gap-3 text-left ${
+                        isLeadFeature ? 'border-[#DFB76C]/25' : 'border-[#102A1C]/12'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div
-                          className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full font-serif font-bold text-sm flex items-center justify-center border-2 shrink-0 transition-colors shadow-xs ${
-                            isDarkCard
-                              ? 'bg-[#DFB76C] text-[#0D2518] border-[#DFB76C]/60'
-                              : 'bg-[#102A1C] text-[#DFB76C] border-[#DFB76C]/40 group-hover:bg-[#1B3B2B]'
+                          className={`w-11 h-11 rounded-full font-serif font-bold text-sm flex items-center justify-center border shrink-0 shadow-xs ${
+                            isLeadFeature
+                              ? 'bg-[#DFB76C] text-[#0D2518] border-[#DFB76C]'
+                              : 'bg-[#102A1C] text-[#DFB76C] border-[#DFB76C]/40'
                           }`}
                         >
                           {initials}
                         </div>
                         <div className="min-w-0">
                           <h3
-                            className={`heading-card text-sm ${
-                              isDarkCard ? 'text-white' : 'text-[#102A1C]'
+                            className={`heading-card text-sm sm:text-base ${
+                              isLeadFeature ? 'text-white' : 'text-[#102A1C]'
                             }`}
                           >
                             {item.author}
                           </h3>
                           <p
                             className={`text-caption truncate ${
-                              isDarkCard ? 'text-[#CBD5CE]' : 'text-[#5B6676]'
+                              isLeadFeature ? 'text-[#CBD5CE]' : 'text-[#5B6676]'
                             }`}
                           >
                             {item.institution || item.role}
@@ -448,7 +442,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                           <Star
                             key={i}
                             className={`w-3.5 h-3.5 ${
-                              isDarkCard
+                              isLeadFeature
                                 ? 'fill-[#DFB76C] text-[#DFB76C]'
                                 : 'fill-[#C5A059] text-[#C5A059]'
                             }`}
@@ -472,26 +466,43 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           transition={{ duration: 0.6, ease: LUXURY_EASE }}
           className="rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch scroll-mt-24"
         >
-          <div className="lg:col-span-5 relative overflow-hidden bg-gradient-to-br from-[#F3E9D4] via-[#EAE0C8] to-[#DDD0B2] p-6 sm:p-8 flex flex-col justify-between text-left border-b lg:border-b-0 lg:border-r border-[#D3C099]">
-            <div className="flex items-start justify-between gap-4">
-              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A5D24]">
-                Ambegaon Bk · Pune
-              </p>
-              <span className="font-serif text-5xl leading-none text-[#102A1C]/15 tabular-nums select-none">
-                02
+          <div className="lg:col-span-5 relative overflow-hidden bg-[#102A1C] flex flex-col justify-between text-left border-b lg:border-b-0 lg:border-r border-[#DFB76C]/25">
+            <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#0A1E13]">
+              <img
+                src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                alt="Supplied twin-bed room with wooden wardrobe and mirror at ISHANVI Hostel"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                loading="lazy"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#102A1C] via-[#102A1C]/40 to-transparent pointer-events-none"
+              />
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#DFB76C]">
+                Supplied Room Photo
               </span>
             </div>
-            <div className="my-4 space-y-1.5">
-              <p className="font-serif text-2xl sm:text-3xl text-[#102A1C] leading-tight">
-                Visit In Person
-              </p>
-              <p className="text-xs sm:text-sm text-[#4F5954]">
-                Near ISMS Sankalp Business School
+            <div className="p-5 sm:p-6 flex flex-col justify-between gap-4 flex-1">
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#DFB76C]">
+                    Ambegaon Bk · Pune
+                  </p>
+                  <p className="font-serif text-xl sm:text-2xl text-[#FDFBF7] leading-tight">
+                    Visit In Person
+                  </p>
+                  <p className="text-xs text-[#CBD5CE]">
+                    Near ISMS Sankalp Business School
+                  </p>
+                </div>
+                <span className="font-serif text-4xl leading-none text-[#DFB76C]/25 tabular-nums select-none">
+                  02
+                </span>
+              </div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DFB76C] border-t border-white/15 pt-3 tabular-nums">
+                {HOSTEL_INFO.visitingHours}
               </p>
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A5D24] border-t border-[#102A1C]/15 pt-3">
-              Open Daily · 9:00 AM – 8:00 PM
-            </p>
           </div>
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center items-start text-left space-y-3">
             <ChapterLabel chapter="02" label="SEE IT FIRSTHAND" />

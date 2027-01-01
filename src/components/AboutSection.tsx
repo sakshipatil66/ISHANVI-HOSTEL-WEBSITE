@@ -15,6 +15,8 @@ import {
   MagneticButton,
 } from './CinematicReveal';
 import { BrandedArchitecturalPanel } from './BrandedArchitecturalPanel';
+import { CinematicVideo } from './CinematicVideo';
+import { HOSTEL_INFO } from '../data/hostelData';
 import { MapPin } from 'lucide-react';
 
 interface AboutSectionProps {
@@ -120,7 +122,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
             {/* Editorial Location Anchor */}
             <p className="mt-3 image-source-note text-center sm:text-left sm:max-w-[56%] leading-relaxed">
-              Supplied twin-bed room view shown above. Visit 9:00 AM – 8:00 PM to inspect all room layouts.
+              Supplied twin-bed room view shown above. Visit {HOSTEL_INFO.visitingHours} to inspect all room layouts.
             </p>
 
             <div className="absolute -bottom-8 -left-8 w-56 h-56 bg-[#C5A059]/20 rounded-full blur-3xl pointer-events-none animate-float-ambient -z-10" />
@@ -276,24 +278,25 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                       offset={10}
                       className="aspect-[16/10] md:aspect-auto md:h-[340px] lg:h-[380px] w-full"
                     >
-                      <img
-                        src="/assets/images/supplied_twin_room_wardrobe.jpg"
-                        alt="Supplied photograph of twin-bed room showing double-door wooden wardrobe with mirror, window curtains, and parallel beds"
-                        className="w-full h-full object-cover object-center"
-                        loading="lazy"
-                        decoding="async"
+                      <CinematicVideo
+                        slotId="ABOUT_STORY_FILM"
+                        className="w-full h-full"
+                        kenBurns={true}
+                        kenBurnsVariant="b"
+                        showPlaybackToggle={true}
+                        allowMobileTapToPlay={true}
                       />
                     </ParallaxFrame>
                   </ClipRevealFrame>
-                  <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.09em] text-[#FDFBF7] pointer-events-none">
-                    Supplied Twin-Bed Room Photo
+                  <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.09em] text-[#FDFBF7] pointer-events-none">
+                    Motion Film · Supplied Room Photos
                   </span>
                 </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 image-source-note">
                   <span className="font-semibold text-[#102A1C]">
-                    Twin-Bed Room · Wardrobe View
+                    Twin-Bed Room · Motion Film
                   </span>
-                  <span>Unedited supplied angle</span>
+                  <span>Rendered from supplied angles</span>
                 </figcaption>
               </figure>
             </div>
@@ -397,6 +400,73 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 <span>On-site warden guidance</span>
               </div>
             </motion.article>
+          </div>
+
+          {/* Visual Strip Anchoring the Deep-Emerald Vision Band */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <motion.figure
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.6, ease: LUXURY_EASE }}
+              className="lg:col-span-7 relative rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-2xl bg-[#07170E] group"
+            >
+              <div className="relative aspect-[16/9] w-full overflow-hidden">
+                <img
+                  src="/assets/images/supplied_twin_room_windows.jpg"
+                  alt="Supplied photograph of twin-bed room windows and natural daylight at ISHANVI Hostel"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/65 via-transparent to-transparent pointer-events-none" />
+                <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#FDFBF7] pointer-events-none">
+                  Supplied Twin-Bed Room · Daylight Angle
+                </span>
+                <figcaption className="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F5EFE2]">
+                  <span className="font-serif italic text-base text-white">Quiet, well-lit daily order</span>
+                  <span className="text-[11px] uppercase tracking-[0.12em] text-[#DFB76C]">Ambegaon Bk · Pune</span>
+                </figcaption>
+              </div>
+            </motion.figure>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.6, delay: 0.1, ease: LUXURY_EASE }}
+              className="lg:col-span-5 rounded-3xl border border-[#DFB76C]/30 bg-gradient-to-br from-[#123322] via-[#0F2A1C] to-[#081A10] p-6 sm:p-8 flex flex-col justify-between gap-5"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFB76C]">
+                  Residence Standards
+                </span>
+                <span className="font-serif text-4xl leading-none text-[#DFB76C]/40 tabular-nums select-none">
+                  03
+                </span>
+              </div>
+              <dl className="divide-y divide-white/12 text-xs sm:text-[13px]">
+                <div className="py-3 flex items-center justify-between gap-4">
+                  <dt className="text-[#DCE4DF]/75">Accommodation</dt>
+                  <dd className="font-semibold text-white text-right">Single · Double · Premium</dd>
+                </div>
+                <div className="py-3 flex items-center justify-between gap-4">
+                  <dt className="text-[#DCE4DF]/75">Security</dt>
+                  <dd className="font-semibold text-[#DFB76C] text-right">24×7 Monitored Entry</dd>
+                </div>
+                <div className="py-3 flex items-center justify-between gap-4">
+                  <dt className="text-[#DCE4DF]/75">Location</dt>
+                  <dd className="font-semibold text-white text-right">Near ISMS Sankalp</dd>
+                </div>
+                <div className="py-3 flex items-center justify-between gap-4">
+                  <dt className="text-[#DCE4DF]/75">Visiting Hours</dt>
+                  <dd className="font-semibold text-white text-right tabular-nums">{HOSTEL_INFO.visitingHours}</dd>
+                </div>
+              </dl>
+              <p className="text-[11px] text-[#DCE4DF]/75">
+                Walk through available units in person before finalizing your stay.
+              </p>
+            </motion.div>
           </div>
 
           {/* Closing Editorial Pull-Quote Strip */}

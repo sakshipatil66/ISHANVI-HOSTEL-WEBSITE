@@ -1,0 +1,66 @@
+{
+  "phase": 8,
+  "date": "2027-01-01",
+  "appletId": "7ed24899-e800-4939-a8d8-899fc8c2e1cd",
+  "overallStatus": "PARTIAL",
+  "build": {
+    "compileApplet": "PASS",
+    "lintAppletTsc": "PASS"
+  },
+  "browserQa": {
+    "status": "BLOCKED",
+    "browserBinaryFound": false,
+    "playwrightOrPuppeteerInstalled": false,
+    "note": "No Chromium/Chrome/Firefox binary or Playwright/Puppeteer package is available in this container. No screenshots or live browser assertions were fabricated."
+  },
+  "routesCovered": [
+    "/",
+    "/about",
+    "/rooms",
+    "/amenities",
+    "/gallery",
+    "/reviews",
+    "/contact"
+  ],
+  "componentsRedesigned": [
+    "src/components/TestimonialsSection.tsx",
+    "src/components/HomeSafetySection.tsx",
+    "src/components/LifestyleStorySection.tsx",
+    "src/components/BottomCtaSection.tsx",
+    "src/components/ExperiencePillarsSection.tsx",
+    "src/components/WhyChooseSection.tsx",
+    "src/components/LocationSection.tsx",
+    "src/components/FaqSection.tsx"
+  ],
+  "integrityChecks": {
+    "scannedTsxFiles": 36,
+    "nestedButtonIssues": [],
+    "forbiddenHits": [],
+    "missingLockedStrings": [],
+    "videoCount": 21,
+    "videoSizeMB": 12.65,
+    "suppliedImageRefs": {
+      "supplied_twin_room_windows.jpg": 20,
+      "supplied_twin_room_wardrobe.jpg": 15,
+      "hero_slide_flyer_clean.jpg": 16,
+      "WhatsApp_Image_2026-11-05_at_11.09.48_AM_ffe35bd4.jpeg": 2
+    }
+  },
+  "pendingRealPhotoSlots": [
+    "SINGLE_ROOM_PHOTO",
+    "PREMIUM_ROOM_PHOTO",
+    "STUDY_SPACES_PHOTO",
+    "COMMON_AREAS_PHOTO"
+  ],
+  "lockedDesignPreserved": {
+    "colors": ["#102A1C", "#FDFBF7", "#DFB76C"],
+    "fonts": ["Playfair Display", "Plus Jakarta Sans"],
+    "heroSlideDurationMs": 5000,
+    "testimonialsCount": 6,
+    "phonePrimary": "+91 74209 41414",
+    "whatsappNumber": "917420941414",
+    "email": "enquiry@ishanvihostel.com",
+    "website": "https://ishanvihostel.com/",
+    "visitingHours": "Monday–Sunday, 09:00–20:00"
+  }
+}

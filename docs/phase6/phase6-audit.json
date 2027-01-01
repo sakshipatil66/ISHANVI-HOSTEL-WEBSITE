@@ -1,0 +1,60 @@
+{
+  "phase": 6,
+  "project": "ISHANVI Hostel & Accommodation",
+  "date": "2027-01-01",
+  "status": "CONDITIONALLY_READY",
+  "screenRecordingAttached": false,
+  "auditMethod": "Full source code, manifest, and asset-directory inspection across all 7 routes",
+  "routesAudited": [
+    "/",
+    "/about",
+    "/rooms",
+    "/amenities",
+    "/gallery",
+    "/reviews",
+    "/contact"
+  ],
+  "componentsUpdated": [
+    "src/components/CinematicStoryInterludes.tsx",
+    "src/components/HomeLivingExperienceSection.tsx",
+    "src/components/HomeCommunityBand.tsx",
+    "src/components/EditorialInterlude.tsx",
+    "src/components/AboutSection.tsx",
+    "src/components/HomeResidentProfilesSection.tsx",
+    "src/components/RoomsSection.tsx",
+    "src/components/AmenitiesSection.tsx",
+    "src/components/GallerySection.tsx",
+    "src/components/ReviewsPageSection.tsx",
+    "src/components/ContactSection.tsx"
+  ],
+  "media": {
+    "genuineSuppliedImages": 4,
+    "pendingRealPhotoSlots": [
+      "SINGLE_ROOM_PHOTO",
+      "PREMIUM_ROOM_PHOTO",
+      "STUDY_SPACES_PHOTO",
+      "COMMON_AREAS_PHOTO"
+    ],
+    "verifiedVideoFiles": 21,
+    "videoTotalMB": 12.65,
+    "emptyVideoFiles": 0,
+    "liveVideoSlots": "10/10",
+    "provenanceLabels": [
+      "Motion Film · Supplied Room Photos",
+      "Motion Film · Supplied Daylight Room",
+      "Showcase Collage Film"
+    ]
+  },
+  "checks": {
+    "compileApplet": "PASS",
+    "lintApplet": "PASS",
+    "checkedAssetPaths": 25,
+    "missingAssets": [],
+    "forbiddenHits": [],
+    "missingRequired": [],
+    "playbackToggleCount": 13,
+    "mobileTapToPlayCount": 13,
+    "liveBrowserQA": "BLOCKED",
+    "liveBrowserQAReason": "No Chromium/Chrome binary or Playwright package available in container"
+  }
+}

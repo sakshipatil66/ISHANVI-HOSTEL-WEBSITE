@@ -12,6 +12,7 @@ import {
   MagneticButton,
 } from './CinematicReveal';
 import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
+import { CinematicVideo } from './CinematicVideo';
 
 type ContactField = 'name' | 'phone' | 'email';
 
@@ -239,40 +240,44 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
             className="mb-8 sm:mb-10 rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
-            <div className="lg:col-span-5 flex flex-col bg-[#0E2619] border-b lg:border-b-0 lg:border-r border-[#EFEAE1]">
-              <div className="relative overflow-hidden aspect-[16/9] w-full bg-[#F7F2E9] flex-1">
+            <div className="lg:col-span-6 flex flex-col bg-[#0E2619] border-b lg:border-b-0 lg:border-r border-[#EFEAE1]">
+              <div className="relative overflow-hidden aspect-[16/9] w-full bg-[#0A1E13] flex-1">
                 <ClipRevealFrame direction="left" className="w-full h-full">
                   <ParallaxFrame offset={8} className="w-full h-full">
-                    <img
-                      src="/assets/images/hero_slide_flyer_clean.jpg"
-                      alt="Showcase collage of supplied twin-bed room photos at ISHANVI Hostel, Ambegaon Bk, Pune"
-                      className="w-full h-full object-contain"
-                      loading="eager"
-                      decoding="async"
+                    <CinematicVideo
+                      slotId="CONTACT_CINEMATIC_CLOSING"
+                      objectFit="object-cover"
+                      priority={true}
+                      kenBurns={true}
+                      kenBurnsVariant="a"
+                      showPlaybackToggle={true}
+                      allowMobileTapToPlay={true}
+                      className="w-full h-full"
                     />
                   </ParallaxFrame>
                 </ClipRevealFrame>
                 <span className="absolute top-2.5 right-2.5 z-10 max-w-[calc(100%-20px)] px-2.5 py-1 rounded-full bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/55 text-[10px] font-semibold uppercase tracking-[0.06em] leading-tight text-[#FDFBF7] shadow-sm pointer-events-none text-center">
-                  Showcase Collage · Supplied Room Photos
+                  Showcase Collage Film
                 </span>
               </div>
-              <div className="px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2 bg-[#102A1C]">
+              <div className="px-4 sm:px-5 py-3 text-white flex flex-wrap items-center justify-between gap-2 bg-[#102A1C] border-t border-[#DFB76C]/20">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#DFB76C]">
                   Ambegaon Bk, Pune
                 </p>
-                <p className="font-serif text-sm font-bold text-[#FDFBF7]">
+                <p className="font-serif text-sm font-bold text-[#FDFBF7] tabular-nums">
                   Daily Visits · {HOSTEL_INFO.visitingHours}
                 </p>
               </div>
             </div>
-            <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-center space-y-4">
-              <div className="space-y-1">
+            <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center space-y-5">
+              <div className="space-y-1.5">
                 <ChapterLabel chapter="01" label="YOUR VISIT GUIDE" />
-                <h3 className="heading-card text-lg sm:text-xl text-[#102A1C]">
+                <h3 className="heading-card text-lg sm:text-2xl text-[#102A1C]">
                   Three Simple Steps to Confirm Your Stay
                 </h3>
+                <GoldRuleDraw widthClass="w-16" delay={0.18} />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+              <div className="divide-y divide-[#EFEAE1] pt-1">
                 {[
                   {
                     step: '01',
@@ -300,17 +305,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       delay: prefersReduced ? 0 : 0.08 + stepIdx * 0.08,
                       ease: LUXURY_EASE,
                     }}
-                    className="space-y-1"
+                    className="py-3 first:pt-0 last:pb-0 flex items-start gap-4"
                   >
-                    <span className="font-serif text-lg font-bold text-[#856626] tabular-nums">
+                    <span className="font-serif text-xl font-bold text-[#9A7428] tabular-nums shrink-0 leading-none pt-0.5">
                       {item.step}
                     </span>
-                    <h4 className="text-xs sm:text-sm font-bold text-[#102A1C]">
-                      {item.title}
-                    </h4>
-                    <p className="text-[11px] sm:text-xs text-[#5B6676] leading-relaxed">
-                      {item.desc}
-                    </p>
+                    <div className="space-y-0.5">
+                      <h4 className="text-xs sm:text-sm font-bold text-[#102A1C]">
+                        {item.title}
+                      </h4>
+                      <p className="text-[11px] sm:text-xs text-[#5B6676] leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -319,87 +326,97 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-8 items-start">
-          {/* Left: Contact Info matching official banner */}
+          {/* Left: Deep-Emerald Architectural Concierge Panel */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="lg:col-span-5 space-y-4"
+            className="lg:col-span-5"
           >
-            <div className="bg-white rounded-3xl p-5 sm:p-7 border border-[#EFEAE1] shadow-md space-y-5 text-center">
-              <h3 className="heading-card !text-xl text-[#102A1C]">
-                Campus &amp; Enquiry Desk
-              </h3>
-
-              <div className="space-y-3 pt-0.5">
-                <motion.a
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.45, delay: 0.08, ease: LUXURY_EASE }}
-                  whileHover={{ y: -2 }}
-                  href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
-                  className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] hover:border-[#102A1C] transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-full bg-[#102A1C] text-[#DFB76C] flex items-center justify-center shrink-0 shadow-xs">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#4B5563]">Call Now for Enquiry</p>
-                    <p className="text-sm font-bold text-[#102A1C]">
-                      {HOSTEL_INFO.phonePrimary}
-                    </p>
-                  </div>
-                </motion.a>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.45, delay: 0.16, ease: LUXURY_EASE }}
-                  className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-[#FAF8F5] border border-[#E2D9C8]"
-                >
-                  <div className="w-10 h-10 rounded-full bg-[#102A1C] text-[#DFB76C] flex items-center justify-center shrink-0 shadow-xs">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#4B5563]">Hostel Location</p>
-                    <p className="text-xs sm:text-[13px] font-bold text-[#102A1C] leading-snug">
-                      {HOSTEL_INFO.address}
-                    </p>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.45, delay: 0.24, ease: LUXURY_EASE }}
-                  className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-[#FAF8F5] border border-[#E2D9C8]"
-                >
-                  <div className="w-10 h-10 rounded-full bg-[#102A1C] text-[#DFB76C] flex items-center justify-center shrink-0 shadow-xs">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#4B5563]">Visiting Hours</p>
-                    <p className="text-xs sm:text-[13px] font-bold text-[#102A1C]">
-                      {HOSTEL_INFO.visitingHours}
-                    </p>
-                  </div>
-                </motion.div>
+            <div className="bg-gradient-to-br from-[#0F2A1C] via-[#123322] to-[#0A1E13] text-white rounded-[24px] p-7 sm:p-9 border border-[#DFB76C]/35 shadow-2xl space-y-6 text-left">
+              <div className="space-y-2 pb-5 border-b border-[#DFB76C]/22">
+                <span className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#DFB76C] block">
+                  Direct Admissions
+                </span>
+                <h3 className="font-serif text-2xl sm:text-[1.75rem] font-bold text-[#FDFBF7] leading-snug">
+                  Campus &amp; Enquiry Desk
+                </h3>
+                <p className="text-xs sm:text-sm text-[#D6E0DA] leading-relaxed">
+                  Reach out directly for current availability, room walkthroughs, and admissions assistance.
+                </p>
               </div>
+
+              <dl className="divide-y divide-white/12 text-xs sm:text-sm">
+                <div className="py-4 first:pt-0 flex items-start gap-3.5">
+                  <Phone className="w-4 h-4 text-[#DFB76C] shrink-0 mt-1" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#DFB76C]">
+                      Call Now for Enquiry
+                    </dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
+                        className="text-base font-bold text-white hover:text-[#DFB76C] transition-colors tabular-nums"
+                      >
+                        {HOSTEL_INFO.phonePrimary}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="py-4 flex items-start gap-3.5">
+                  <Mail className="w-4 h-4 text-[#DFB76C] shrink-0 mt-1" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#DFB76C]">
+                      Email Admissions
+                    </dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={`mailto:${HOSTEL_INFO.email}`}
+                        className="font-semibold text-[#FDFBF7] hover:text-[#DFB76C] transition-colors break-all"
+                      >
+                        {HOSTEL_INFO.email}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="py-4 flex items-start gap-3.5">
+                  <MapPin className="w-4 h-4 text-[#DFB76C] shrink-0 mt-1" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#DFB76C]">
+                      Hostel Location
+                    </dt>
+                    <dd className="mt-0.5 text-[#E5EDE8] leading-relaxed font-medium">
+                      {HOSTEL_INFO.address}
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="py-4 last:pb-0 flex items-start gap-3.5">
+                  <Clock className="w-4 h-4 text-[#DFB76C] shrink-0 mt-1" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#DFB76C]">
+                      Visiting Hours
+                    </dt>
+                    <dd className="mt-0.5 font-semibold text-[#FDFBF7] tabular-nums">
+                      {HOSTEL_INFO.visitingHours}
+                    </dd>
+                  </div>
+                </div>
+              </dl>
 
               {/* Direct WhatsApp Action */}
               <div className="pt-2">
                 <motion.a
-                  whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent('Hello ISHANVI Hostel, I would like to inquire about room availability.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Chat with us on WhatsApp at ${HOSTEL_INFO.phonePrimary} (opens in a new tab)`}
-                  className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold transition-all shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                  className="w-full min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#DFB76C] text-[#07170E] text-xs sm:text-sm font-bold transition-shadow shadow-[0_6px_22px_rgba(223,183,108,0.28)] hover:shadow-[0_10px_28px_rgba(223,183,108,0.4)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#102A1C]"
                 >
                   <MessageSquare className="w-4 h-4" aria-hidden="true" />
                   <span>Chat with Us on WhatsApp</span>
@@ -516,15 +533,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     transition={{ duration: prefersReduced ? 0.01 : 0.25 }}
                     onSubmit={handleSubmit}
                     noValidate
-                    className="space-y-4"
+                    className="space-y-5 text-left"
                   >
-                    <h3 className="heading-card text-lg sm:text-xl text-[#102A1C] pb-2 border-b border-[#EFEAE1] text-center">
-                      Online Room Enquiry
-                    </h3>
+                    <div className="pb-3.5 border-b border-[#EAE1CF] space-y-1">
+                      <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8C6D2D] block">
+                        Enquiry Form
+                      </span>
+                      <h3 className="font-serif text-2xl font-bold text-[#102A1C]">
+                        Online Room Enquiry
+                      </h3>
+                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label htmlFor="contact-name" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                        <label htmlFor="contact-name" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#102A1C] mb-1.5">
                           Full Name *
                         </label>
                         <div className="relative">
@@ -539,19 +561,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                             value={formData.name}
                             onChange={(e) => handleFieldChange('name', e.target.value)}
                             onBlur={() => handleFieldBlur('name')}
-                            placeholder="Your Name"
-                            className={`w-full px-8 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                            placeholder="Your full name"
+                            className={`w-full px-4 pr-10 py-3 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#6B7280] text-left focus:ring-2 focus:ring-[#102A1C]/25 focus:border-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
                               errors.name
                                 ? 'border-red-500 bg-red-50'
                                 : isFieldValid('name')
                                 ? 'border-[#15803D]/60'
-                                : 'border-[#EFEAE1]'
+                                : 'border-[#E2D9C8]'
                             }`}
                           />
                           {isFieldValid('name') && (
                             <CheckCircle2
                               aria-hidden="true"
-                              className="w-4 h-4 text-[#15803D] absolute right-2.5 top-3 pointer-events-none"
+                              className="w-4 h-4 text-[#15803D] absolute right-3 top-3.5 pointer-events-none"
                             />
                           )}
                         </div>
@@ -564,7 +586,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                               animate={{ opacity: 1, y: 0 }}
                               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -3 }}
                               transition={{ duration: prefersReduced ? 0.01 : 0.18 }}
-                              className="text-[11px] text-red-700 font-medium mt-1 text-center"
+                              className="text-[11px] text-red-700 font-medium mt-1.5"
                             >
                               {errors.name}
                             </motion.p>
@@ -573,7 +595,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       </div>
 
                       <div>
-                        <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                        <label htmlFor="contact-phone" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#102A1C] mb-1.5">
                           Mobile Phone Number *
                         </label>
                         <div className="relative">
@@ -590,18 +612,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                             onChange={(e) => handleFieldChange('phone', e.target.value)}
                             onBlur={() => handleFieldBlur('phone')}
                             placeholder="+91 98XXX XXXXX"
-                            className={`w-full px-8 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                            className={`w-full px-4 pr-10 py-3 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#6B7280] text-left focus:ring-2 focus:ring-[#102A1C]/25 focus:border-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
                               errors.phone
                                 ? 'border-red-500 bg-red-50'
                                 : isFieldValid('phone')
                                 ? 'border-[#15803D]/60'
-                                : 'border-[#EFEAE1]'
+                                : 'border-[#E2D9C8]'
                             }`}
                           />
                           {isFieldValid('phone') && (
                             <CheckCircle2
                               aria-hidden="true"
-                              className="w-4 h-4 text-[#15803D] absolute right-2.5 top-3 pointer-events-none"
+                              className="w-4 h-4 text-[#15803D] absolute right-3 top-3.5 pointer-events-none"
                             />
                           )}
                         </div>
@@ -614,7 +636,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                               animate={{ opacity: 1, y: 0 }}
                               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -3 }}
                               transition={{ duration: prefersReduced ? 0.01 : 0.18 }}
-                              className="text-[11px] text-red-700 font-medium mt-1 text-center"
+                              className="text-[11px] text-red-700 font-medium mt-1.5"
                             >
                               {errors.phone}
                             </motion.p>
@@ -623,9 +645,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label htmlFor="contact-email" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                        <label htmlFor="contact-email" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#102A1C] mb-1.5">
                           Email Address *
                         </label>
                         <div className="relative">
@@ -642,18 +664,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                             onChange={(e) => handleFieldChange('email', e.target.value)}
                             onBlur={() => handleFieldBlur('email')}
                             placeholder="you@example.com"
-                            className={`w-full px-8 py-2.5 rounded-lg border text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                            className={`w-full px-4 pr-10 py-3 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#6B7280] text-left focus:ring-2 focus:ring-[#102A1C]/25 focus:border-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
                               errors.email
                                 ? 'border-red-500 bg-red-50'
                                 : isFieldValid('email')
                                 ? 'border-[#15803D]/60'
-                                : 'border-[#EFEAE1]'
+                                : 'border-[#E2D9C8]'
                             }`}
                           />
                           {isFieldValid('email') && (
                             <CheckCircle2
                               aria-hidden="true"
-                              className="w-4 h-4 text-[#15803D] absolute right-2.5 top-3 pointer-events-none"
+                              className="w-4 h-4 text-[#15803D] absolute right-3 top-3.5 pointer-events-none"
                             />
                           )}
                         </div>
@@ -666,7 +688,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                               animate={{ opacity: 1, y: 0 }}
                               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -3 }}
                               transition={{ duration: prefersReduced ? 0.01 : 0.18 }}
-                              className="text-[11px] text-red-700 font-medium mt-1 text-center"
+                              className="text-[11px] text-red-700 font-medium mt-1.5"
                             >
                               {errors.email}
                             </motion.p>
@@ -675,14 +697,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       </div>
 
                       <div>
-                        <label htmlFor="contact-room" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                        <label htmlFor="contact-room" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#102A1C] mb-1.5">
                           Room Preference
                         </label>
                         <select
                           id="contact-room"
                           value={formData.preferredRoom}
                           onChange={(e) => setFormData({ ...formData, preferredRoom: resolveRoomSelection(e.target.value) })}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-[#EFEAE1] text-sm text-[#102A1C] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5]"
+                          className="w-full px-4 py-3 rounded-xl border border-[#E2D9C8] text-sm text-[#102A1C] text-left focus:ring-2 focus:ring-[#102A1C]/25 focus:border-[#102A1C] focus:outline-none bg-[#FAF8F5]"
                         >
                           {ROOMS_DATA.map((room) => (
                             <option key={room.id} value={room.name}>
@@ -694,32 +716,32 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </div>
 
                     <div>
-                      <label htmlFor="contact-message" className="block text-xs font-semibold text-[#102A1C] mb-1 text-center">
+                      <label htmlFor="contact-message" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#102A1C] mb-1.5">
                         Message / Special Query
                       </label>
                       <textarea
                         id="contact-message"
-                        rows={3}
+                        rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Ask about move-in date, room availability, or fee structure..."
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] text-center focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5]"
+                        className="w-full px-4 py-3 rounded-xl border border-[#E2D9C8] text-sm text-[#102A1C] placeholder:text-[#6B7280] text-left focus:ring-2 focus:ring-[#102A1C]/25 focus:border-[#102A1C] focus:outline-none bg-[#FAF8F5]"
                       />
                     </div>
 
-                    <p id="contact-local-notice" className="text-[11px] text-[#5B6676] text-center leading-relaxed">
+                    <p id="contact-local-notice" className="text-[11.5px] text-[#5B6676] leading-relaxed">
                       Details are prepared locally in your browser. In the next step, please continue via WhatsApp, email, or phone to reach the hostel — enquiries are not received until you send them.
                     </p>
 
                     <MagneticButton className="w-full">
                       <motion.button
-                        whileHover={prefersReduced ? undefined : { scale: 1.015 }}
+                        whileHover={prefersReduced ? undefined : { y: -2 }}
                         whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                         type="submit"
                         aria-describedby="contact-local-notice"
-                        className="btn-primary w-full min-h-[44px] cursor-pointer card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+                        className="btn-primary w-full min-h-[46px] cursor-pointer card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
                       >
-                        <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Send className="w-4 h-4 text-[#DFB76C]" aria-hidden="true" />
                         <span>Prepare Enquiry Details</span>
                       </motion.button>
                     </MagneticButton>

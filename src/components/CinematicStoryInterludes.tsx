@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, MapPin, Compass, BookOpen, Sun, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, MapPin, Compass, CheckCircle2 } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { TiltCard } from './TiltCard';
@@ -11,14 +11,13 @@ import {
   CameraTrackFrame,
   CinemaIrisReveal,
   MaskedWordReveal,
+  CharacterReveal,
   GoldRuleDraw,
   MagneticButton,
   EditorialDivider,
 } from './CinematicReveal';
-import {
-  BrandedArchitecturalPanel,
-  BrandedArchitecturalBackdrop,
-} from './BrandedArchitecturalPanel';
+import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
+import { CinematicVideo } from './CinematicVideo';
 
 
 
@@ -85,22 +84,23 @@ export const TheIshanviExperienceInterlude: React.FC<{
                   <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden card-gold-sheen">
                     <ClipRevealFrame direction="left" className="absolute inset-0 w-full h-full">
                       <CameraTrackFrame panX={10} scale={1.06} className="absolute inset-0 w-full h-full">
-                        <img
-                          src="/assets/images/supplied_twin_room_wardrobe.jpg"
-                          alt="Supplied photograph of twin-bed room showing double-door wooden wardrobe with mirror, window curtains, and parallel beds"
-                          className="w-full h-full object-cover object-center"
-                          loading="lazy"
-                          decoding="async"
+                        <CinematicVideo
+                          slotId="HOME_INTRO_BRAND_FILM"
+                          className="w-full h-full"
+                          kenBurns={true}
+                          kenBurnsVariant="a"
+                          showPlaybackToggle={true}
+                          allowMobileTapToPlay={true}
                         />
                       </CameraTrackFrame>
                     </ClipRevealFrame>
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/68 via-transparent to-transparent pointer-events-none" />
-                    <span className="absolute bottom-3 left-3.5 z-10 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
-                      Supplied Twin-Bed Room Photo
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/58 via-transparent to-transparent pointer-events-none" />
+                    <span className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+                      Motion Film · Supplied Room Photos
                     </span>
                   </div>
                   <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 bg-[#081910] border-t border-[#DFB76C]/20 text-[11px] text-[#EAE3D2]/85">
-                    <span className="font-medium text-[#DFB76C]">Twin-Bed Room · Wardrobe &amp; Daylight View</span>
+                    <span className="font-medium text-[#DFB76C]">Twin-Bed Room · Wardrobe &amp; Daylight Film</span>
                     <span className="text-[#D7D2C6]/75">Ambegaon Bk · Pune 411066</span>
                   </figcaption>
                 </figure>
@@ -276,7 +276,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                 </motion.div>
               </ParallaxDepthOffset>
 
-              {/* Stacked Branded Architectural Panels */}
+              {/* Stacked Genuine Supplied Room Detail Plates */}
               <div className="col-span-12 sm:col-span-5 grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-1 gap-3.5 sm:gap-4">
                 <ParallaxDepthOffset offset={12}>
                   <motion.div
@@ -285,22 +285,22 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                     viewport={VIEWPORT_CONFIG}
                     transition={{ duration: 0.6, delay: 0.08, ease: LUXURY_EASE }}
                   >
-                    <TiltCard maxTilt={3.6} className="rounded-2xl">
-                      <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#0B2216] card-gold-sheen">
+                    <TiltCard maxTilt={3.2} className="rounded-2xl">
+                      <figure className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#0B2216] group">
                         <ClipRevealFrame direction="right" delay={0.08} className="absolute inset-0 w-full h-full">
-                          <CameraTrackFrame panX={7} scale={1.06} className="absolute inset-0 w-full h-full">
-                            <BrandedArchitecturalPanel
-                              motif="arch"
-                              Icon={Sun}
-                              kicker="Morning Light"
-                              title="Daylight & Calm Focus"
-                              subtitle="Ventilated spaces suited for daily study."
-                              tone="emerald"
-                              compact
-                            />
-                          </CameraTrackFrame>
+                          <img
+                            src="/assets/images/supplied_twin_room_windows.jpg"
+                            alt="Daylight twin-bed room windows angle at ISHANVI Hostel"
+                            className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                            loading="lazy"
+                            decoding="async"
+                          />
                         </ClipRevealFrame>
-                      </div>
+                        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#07170E]/82 to-transparent pointer-events-none" />
+                        <figcaption className="absolute bottom-2.5 left-3 right-3 text-[10.5px] font-semibold tracking-[0.06em] text-[#FDFBF7] pointer-events-none">
+                          Natural Daylight &amp; Ventilation
+                        </figcaption>
+                      </figure>
                     </TiltCard>
                   </motion.div>
                 </ParallaxDepthOffset>
@@ -312,20 +312,22 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                     viewport={VIEWPORT_CONFIG}
                     transition={{ duration: 0.6, delay: 0.16, ease: LUXURY_EASE }}
                   >
-                    <TiltCard maxTilt={3.6} className="rounded-2xl">
-                      <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#F5EFE2] card-gold-sheen">
+                    <TiltCard maxTilt={3.2} className="rounded-2xl">
+                      <figure className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#0B2216] group">
                         <ClipRevealFrame direction="right" delay={0.14} className="absolute inset-0 w-full h-full">
-                          <BrandedArchitecturalPanel
-                            motif="pillars"
-                            Icon={BookOpen}
-                            kicker="Quiet Hours"
-                            title="Study-Friendly Routine"
-                            subtitle="Confirm room setup on visit."
-                            tone="ivory"
-                            compact
+                          <img
+                            src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                            alt="Twin-bed room mirrored wooden wardrobe and parallel beds at ISHANVI Hostel"
+                            className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </ClipRevealFrame>
-                      </div>
+                        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#07170E]/82 to-transparent pointer-events-none" />
+                        <figcaption className="absolute bottom-2.5 left-3 right-3 text-[10.5px] font-semibold tracking-[0.06em] text-[#FDFBF7] pointer-events-none">
+                          Wooden Wardrobe &amp; Parallel Beds
+                        </figcaption>
+                      </figure>
                     </TiltCard>
                   </motion.div>
                 </ParallaxDepthOffset>
@@ -333,7 +335,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
             </div>
 
             <p className="mt-3 text-left sm:text-right image-source-note">
-              Supplied room collage shown alongside branded architectural summaries · Confirm exact room unit on visit.
+              Supplied room collage and twin-bed room angles shown · Confirm exact room unit on visit.
             </p>
           </div>
         </div>
@@ -352,64 +354,95 @@ export const ACloserLookInterlude: React.FC = () => {
   return (
     <section
       aria-labelledby="closer-look-heading"
-      className="relative w-full min-h-[360px] sm:min-h-[420px] lg:min-h-[470px] flex items-center justify-center overflow-hidden bg-[#102A1C] text-white"
+      className="relative w-full py-12 sm:py-16 lg:py-20 overflow-hidden bg-[#0D2417] text-white"
     >
-      {/* Branded emerald-and-gold architectural backdrop */}
-      <BrandedArchitecturalBackdrop tone="emerald" motif="arch" />
-
-      {/* Atmospheric emerald scrims + soft champagne-gold center lens glow */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#07170E]/68 via-[#0A1E13]/42 to-[#102A1C]/92 pointer-events-none"
-      />
+      <BrandedArchitecturalBackdrop tone="emerald" motif="arch" className="opacity-65" />
       <div
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 52% 48% at 50% 48%, rgba(223,183,108,0.16), transparent 72%)',
+            'radial-gradient(ellipse 52% 62% at 24% 48%, rgba(223,183,108,0.14), transparent 72%)',
         }}
         className={`absolute inset-0 pointer-events-none ${prefersReduced ? '' : 'animate-veil-drift'}`}
       />
-      <div
-        aria-hidden="true"
-        className="hero-light-ray -top-20 left-[38%] w-[22%] h-[150%] opacity-35"
-      />
 
-      {/* Centered Cinema Quote */}
-      <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 py-12 pb-16 sm:py-16 text-center space-y-3.5">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_CONFIG}
-          transition={{ duration: 0.55, ease: LUXURY_EASE }}
-          className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DFB76C]"
-        >
-          <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>A Closer Look</span>
-        </motion.div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Editorial Cinema Quote */}
+          <div className="lg:col-span-5 text-center lg:text-left space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.55, ease: LUXURY_EASE }}
+              className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DFB76C]"
+            >
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>A Closer Look</span>
+            </motion.div>
 
-        <h2
-          id="closer-look-heading"
-          className="font-serif text-2xl sm:text-4xl lg:text-[2.6rem] font-normal italic leading-[1.24] text-[#FDFBF7] drop-shadow-sm"
-        >
-          <MaskedWordReveal
-            text="Space to focus deeply, rest soundly, and step into each day with quiet confidence."
-            delay={0.08}
-            stagger={0.032}
-          />
-        </h2>
+            <h2
+              id="closer-look-heading"
+              className="font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-normal italic leading-[1.24] text-[#FDFBF7]"
+            >
+              <MaskedWordReveal
+                text="Space to focus deeply, rest soundly, and step into each day with quiet confidence."
+                delay={0.08}
+                stagger={0.032}
+              />
+            </h2>
 
-        <GoldRuleDraw widthClass="w-20" align="center" tone="dark" delay={0.32} />
+            <GoldRuleDraw
+              widthClass="w-20"
+              align="left"
+              tone="dark"
+              delay={0.28}
+              className="mx-auto lg:mx-0"
+            />
 
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_CONFIG}
-          transition={{ duration: 0.55, delay: 0.28, ease: LUXURY_EASE }}
-          className="text-xs sm:text-sm uppercase tracking-[0.14em] text-[#EAE3D2]/85"
-        >
-          Ambegaon Bk · Pune
-        </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.55, delay: 0.24, ease: LUXURY_EASE }}
+              className="text-xs sm:text-sm text-[#D7D2C6] leading-relaxed max-w-md mx-auto lg:mx-0"
+            >
+              Daylit interiors and calm residential order near ISMS Sankalp Business School — Ambegaon Bk, Pune.
+            </motion.p>
+          </div>
+
+          {/* Right Vivid Unobstructed Cinema Reel Frame */}
+          <motion.div
+            initial={{ opacity: 0, x: prefersReduced ? 0 : 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: 0.65, ease: LUXURY_EASE }}
+            className="lg:col-span-7 perspective-stage"
+          >
+            <TiltCard maxTilt={2.2} className="rounded-3xl gold-frame-offset">
+              <figure className="relative z-10 rounded-3xl overflow-hidden border border-[#DFB76C]/45 shadow-2xl bg-[#07170E]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden card-gold-sheen">
+                  <CinematicVideo
+                    slotId="HOME_HOSTEL_EXPERIENCE"
+                    kenBurns={true}
+                    kenBurnsVariant="b"
+                    showPlaybackToggle={true}
+                    allowMobileTapToPlay={true}
+                    className="w-full h-full"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
+                  <span className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#FDFBF7] pointer-events-none">
+                    Motion Film · Supplied Daylight Room
+                  </span>
+                </div>
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 bg-[#081910] border-t border-[#DFB76C]/20 text-[11px] text-[#EAE3D2]/85">
+                  <span className="font-medium text-[#DFB76C]">Widescreen Interior Study</span>
+                  <span className="text-[#D7D2C6]/75">Rendered from supplied twin-bed room photo</span>
+                </figcaption>
+              </figure>
+            </TiltCard>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -423,65 +456,103 @@ export const ACloserLookInterlude: React.FC = () => {
 export const CinematicClosingScene: React.FC<{
   onOpenEnquiry: (subject?: string) => void;
 }> = ({ onOpenEnquiry }) => {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       aria-labelledby="cinematic-closing-heading"
-      className="relative bg-gradient-to-b from-[#081A10] via-[#0B1F14] to-[#0E2016] text-[#EFEAE1] pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#081A10] via-[#0B1F14] to-[#0E2016] text-[#EFEAE1] py-12 sm:py-16 overflow-hidden"
     >
-      <BrandedArchitecturalBackdrop tone="emerald" motif="compass" />
+      <BrandedArchitecturalBackdrop tone="emerald" motif="compass" className="opacity-55" />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4 sm:space-y-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DFB76C]">
-          Begin Your Next Chapter
-        </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Vivid Showcase Film Plate */}
+          <motion.div
+            initial={{ opacity: 0, x: prefersReduced ? 0 : -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: 0.65, ease: LUXURY_EASE }}
+            className="lg:col-span-6"
+          >
+            <div className="rounded-3xl overflow-hidden border border-[#DFB76C]/40 shadow-2xl bg-[#07170E]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden card-gold-sheen">
+                <CinematicVideo
+                  slotId="CONTACT_CINEMATIC_CLOSING"
+                  kenBurns={true}
+                  kenBurnsVariant="b"
+                  objectPosition="object-[68%_center]"
+                  showPlaybackToggle={true}
+                  allowMobileTapToPlay={true}
+                  className="w-full h-full"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/42 via-transparent to-transparent pointer-events-none" />
+                <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#FDFBF7] pointer-events-none">
+                  Showcase Collage Film
+                </span>
+              </div>
+              <div className="px-4 sm:px-5 py-2.5 bg-[#081910] border-t border-[#DFB76C]/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#EAE3D2]/85">
+                <span className="text-[#DFB76C] font-medium">Near ISMS Sankalp · Ambegaon Bk</span>
+                <span className="tabular-nums">{HOSTEL_INFO.visitingHours}</span>
+              </div>
+            </div>
+          </motion.div>
 
-        <h2
-          id="cinematic-closing-heading"
-          className="font-serif text-2xl sm:text-4xl lg:text-[2.65rem] font-bold leading-[1.16] text-white"
-        >
-          <MaskedWordReveal text="Experience ISHANVI" delay={0.04} stagger={0.055} />{' '}
-          <span className="italic font-normal text-[#DFB76C]">
-            <MaskedWordReveal text="In Person" delay={0.18} stagger={0.055} />
-          </span>
-        </h2>
+          {/* Right Epilogue Narrative */}
+          <div className="lg:col-span-6 text-center lg:text-left space-y-4 sm:space-y-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DFB76C]">
+              <CharacterReveal text="Begin Your Next Chapter" delay={0.04} stagger={0.018} />
+            </p>
 
-        <GoldRuleDraw widthClass="w-20" align="center" tone="dark" delay={0.28} />
-
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_CONFIG}
-          transition={{ duration: 0.55, delay: 0.2, ease: LUXURY_EASE }}
-          className="text-xs sm:text-sm md:text-base text-[#D7D2C6] leading-relaxed max-w-xl mx-auto"
-        >
-          Walk through available rooms, meet the warden, and experience the calm atmosphere firsthand near ISMS Sankalp Business School.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_CONFIG}
-          transition={{ duration: 0.55, delay: 0.26, ease: LUXURY_EASE }}
-          className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5"
-        >
-          <MagneticButton>
-            <motion.button
-              type="button"
-              whileHover={{ y: -2, scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => onOpenEnquiry('Campus Visit')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#DFB76C] text-[#051009] text-xs sm:text-sm font-bold shadow-[0_6px_22px_rgba(223,183,108,0.28)] hover:shadow-[0_10px_28px_rgba(223,183,108,0.4)] transition-shadow cursor-pointer min-h-[44px] group card-gold-sheen"
+            <h2
+              id="cinematic-closing-heading"
+              className="font-serif text-2xl sm:text-4xl lg:text-[2.5rem] font-bold leading-[1.16] text-white"
             >
-              <span>Schedule a Campus Visit</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </motion.button>
-          </MagneticButton>
+              <MaskedWordReveal text="Experience ISHANVI" delay={0.04} stagger={0.055} />{' '}
+              <span className="italic font-normal text-[#DFB76C]">
+                <MaskedWordReveal text="In Person" delay={0.18} stagger={0.055} />
+              </span>
+            </h2>
 
-          <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-[#CBD5E0]/85">
-            <MapPin className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" aria-hidden="true" />
-            <span>Visiting Hours: {HOSTEL_INFO.visitingHours}</span>
-          </span>
-        </motion.div>
+            <GoldRuleDraw widthClass="w-20" align="left" tone="dark" delay={0.26} className="mx-auto lg:mx-0" />
+
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.55, delay: 0.18, ease: LUXURY_EASE }}
+              className="text-sm sm:text-base text-[#D7D2C6] leading-relaxed max-w-lg mx-auto lg:mx-0"
+            >
+              Walk through available Single, Double / Sharing, and Premium rooms, meet the warden, and experience the calm atmosphere firsthand near ISMS Sankalp Business School.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.55, delay: 0.24, ease: LUXURY_EASE }}
+              className="pt-1 flex flex-col sm:flex-row items-center lg:items-center justify-center lg:justify-start gap-3 sm:gap-5"
+            >
+              <MagneticButton>
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => onOpenEnquiry('Campus Visit')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#DFB76C] text-[#051009] text-xs sm:text-sm font-bold shadow-[0_6px_22px_rgba(223,183,108,0.28)] hover:shadow-[0_10px_28px_rgba(223,183,108,0.4)] transition-shadow cursor-pointer min-h-[44px] group card-gold-sheen"
+                >
+                  <span>Schedule a Campus Visit</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </motion.button>
+              </MagneticButton>
+
+              <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-[#CBD5E0]/90">
+                <MapPin className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" aria-hidden="true" />
+                <span>{HOSTEL_INFO.phonePrimary}</span>
+              </span>
+            </motion.div>
+          </div>
+        </div>
       </div>
 
       {/* Quiet end-credits horizon hairline flowing directly into Footer */}

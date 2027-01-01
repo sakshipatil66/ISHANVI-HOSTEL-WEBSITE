@@ -49,6 +49,9 @@ body {
   a:focus-visible,
   button:focus-visible,
   summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
   [role="button"]:focus-visible,
   [role="tab"]:focus-visible {
     outline: 2px solid #C5A059;
@@ -393,6 +396,35 @@ img {
 
 .animate-veil-drift {
   animation: cinematicVeilDrift 15s ease-in-out infinite;
+}
+
+/* Smooth GPU-composited Ken Burns fallback for CinematicVideo poster frames */
+@keyframes cinemaVideoKenBurnsA {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes cinemaVideoKenBurnsB {
+  0% {
+    transform: scale(1.08) translate3d(1%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(-0.6%, 0.5%, 0);
+  }
+}
+
+.cinema-video-kb-a {
+  animation: cinemaVideoKenBurnsA 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cinema-video-kb-b {
+  animation: cinemaVideoKenBurnsB 18s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 /* Mobile / touch GPU relief: keep ambient orbs and continuous background drifts statically rendered */
@@ -740,7 +772,9 @@ img {
   .animate-bg-drift-alt,
   .animate-veil-drift,
   .hero-light-ray,
-  .animate-kicker-settle {
+  .animate-kicker-settle,
+  .cinema-video-kb-a,
+  .cinema-video-kb-b {
     animation: none !important;
     transform: none !important;
   }

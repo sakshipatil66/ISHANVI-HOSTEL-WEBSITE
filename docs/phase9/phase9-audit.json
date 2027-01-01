@@ -1,0 +1,121 @@
+{
+  "phase": 9,
+  "date": "2027-01-01",
+  "appletId": "7ed24899-e800-4939-a8d8-899fc8c2e1cd",
+  "overallStatus": "CODE_AND_BUILD_PASS_BROWSER_QA_BLOCKED",
+  "build": {
+    "compileApplet": "PASS",
+    "lintAppletTsc": "PASS"
+  },
+  "browserQa": {
+    "status": "BLOCKED",
+    "browserBinaryFound": false,
+    "playwrightOrPuppeteerInstalled": false,
+    "note": "No Chromium/Chrome/Firefox binary or Playwright/Puppeteer package is available in this container. No screenshots or live browser assertions were fabricated."
+  },
+  "routesCovered": [
+    "/",
+    "/about",
+    "/rooms",
+    "/amenities",
+    "/gallery",
+    "/reviews",
+    "/contact"
+  ],
+  "filesTransformed": [
+    "src/components/PageHeader.tsx",
+    "src/App.tsx",
+    "src/components/HomeResidentProfilesSection.tsx",
+    "src/components/HomeLivingExperienceSection.tsx",
+    "src/components/HomeCommunityBand.tsx",
+    "src/components/CinematicStoryInterludes.tsx",
+    "src/components/EditorialInterlude.tsx",
+    "src/components/RoomsSection.tsx",
+    "src/components/RoomComparisonSection.tsx",
+    "src/components/AmenitiesSection.tsx",
+    "src/components/GallerySection.tsx",
+    "src/components/ReviewsPageSection.tsx",
+    "src/components/ContactSection.tsx"
+  ],
+  "phase8ComponentsPreserved": [
+    "src/components/TestimonialsSection.tsx",
+    "src/components/HomeSafetySection.tsx",
+    "src/components/LifestyleStorySection.tsx",
+    "src/components/BottomCtaSection.tsx",
+    "src/components/ExperiencePillarsSection.tsx",
+    "src/components/WhyChooseSection.tsx",
+    "src/components/LocationSection.tsx",
+    "src/components/FaqSection.tsx"
+  ],
+  "integrityChecks": {
+    "scannedSrcFiles": 42,
+    "scannedTsxFiles": 36,
+    "nestedButtonIssues": [],
+    "forbiddenHits": [],
+    "missingLockedStrings": [],
+    "contactFormTextCenterTags": [],
+    "pageChapterRailAnchorsTotal": 25,
+    "pageChapterRailAnchorsWired": 25,
+    "pageChapterRailDynamicAnchors": [
+      "single-room",
+      "sharing-room",
+      "premium-room",
+      "amenities-lifestyle"
+    ],
+    "pendingRealPhotoMarkerOccurrences": 5,
+    "videoSlotsTotal": 10,
+    "videoSlotsLive": 10,
+    "videoCount": 21,
+    "videoTotalBytes": 13265244,
+    "videoSizeMB": 12.65,
+    "showPlaybackToggleUsages": 13,
+    "allowMobileTapToPlayUsages": 13,
+    "suppliedAssetsOnDisk": {
+      "public/assets/aistudio/WhatsApp_Image_2026-11-05_at_11.09.48_AM_ffe35bd4.jpeg": {
+        "exists": true,
+        "bytes": 109696,
+        "srcRefs": 2
+      },
+      "public/assets/images/supplied_twin_room_windows.jpg": {
+        "exists": true,
+        "bytes": 175427,
+        "srcRefs": 21
+      },
+      "public/assets/images/supplied_twin_room_wardrobe.jpg": {
+        "exists": true,
+        "bytes": 132584,
+        "srcRefs": 17
+      },
+      "public/assets/images/hero_slide_flyer_clean.jpg": {
+        "exists": true,
+        "bytes": 695349,
+        "srcRefs": 15
+      }
+    }
+  },
+  "pendingRealPhotoSlots": [
+    "SINGLE_ROOM_PHOTO",
+    "PREMIUM_ROOM_PHOTO",
+    "STUDY_SPACES_PHOTO",
+    "COMMON_AREAS_PHOTO"
+  ],
+  "lockedDesignPreserved": {
+    "colors": ["#102A1C", "#FDFBF7", "#DFB76C"],
+    "fonts": ["Playfair Display", "Plus Jakarta Sans"],
+    "heroSlideDurationMs": 5000,
+    "testimonialsCount": 6,
+    "testimonialAuthors": [
+      "Riya S.",
+      "Aakiv K.",
+      "Neha P.",
+      "Suresh Patil",
+      "Rohan Deshmukh",
+      "Sunita Kulkarni"
+    ],
+    "phonePrimary": "+91 74209 41414",
+    "whatsappNumber": "917420941414",
+    "email": "enquiry@ishanvihostel.com",
+    "website": "https://ishanvihostel.com/",
+    "visitingHours": "Monday–Sunday, 09:00–20:00"
+  }
+}

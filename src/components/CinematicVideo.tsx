@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
-import type { VideoSlotId } from '../data/videoManifest';
+import { VIDEO_SLOT_MAP, type VideoSlotId } from '../data/videoManifest';
 import { useIsCoarsePointer } from './CinematicReveal';
 
 interface NetworkInformationLike {
@@ -14,46 +14,77 @@ function getSaveDataEnabled(): boolean {
   return Boolean(conn?.saveData);
 }
 
+function useIsNarrowViewport(breakpointPx = 768): boolean {
+  const [isNarrow, setIsNarrow] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia(`(max-width: ${breakpointPx - 1}px)`).matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia(`(max-width: ${breakpointPx - 1}px)`);
+    const update = (e: MediaQueryListEvent) => setIsNarrow(e.matches);
+    setIsNarrow(mq.matches);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', update);
+      return () => mq.removeEventListener('change', update);
+    }
+    mq.addListener(update);
+    return () => mq.removeListener(update);
+  }, [breakpointPx]);
+
+  return isNarrow;
+}
+
 export interface CinematicVideoProps {
-  /** Optional manifest slot identifier for mapping externally supplied clips. */
+  /** Exact 10-slot manifest identifier for automatic source and poster wiring. */
   slotId?: VideoSlotId;
-  /** Required matching still photograph rendered immediately and as fallback. */
-  posterSrc: string;
+  /** Override poster image (falls back to manifest entry when `slotId` is set). */
+  posterSrc?: string;
   /** Accessible description for the poster fallback image (use "" if decorative). */
-  alt: string;
-  /** Optional path to an existing, verified H.264 MP4 clip (+faststart, muted). */
+  alt?: string;
+  /** Override H.264 MP4 clip path (only pass real verified files). */
   mp4Src?: string;
-  /** Optional path to an existing, verified VP9 WebM clip (muted). */
+  /** Override WebM clip path (only pass real verified files). */
   webmSrc?: string;
+  /** Override lightweight mobile H.264 MP4 clip path. */
+  mobileMp4Src?: string;
+  /** Tailwind object-fit class applied across both poster and video. */
+  objectFit?: 'object-cover' | 'object-contain';
   /** Tailwind object-position class matched across both poster and video. */
   objectPosition?: string;
   /** Additional classes applied to the outer container. */
   className?: string;
   /** Additional classes applied to both poster <img> and <video>. */
   mediaClassName?: string;
-  /** Permanent disclaimer badge text (e.g. "Illustrative Concept"). */
+  /** Optional smooth Ken Burns fallback motion on poster when no video is playing. */
+  kenBurns?: boolean;
+  /** Alternates gentle pan direction between adjacent frames. */
+  kenBurnsVariant?: 'a' | 'b';
+  /** Allows parent sliders (like Hero) to pause video decoding when slide is inactive. */
+  active?: boolean;
+  /** Allows muted inline autoplay on mobile when a dedicated mobile MP4 exists. */
+  allowMobileAutoPlay?: boolean;
+  /** Optional quiet badge rendered over the frame (e.g. "Supplied Twin-Bed Room Photo"). */
   badge?: string;
-  /** Marks concept visuals semantically; renders a badge unless showBadge is false. */
-  isIllustrative?: boolean;
-  /** Controls badge rendering when a parent wrapper renders the pinned badge outside ParallaxFrame. */
+  /** Controls badge visibility when a parent wrapper renders its own label. */
   showBadge?: boolean;
   /** Badge corner placement to avoid overlapping existing captions/overlays. */
-  badgePosition?: 'top-right' | 'top-left' | 'bottom-right';
+  badgePosition?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
   /** When true, marks the container as decorative background media (aria-hidden). */
   decorative?: boolean;
   /** Eager-load poster image for above-the-fold frames; defaults to lazy. */
   priority?: boolean;
   /** Optional subtle ambient playback speed (clamped between 0.5 and 1.25). */
   playbackRate?: number;
-  /**
-   * When true, shows a quiet manual play button on mobile/coarse-pointer devices
-   * so visitors can opt in to playing verified clips.
-   */
+  /** Shows a quiet manual play button on coarse-pointer devices when autoplay is disabled. */
   allowMobileTapToPlay?: boolean;
-  /** When true, shows a subtle pause/play toggle once a real video is loaded. */
+  /** Shows a subtle pause/play toggle once a real video is loaded and playing. */
   showPlaybackToggle?: boolean;
   /** Root margin for lazy-loading video sources via IntersectionObserver. */
   rootMargin?: string;
+  /** Optional Framer Motion layoutId forwarded to the poster image. */
+  posterLayoutId?: string;
   /** Optional lifecycle hooks fired when external video sources become ready or fail. */
   onVideoReady?: () => void;
   onVideoError?: () => void;
@@ -66,13 +97,17 @@ const BADGE_POSITION_CLASSES: Record<
   'top-right': 'top-3 right-3',
   'top-left': 'top-3 left-3',
   'bottom-right': 'bottom-3 right-3',
+  'bottom-left': 'bottom-3 left-3',
 };
 
 /**
- * Reusable film-ready media frame that displays a matching static poster <img>
- * immediately and upgrades smoothly to a muted, looping, inline <video> only
- * when real verified source files are passed, the frame enters the viewport,
- * the tab is visible, and device/motion/data-saving policies permit autoplay.
+ * Reusable cinematic media container tied to the 10-slot video manifest.
+ * - Immediately paints the genuine supplied poster photograph (zero CLS).
+ * - Applies smooth compositor-only Ken Burns motion when no live video plays
+ *   (suppressed under prefers-reduced-motion).
+ * - Upgrades smoothly to a muted, inline, looping <video> only when a REAL
+ *   verified file exists for the slot, the frame nears the viewport, the tab
+ *   is visible, and device/motion/data-saving policies permit playback.
  */
 export const CinematicVideo: React.FC<CinematicVideoProps> = ({
   slotId,
@@ -80,29 +115,45 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
   alt,
   mp4Src,
   webmSrc,
+  mobileMp4Src,
+  objectFit = 'object-cover',
   objectPosition = 'object-center',
   className = '',
   mediaClassName = '',
+  kenBurns = true,
+  kenBurnsVariant = 'a',
+  active = true,
+  allowMobileAutoPlay = false,
   badge,
-  isIllustrative = false,
-  showBadge = true,
+  showBadge = false,
   badgePosition = 'top-right',
   decorative = false,
   priority = false,
   playbackRate = 1,
   allowMobileTapToPlay = false,
   showPlaybackToggle = false,
-  rootMargin = '200px 0px',
+  rootMargin = '220px 0px',
   onVideoReady,
   onVideoError,
 }) => {
+  const manifestEntry = slotId ? VIDEO_SLOT_MAP[slotId] : undefined;
+  const resolvedPoster = posterSrc ?? manifestEntry?.posterSrc ?? '';
+  const resolvedAlt = decorative ? '' : alt ?? manifestEntry?.alt ?? '';
+  const resolvedMp4 = mp4Src ?? manifestEntry?.mp4Src;
+  const resolvedWebm = webmSrc ?? manifestEntry?.webmSrc;
+  const resolvedMobileMp4 = mobileMp4Src ?? manifestEntry?.mobileMp4Src;
+  const resolvedBadge = badge ?? manifestEntry?.posterLabel;
+  const resolvedLoop = manifestEntry?.loop ?? true;
+  const resolvedAutoplay = manifestEntry?.autoplay ?? true;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReduced = useReducedMotion();
   const isCoarsePointer = useIsCoarsePointer();
+  const isNarrow = useIsNarrowViewport(768);
 
-  const [inView, setInView] = useState<boolean>(false);
-  const [hasLoadedOnce, setHasLoadedOnce] = useState<boolean>(false);
+  const [inView, setInView] = useState<boolean>(priority);
+  const [hasLoadedOnce, setHasLoadedOnce] = useState<boolean>(priority);
   const [isReady, setIsReady] = useState<boolean>(false);
   const [hasError, setHasError] = useState<boolean>(false);
   const [manualPlayRequested, setManualPlayRequested] = useState<boolean>(false);
@@ -112,24 +163,32 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
     typeof document !== 'undefined' ? document.hidden : false
   );
 
-  // Reset playback state if external source props change later.
+  // Pick lightweight mobile MP4 when narrow or touch-based device has a dedicated mobile clip.
+  const useMobileSource = Boolean(resolvedMobileMp4) && (isNarrow || isCoarsePointer);
+  const activeMp4 = useMobileSource ? resolvedMobileMp4 : resolvedMp4;
+  const activeWebm = useMobileSource ? undefined : resolvedWebm;
+
   useEffect(() => {
     setHasError(false);
     setIsReady(false);
     setIsUserPaused(false);
     setManualPlayRequested(false);
-  }, [mp4Src, webmSrc]);
+  }, [activeMp4, activeWebm]);
 
-  const effectiveBadge = badge ?? (isIllustrative ? 'Illustrative Concept' : undefined);
-  const hasVideoSources = Boolean(mp4Src || webmSrc) && !hasError;
+  const hasVideoSources = Boolean(activeMp4 || activeWebm) && !hasError;
+  const mobilePermitted =
+    !isCoarsePointer || (allowMobileAutoPlay && Boolean(resolvedMobileMp4));
   const autoPlayAllowed =
-    hasVideoSources && !prefersReduced && !isSaveData && !isCoarsePointer;
+    hasVideoSources &&
+    resolvedAutoplay &&
+    !prefersReduced &&
+    !isSaveData &&
+    mobilePermitted;
   const shouldRenderVideo =
     hasVideoSources &&
     (manualPlayRequested || (autoPlayAllowed && (hasLoadedOnce || inView)));
   const clampedRate = Math.min(1.25, Math.max(0.5, playbackRate));
 
-  // Track document visibility so background tabs pause video decoding.
   useEffect(() => {
     if (!hasVideoSources || typeof document === 'undefined') return;
     const handleVisibility = () => setIsDocHidden(document.hidden);
@@ -137,7 +196,6 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
     return () => document.removeEventListener('visibilitychange', handleVisibility);
   }, [hasVideoSources]);
 
-  // Lazy-mount and play/pause strictly near the viewport.
   useEffect(() => {
     if (!hasVideoSources || !containerRef.current) return;
     if (typeof IntersectionObserver === 'undefined') {
@@ -156,41 +214,51 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
           setHasLoadedOnce(true);
         }
       },
-      { rootMargin, threshold: 0.05 }
+      { rootMargin, threshold: 0.04 }
     );
 
     observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, [hasVideoSources, autoPlayAllowed, rootMargin]);
 
-  // Apply gentle ambient playback speed when requested.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !shouldRenderVideo) return;
     video.playbackRate = clampedRate;
   }, [clampedRate, shouldRenderVideo, isReady]);
 
-  // Play/pause based on viewport presence, tab visibility, and user toggle.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !shouldRenderVideo) return;
 
-    if ((inView || manualPlayRequested) && !isDocHidden && !isUserPaused) {
+    if (active && (inView || manualPlayRequested) && !isDocHidden && !isUserPaused) {
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // Silently fall back to visible poster image when autoplay is blocked.
+          // Silently remain on visible poster fallback if autoplay is blocked.
         });
       }
     } else {
       video.pause();
     }
-  }, [inView, isDocHidden, shouldRenderVideo, manualPlayRequested, isUserPaused]);
+  }, [active, inView, isDocHidden, shouldRenderVideo, manualPlayRequested, isUserPaused]);
+
+  const showKenBurns =
+    kenBurns &&
+    !prefersReduced &&
+    (!isReady || !hasVideoSources || isUserPaused);
+
+  const kenBurnsClass = showKenBurns
+    ? kenBurnsVariant === 'b'
+      ? 'cinema-video-kb-b'
+      : 'cinema-video-kb-a'
+    : '';
 
   const showMobilePlayButton =
     hasVideoSources &&
     allowMobileTapToPlay &&
     isCoarsePointer &&
+    !allowMobileAutoPlay &&
     !prefersReduced &&
     !manualPlayRequested &&
     !decorative;
@@ -207,33 +275,44 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
     <div
       ref={containerRef}
       data-video-slot={slotId}
-      data-video-illustrative={isIllustrative ? 'true' : undefined}
-      data-video-state={hasVideoSources ? (isReady ? 'playing' : 'loading') : 'poster-only'}
+      data-video-status={manifestEntry?.status ?? (hasVideoSources ? 'live' : 'pending-real-video')}
+      data-video-state={hasVideoSources ? (isReady ? 'playing' : 'loading') : 'poster-kenburns'}
       aria-hidden={decorative ? true : undefined}
       className={`relative overflow-hidden ${className}`}
     >
-      {/* Always-present static poster fallback (prevents blank frames / CLS) */}
-      <img
-        src={posterSrc}
-        alt={decorative ? '' : alt}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
-        decoding="async"
-        referrerPolicy="no-referrer"
-        className={`w-full h-full object-cover ${objectPosition} ${mediaClassName}`}
-      />
+      {/* Subtle loading sheen beneath poster until image paints */}
+      {!isReady && hasVideoSources && !prefersReduced && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#0A1D12] animate-pulse pointer-events-none"
+        />
+      )}
 
+      {/* Always-present genuine poster fallback with smooth Ken Burns motion */}
+      {resolvedPoster && (
+        <img
+          src={resolvedPoster}
+          alt={resolvedAlt}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className={`w-full h-full ${objectFit} ${objectPosition} ${kenBurnsClass} ${mediaClassName}`}
+        />
+      )}
+
+      {/* Real verified MP4 / WebM video layer (fades in smoothly when ready) */}
       {shouldRenderVideo && (
         <video
           ref={videoRef}
-          poster={posterSrc}
+          poster={resolvedPoster || undefined}
           muted
-          loop
+          loop={resolvedLoop}
           playsInline
           autoPlay
           disablePictureInPicture
           disableRemotePlayback
-          preload="metadata"
+          preload={priority ? 'auto' : 'metadata'}
           aria-hidden="true"
           onCanPlay={() => {
             setIsReady(true);
@@ -244,24 +323,25 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
             setIsReady(false);
             onVideoError?.();
           }}
-          className={`absolute inset-0 w-full h-full object-cover ${objectPosition} transition-opacity duration-700 ease-out pointer-events-none ${
+          className={`absolute inset-0 w-full h-full ${objectFit} ${objectPosition} transition-opacity duration-700 ease-out pointer-events-none ${
             isReady ? 'opacity-100' : 'opacity-0'
           } ${mediaClassName}`}
         >
-          {webmSrc && <source src={webmSrc} type="video/webm" />}
-          {mp4Src && <source src={mp4Src} type="video/mp4" />}
+          {activeWebm && <source src={activeWebm} type="video/webm" />}
+          {activeMp4 && <source src={activeMp4} type="video/mp4" />}
         </video>
       )}
 
       {showMobilePlayButton && (
         <button
           type="button"
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
             setIsUserPaused(false);
             setManualPlayRequested(true);
           }}
-          aria-label={`Play preview clip: ${alt}`}
-          className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#07170E]/82 hover:bg-[#102A1C] backdrop-blur-sm border border-[#DFB76C]/55 text-[11px] font-semibold text-white shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C]"
+          aria-label={`Play preview clip: ${resolvedAlt}`}
+          className="absolute bottom-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#07170E]/82 hover:bg-[#102A1C] backdrop-blur-sm border border-[#DFB76C]/55 text-[11px] font-semibold text-white shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C]"
         >
           <Play className="w-3 h-3 text-[#DFB76C] fill-[#DFB76C]" aria-hidden="true" />
           <span>Play Preview</span>
@@ -271,14 +351,17 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
       {showToggleControl && (
         <button
           type="button"
-          onClick={() => setIsUserPaused((prev) => !prev)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsUserPaused((prev) => !prev);
+          }}
           aria-pressed={isUserPaused}
           aria-label={
             isUserPaused
-              ? `Resume preview clip: ${alt}`
-              : `Pause preview clip: ${alt}`
+              ? `Resume background clip: ${resolvedAlt}`
+              : `Pause background clip: ${resolvedAlt}`
           }
-          className="absolute bottom-3 left-3 z-20 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#07170E]/75 hover:bg-[#102A1C] backdrop-blur-sm border border-[#DFB76C]/50 text-[#DFB76C] shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] transition-colors"
+          className="absolute bottom-3 left-3 z-30 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#07170E]/75 hover:bg-[#102A1C] backdrop-blur-sm border border-[#DFB76C]/50 text-[#DFB76C] shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB76C] transition-colors"
         >
           {isUserPaused ? (
             <Play className="w-3.5 h-3.5 fill-[#DFB76C]" aria-hidden="true" />
@@ -288,11 +371,11 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
         </button>
       )}
 
-      {showBadge && effectiveBadge && (
+      {showBadge && resolvedBadge && (
         <span
-          className={`absolute ${BADGE_POSITION_CLASSES[badgePosition]} z-20 max-w-[calc(100%-20px)] text-center leading-tight px-2.5 py-0.5 rounded-full bg-[#07170E]/82 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FDFBF7] shadow-sm pointer-events-none`}
+          className={`absolute ${BADGE_POSITION_CLASSES[badgePosition]} z-20 max-w-[calc(100%-24px)] text-center leading-tight px-2.5 py-0.5 rounded-sm bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/50 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#FDFBF7] shadow-sm pointer-events-none`}
         >
-          {effectiveBadge}
+          {resolvedBadge}
         </span>
       )}
     </div>

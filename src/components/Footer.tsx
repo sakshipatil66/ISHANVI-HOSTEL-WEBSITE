@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Phone, MapPin, Mail, MessageSquare, ArrowUp } from 'lucide-react';
+import { Phone, MapPin, Mail, MessageSquare, ArrowUp, Globe } from 'lucide-react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { EditorialDivider } from './CinematicReveal';
@@ -20,8 +20,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
   };
 
   return (
-    <footer className="bg-[#0E2016] text-[#EFEAE1] pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-14 lg:pb-10 border-t border-[#1B3B2B] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative bg-[#0E2016] text-[#EFEAE1] pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-14 lg:pb-10 border-t border-[#DFB76C]/20 overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        <img
+          src="/assets/images/supplied_twin_room_windows.jpg"
+          alt=""
+          className="w-full h-full object-cover object-center opacity-[0.06] blur-[3px]"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A1A11]/92 via-[#0E2016]/88 to-[#06110B]/96" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 45% at 50% 0%, rgba(223,183,108,0.09), transparent 72%)',
+          }}
+        />
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 pb-4 sm:pb-6 lg:pb-8">
           {/* Column 1: Logo & Tagline */}
           <motion.div
@@ -163,6 +180,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                   className="hover:text-[#DFB76C] transition-colors min-w-0 break-all sm:break-normal"
                 >
                   {HOSTEL_INFO.email}
+                </a>
+              </p>
+              <p className="flex items-center gap-2.5 min-w-0">
+                <Globe className="w-4 h-4 text-[#DFB76C] shrink-0" />
+                <a
+                  href={HOSTEL_INFO.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#DFB76C] transition-colors min-w-0 break-all sm:break-normal"
+                >
+                  ishanvihostel.com
                 </a>
               </p>
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">

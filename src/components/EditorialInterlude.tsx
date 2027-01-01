@@ -4,6 +4,7 @@ import { Sparkles } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
 import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
 import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
+import { CinematicVideo } from './CinematicVideo';
 
 export const EditorialInterlude: React.FC = () => {
   const prefersReduced = useReducedMotion();
@@ -15,30 +16,37 @@ export const EditorialInterlude: React.FC = () => {
   ];
 
   return (
-    <section id="about-promise" className="relative py-9 sm:py-12 lg:py-14 bg-[#102A1C] text-white overflow-hidden scroll-mt-24">
-      {/* Branded Forest-Green & Gold Atmospheric Background */}
+    <section
+      id="about-promise"
+      className="relative py-16 sm:py-20 lg:py-24 bg-[#0B2014] text-white overflow-hidden scroll-mt-24"
+    >
+      {/* Crisp Live Ambient Film Background (brighter room light with AA-contrast scrim) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <BrandedArchitecturalBackdrop tone="emerald" motif="compass" />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#07170E]/90 via-[#102A1C]/78 to-[#0A1E13]/90" />
+        <CinematicVideo
+          slotId="HOME_HOSTEL_EXPERIENCE"
+          decorative={true}
+          kenBurns={true}
+          kenBurnsVariant="a"
+          className="absolute inset-0 w-full h-full opacity-75"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07170E]/76 via-[#0A1F14]/56 to-[#07170E]/82" />
         <div
           style={{
             background:
-              'radial-gradient(ellipse 65% 55% at 50% 45%, rgba(223,183,108,0.18), transparent 72%)',
+              'radial-gradient(ellipse 65% 55% at 50% 45%, rgba(223,183,108,0.16), transparent 72%)',
           }}
           className={`absolute inset-0 ${prefersReduced ? '' : 'animate-veil-drift'}`}
         />
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full border border-[#DFB76C]/15" />
-        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full border border-[#DFB76C]/12" />
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-[#DFB76C]/12 rounded-full blur-3xl animate-float-ambient" />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-7">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-10 sm:space-y-12">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.65, ease: LUXURY_EASE }}
-          className="space-y-3"
+          className="space-y-4"
         >
           <div className="kicker-label justify-center text-[#DFB76C] text-on-photo">
             <Sparkles className="w-4 h-4 text-[#DFB76C] shrink-0" />
@@ -46,36 +54,35 @@ export const EditorialInterlude: React.FC = () => {
             <Sparkles className="w-4 h-4 text-[#DFB76C] shrink-0" />
           </div>
 
-          <h2 className="heading-section text-[#FAF8F5] max-w-3xl mx-auto text-on-photo">
+          <h2 className="font-serif italic text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.22] font-normal text-[#FDFBF7] max-w-4xl mx-auto text-on-photo">
             <MaskedWordReveal
               text='"A thoughtfully planned residence where students and professionals can rest comfortably and focus on their goals."'
               delay={0.04}
-              stagger={0.028}
+              stagger={0.025}
             />
           </h2>
           <GoldRuleDraw tone="dark" widthClass="w-24" align="center" delay={0.28} />
 
-          <p className="text-lead text-[#E2E8F0] max-w-2xl mx-auto text-on-photo">
+          <p className="text-sm sm:text-base text-[#E6EEE9] max-w-2xl mx-auto leading-relaxed text-on-photo">
             Located in Ambegaon Bk, Pune near campus, ISHANVI supports calm everyday living. Please confirm housekeeping, laundry, and included services during your visit.
           </p>
         </motion.div>
 
-        {/* 4 Staggered Residence Highlights */}
-        <div className="pt-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 border-t border-white/15">
+        {/* Open Hairline-Ruled Horizontal Typographic Strip (Zero Boxed Metric Cards) */}
+        <div className="grid grid-cols-2 md:grid-cols-4 border-y border-[#DFB76C]/35 divide-y md:divide-y-0 md:divide-x divide-[#DFB76C]/25">
           {metrics.map((metric, idx) => (
             <motion.div
               key={metric.label}
-              initial={{ opacity: 0, y: 18 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: LUXURY_EASE }}
-              whileHover={{ y: -4 }}
-              className="p-3.5 sm:p-4 rounded-2xl bg-[#0D2116]/75 backdrop-blur-xs border border-white/15 hover:border-[#DFB76C]/60 transition-colors cursor-default space-y-1 shadow-lg"
+              transition={{ duration: 0.48, delay: idx * 0.08, ease: LUXURY_EASE }}
+              className="py-6 px-4 space-y-1.5 text-center"
             >
-              <p className="font-serif text-2xl sm:text-3xl font-bold text-[#DFB76C] tabular-nums">
+              <p className="font-serif text-3xl sm:text-4xl font-bold text-[#DFB76C] tabular-nums text-on-photo">
                 {metric.value}
               </p>
-              <p className="text-xs sm:text-[13px] text-[#E2E8F0] font-medium">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#EEF3F0] font-semibold text-on-photo">
                 {metric.label}
               </p>
             </motion.div>

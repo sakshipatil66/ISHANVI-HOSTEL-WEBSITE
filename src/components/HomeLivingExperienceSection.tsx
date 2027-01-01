@@ -1,9 +1,8 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Sun, Zap, Sparkles, Wifi, ShieldCheck } from 'lucide-react';
 import { LUXURY_EASE, VIEWPORT_CONFIG } from '../lib/motion';
-import { TiltCard } from './TiltCard';
-import { MaskedWordReveal, GoldRuleDraw } from './CinematicReveal';
+import { MaskedWordReveal, GoldRuleDraw, ClipRevealFrame } from './CinematicReveal';
 import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
 
 const LIVING_STANDARDS = [
@@ -38,118 +37,130 @@ const LIVING_STANDARDS = [
 ];
 
 export const HomeLivingExperienceSection: React.FC = () => {
+  const prefersReduced = useReducedMotion();
+
   return (
-    <section className="section-space bg-[#F4EFE6]/70 border-y border-[#EFEAE1] relative overflow-hidden">
-      <BrandedArchitecturalBackdrop tone="warm-ivory" motif="grid" />
-      <div className="absolute inset-0 editorial-grid-pattern opacity-35 pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
+    <section className="section-space bg-[#F4EFE6]/75 border-y border-[#E5DBC8] relative overflow-hidden">
+      <BrandedArchitecturalBackdrop tone="warm-ivory" motif="grid" className="opacity-35" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-12">
+        {/* Editorial Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.6, ease: LUXURY_EASE }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between mb-7 sm:mb-9 gap-4"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-[#102A1C]/14"
         >
-          <div className="max-w-2xl space-y-2">
+          <div className="max-w-2xl space-y-2.5 text-left">
             <div className="kicker-label">
-              <span className="w-5 h-[1.5px] bg-[#C5A059]" />
+              <span className="w-6 h-[1.5px] bg-[#C5A059]" />
               <span>LIVING EXPERIENCE &amp; CARE</span>
             </div>
             <h2 className="heading-section text-[#102A1C]">
               <MaskedWordReveal
-                text="Thoughtful Living & Cleanliness"
-                delay={0.06}
+                text="Thoughtful Living &"
+                delay={0.05}
                 stagger={0.045}
-              />
+              />{' '}
+              <span className="italic font-normal text-[#8C6D2D]">
+                <MaskedWordReveal text="Cleanliness" delay={0.18} stagger={0.045} />
+              </span>
             </h2>
-            <GoldRuleDraw widthClass="w-20" delay={0.22} />
-            <p className="text-lead">
-              Everyday essentials—from upkeep support and quiet living to Wi-Fi and backup power—structured for calm, dependable student life.
-            </p>
+            <GoldRuleDraw widthClass="w-20" delay={0.26} />
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#102A1C] text-[#DFB76C] text-xs font-semibold border border-[#DFB76C]/35 shadow-sm self-start lg:self-auto shrink-0">
-            <ShieldCheck className="w-4 h-4" />
-            <span>Confirm schedules &amp; inclusions on visit</span>
-          </div>
+          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-[#5B4924] max-w-sm">
+            <ShieldCheck className="w-4 h-4 text-[#8C6D2D] shrink-0" />
+            <span>Confirm exact cleaning schedules &amp; inclusions during your walkthrough.</span>
+          </p>
         </motion.div>
 
-        {/* Architectural Dark-Emerald & Ivory Bento Grid (replaces repeated room photos) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 perspective-stage">
-          {/* Featured Anchor Card */}
+        {/* Full-Width Split Photographic Feature + Open 2×2 Hairline Ledger (Zero 4-Box Grid) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left: Tall Gallery-Scale Genuine Photo Plate */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
-            transition={{ duration: 0.55, ease: LUXURY_EASE }}
-            className="md:col-span-2 lg:col-span-5 flex"
+            transition={{ duration: 0.62, ease: LUXURY_EASE }}
+            className="lg:col-span-5 space-y-4"
           >
-            <TiltCard
-              maxTilt={3.5}
-              className="w-full rounded-3xl bg-gradient-to-br from-[#0A1E13] via-[#102A1C] to-[#173A27] text-white p-6 pb-9 sm:p-7 border border-[#DFB76C]/35 shadow-xl flex flex-col justify-between overflow-hidden relative"
-            >
-              <BrandedArchitecturalBackdrop tone="emerald" motif="arch" className="opacity-70" />
-              <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-[#DFB76C]/20 pointer-events-none" />
-              <div className="absolute -bottom-24 -left-16 w-48 h-48 rounded-full bg-[#DFB76C]/10 blur-2xl pointer-events-none" />
-
-              <div className="relative z-10 space-y-3">
-                <span className="inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-[#DFB76C]">
-                  ISHANVI Standard of Care
+            <figure className="relative overflow-hidden rounded-[22px] bg-[#0B2014] border border-[#C5A059]/45 shadow-xl group">
+              <div className="relative aspect-[4/3] lg:aspect-[4/5] w-full overflow-hidden">
+                <ClipRevealFrame direction="left" className="w-full h-full">
+                  <img
+                    src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                    alt="Supplied photograph of twin-bed room with wooden wardrobe and daylight curtains at ISHANVI Hostel"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </ClipRevealFrame>
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07170E]/88 via-[#07170E]/32 to-transparent pointer-events-none" />
+                <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-sm bg-[#07170E]/85 backdrop-blur-sm border border-[#DFB76C]/42 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FDFBF7]">
+                  Supplied Twin-Bed Room Photo
                 </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold leading-tight text-white">
-                  A Calm Environment Built Around{' '}
-                  <span className="italic font-normal text-[#DFB76C]">Daily Focus</span>
-                </h3>
-                <p className="text-sm text-[#EAE3D2]/85 leading-relaxed">
-                  Clean spaces, predictable upkeep, and supportive on-site management help residents settle in quickly near ISMS Sankalp Business School.
+                <figcaption className="absolute inset-x-5 bottom-4 text-left">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#DFB76C]">
+                    ISHANVI Standard of Care
+                  </p>
+                  <p className="font-serif text-lg sm:text-xl text-white mt-0.5 leading-snug">
+                    A Calm Environment Built Around Daily Focus
+                  </p>
+                </figcaption>
+              </div>
+            </figure>
+
+            {/* Open Inline Metrics Row */}
+            <div className="grid grid-cols-2 divide-x divide-[#102A1C]/15 pt-2">
+              <div className="pr-4 text-left">
+                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#102A1C] tabular-nums">24×7</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C6D2D] mt-0.5">
+                  Security Focus
                 </p>
               </div>
-
-              <div className="relative z-10 mt-6 pt-5 border-t border-white/15 grid grid-cols-2 gap-4">
-                <div>
-                  <p className="font-serif text-xl sm:text-2xl font-bold text-[#DFB76C]">24×7</p>
-                  <p className="text-[11px] uppercase tracking-wider text-[#EAE3D2]/80 mt-0.5">Security Focus</p>
-                </div>
-                <div>
-                  <p className="font-serif text-xl sm:text-2xl font-bold text-[#DFB76C]">3 Types</p>
-                  <p className="text-[11px] uppercase tracking-wider text-[#EAE3D2]/80 mt-0.5">Room Categories</p>
-                </div>
+              <div className="pl-5 text-left">
+                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#102A1C] tabular-nums">3 Types</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C6D2D] mt-0.5">
+                  Room Categories
+                </p>
               </div>
-            </TiltCard>
+            </div>
           </motion.div>
 
-          {/* 4 Living Standards Grid */}
-          <div className="md:col-span-2 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          {/* Right: Open 2×2 Hairline-Ruled Specification Ledger */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-[#102A1C]/16">
             {LIVING_STANDARDS.map(({ code, Icon, title, eyebrow, desc }, idx) => (
-              <motion.div
+              <motion.article
                 key={code}
-                initial={{ opacity: 0, y: 18 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.48, delay: idx * 0.06, ease: LUXURY_EASE }}
-                className="flex"
+                transition={{ duration: 0.5, delay: idx * 0.06, ease: LUXURY_EASE }}
+                className={`py-7 sm:py-8 border-b border-[#102A1C]/14 text-left flex flex-col justify-between gap-4 group ${
+                  idx % 2 === 0 ? 'sm:pr-8' : 'sm:pl-8 sm:border-l sm:border-[#102A1C]/14'
+                }`}
               >
-                <TiltCard
-                  maxTilt={3.5}
-                  depth3d={true}
-                  className="w-full bg-white rounded-2xl p-5 sm:p-6 border border-[#EAE3D2] hover:border-[#C5A059] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
-                >
-                  <div className="flex items-start justify-between gap-3 mb-3.5 tilt-depth-layer">
-                    <div className="w-11 h-11 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D2] group-hover:bg-[#102A1C] text-[#A8833E] group-hover:text-[#DFB76C] flex items-center justify-center transition-colors duration-300 shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="font-mono text-xs text-[#C5A059]/80 font-semibold">{code}</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A8833E]">
-                      {eyebrow}
-                    </p>
-                    <h3 className="heading-card text-base text-[#102A1C]">{title}</h3>
-                    <p className="text-body-sm text-[#4A5568] leading-relaxed">{desc}</p>
-                  </div>
-                </TiltCard>
-              </motion.div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-serif text-3xl sm:text-4xl leading-none text-[#C5A059] tabular-nums select-none">
+                    {code}
+                  </span>
+                  <Icon className="w-5 h-5 text-[#102A1C]/75 group-hover:text-[#8C6D2D] transition-colors shrink-0" />
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8C6D2D]">
+                    {eyebrow}
+                  </p>
+                  <h3 className="font-serif text-xl sm:text-[1.35rem] font-bold text-[#102A1C] group-hover:text-[#1B3B2B] transition-colors">
+                    {title}
+                  </h3>
+                  <p className="text-xs sm:text-[13.5px] text-[#445048] leading-relaxed">
+                    {desc}
+                  </p>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>

@@ -1,0 +1,113 @@
+{
+  "phase": 7,
+  "project": "ISHANVI Hostel & Accommodation",
+  "date": "2027-01-01",
+  "overallStatus": "PARTIAL",
+  "checks": {
+    "typescript": "PASS",
+    "productionBuild": "PASS",
+    "realBrowserQA": "BLOCKED",
+    "realBrowserQAReason": "No Chromium, Chrome, Firefox, Playwright, or Puppeteer binaries/packages available in container",
+    "screenshotsCaptured": 0,
+    "viewportsRequested": [
+      "1440x900",
+      "1366x768",
+      "768x1024",
+      "375x812",
+      "390x844"
+    ],
+    "videoDecodeIntegrity": "PASS",
+    "videoAutoplayRuntimeQA": "BLOCKED",
+    "assetPathIntegrity": "PASS",
+    "forbiddenAssetsAndFoodCopy": "PASS",
+    "lockedContentPreservation": "PASS",
+    "chapterRailAnchorIds": "PASS",
+    "nestedButtonCheck": "PASS",
+    "emptyGreenSectionSourceAudit": "PASS",
+    "repeatedImageAudit": "PARTIAL",
+    "pendingRealPhotoSlots": "PARTIAL"
+  },
+  "media": {
+    "verifiedVideoFiles": 21,
+    "allVideosDecodeOk": true,
+    "videoTotalMB": 12.65,
+    "videoCodecs": {
+      "mp4": "h264/yuv420p",
+      "webm": "vp9/yuv420p"
+    },
+    "checkedAssetPaths": 25,
+    "missingAssets": [],
+    "genuineSuppliedAssets": 4,
+    "directImageRefCounts": {
+      "supplied_twin_room_windows.jpg": 19,
+      "hero_slide_flyer_clean.jpg": 16,
+      "supplied_twin_room_wardrobe.jpg": 14
+    },
+    "pendingPhotoSlots": [
+      {
+        "slotId": "SINGLE_ROOM_PHOTO",
+        "status": "pending-real-photo",
+        "placement": "Home (/) Single Room card & Rooms (/rooms) #single-room"
+      },
+      {
+        "slotId": "PREMIUM_ROOM_PHOTO",
+        "status": "pending-real-photo",
+        "placement": "Home (/) Premium Room card & Rooms (/rooms) #premium-room"
+      },
+      {
+        "slotId": "STUDY_SPACES_PHOTO",
+        "status": "pending-real-photo",
+        "placement": "Amenities (/amenities) Band 01 — Study & Focus"
+      },
+      {
+        "slotId": "COMMON_AREAS_PHOTO",
+        "status": "pending-real-photo",
+        "placement": "Amenities (/amenities) Band 02 — Community & Balance"
+      }
+    ]
+  },
+  "bugsFixedInPhase7": [
+    {
+      "file": "src/components/RoomsSection.tsx",
+      "issue": "Invalid nested <button> wrapping <CinematicVideo> on standalone /rooms Double / Sharing card",
+      "status": "FIXED"
+    },
+    {
+      "file": "src/components/RoomsSection.tsx",
+      "issue": "Full-card enquiry overlay button (z-30) blocked CinematicVideo mobile Play Preview (z-20) and collided with desktop toggle (z-30) on Homepage / Double / Sharing card",
+      "status": "FIXED"
+    },
+    {
+      "file": "src/components/GallerySection.tsx",
+      "issue": "Lightbox overlay button (z-20) and transform stacking context blocked CinematicVideo playback controls on /gallery lead exhibition card",
+      "status": "FIXED"
+    },
+    {
+      "file": "src/components/CinematicVideo.tsx",
+      "issue": "Mobile Play Preview button needed z-30 and e.stopPropagation() to prevent parent card click collision",
+      "status": "FIXED"
+    },
+    {
+      "file": "src/data/videoManifest.ts",
+      "issue": "Stale placement/cameraDirection metadata for REVIEWS_BRAND_BACKGROUND synced to split cinema banner",
+      "status": "FIXED"
+    }
+  ],
+  "routes": {
+    "/": { "codeAndMedia": "PASS", "browserQA": "BLOCKED" },
+    "/about": { "codeAndMedia": "PASS", "browserQA": "BLOCKED" },
+    "/rooms": { "codeAndMedia": "PASS", "browserQA": "BLOCKED" },
+    "/amenities": { "codeAndMedia": "PASS", "browserQA": "BLOCKED" },
+    "/gallery": { "codeAndMedia": "PASS", "browserQA": "BLOCKED" },
+    "/reviews": { "codeAndMedia": "PASS", "browserQA": "BLOCKED" },
+    "/contact": { "codeAndMedia": "PASS", "browserQA": "BLOCKED" }
+  },
+  "filesModified": [
+    "src/components/CinematicVideo.tsx",
+    "src/components/RoomsSection.tsx",
+    "src/components/GallerySection.tsx",
+    "src/data/videoManifest.ts",
+    "docs/phase7/PHASE7_FINAL_VISUAL_QA_REPORT.md",
+    "docs/phase7/phase7-audit.json"
+  ]
+}

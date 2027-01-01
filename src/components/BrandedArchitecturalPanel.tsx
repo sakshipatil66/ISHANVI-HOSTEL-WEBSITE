@@ -574,12 +574,12 @@ export const HeroArchitecturalCanvas: React.FC<HeroArchitecturalCanvasProps> = (
         <span className="font-sans text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#F1D28E]">
           Visit In Person
         </span>
-        <span className="font-serif text-[18px] lg:text-[21px] font-bold text-white leading-tight whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
-          9:00 AM – 8:00 PM
+        <span className="font-serif text-[22px] lg:text-[25px] font-bold text-white leading-tight whitespace-nowrap tabular-nums drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+          09:00–20:00
         </span>
         <span className="h-px w-12 bg-[#F1D28E]/70 my-0.5" />
         <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#FDFBF7]">
-          Open Every Day
+          Monday–Sunday
         </span>
         <span className="font-mono text-[10.5px] font-medium text-[#F1D28E] mt-0.5">
           Pune · 411066
