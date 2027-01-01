@@ -289,7 +289,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                       <figure className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#0B2216] group">
                         <ClipRevealFrame direction="right" delay={0.08} className="absolute inset-0 w-full h-full">
                           <img
-                            src="/assets/images/supplied_twin_room_windows.jpg"
+                            src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                             alt="Daylight twin-bed room windows angle at ISHANVI Hostel"
                             className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                             loading="lazy"
@@ -316,7 +316,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                       <figure className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-[#0B2216] group">
                         <ClipRevealFrame direction="right" delay={0.14} className="absolute inset-0 w-full h-full">
                           <img
-                            src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                            src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                             alt="Twin-bed room mirrored wooden wardrobe and parallel beds at ISHANVI Hostel"
                             className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-105"
                             loading="lazy"

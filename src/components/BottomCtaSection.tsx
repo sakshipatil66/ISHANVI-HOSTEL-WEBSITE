@@ -63,15 +63,15 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
               {/* Residence Highlights */}
               <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-[#102A1C] font-semibold ${centered ? 'justify-center' : ''}`}>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A8833E]" /> 24×7 Security Focus
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#856626]" /> 24×7 Security Focus
                 </span>
                 <span aria-hidden="true" className="text-[#C5A059]">·</span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A8833E]" /> Wi-Fi Connectivity
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#856626]" /> Wi-Fi Connectivity
                 </span>
                 <span aria-hidden="true" className="text-[#C5A059]">·</span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A8833E]" /> Housekeeping Support
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#856626]" /> Housekeeping Support
                 </span>
               </div>
 
@@ -96,7 +96,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
                   href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
                   className="btn-secondary w-full xs:w-auto"
                 >
-                  <Phone className="w-4 h-4 text-[#A88238]" />
+                  <Phone className="w-4 h-4 text-[#856626]" />
                   <span>Call {HOSTEL_INFO.phonePrimary}</span>
                 </motion.a>
               </div>
@@ -126,7 +126,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
                 <TiltCard maxTilt={4} className="rounded-2xl gold-frame-offset">
                   <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] max-h-[260px] bg-[#07170E] group card-gold-sheen">
                     <img
-                      src="/assets/images/supplied_twin_room_windows.jpg"
+                      src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                       alt="Supplied photograph of twin-bed room with wooden wardrobe and two curtained windows at ISHANVI Hostel"
                       className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
@@ -154,7 +154,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
           }`}
         >
           <img
-            src="/assets/images/supplied_twin_room_wardrobe.jpg"
+            src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover object-[28%_center] opacity-[0.16] pointer-events-none select-none"

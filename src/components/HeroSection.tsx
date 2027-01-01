@@ -1,11 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import {
-  motion,
-  useReducedMotion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from 'motion/react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   MessageSquare,
@@ -22,7 +16,6 @@ import {
   MaskedWordReveal,
   GoldRuleDraw,
   MagneticButton,
-  useIsCoarsePointer,
 } from './CinematicReveal';
 
 interface HeroSectionProps {
@@ -38,7 +31,22 @@ const HERO_IMAGE = {
   disclosure: 'Concept Preview · Illustrative Visual',
 };
 
+const HERO_VIDEO = {
+  src: '/assets/aistudio/Sunlight_moving_across_wooden_wall_b964331c_65ab8b2d.mp4',
+  width: 1280,
+  height: 720,
+  ratio: 1280 / 720,
+  durationFallback: 4.0,
+  crossfadeSec: 0.9,
+  /** Start warming & playing the incoming deck slightly early so the 0.9s dissolve finishes before the outgoing 4.0s clip ends. */
+  crossfadeTriggerLeadSec: 0.25,
+} as const;
+
+/** Lower-right sparkle watermark starts at ~79.5% of source frame height (1280×720). */
+const WATERMARK_TOP_RATIO = 0.795;
+
 const HERO_CUTOUT_SRC = '/assets/images/hero_girl_cutout.png';
+const HERO_SIGNAGE_SRC = HOSTEL_INFO.logoUrl;
 
 const HERO_COPY = {
   kicker: 'SAFE STAY · BETTER LIVING · BRIGHTER TOMORROW',
@@ -65,197 +73,471 @@ const FEATURE_STRIP_ITEMS = [
   { label: 'Near ISMS Sankalp', query: 'Prime Location', Icon: MapPin },
 ] as const;
 
+interface StageRect {
+  width: number;
+  height: number;
+  left: number;
+  top: number;
+  isPortrait: boolean;
+  isMobile: boolean;
+}
+
+function computeStageRect(vpW: number, vpH: number): StageRect {
+  if (vpW <= 0 || vpH <= 0) {
+    return {
+      width: 1440,
+      height: 810,
+      left: 0,
+      top: -74,
+      isPortrait: false,
+      isMobile: false,
+    };
+  }
+  const isMobile = vpW < 640;
+  const vpRatio = vpW / vpH;
+  if (vpRatio >= HERO_VIDEO.ratio) {
+    // Wide landscape (desktop): fill width, keep backlit wall + girl + books framed
+    const width = vpW;
+    const height = vpW / HERO_VIDEO.ratio;
+    const overflowY = Math.max(0, height - vpH);
+    const focalY = vpW >= 1680 ? 0.26 : 0.25;
+    return {
+      width,
+      height,
+      left: 0,
+      top: -overflowY * focalY,
+      isPortrait: false,
+      isMobile,
+    };
+  }
+  if (!isMobile) {
+    // Tablet / narrow landscape: gently scale cover framing (locked 16:9) so the lower-right
+    // reception sparkle watermark (y >= 79.5%) stays strictly below the viewport bottom edge
+    // at all foliage-sway frames, while keeping girl, crown headroom, and signage cleanly visible.
+    const focalY = 0.08;
+    const minHeightNoWatermark =
+      ((1 - focalY) * vpH + 22) / (WATERMARK_TOP_RATIO - focalY);
+    const height = Math.max(vpH, minHeightNoWatermark);
+    const width = height * HERO_VIDEO.ratio;
+    const overflowX = Math.max(0, width - vpW);
+    const overflowY = Math.max(0, height - vpH);
+    const focalX = 0.74;
+    return {
+      width,
+      height,
+      left: -overflowX * focalX,
+      top: -overflowY * focalY,
+      isPortrait: true,
+      isMobile: false,
+    };
+  }
+  // Portrait mobile: fill height, bias right so girl & reception depth stay visible
+  const height = vpH;
+  const width = vpH * HERO_VIDEO.ratio;
+  const overflowX = Math.max(0, width - vpW);
+  const focalX = 0.72;
+  return {
+    width,
+    height,
+    left: -overflowX * focalX,
+    top: 0,
+    isPortrait: true,
+    isMobile: true,
+  };
+}
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenEnquiry,
   onExploreRooms,
 }) => {
   const prefersReduced = Boolean(useReducedMotion());
-  const isCoarsePointer = useIsCoarsePointer();
-  const [isDesktopWidth, setIsDesktopWidth] = useState<boolean>(() =>
-    typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia('(min-width: 768px)').matches
-      : true
-  );
-  const [cutoutFailed, setCutoutFailed] = useState<boolean>(false);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const videoRefs = useRef<[HTMLVideoElement | null, HTMLVideoElement | null]>([
+    null,
+    null,
+  ]);
+  const activeDeckRef = useRef<0 | 1>(0);
+  const crossfadingRef = useRef<boolean>(false);
+  const fadeStateRef = useRef<{
+    fromDeck: 0 | 1;
+    toDeck: 0 | 1;
+    startTime: number;
+  } | null>(null);
+  const swapFallbackTimerRef = useRef<number | null>(null);
+  const rvfcHandleRef = useRef<{ video: HTMLVideoElement; id: number } | null>(null);
+  const useLiveVideoRef = useRef<boolean>(true);
 
+  const [videoReady, setVideoReady] = useState<boolean>(false);
+  const [videoError, setVideoError] = useState<boolean>(false);
+  const [cutoutFailed, setCutoutFailed] = useState<boolean>(false);
+  const [signageFailed, setSignageFailed] = useState<boolean>(false);
+  const [stageRect, setStageRect] = useState<StageRect>(() =>
+    computeStageRect(
+      typeof window !== 'undefined' ? window.innerWidth : 1440,
+      typeof window !== 'undefined' && window.innerWidth < 768 ? 520 : 500
+    )
+  );
+
+  const useLiveVideo = !prefersReduced && !videoError;
+  useLiveVideoRef.current = useLiveVideo;
+  const showCompositeLayers = useLiveVideo && videoReady;
+
+  // Lock video + signage + cutout inside exact 16:9 cover geometry matching the viewport
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(min-width: 768px)');
-    const onChange = (e: MediaQueryListEvent) => setIsDesktopWidth(e.matches);
-    setIsDesktopWidth(mq.matches);
-    if (mq.addEventListener) {
-      mq.addEventListener('change', onChange);
-      return () => mq.removeEventListener('change', onChange);
+    const el = viewportRef.current;
+    if (!el) return;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setStageRect(computeStageRect(rect.width, rect.height));
+      }
+    };
+    update();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(update);
+      ro.observe(el);
+      return () => ro.disconnect();
     }
-    mq.addListener(onChange);
-    return () => mq.removeListener(onChange);
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
   }, []);
 
-  // Restrained flat 2D desktop fine-pointer parallax (no 3D tilt, zero text drift)
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 90, damping: 26, mass: 0.9 });
-  const smoothY = useSpring(mouseY, { stiffness: 90, damping: 26, mass: 0.9 });
+  const clearScheduledTimers = useCallback(() => {
+    fadeStateRef.current = null;
+    if (swapFallbackTimerRef.current !== null) {
+      window.clearTimeout(swapFallbackTimerRef.current);
+      swapFallbackTimerRef.current = null;
+    }
+    if (rvfcHandleRef.current) {
+      const { video, id } = rvfcHandleRef.current;
+      const cancel = (
+        video as HTMLVideoElement & {
+          cancelVideoFrameCallback?: (h: number) => void;
+        }
+      ).cancelVideoFrameCallback;
+      if (typeof cancel === 'function') {
+        cancel.call(video, id);
+      }
+      rvfcHandleRef.current = null;
+    }
+  }, []);
 
-  const bgShiftX = useTransform(smoothX, [-1, 1], [6, -6]);
-  const bgShiftY = useTransform(smoothY, [-1, 1], [4, -4]);
+  const handleVideoError = useCallback(() => {
+    clearScheduledTimers();
+    crossfadingRef.current = false;
+    setVideoError(true);
+    setVideoReady(false);
+  }, [clearScheduledTimers]);
 
-  const parallaxActive = !prefersReduced && !isCoarsePointer && isDesktopWidth;
+  // Dual-deck seamless crossfade loop eliminates the abrupt 4s jump cut
+  // without reversing H.264 decoding, CSS transition stalls, or artificial zoom/shake.
+  // The outgoing deck stays fully opaque (opacity: 1, zIndex: 1) while the incoming
+  // deck fades linearly/eased on top (0 -> 1, zIndex: 2) over exactly 0.9s via rAF.
+  const triggerCrossfade = useCallback((fromDeck: 0 | 1) => {
+    if (crossfadingRef.current || !useLiveVideoRef.current) return;
+    const toDeck: 0 | 1 = fromDeck === 0 ? 1 : 0;
+    const nextVideo = videoRefs.current[toDeck];
+    const prevVideo = videoRefs.current[fromDeck];
+    if (!nextVideo || !prevVideo) return;
 
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!parallaxActive) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    mouseX.set(nx);
-    mouseY.set(ny);
-  };
+    crossfadingRef.current = true;
+    nextVideo.muted = true;
+    nextVideo.playsInline = true;
+    nextVideo.style.zIndex = '2';
+    prevVideo.style.zIndex = '1';
+    nextVideo.style.opacity = '0';
+    prevVideo.style.opacity = '1';
 
-  const handleHeroMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
+    if (nextVideo.currentTime > 0.05) {
+      try {
+        nextVideo.currentTime = 0;
+      } catch {
+        // Ignore seek error before metadata loads
+      }
+    }
+
+    let startedFade = false;
+    const beginFade = () => {
+      if (startedFade || !useLiveVideoRef.current) return;
+      startedFade = true;
+      if (swapFallbackTimerRef.current !== null) {
+        window.clearTimeout(swapFallbackTimerRef.current);
+        swapFallbackTimerRef.current = null;
+      }
+      rvfcHandleRef.current = null;
+      fadeStateRef.current = {
+        fromDeck,
+        toDeck,
+        startTime: performance.now(),
+      };
+    };
+
+    const scheduleOnFirstFrame = () => {
+      if (!useLiveVideoRef.current) {
+        crossfadingRef.current = false;
+        return;
+      }
+      const rvfc = (
+        nextVideo as HTMLVideoElement & {
+          requestVideoFrameCallback?: (cb: () => void) => number;
+        }
+      ).requestVideoFrameCallback;
+      if (typeof rvfc === 'function') {
+        const id = rvfc.call(nextVideo, beginFade);
+        rvfcHandleRef.current = { video: nextVideo, id };
+        swapFallbackTimerRef.current = window.setTimeout(beginFade, 100);
+      } else {
+        beginFade();
+      }
+    };
+
+    const playPromise = nextVideo.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(scheduleOnFirstFrame).catch(() => {
+        crossfadingRef.current = false;
+      });
+    } else {
+      scheduleOnFirstFrame();
+    }
+  }, []);
+
+  // Start initial playback safely and run a single 60Hz rAF scheduler that:
+  // (1) triggers the incoming deck cleanly before the 4.0s clip ends, and
+  // (2) drives smooth ease-in-out opacity interpolation on top of the opaque outgoing deck.
+  useEffect(() => {
+    if (!useLiveVideo) {
+      clearScheduledTimers();
+      crossfadingRef.current = false;
+      return;
+    }
+    const v0 = videoRefs.current[0];
+    const v1 = videoRefs.current[1];
+    if (!v0) return;
+    v0.muted = true;
+    v0.playsInline = true;
+    v0.style.zIndex = '2';
+    v0.style.opacity = '1';
+    if (v1) {
+      v1.muted = true;
+      v1.playsInline = true;
+      v1.style.zIndex = '1';
+      v1.style.opacity = '0';
+    }
+    activeDeckRef.current = 0;
+
+    const playPromise = v0.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Keep original poster photo visible if autoplay is blocked
+        setVideoReady(false);
+      });
+    }
+
+    let rafId: number | null = null;
+    const crossfadeMs = HERO_VIDEO.crossfadeSec * 1000;
+    const thresholdFromEnd =
+      HERO_VIDEO.crossfadeSec + HERO_VIDEO.crossfadeTriggerLeadSec;
+
+    const tick = () => {
+      if (!useLiveVideoRef.current) return;
+
+      const fade = fadeStateRef.current;
+      if (fade) {
+        const nextVideo = videoRefs.current[fade.toDeck];
+        const prevVideo = videoRefs.current[fade.fromDeck];
+        const progress = Math.min(
+          1,
+          Math.max(0, (performance.now() - fade.startTime) / crossfadeMs)
+        );
+        // Smooth cubic ease-in-out curve
+        const eased =
+          progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        if (nextVideo) {
+          nextVideo.style.opacity = eased.toFixed(4);
+        }
+        if (prevVideo) {
+          // Keep outgoing frame strictly opaque underneath so zero background dip can appear
+          prevVideo.style.opacity = '1';
+        }
+
+        if (progress >= 1) {
+          if (nextVideo) {
+            nextVideo.style.opacity = '1';
+            nextVideo.style.zIndex = '2';
+          }
+          if (prevVideo) {
+            prevVideo.style.opacity = '0';
+            prevVideo.style.zIndex = '1';
+            prevVideo.pause();
+            try {
+              prevVideo.currentTime = 0;
+            } catch {
+              // Safe noop
+            }
+          }
+          activeDeckRef.current = fade.toDeck;
+          fadeStateRef.current = null;
+          crossfadingRef.current = false;
+        }
+      } else if (!crossfadingRef.current) {
+        const deck = activeDeckRef.current;
+        const video = videoRefs.current[deck];
+        if (video && !video.paused && video.readyState >= 2) {
+          const dur =
+            Number.isFinite(video.duration) && video.duration > 1.2
+              ? video.duration
+              : HERO_VIDEO.durationFallback;
+          if (dur - video.currentTime <= thresholdFromEnd) {
+            triggerCrossfade(deck);
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      clearScheduledTimers();
+    };
+  }, [clearScheduledTimers, triggerCrossfade, useLiveVideo]);
+
+  // Safety fallback for backgrounded tabs where rAF may be throttled
+  const handleTimeUpdate = useCallback(
+    (deck: 0 | 1) => {
+      if (!useLiveVideo || activeDeckRef.current !== deck || crossfadingRef.current) {
+        return;
+      }
+      const video = videoRefs.current[deck];
+      if (!video) return;
+      const dur =
+        Number.isFinite(video.duration) && video.duration > 1.2
+          ? video.duration
+          : HERO_VIDEO.durationFallback;
+      if (
+        dur - video.currentTime <=
+        HERO_VIDEO.crossfadeSec + HERO_VIDEO.crossfadeTriggerLeadSec
+      ) {
+        triggerCrossfade(deck);
+      }
+    },
+    [triggerCrossfade, useLiveVideo]
+  );
+
+  const handleDeckPlaying = useCallback((deck: 0 | 1) => {
+    if (activeDeckRef.current === deck) {
+      setVideoReady(true);
+    }
+  }, []);
+
+  // Seamless signage positioning fitted to the backlit cream marble wall in the 1280×720 plate
+  // Wall lit zone: x 50%–93.4%, top edge 11.7% (left) to 5.0% (right), desk top 47.2%
+  // On desktop/tablet the cutout sits left-center of the wall; signage stays clearly right of her hair
+  // and cleanly below the top-right Concept Preview disclosure badge.
+  const signageStyle: React.CSSProperties = {
+    left: '68.4%',
+    top: '19.0%',
+    width: '22.8%',
+    height: 'auto',
+    transform: 'perspective(950px) rotateY(-6deg) skewY(-2.2deg)',
+    transformOrigin: 'center center',
+    filter: 'contrast(1.1) saturate(1.06) brightness(0.96)',
   };
 
   return (
     <section
-      className="hero-shell"
+      className="hero-shell min-[1680px]:h-[700px] min-[1800px]:h-[780px]"
       aria-label="ISHANVI Hostel Hero"
-      onMouseMove={handleHeroMouseMove}
-      onMouseLeave={handleHeroMouseLeave}
     >
       {/* SINGLE-SCREEN CINEMATIC HERO VIEWPORT */}
-      <div className="hero-viewport">
-        {/* Bulletproof CSS background fallback prevents a black screen before hydration or on GPU errors */}
+      <div ref={viewportRef} className="hero-viewport">
+        {/* Layer 0: Original reception photograph serves as poster & bulletproof fallback */}
         <div
           className="hero-bg-fallback absolute inset-0 w-full h-full overflow-hidden bg-[#0A1F13]"
           style={{
             backgroundImage: `url('${HERO_IMAGE.src}')`,
             backgroundSize: 'cover',
-            backgroundPosition: isDesktopWidth ? '68% 22%' : '66% 16%',
+            backgroundPosition: stageRect.isPortrait ? '66% 16%' : '68% 22%',
             backgroundRepeat: 'no-repeat',
           }}
         >
-          {/* Shared full-bleed motion wrapper keeps background, light sweep, and girl cutout 100% locked */}
-          <motion.div
-            style={
-              parallaxActive
-                ? {
-                    x: bgShiftX,
-                    y: bgShiftY,
-                    scale: 1.025,
-                  }
-                : undefined
-            }
-            className="absolute inset-0 w-full h-full overflow-hidden"
-          >
-            <motion.div
-              initial={prefersReduced ? { scale: 1 } : { scale: 1.0 }}
-              animate={
-                prefersReduced
-                  ? { scale: 1 }
-                  : { scale: [1.0, 1.032, 1.0] }
-              }
-              transition={
-                prefersReduced
-                  ? { duration: 0 }
-                  : {
-                      duration: 18,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    }
-              }
+          <img
+            src={HERO_IMAGE.src}
+            alt={HERO_IMAGE.alt}
+            width={HERO_IMAGE.width}
+            height={HERO_IMAGE.height}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+            className={`absolute inset-0 z-0 w-full h-full object-cover object-[66%_16%] md:object-[68%_22%] select-none pointer-events-none transition-opacity duration-700 ease-out ${
+              showCompositeLayers ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+
+          {/* Aspect-locked 16:9 composition stage for genuine video + wall-mounted signage + static girl */}
+          {useLiveVideo && (
+            <div
+              className={`absolute z-[1] overflow-hidden pointer-events-none transition-opacity duration-700 ease-out ${
+                showCompositeLayers ? 'opacity-100' : 'opacity-0'
+              }`}
               style={{
-                transformOrigin: '68% 24%',
+                width: `${stageRect.width}px`,
+                height: `${stageRect.height}px`,
+                left: `${stageRect.left}px`,
+                top: `${stageRect.top}px`,
               }}
-              className="relative w-full h-full"
             >
-              {/* Layer 0: Untouched original reception photograph */}
-              <img
-                src={HERO_IMAGE.src}
-                alt={HERO_IMAGE.alt}
-                width={HERO_IMAGE.width}
-                height={HERO_IMAGE.height}
-                loading="eager"
-                fetchPriority="high"
-                decoding="sync"
-                className="absolute inset-0 z-0 w-full h-full object-cover object-[66%_16%] md:object-[68%_22%] select-none pointer-events-none"
-              />
-
-              {/* Layer 1: Pure CSS warm signage glow & horizontal gold light sweep (zero SVG mask/blur bugs) */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-[1] overflow-hidden pointer-events-none"
-              >
-                {/* Warm backlit illumination localized to the right-side ISHANVI signage wall */}
-                <motion.div
-                  initial={prefersReduced ? { opacity: 0.2 } : { opacity: 0.14 }}
-                  animate={
-                    prefersReduced
-                      ? { opacity: 0.2 }
-                      : { opacity: [0.14, 0.34, 0.18, 0.14] }
-                  }
-                  transition={
-                    prefersReduced
-                      ? { duration: 0 }
-                      : { duration: 8.5, repeat: Infinity, ease: 'easeInOut' }
-                  }
-                  className="hidden md:block absolute top-[2%] right-[0%] w-[38%] h-[42%] rounded-full"
+              {/* Layer 1: Dual-deck empty reception video (genuine sunlight & foliage motion, zero zoom/shake) */}
+              {([0, 1] as const).map((deck) => (
+                <video
+                  key={deck}
+                  ref={(el) => {
+                    videoRefs.current[deck] = el;
+                  }}
+                  src={HERO_VIDEO.src}
+                  poster={HERO_IMAGE.src}
+                  muted
+                  playsInline
+                  autoPlay={deck === 0}
+                  preload="auto"
+                  aria-hidden="true"
+                  disablePictureInPicture
+                  onPlaying={() => handleDeckPlaying(deck)}
+                  onTimeUpdate={() => handleTimeUpdate(deck)}
+                  onEnded={() => triggerCrossfade(deck)}
+                  onError={handleVideoError}
+                  className="absolute inset-0 w-full h-full object-fill select-none pointer-events-none"
                   style={{
-                    background:
-                      'radial-gradient(ellipse at 58% 50%, rgba(255,244,212,0.52) 0%, rgba(223,183,108,0.22) 48%, rgba(223,183,108,0) 78%)',
+                    willChange: 'opacity',
+                    opacity: deck === 0 ? 1 : 0,
+                    zIndex: deck === 0 ? 2 : 1,
                   }}
                 />
+              ))}
 
-                {/* Smooth horizontal gold light sweep passing strictly BEHIND the girl cutout */}
-                {!prefersReduced && (
-                  <div className="hidden md:block absolute top-[2%] right-[0%] w-[36%] h-[44%] overflow-hidden pointer-events-none">
-                    <motion.div
-                      initial={{ x: '-120%', opacity: 0 }}
-                      animate={{
-                        x: ['-120%', '260%'],
-                        opacity: [0, 0.9, 0.9, 0],
-                      }}
-                      transition={{
-                        duration: 3.4,
-                        delay: 0.65,
-                        repeat: Infinity,
-                        repeatDelay: 4.2,
-                        ease: [0.22, 0.61, 0.36, 1],
-                        times: [0, 0.2, 0.8, 1],
-                      }}
-                      className="w-[45%] h-full -skew-x-12"
-                      style={{
-                        background:
-                          'linear-gradient(90deg, rgba(223,183,108,0) 0%, rgba(255,247,226,0.38) 50%, rgba(223,183,108,0) 100%)',
-                      }}
-                    />
-                  </div>
-                )}
-
-                {/* Gentle warm ambient breathing along the left wooden-slat background */}
-                <motion.div
-                  initial={prefersReduced ? { opacity: 0.14 } : { opacity: 0.1 }}
-                  animate={
-                    prefersReduced
-                      ? { opacity: 0.14 }
-                      : { opacity: [0.1, 0.28, 0.14, 0.1] }
-                  }
-                  transition={
-                    prefersReduced
-                      ? { duration: 0 }
-                      : { duration: 11, repeat: Infinity, ease: 'easeInOut' }
-                  }
-                  className="absolute inset-y-0 left-0 w-[56%]"
-                  style={{
-                    background:
-                      'radial-gradient(ellipse at 36% 40%, rgba(223,183,108,0.28) 0%, rgba(200,158,76,0.10) 52%, transparent 78%)',
-                  }}
+              {/* Layer 2 (desktop/tablet): Crisp architectural ISHANVI signage mounted on the empty backlit marble wall */}
+              {showCompositeLayers && !signageFailed && !stageRect.isMobile && (
+                <img
+                  src={HERO_SIGNAGE_SRC}
+                  alt="ISHANVI Hostel & Accommodation wall signage"
+                  width={1600}
+                  height={533}
+                  loading="eager"
+                  decoding="async"
+                  onError={() => setSignageFailed(true)}
+                  className="absolute z-[3] select-none pointer-events-none mix-blend-multiply"
+                  style={signageStyle}
                 />
-              </div>
+              )}
 
-              {/* Layer 2: Untouched original RGBA girl cutout keeps face, hair, sweater & books shielded above the sweep */}
-              {!cutoutFailed && (
+              {/* Layer 3: Original girl cutout — completely static, unchanged pixels, zero drift */}
+              {showCompositeLayers && !cutoutFailed && (
                 <img
                   src={HERO_CUTOUT_SRC}
                   alt=""
@@ -266,18 +548,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   fetchPriority="high"
                   decoding="async"
                   onError={() => setCutoutFailed(true)}
-                  className="absolute inset-0 z-[2] w-full h-full object-cover object-[66%_16%] md:object-[68%_22%] select-none pointer-events-none"
+                  className="absolute inset-0 z-[4] w-full h-full object-fill select-none pointer-events-none"
                 />
               )}
-            </motion.div>
-          </motion.div>
+            </div>
+          )}
 
           {/* Editorial dark forest-green & warm gold highlight overlays protecting HTML copy */}
           <div aria-hidden="true" className="absolute inset-0 z-[5] pointer-events-none">
-            <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-[#05130B]/92 via-[#102A1C]/62 md:via-[#05130B]/46 to-[#05130B]/28 md:to-[#05130B]/6" />
-            <div className="absolute inset-x-0 bottom-0 h-16 md:h-28 bg-gradient-to-t from-[#040E08]/68 md:from-[#040E08]/78 via-[#040E08]/18 md:via-[#040E08]/24 to-transparent" />
-            <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/45 to-transparent" />
-            <div className="absolute inset-y-0 left-0 w-full md:w-[55%] bg-[radial-gradient(ellipse_at_20%_45%,rgba(223,183,108,0.10),transparent_68%)]" />
+            <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-[#05130B]/88 via-[#102A1C]/52 md:via-[#05130B]/36 to-[#05130B]/22 md:to-[#05130B]/4" />
+            <div className="absolute inset-x-0 bottom-0 h-16 md:h-28 bg-gradient-to-t from-[#040E08]/64 md:from-[#040E08]/72 via-[#040E08]/16 md:via-[#040E08]/20 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-16 md:h-20 bg-gradient-to-b from-black/42 to-transparent" />
+            <div className="absolute inset-y-0 left-0 w-full md:w-[52%] bg-[radial-gradient(ellipse_at_20%_45%,rgba(223,183,108,0.10),transparent_68%)]" />
           </div>
         </div>
 
@@ -312,8 +594,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </span>
         </motion.div>
 
+        {/* Separate mobile wall-mounted ISHANVI signage layer — aligned cleanly left above kicker, zero overlap with girl's face, disclosure badge, headline, or right edge */}
+        {showCompositeLayers && !signageFailed && stageRect.isMobile && (
+          <div className="absolute top-[46px] left-5 z-30 pointer-events-none rounded-md bg-[#FAF6ED]/92 backdrop-blur-md border border-[#DFB76C]/50 shadow-[0_6px_18px_-8px_rgba(7,23,14,0.42)] px-1.5 py-0.5">
+            <img
+              src={HERO_SIGNAGE_SRC}
+              alt="ISHANVI Hostel & Accommodation wall signage"
+              width={1600}
+              height={533}
+              loading="eager"
+              decoding="async"
+              onError={() => setSignageFailed(true)}
+              className="block w-[124px] h-auto select-none pointer-events-none mix-blend-multiply"
+              style={{ filter: 'contrast(1.1) saturate(1.06) brightness(0.96)' }}
+            />
+          </div>
+        )}
+
         {/* FOREGROUND HTML EDITORIAL CONTENT (rock-steady, staggered entrance) */}
-        <div className="flex relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-10 md:px-14 lg:px-16 pt-14 sm:pt-12 md:pt-8 pb-12 sm:pb-12 my-auto pointer-events-none">
+        <div className="flex relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-10 md:px-14 lg:px-16 pt-[102px] sm:pt-12 md:pt-8 pb-10 sm:pb-12 my-auto pointer-events-none">
           <div className="w-full min-w-0 max-w-2xl space-y-3 sm:space-y-3.5 md:space-y-4 text-left pointer-events-auto">
             <div className="min-w-0 space-y-1.5 sm:space-y-2">
               <motion.div

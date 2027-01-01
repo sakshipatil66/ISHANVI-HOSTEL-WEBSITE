@@ -14,12 +14,24 @@
   --color-forest-600: #26523D;
   --color-gold-400: #DFB76C;
   --color-gold-500: #C5A059;
-  --color-gold-600: #A8833E;
+  --color-gold-600: #856626;
 }
 
 :root {
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   color-scheme: light;
+  --ish-forest-obsidian: #07170E;
+  --ish-forest: #102A1C;
+  --ish-forest-mid: #142E20;
+  --ish-forest-soft: #1B3B2B;
+  --ish-ivory: #FDFBF7;
+  --ish-ivory-warm: #FAF6ED;
+  --ish-ivory-linen: #F4EFE6;
+  --ish-gold: #DFB76C;
+  --ish-gold-champagne: #E8C680;
+  --ish-gold-rule: #C5A059;
+  --ish-gold-ink: #856626;
+  --ish-border-ivory: #E4D9C3;
 }
 
 .font-serif {
@@ -277,6 +289,11 @@ img {
     width: 100%;
     background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.35), transparent);
   }
+
+  .gold-rule-subtle {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(223, 183, 108, 0.42), rgba(223, 183, 108, 0.08));
+  }
 }
 
 /* ========================================================
@@ -425,6 +442,29 @@ img {
 .cinema-video-kb-b {
   animation: cinemaVideoKenBurnsB 18s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+/* Calm architectural loading sheen replacing jarring pulse placeholders */
+@keyframes cinemaLoadingSheen {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+.cinema-loading-sheen {
+  background: linear-gradient(
+    105deg,
+    #07170E 0%,
+    #0C2216 38%,
+    rgba(223, 183, 108, 0.14) 50%,
+    #0C2216 62%,
+    #07170E 100%
+  );
+  background-size: 260% 100%;
+  animation: cinemaLoadingSheen 2.4s ease-in-out infinite;
 }
 
 /* Soft top dissolve mask for mobile hero background room photographs */
@@ -780,7 +820,8 @@ img {
   .hero-light-ray,
   .animate-kicker-settle,
   .cinema-video-kb-a,
-  .cinema-video-kb-b {
+  .cinema-video-kb-b,
+  .cinema-loading-sheen {
     animation: none !important;
     transform: none !important;
   }

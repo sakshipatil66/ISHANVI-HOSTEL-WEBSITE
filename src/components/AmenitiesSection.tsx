@@ -162,7 +162,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <div className="rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-2xl bg-[#07170E] group">
                     <div className="relative aspect-[16/10] w-full overflow-hidden">
                       <img
-                        src="/assets/images/supplied_twin_room_windows.jpg"
+                        src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                         alt="Supplied photograph of twin-bed room daylight windows at ISHANVI Hostel"
                         className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
@@ -293,7 +293,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
               className="relative overflow-hidden bg-[#102A1C] text-white px-6 py-8 sm:px-10 sm:py-10 lg:px-12 flex flex-col justify-between gap-6"
             >
               <img
-                src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.18] pointer-events-none select-none"
@@ -336,7 +336,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
               className="relative overflow-hidden bg-[#F2E9D8] text-[#102A1C] px-6 py-8 sm:px-10 sm:py-10 lg:px-12 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-[#C5A059]/35"
             >
               <img
-                src="/assets/images/supplied_twin_room_windows.jpg"
+                src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.14] pointer-events-none select-none"
@@ -440,7 +440,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                     <div className="aspect-[16/10] lg:aspect-[4/3] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
                       <ClipRevealFrame direction="up" delay={0.08} className="w-full h-full">
                         <img
-                          src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                          src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                           alt="Supplied photograph of twin-bed room with wooden wardrobe, wall switchboard, and two individual beds at ISHANVI Hostel"
                           className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-105"
                           loading="lazy"

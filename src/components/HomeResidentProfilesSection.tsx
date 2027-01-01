@@ -68,7 +68,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
             <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[22px] bg-[#07170E] border border-[#DFB76C]/35 shadow-2xl">
               <ClipRevealFrame direction="left" className="w-full h-full">
                 <img
-                  src="/assets/images/supplied_twin_room_windows.jpg"
+                  src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                   alt="Supplied photograph of twin-bed room with two curtained windows, wooden wardrobe, and ceiling fan"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                   referrerPolicy="no-referrer"

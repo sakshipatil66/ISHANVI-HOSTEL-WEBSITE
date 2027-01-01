@@ -60,7 +60,7 @@ export const HomeSafetySection: React.FC<HomeSafetySectionProps> = ({ onOpenEnqu
             <TiltCard maxTilt={2.5} className="rounded-3xl gold-frame-offset">
               <div className="relative z-10 rounded-3xl overflow-hidden border border-[#DFB76C]/35 shadow-xl bg-gradient-to-br from-[#081A10] via-[#102A1C] to-[#0C2115] text-white p-5 sm:p-6 space-y-4">
                 <img
-                  src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                  src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                   alt=""
                   aria-hidden="true"
                   className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.16] pointer-events-none select-none"

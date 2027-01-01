@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
     <footer className="relative bg-[#0E2016] text-[#EFEAE1] pt-7 pb-5 sm:pt-9 sm:pb-6 lg:pt-10 lg:pb-8 border-t border-[#DFB76C]/20 overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
         <img
-          src="/assets/images/supplied_twin_room_windows.jpg"
+          src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
           alt=""
           className="w-full h-full object-cover object-center opacity-[0.06] blur-[3px]"
           loading="lazy"

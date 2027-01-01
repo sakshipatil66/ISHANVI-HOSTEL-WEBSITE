@@ -4,13 +4,15 @@
  * Asset truth policy:
  * - ALL 10 slots point exclusively to real, playable, verified H.264 MP4 / VP9
  *   WebM video files present on disk under `public/assets/videos/`.
- * - Slot 01 (`HOME_HERO_CINEMATIC`) uses the primary cinematic hero loop
- *   (desktop MP4, WebM, and lightweight mobile MP4).
+ * - The genuine live reception background plate used by the Hero and Brand Film
+ *   Scene 01 lives at `/assets/aistudio/Sunlight_moving_across_wooden_wall_b964331c_65ab8b2d.mp4`
+ *   (documented in `src/data/filmStoryboard.ts`).
+ * - Slot 01 (`HOME_HERO_CINEMATIC`) references the earlier hero showcase loop.
  * - Slots 02–10 use real 24fps H.264 MP4 + VP9 WebM motion films rendered via
- *   `ffmpeg` directly from the genuine supplied ISHANVI photographs
- *   (`supplied_twin_room_windows.jpg`, `supplied_twin_room_wardrobe.jpg`, and
- *   `hero_slide_flyer_clean.jpg`). Zero AI-generated rooms, zero invented
- *   furniture, zero fake paths.
+ *   `ffmpeg` directly from the genuine supplied ISHANVI photographs; poster
+ *   frames now use the enhanced copies (`supplied_twin_room_windows_enhanced.jpg`
+ *   and `supplied_twin_room_wardrobe_enhanced.jpg`), with originals preserved untouched.
+ *   Zero AI-generated rooms, zero invented furniture, zero fake paths.
  */
 
 export type VideoSlotId =
@@ -100,7 +102,7 @@ export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
     aspectRatio: '16:9',
     recommendedDurationSec: '8–12s',
     cameraDirection: 'Crossfaded push-in across daylight windows, wardrobe angle, and showcase collage',
-    posterSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    posterSrc: '/assets/images/supplied_twin_room_wardrobe_enhanced.jpg',
     alt: 'Supplied photograph of twin-bed room showing wooden double-door wardrobe with mirror, window curtains, and parallel beds',
     posterLabel: 'Supplied Twin-Bed Room Film',
     mp4Src: '/assets/videos/home_intro_brand_film.mp4',
@@ -119,7 +121,7 @@ export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
     aspectRatio: '4:3',
     recommendedDurationSec: '6–8s',
     cameraDirection: 'Smooth horizontal slider pan across twin beds and wardrobe with directional crossfade',
-    posterSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    posterSrc: '/assets/images/supplied_twin_room_wardrobe_enhanced.jpg',
     alt: 'Supplied photograph of twin-bed room with wooden wardrobe, mirror, grey curtains, and two parallel beds at ISHANVI Hostel',
     posterLabel: 'Supplied Twin-Bed Room Film',
     mp4Src: '/assets/videos/home_rooms_showcase.mp4',
@@ -138,7 +140,7 @@ export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
     aspectRatio: '21:9',
     recommendedDurationSec: '8–10s',
     cameraDirection: 'Ultra-slow widescreen atmospheric drift across supplied twin-bed daylight room',
-    posterSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    posterSrc: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
     alt: 'Quiet daylight interior view of supplied twin-bed room at ISHANVI Hostel',
     mp4Src: '/assets/videos/home_hostel_experience.mp4',
     webmSrc: '/assets/videos/home_hostel_experience.webm',
@@ -156,7 +158,7 @@ export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
     aspectRatio: '4:3',
     recommendedDurationSec: '10–15s',
     cameraDirection: 'Measured three-shot dissolve from showcase collage through genuine twin-bed angles',
-    posterSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    posterSrc: '/assets/images/supplied_twin_room_wardrobe_enhanced.jpg',
     alt: 'Supplied photograph of twin-bed room showing double-door wooden wardrobe with mirror, window curtains, and parallel beds',
     posterLabel: 'Supplied Twin-Bed Room Film',
     mp4Src: '/assets/videos/about_story_film.mp4',
@@ -175,7 +177,7 @@ export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
     aspectRatio: '4:3',
     recommendedDurationSec: '8–12s',
     cameraDirection: 'Eye-level lateral glide from mirrored wooden wardrobe across twin beds and daylight windows',
-    posterSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    posterSrc: '/assets/images/supplied_twin_room_wardrobe_enhanced.jpg',
     alt: 'Supplied photograph of twin-bed room with wooden wardrobe, mirror, grey curtains, and two individual beds at ISHANVI Hostel Ambegaon Bk Pune',
     posterLabel: 'Supplied Twin-Bed Room Film',
     mp4Src: '/assets/videos/rooms_cinematic_showcase.mp4',
@@ -194,7 +196,7 @@ export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
     aspectRatio: '16:9',
     recommendedDurationSec: '8–10s',
     cameraDirection: 'Steady detail pan across tidy beds, curtains, natural lighting, and storage',
-    posterSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    posterSrc: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
     alt: 'Supplied photograph of twin-bed room showing tidy beds, wooden wardrobe, and daylight windows at ISHANVI Hostel',
     posterLabel: 'Supplied Twin-Bed Room Film',
     mp4Src: '/assets/videos/amenities_experience.mp4',
@@ -213,7 +215,7 @@ export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
     aspectRatio: '16:9',
     recommendedDurationSec: '8–12s',
     cameraDirection: 'Exhibition reel cycling genuine window, wardrobe, and collage frames with dark fades',
-    posterSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    posterSrc: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
     alt: 'Twin-Bed Room Windows View — Angle 1 of the supplied twin-bed room at ISHANVI Hostel',
     posterLabel: 'Supplied Twin-Bed Room Film',
     mp4Src: '/assets/videos/gallery_cinematic_moments.mp4',
@@ -232,7 +234,7 @@ export const VIDEO_SLOTS: readonly VideoManifestEntry[] = [
     aspectRatio: '21:9',
     recommendedDurationSec: '8–12s',
     cameraDirection: 'Slow widescreen daylight motion film rendered from supplied twin-bed room photograph',
-    posterSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    posterSrc: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
     alt: 'Ambient supplied interior view behind community perspective banner',
     mp4Src: '/assets/videos/reviews_brand_background.mp4',
     webmSrc: '/assets/videos/reviews_brand_background.webm',

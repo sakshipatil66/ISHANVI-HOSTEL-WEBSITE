@@ -184,7 +184,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                     className="absolute inset-0 rounded-full bg-white shadow-xs border border-[#DFB76C]/45"
                   />
                 )}
-                <LayoutPanelLeft className="w-3.5 h-3.5 relative z-10 text-[#A8833E]" />
+                <LayoutPanelLeft className="w-3.5 h-3.5 relative z-10 text-[#856626]" />
                 <span className="relative z-10">Focus View</span>
               </button>
               <button
@@ -206,7 +206,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                     className="absolute inset-0 rounded-full bg-white shadow-xs border border-[#DFB76C]/45"
                   />
                 )}
-                <Columns3 className="w-3.5 h-3.5 relative z-10 text-[#A8833E]" />
+                <Columns3 className="w-3.5 h-3.5 relative z-10 text-[#856626]" />
                 <span className="relative z-10">Compare All</span>
               </button>
             </div>
@@ -272,7 +272,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                               src={
                                 selectedRoom.id === 'premium-room'
                                   ? '/assets/images/hero_slide_flyer_clean.jpg'
-                                  : '/assets/images/supplied_twin_room_windows.jpg'
+                                  : '/assets/images/supplied_twin_room_windows_enhanced.jpg'
                               }
                               alt={`Representative supplied view for ${selectedRoom.name}; confirm exact unit on visit`}
                               className={`w-full h-full object-cover ${
@@ -435,7 +435,7 @@ export const RoomComparisonSection: React.FC<RoomComparisonSectionProps> = ({ on
                             src={
                               room.id === 'premium-room'
                                 ? '/assets/images/hero_slide_flyer_clean.jpg'
-                                : '/assets/images/supplied_twin_room_windows.jpg'
+                                : '/assets/images/supplied_twin_room_windows_enhanced.jpg'
                             }
                             alt={`Representative supplied view for ${room.name}; confirm exact unit on visit`}
                             className={`w-full h-full object-cover ${

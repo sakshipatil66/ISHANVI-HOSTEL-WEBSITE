@@ -39,7 +39,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
 
   const STEP_MEDIA = [
     {
-      src: '/assets/images/supplied_twin_room_windows.jpg',
+      src: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
       alt: 'Supplied photograph of sunlit twin-bed room with wooden wardrobe and two curtained windows',
       position: 'object-center',
       filter: '',
@@ -47,7 +47,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
       badge: 'Supplied Twin-Bed Room · Daylight',
     },
     {
-      src: '/assets/images/supplied_twin_room_windows.jpg',
+      src: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
       alt: 'Representative daylight corner angle of supplied twin-bed room for quiet study focus',
       position: 'object-[58%_60%]',
       filter: 'saturate-[0.95] contrast-[1.03]',
@@ -63,7 +63,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
       badge: 'Showcase Collage · Supplied Room Photos',
     },
     {
-      src: '/assets/images/supplied_twin_room_wardrobe.jpg',
+      src: '/assets/images/supplied_twin_room_wardrobe_enhanced.jpg',
       alt: 'Representative twilight-graded view of supplied twin-bed room wardrobe and curtains for quiet hours',
       position: 'object-[30%_center]',
       filter: 'brightness-[0.72] contrast-[1.06] saturate-[0.88]',

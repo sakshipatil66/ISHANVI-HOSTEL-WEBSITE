@@ -479,7 +479,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
           <div className="lg:col-span-5 relative overflow-hidden bg-[#102A1C] flex flex-col justify-between text-left border-b lg:border-b-0 lg:border-r border-[#DFB76C]/25">
             <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#0A1E13]">
               <img
-                src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                 alt="Supplied twin-bed room with wooden wardrobe and mirror at ISHANVI Hostel"
                 className="w-full h-full object-cover object-[28%_center] transition-transform duration-700 hover:scale-105"
                 loading="lazy"

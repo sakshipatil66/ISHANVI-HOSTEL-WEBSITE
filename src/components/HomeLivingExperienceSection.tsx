@@ -90,7 +90,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
               <div className="relative aspect-[4/3] lg:aspect-[3/2] w-full overflow-hidden">
                 <ClipRevealFrame direction="left" className="w-full h-full">
                   <img
-                    src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                    src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                     alt="Supplied photograph of twin-bed room with wooden wardrobe and daylight curtains at ISHANVI Hostel"
                     className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-[1.04]"
                     loading="lazy"

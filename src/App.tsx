@@ -44,6 +44,7 @@ import {
   ACloserLookInterlude,
   CinematicClosingScene,
 } from './components/CinematicStoryInterludes';
+import { BrandFilmChapters } from './components/BrandFilmChapters';
 import { MessageCircle } from 'lucide-react';
 import { HOSTEL_INFO } from './data/hostelData';
 import { CURTAIN_EASE } from './lib/motion';
@@ -592,6 +593,8 @@ export default function App() {
 
                   <AmbientGlowBridge from="ivory" to="emerald" />
 
+                  <BrandFilmChapters onOpenEnquiry={handleOpenEnquiry} />
+
                   <ACloserLookInterlude />
 
                   <GallerySection
@@ -625,7 +628,7 @@ export default function App() {
                     title="About ISHANVI"
                     titleAccent="Residence"
                     subtitle="Discover our philosophy of providing a peaceful sanctuary for scholars and professionals in Ambegaon Bk, Pune."
-                    imageSrc="/assets/images/supplied_twin_room_wardrobe.jpg"
+                    imageSrc="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                     imageAlt="Supplied twin-bed room wardrobe and daylight view at ISHANVI Hostel"
                     imagePosition="object-[30%_center]"
                     backdropMotif="arch"
@@ -700,7 +703,7 @@ export default function App() {
                     title="Comprehensive"
                     titleAccent="Living Amenities"
                     subtitle="Explore everyday living amenities supporting focused study, Wi-Fi connectivity, power backup, and security focus. Confirm specific facilities during your visit."
-                    imageSrc="/assets/images/supplied_twin_room_windows.jpg"
+                    imageSrc="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                     imageAlt="Natural daylight twin-bed room view at ISHANVI Hostel supporting calm daily living"
                     imagePosition="object-center"
                     badge="Supplied Room Photo"
@@ -729,7 +732,7 @@ export default function App() {
                     title="A Glimpse"
                     titleAccent="Of Our Spaces"
                     subtitle="Explore supplied ISHANVI twin-bed room views, the disclosed showcase collage, and branded residence overview panels."
-                    imageSrc="/assets/images/supplied_twin_room_windows.jpg"
+                    imageSrc="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                     imageAlt="Supplied twin-bed room windows and natural daylight view at ISHANVI Hostel"
                     imagePosition="object-center"
                     backdropMotif="grid"
@@ -758,7 +761,7 @@ export default function App() {
                     title="What Our Residents"
                     titleAccent="& Parents Say"
                     subtitle="Feedback and experiences shared by students, working professionals, and parents regarding ISHANVI Hostel."
-                    imageSrc="/assets/images/supplied_twin_room_wardrobe.jpg"
+                    imageSrc="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                     imageAlt="Supplied twin-bed room interior with wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune"
                     imagePosition="object-[30%_center]"
                     badge="Supplied Room Photo"

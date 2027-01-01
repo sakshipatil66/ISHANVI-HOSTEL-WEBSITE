@@ -280,11 +280,11 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
       aria-hidden={decorative ? true : undefined}
       className={`relative overflow-hidden ${className}`}
     >
-      {/* Subtle loading sheen beneath poster until image paints */}
+      {/* Subtle loading sheen beneath poster until video frame is ready */}
       {!isReady && hasVideoSources && !prefersReduced && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#0A1D12] animate-pulse pointer-events-none"
+          className="absolute inset-0 cinema-loading-sheen pointer-events-none"
         />
       )}
 
@@ -292,11 +292,15 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
       {resolvedPoster && (() => {
         const posterDims = resolvedPoster.includes('hero_slide_flyer_clean')
           ? { width: 1376, height: 768 }
-          : resolvedPoster.includes('supplied_twin_room_wardrobe')
-            ? { width: 660, height: 430 }
-            : resolvedPoster.includes('supplied_twin_room_windows')
-              ? { width: 818, height: 498 }
-              : {};
+          : resolvedPoster.includes('supplied_twin_room_wardrobe_enhanced')
+            ? { width: 1264, height: 848 }
+            : resolvedPoster.includes('supplied_twin_room_windows_enhanced')
+              ? { width: 1376, height: 768 }
+              : resolvedPoster.includes('supplied_twin_room_wardrobe')
+                ? { width: 660, height: 430 }
+                : resolvedPoster.includes('supplied_twin_room_windows')
+                  ? { width: 818, height: 498 }
+                  : {};
         return (
           <img
             src={resolvedPoster}

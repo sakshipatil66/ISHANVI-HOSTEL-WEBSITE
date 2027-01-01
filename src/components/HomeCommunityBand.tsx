@@ -106,7 +106,7 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
               <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <ClipRevealFrame direction="left" className="w-full h-full">
                   <img
-                    src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                    src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                     alt="Supplied photograph of twin-bed room with mirrored wooden wardrobe and parallel beds"
                     className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-[1.03]"
                     loading="lazy"
@@ -126,7 +126,7 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
             <figure className="sm:col-span-7 relative rounded-[18px] overflow-hidden border border-[#DFB76C]/30 shadow-xl bg-[#07170E] group">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <img
-                  src="/assets/images/supplied_twin_room_windows.jpg"
+                  src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                   alt="Supplied photograph of twin-bed room with natural daylight from two curtained windows"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                   loading="lazy"

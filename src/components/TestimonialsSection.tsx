@@ -123,7 +123,7 @@ export const TestimonialsSection: React.FC = () => {
           <div className="lg:col-span-7 flex">
             <div className="relative w-full rounded-2xl bg-gradient-to-br from-[#0A1F13] via-[#102A1C] to-[#0C2115] border border-[#DFB76C]/35 text-[#FDFBF7] p-7 sm:p-10 lg:p-12 shadow-xl overflow-hidden flex flex-col justify-between min-h-[300px] sm:min-h-[340px]">
               <img
-                src="/assets/images/supplied_twin_room_windows.jpg"
+                src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.14] pointer-events-none select-none"

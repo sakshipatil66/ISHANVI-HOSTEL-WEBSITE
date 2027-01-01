@@ -176,7 +176,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full bg-white border border-[#EAE3D2] hover:border-[#C5A059] hover:bg-[#102A1C] hover:text-[#DFB76C] text-xs font-semibold text-[#102A1C] shadow-2xs transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
               >
-                <span className="font-mono text-[10px] text-[#A8833E] group-hover:text-[#DFB76C]">0{i + 1}</span>
+                <span className="font-mono text-[10px] text-[#856626] group-hover:text-[#DFB76C]">0{i + 1}</span>
                 <span>{room.name}</span>
               </motion.a>
             ))}
@@ -202,7 +202,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   className="relative z-10 rounded-2xl overflow-hidden shadow-xl border border-[#DFB76C]/45 aspect-[16/10] w-full bg-[#07170E] group cursor-pointer block text-left card-gold-sheen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
                 >
                   <img
-                    src="/assets/images/supplied_twin_room_windows.jpg"
+                    src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                     alt="Representative daylight view from supplied twin-bed room at ISHANVI Hostel; confirm private Single Room unit on visit"
                     className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
@@ -247,7 +247,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>Desk &amp; Wardrobe</span>
               </div>
-              <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
+              <p className="text-xs sm:text-sm font-medium text-[#856626]">
                 {ROOMS_DATA[0].priceNote}
               </p>
               <div className="pt-2">
@@ -292,7 +292,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>Twin Beds</span>
               </div>
-              <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
+              <p className="text-xs sm:text-sm font-medium text-[#856626]">
                 {ROOMS_DATA[1].priceNote}
               </p>
               <div className="pt-2">
@@ -406,7 +406,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>Confirm layout on visit</span>
               </div>
-              <p className="text-xs sm:text-sm font-medium text-[#A8833E]">
+              <p className="text-xs sm:text-sm font-medium text-[#856626]">
                 {ROOMS_DATA[2].priceNote}
               </p>
               <div className="pt-2">
@@ -559,7 +559,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   <ClipRevealFrame direction="left" className="w-full h-full">
                     <ParallaxFrame offset={12} className="w-full h-full">
                       <img
-                        src="/assets/images/supplied_twin_room_wardrobe.jpg"
+                        src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
                         alt="Supplied photograph of twin-bed room wooden wardrobe with mirror and window light at ISHANVI Hostel"
                         className="w-full h-full object-cover object-[22%_center]"
                         loading="lazy"
@@ -593,7 +593,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                   <ClipRevealFrame direction="right" className="w-full h-full">
                     <ParallaxFrame offset={12} className="w-full h-full">
                       <img
-                        src="/assets/images/supplied_twin_room_windows.jpg"
+                        src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                         alt="Supplied photograph of twin-bed room showing wooden wardrobe storage and curtained daylight windows"
                         className="w-full h-full object-cover object-center"
                         loading="lazy"
@@ -722,7 +722,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                             src={
                               inspectingRoom.id === 'premium-room'
                                 ? '/assets/images/hero_slide_flyer_clean.jpg'
-                                : '/assets/images/supplied_twin_room_windows.jpg'
+                                : '/assets/images/supplied_twin_room_windows_enhanced.jpg'
                             }
                             alt={`Representative supplied view for ${inspectingRoom.name}; confirm exact unit during campus visit`}
                             className={`w-full h-full object-cover ${
@@ -898,7 +898,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 num: '01',
                 slot: 'SINGLE_ROOM_PHOTO',
                 note: 'Private Occupancy · Quiet Focus',
-                src: '/assets/images/supplied_twin_room_windows.jpg',
+                src: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
                 position: 'object-center',
                 badge: 'Representative · Twin-Bed Room',
               },

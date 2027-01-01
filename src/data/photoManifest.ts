@@ -22,6 +22,7 @@ export type PhotoSlotStatus = 'live' | 'representative-supplied';
 export interface GenuinePhotoAsset {
   id: string;
   src: string;
+  originalBackupSrc?: string;
   label: string;
   usage: string;
 }
@@ -47,15 +48,17 @@ export const VERIFIED_GENUINE_ASSETS: readonly GenuinePhotoAsset[] = [
   },
   {
     id: 'twin-room-wardrobe',
-    src: '/assets/images/supplied_twin_room_wardrobe.jpg',
-    label: 'Supplied Twin-Bed Room — Wardrobe & Mirror Angle',
-    usage: 'Double / Sharing Room, About, Gallery, Home interludes, Hero Slide 4',
+    src: '/assets/images/supplied_twin_room_wardrobe_enhanced.jpg',
+    originalBackupSrc: '/assets/images/supplied_twin_room_wardrobe.jpg',
+    label: 'Enhanced from Supplied Twin-Bed Room Photo — Wardrobe & Mirror Angle (original preserved)',
+    usage: 'Double / Sharing Room, About, Gallery, Home interludes, Brand Film Storyboard',
   },
   {
     id: 'twin-room-windows',
-    src: '/assets/images/supplied_twin_room_windows.jpg',
-    label: 'Supplied Twin-Bed Room — Windows & Daylight Angle',
-    usage: 'Gallery, Amenities, Reviews, Home interludes, Hero Slide 3 & 4',
+    src: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
+    originalBackupSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    label: 'Enhanced from Supplied Twin-Bed Room Photo — Windows & Daylight Angle (original preserved)',
+    usage: 'Gallery, Amenities, Reviews, Home interludes, Brand Film Storyboard',
   },
   {
     id: 'clean-showcase-collage',
@@ -72,10 +75,10 @@ export const PENDING_PHOTO_SLOTS: readonly PendingPhotoSlotEntry[] = [
     title: 'Single Room',
     placement: 'Home (/) Single Room card & Rooms (/rooms) #single-room',
     aspectRatio: '4:3',
-    representativeSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    representativeSrc: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
     futureUploadPath: '/public/assets/images/real_single_room.jpg',
     status: 'representative-supplied',
-    captureNote: 'Uses labeled representative daylight view from the supplied twin-bed room. Confirm exact private unit layout on visit.',
+    captureNote: 'Uses labeled representative daylight view enhanced from the supplied twin-bed room (original preserved). Confirm exact private unit layout on visit.',
   },
   {
     order: 2,
@@ -94,10 +97,10 @@ export const PENDING_PHOTO_SLOTS: readonly PendingPhotoSlotEntry[] = [
     title: 'Study Spaces',
     placement: 'Amenities (/amenities) Band 01 — Study & Focus',
     aspectRatio: '16:9',
-    representativeSrc: '/assets/images/supplied_twin_room_windows.jpg',
+    representativeSrc: '/assets/images/supplied_twin_room_windows_enhanced.jpg',
     futureUploadPath: '/public/assets/images/real_study_space.jpg',
     status: 'representative-supplied',
-    captureNote: 'Uses labeled representative daylight view from the supplied twin-bed room. Confirm study seating on visit.',
+    captureNote: 'Uses labeled representative daylight view enhanced from the supplied twin-bed room (original preserved). Confirm study seating on visit.',
   },
   {
     order: 4,

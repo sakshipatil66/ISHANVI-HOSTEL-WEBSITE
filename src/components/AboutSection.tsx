@@ -74,7 +74,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 <CinemaIrisReveal className="w-full h-full" initialScale={1.07}>
                   <ParallaxFrame offset={14} className="w-full h-full">
                     <img
-                      src="/assets/images/supplied_twin_room_windows.jpg"
+                      src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                       alt="Supplied photograph of twin-bed room with wooden wardrobe, two curtained windows, and ceiling fan at ISHANVI Hostel"
                       className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       loading={isStandalonePage ? 'eager' : 'lazy'}
@@ -413,7 +413,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <img
-                  src="/assets/images/supplied_twin_room_windows.jpg"
+                  src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
                   alt="Supplied photograph of twin-bed room windows and natural daylight at ISHANVI Hostel"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
