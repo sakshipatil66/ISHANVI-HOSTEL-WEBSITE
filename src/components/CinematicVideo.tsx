@@ -289,17 +289,27 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
       )}
 
       {/* Always-present genuine poster fallback with smooth Ken Burns motion */}
-      {resolvedPoster && (
-        <img
-          src={resolvedPoster}
-          alt={resolvedAlt}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className={`w-full h-full ${objectFit} ${objectPosition} ${kenBurnsClass} ${mediaClassName}`}
-        />
-      )}
+      {resolvedPoster && (() => {
+        const posterDims = resolvedPoster.includes('hero_slide_flyer_clean')
+          ? { width: 1376, height: 768 }
+          : resolvedPoster.includes('supplied_twin_room_wardrobe')
+            ? { width: 660, height: 430 }
+            : resolvedPoster.includes('supplied_twin_room_windows')
+              ? { width: 818, height: 498 }
+              : {};
+        return (
+          <img
+            src={resolvedPoster}
+            alt={resolvedAlt}
+            {...posterDims}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className={`relative z-[1] w-full h-full ${objectFit} ${objectPosition} ${kenBurnsClass} ${mediaClassName}`}
+          />
+        );
+      })()}
 
       {/* Real verified MP4 / WebM video layer (fades in smoothly when ready) */}
       {shouldRenderVideo && (
@@ -323,7 +333,7 @@ export const CinematicVideo: React.FC<CinematicVideoProps> = ({
             setIsReady(false);
             onVideoError?.();
           }}
-          className={`absolute inset-0 w-full h-full ${objectFit} ${objectPosition} transition-opacity duration-700 ease-out pointer-events-none ${
+          className={`absolute inset-0 z-[2] w-full h-full ${objectFit} ${objectPosition} transition-opacity duration-700 ease-out pointer-events-none ${
             isReady ? 'opacity-100' : 'opacity-0'
           } ${mediaClassName}`}
         >

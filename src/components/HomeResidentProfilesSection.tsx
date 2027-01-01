@@ -19,7 +19,7 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
       <BrandedArchitecturalBackdrop tone="emerald" motif="grid" className="opacity-45" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[220px] bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-7 sm:space-y-8">
         {/* Left-aligned Magazine Section Header */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
@@ -186,17 +186,16 @@ export const HomeResidentProfilesSection: React.FC<HomeResidentProfilesSectionPr
               transition={{ duration: 0.58, delay: 0.14, ease: LUXURY_EASE }}
               className="space-y-4 text-left group"
             >
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[18px] bg-[#F5EFE2] border border-[#DFB76C]/40 shadow-lg p-1.5">
-                <div className="relative w-full h-full rounded-[13px] overflow-hidden">
-                  <img
-                    src="/assets/images/hero_slide_flyer_clean.jpg"
-                    alt="Showcase collage featuring supplied room photographs from ISHANVI Hostel"
-                    className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-[#07170E] border border-[#DFB76C]/40 shadow-lg">
+                <img
+                  src="/assets/images/hero_slide_flyer_clean.jpg"
+                  alt="Showcase collage featuring supplied room photographs from ISHANVI Hostel"
+                  className="w-full h-full object-cover object-[76%_center] transition-transform duration-700 group-hover:scale-[1.03]"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06140C]/55 via-transparent to-transparent pointer-events-none" />
                 <span className="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-[#06140C]/85 border border-[#DFB76C]/40 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[#FDFBF7]">
                   Showcase Collage · Supplied Photos
                 </span>

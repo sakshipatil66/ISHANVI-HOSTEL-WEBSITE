@@ -29,7 +29,7 @@ export const ExperiencePillarsSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Editorial Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end mb-10 sm:mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end mb-7 sm:mb-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -71,7 +71,7 @@ export const ExperiencePillarsSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.5, delay: idx * 0.07, ease: LUXURY_EASE }}
-              className={`group relative overflow-hidden py-7 sm:py-9 px-2 sm:px-8 flex flex-col justify-between gap-5 transition-colors hover:bg-[#FDFBF7]/75 ${
+              className={`group relative overflow-hidden py-5 sm:py-7 px-2 sm:px-8 flex flex-col justify-between gap-4 transition-colors hover:bg-[#FDFBF7]/75 ${
                 idx % 2 === 1 ? 'md:border-l md:border-[#D8CEB9]' : ''
               } ${idx >= 1 ? 'border-t border-[#D8CEB9]' : ''} ${idx === 1 ? 'md:border-t-0' : ''}`}
             >

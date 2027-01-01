@@ -43,7 +43,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
     <section className="section-space bg-[#F4EFE6]/75 border-y border-[#E5DBC8] relative overflow-hidden">
       <BrandedArchitecturalBackdrop tone="warm-ivory" motif="grid" className="opacity-35" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-7 sm:space-y-8">
         {/* Editorial Header */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
@@ -87,12 +87,12 @@ export const HomeLivingExperienceSection: React.FC = () => {
             className="lg:col-span-5 space-y-4"
           >
             <figure className="relative overflow-hidden rounded-[22px] bg-[#0B2014] border border-[#C5A059]/45 shadow-xl group">
-              <div className="relative aspect-[4/3] lg:aspect-[4/5] w-full overflow-hidden">
+              <div className="relative aspect-[4/3] lg:aspect-[3/2] w-full overflow-hidden">
                 <ClipRevealFrame direction="left" className="w-full h-full">
                   <img
                     src="/assets/images/supplied_twin_room_wardrobe.jpg"
                     alt="Supplied photograph of twin-bed room with wooden wardrobe and daylight curtains at ISHANVI Hostel"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+                    className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-[1.04]"
                     loading="lazy"
                     decoding="async"
                   />
@@ -138,7 +138,7 @@ export const HomeLivingExperienceSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.5, delay: idx * 0.06, ease: LUXURY_EASE }}
-                className={`py-7 sm:py-8 border-b border-[#102A1C]/14 text-left flex flex-col justify-between gap-4 group ${
+                className={`py-5 sm:py-6 border-b border-[#102A1C]/14 text-left flex flex-col justify-between gap-3 group ${
                   idx % 2 === 0 ? 'sm:pr-8' : 'sm:pl-8 sm:border-l sm:border-[#102A1C]/14'
                 }`}
               >

@@ -1,0 +1,494 @@
+{
+  "timestamp": "2027-01-01T13:21:48.061Z",
+  "chromiumPath": "/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-linux64/chrome-headless-shell",
+  "desktopHero": {
+    "viewport": "1440x900",
+    "dotCount": 4,
+    "samples": [
+      {
+        "tMs": 0,
+        "layerTransform": "matrix(1.00156, 0, 0, 1.00156, 0, 0)",
+        "layerClipPath": "none",
+        "layerOpacity": 1,
+        "wrapPerspective": "none",
+        "innerTransformStyle": "flat",
+        "innerTransform": "matrix(1.025, 0, 0, 1.025, 0, 0)",
+        "h1Box": {
+          "x": 144,
+          "y": 164.36,
+          "w": 672,
+          "h": 115.5
+        },
+        "ctaBox": {
+          "x": 144,
+          "y": 405.48,
+          "w": 173,
+          "h": 44
+        },
+        "parsedScale": 1.00156
+      },
+      {
+        "tMs": 250,
+        "layerTransform": "matrix(1.00325, 0, 0, 1.00325, 0, 0)",
+        "layerClipPath": "none",
+        "layerOpacity": 1,
+        "wrapPerspective": "none",
+        "innerTransformStyle": "flat",
+        "innerTransform": "matrix(1.025, 0, 0, 1.025, 0, 0)",
+        "h1Box": {
+          "x": 144,
+          "y": 164.36,
+          "w": 672,
+          "h": 115.5
+        },
+        "ctaBox": {
+          "x": 144,
+          "y": 402.59,
+          "w": 173,
+          "h": 44
+        },
+        "parsedScale": 1.00325
+      },
+      {
+        "tMs": 500,
+        "layerTransform": "matrix(1.00536, 0, 0, 1.00536, 0, 0)",
+        "layerClipPath": "none",
+        "layerOpacity": 1,
+        "wrapPerspective": "none",
+        "innerTransformStyle": "flat",
+        "innerTransform": "matrix(1.025, 0, 0, 1.025, 0, 0)",
+        "h1Box": {
+          "x": 144,
+          "y": 164.36,
+          "w": 672,
+          "h": 115.5
+        },
+        "ctaBox": {
+          "x": 144,
+          "y": 402.5,
+          "w": 173,
+          "h": 44
+        },
+        "parsedScale": 1.00536
+      },
+      {
+        "tMs": 1000,
+        "layerTransform": "matrix(1.00918, 0, 0, 1.00918, 0, 0)",
+        "layerClipPath": "none",
+        "layerOpacity": 1,
+        "wrapPerspective": "none",
+        "innerTransformStyle": "flat",
+        "innerTransform": "matrix(1.025, 0, 0, 1.025, 0, 0)",
+        "h1Box": {
+          "x": 144,
+          "y": 164.36,
+          "w": 672,
+          "h": 115.5
+        },
+        "ctaBox": {
+          "x": 144,
+          "y": 402.5,
+          "w": 173,
+          "h": 44
+        },
+        "parsedScale": 1.00918
+      },
+      {
+        "tMs": 2000,
+        "layerTransform": "matrix(1.01419, 0, 0, 1.01419, 0, 0)",
+        "layerClipPath": "none",
+        "layerOpacity": 1,
+        "wrapPerspective": "none",
+        "innerTransformStyle": "flat",
+        "innerTransform": "matrix(1.025, 0, 0, 1.025, 0, 0)",
+        "h1Box": {
+          "x": 144,
+          "y": 164.36,
+          "w": 672,
+          "h": 115.5
+        },
+        "ctaBox": {
+          "x": 144,
+          "y": 402.5,
+          "w": 173,
+          "h": 44
+        },
+        "parsedScale": 1.01419
+      },
+      {
+        "tMs": 3000,
+        "layerTransform": "matrix(1.01684, 0, 0, 1.01684, 0, 0)",
+        "layerClipPath": "none",
+        "layerOpacity": 1,
+        "wrapPerspective": "none",
+        "innerTransformStyle": "flat",
+        "innerTransform": "matrix(1.025, 0, 0, 1.025, 0, 0)",
+        "h1Box": {
+          "x": 144,
+          "y": 164.36,
+          "w": 672,
+          "h": 115.5
+        },
+        "ctaBox": {
+          "x": 144,
+          "y": 402.5,
+          "w": 173,
+          "h": 44
+        },
+        "parsedScale": 1.01684
+      }
+    ],
+    "isMonotonicScale": true,
+    "zeroClipPath": true,
+    "zeroPerspective": true,
+    "zeroPreserve3d": true,
+    "zeroMatrix3d": true,
+    "h1MouseDeltaPx": {
+      "dx": 0,
+      "dy": 0
+    },
+    "ctaMouseDeltaPx": {
+      "dx": 0,
+      "dy": 0
+    },
+    "h1SlideDeltaPx": {
+      "dx": 0,
+      "dy": 0
+    },
+    "ctaSlideDeltaPx": {
+      "dx": 0,
+      "dy": 0
+    },
+    "videoInfo": {
+      "slotState": "playing",
+      "hasVideoEl": true,
+      "muted": true,
+      "loop": true,
+      "playsInline": true,
+      "preload": "auto",
+      "poster": "/assets/images/hero_slide_flyer_clean.jpg",
+      "currentSrc": "/assets/videos/hero_cinematic_loop.webm",
+      "readyState": 4,
+      "paused": false,
+      "videoWidth": 1280,
+      "videoHeight": 720,
+      "duration": 10,
+      "error": null,
+      "posterComplete": true,
+      "posterNaturalWidth": 1376
+    },
+    "autoAdvance": {
+      "dotAtStart": "Switch to slide 1",
+      "elapsedMs": 5048,
+      "passedNear5000ms": true
+    },
+    "manualNav": {
+      "slide2AfterNext": "Switch to slide 3",
+      "slide3AfterKey": "Switch to slide 4",
+      "afterPrev": "Switch to slide 3"
+    },
+    "plateTransforms": {
+      "slide2": [
+        "none"
+      ],
+      "slide3": [
+        "none",
+        "none"
+      ]
+    },
+    "cwv": {
+      "lcpMs": 6828,
+      "cls": 0
+    },
+    "threeChunkLoaded": true,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedLocalRequests": [],
+    "initialLoadCwv": {
+      "lcpMs": 1336,
+      "lcpElement": "IMG",
+      "cls": 0
+    },
+    "noteOnPriorCwv": "desktopHero.cwv.lcpMs (6828ms) reflected post-auto-advance Slide 1 paint; initialLoadCwv.lcpMs (1336ms) is the clean initial-load LCP."
+  },
+  "mobileHero": {
+    "viewport": "375x812",
+    "videoInfo": {
+      "slotState": "playing",
+      "hasVideoEl": true,
+      "muted": true,
+      "loop": true,
+      "playsInline": true,
+      "currentSrc": "/assets/videos/hero_cinematic_mobile.mp4",
+      "readyState": 4,
+      "videoWidth": 960,
+      "videoHeight": 540,
+      "error": null,
+      "posterComplete": true,
+      "posterNaturalWidth": 1376
+    },
+    "cwv": {
+      "lcpMs": 940,
+      "cls": 0
+    },
+    "threeChunkLoaded": false,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "videoFallbackTest": {
+    "slotState": "poster-kenburns",
+    "videoStillRendered": false,
+    "posterComplete": true,
+    "posterNaturalWidth": 1376,
+    "posterSrc": "/assets/images/hero_slide_flyer_clean.jpg"
+  },
+  "reducedMotionTest": {
+    "initial": {
+      "dot": "Switch to slide 1",
+      "layerTransform": "none",
+      "hasAutoplayVideo": false
+    },
+    "after5800ms": {
+      "dot": "Switch to slide 1"
+    },
+    "autoAdvancePaused": true,
+    "scaleFrozenAt1": true
+  },
+  "routesDesktop": [
+    {
+      "route": "/",
+      "h1Count": 1,
+      "imgCount": 36,
+      "brokenImgs": [],
+      "videoCount": 1,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/about",
+      "h1Count": 1,
+      "imgCount": 11,
+      "brokenImgs": [],
+      "videoCount": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/rooms",
+      "h1Count": 1,
+      "imgCount": 13,
+      "brokenImgs": [],
+      "videoCount": 1,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/amenities",
+      "h1Count": 1,
+      "imgCount": 13,
+      "brokenImgs": [],
+      "videoCount": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/gallery",
+      "h1Count": 1,
+      "imgCount": 10,
+      "brokenImgs": [],
+      "videoCount": 1,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/reviews",
+      "h1Count": 1,
+      "imgCount": 8,
+      "brokenImgs": [],
+      "videoCount": 1,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/contact",
+      "h1Count": 1,
+      "imgCount": 7,
+      "brokenImgs": [],
+      "videoCount": 1,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    }
+  ],
+  "routesMobile": [
+    {
+      "route": "/",
+      "h1Count": 1,
+      "imgCount": 36,
+      "brokenImgs": [],
+      "videoCount": 1,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/about",
+      "h1Count": 1,
+      "imgCount": 11,
+      "brokenImgs": [],
+      "videoCount": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/rooms",
+      "h1Count": 1,
+      "imgCount": 13,
+      "brokenImgs": [],
+      "videoCount": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/amenities",
+      "h1Count": 1,
+      "imgCount": 13,
+      "brokenImgs": [],
+      "videoCount": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/gallery",
+      "h1Count": 1,
+      "imgCount": 10,
+      "brokenImgs": [],
+      "videoCount": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/reviews",
+      "h1Count": 1,
+      "imgCount": 8,
+      "brokenImgs": [],
+      "videoCount": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/contact",
+      "h1Count": 1,
+      "imgCount": 7,
+      "brokenImgs": [],
+      "videoCount": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    }
+  ],
+  "phase": "17",
+  "status": "PASS_WITH_DOCUMENTED_VIDEO_PRODUCTION_REQUIREMENT",
+  "filesModified": [
+    "src/components/HeroSection.tsx",
+    "src/components/CinematicVideo.tsx"
+  ],
+  "rootCausesFixed": [
+    "Removed 3D perspective/rotateX/rotateY/preserve-3d and clipPath animations causing subpixel raster jitter",
+    "Eliminated duplicate CSS Ken Burns on Slide 0 (kenBurns={false} on CinematicVideo) so HeroSlideLayer is sole transform owner",
+    "Removed infinite vertical y bobbing on Slide 2 single-framed and Slide 3 dual-diptych desktop plates",
+    "Aligned scale duration to SLIDE_DURATION_MS (5000ms), removed percentage x/y drifts, anchored hero text/CTA (0px shift), and elevated poster img above loading sheen (relative z-[1])"
+  ],
+  "existingHeroVideoAssets": {
+    "newVideoFabricated": false,
+    "reason": "No genuine 1920x1080 on-site camera footage available; avoided fabricating fake hostel architecture.",
+    "specDocument": "docs/phase17/HERO_VIDEO_PRODUCTION_SPEC.md",
+    "files": [
+      {
+        "path": "public/assets/videos/hero_cinematic_loop.mp4",
+        "codec": "H.264 High yuv420p",
+        "resolution": "1280x720",
+        "fps": 30,
+        "durationSec": 10,
+        "sizeBytes": 1251989,
+        "bitrateBps": 1001591,
+        "uniqueFramesAfterMpdecimate": 270,
+        "totalFrames": 300,
+        "psnr0vs5sDb": 17.27,
+        "psnr0vs9sDb": 20.11
+      },
+      {
+        "path": "public/assets/videos/hero_cinematic_loop.webm",
+        "codec": "VP9 Profile 0 yuv420p",
+        "resolution": "1280x720",
+        "fps": 30,
+        "durationSec": 10,
+        "sizeBytes": 840091,
+        "bitrateBps": 672072
+      },
+      {
+        "path": "public/assets/videos/hero_cinematic_mobile.mp4",
+        "codec": "H.264 Main yuv420p",
+        "resolution": "960x540",
+        "fps": 30,
+        "durationSec": 10,
+        "sizeBytes": 590697,
+        "bitrateBps": 472557
+      }
+    ]
+  },
+  "checks": {
+    "tscNoEmit": "PASS",
+    "viteBuild": "PASS"
+  },
+  "screenshots": [
+    "docs/phase17/screenshots/hero_slide0_1440.png",
+    "docs/phase17/screenshots/hero_slide1_1440.png",
+    "docs/phase17/screenshots/hero_slide2_1440.png",
+    "docs/phase17/screenshots/hero_slide3_1440.png",
+    "docs/phase17/screenshots/hero_slide0_mobile_375x812.png",
+    "docs/phase17/screenshots/hero_slide2_mobile_375x812.png",
+    "docs/phase17/screenshots/hero_slide3_mobile_375x812.png"
+  ]
+}

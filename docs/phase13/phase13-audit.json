@@ -1,0 +1,110 @@
+{
+  "phase": 13,
+  "date": "2027-01-01",
+  "project": "ISHANVI-HOSTEL-WEBSITE",
+  "assessment": "IMPLEMENTED_WITH_BROWSER_QA_UNAVAILABLE",
+  "routes_covered": [
+    "/",
+    "/about",
+    "/rooms",
+    "/amenities",
+    "/gallery",
+    "/reviews",
+    "/contact"
+  ],
+  "build_verification": {
+    "vite_build": "PASS",
+    "tsc_no_emit": "PASS",
+    "chromium_binary": "UNAVAILABLE",
+    "screenshots_generated": false
+  },
+  "bundle_metrics": {
+    "phase12_index_js_raw_kb": 1904.7,
+    "phase12_index_js_gzip_kb": 367.2,
+    "phase13_index_js_raw_kb": 698.0,
+    "phase13_index_js_gzip_kb": 123.0,
+    "index_js_raw_reduction_pct": 63.4,
+    "index_js_gzip_reduction_pct": 66.5,
+    "phase12_initial_js_raw_kb": 2858.1,
+    "phase12_initial_js_gzip_kb": 576.4,
+    "phase13_initial_js_raw_kb": 1651.3,
+    "phase13_initial_js_gzip_kb": 332.3,
+    "initial_js_raw_saved_kb": 1206.8,
+    "initial_js_gzip_saved_kb": 244.1,
+    "async_chunks": {
+      "vendor_three_raw_kb": 1204.8,
+      "vendor_three_gzip_kb": 243.1,
+      "three_ambient_canvas_raw_kb": 9.1,
+      "three_ambient_canvas_gzip_kb": 3.3
+    },
+    "vendor_three_preloaded_in_index_html": false,
+    "css_raw_kb": 202.2,
+    "css_gzip_kb": 25.3,
+    "total_js_raw_kb": 2865.3,
+    "total_js_gzip_kb": 578.6,
+    "total_dist_mb": 33.62
+  },
+  "hero_invariants": {
+    "slide_count": 4,
+    "slide_duration_ms": 5000,
+    "extra_controls_added": false,
+    "ken_burns_scale_range": "1.02 to 1.062",
+    "vertical_drift_percent": 0.7,
+    "horizontal_drift_percent": 1.15,
+    "three_ambient_canvas_lazy": true,
+    "mobile_photo_top_fade_mask": true,
+    "reduced_motion_respected": true
+  },
+  "media_integrity": {
+    "rendered_image_assets": [
+      "/assets/aistudio/WhatsApp_Image_2026-11-05_at_11.09.48_AM_ffe35bd4.jpeg",
+      "/assets/images/hero_slide_flyer_clean.jpg",
+      "/assets/images/supplied_twin_room_wardrobe.jpg",
+      "/assets/images/supplied_twin_room_windows.jpg"
+    ],
+    "rendered_image_assets_ok": 4,
+    "ai_or_unrelated_photos_rendered": 0,
+    "video_files_in_public_assets_videos": 21,
+    "legacy_public_files_deleted": 0
+  },
+  "brand_and_security_checks": {
+    "color_forest_green_102A1C": true,
+    "color_ivory_FDFBF7": true,
+    "color_champagne_gold_DFB76C": true,
+    "phone_primary_present": true,
+    "whatsapp_present": true,
+    "email_present": true,
+    "testimonials_count": 6,
+    "old_phone_77670_found": false,
+    "food_or_meals_copy_found": false,
+    "unsafe_target_blank_links": 0
+  },
+  "files_modified": [
+    "vite.config.ts",
+    "src/index.css",
+    "src/App.tsx",
+    "src/components/HeroSection.tsx",
+    "src/components/CinematicVideo.tsx",
+    "src/components/EditorialInterlude.tsx",
+    "src/components/CinematicStoryInterludes.tsx",
+    "src/components/HomeLivingExperienceSection.tsx",
+    "src/components/HomeCommunityBand.tsx",
+    "src/components/HomeResidentProfilesSection.tsx",
+    "src/components/BottomCtaSection.tsx",
+    "src/components/PageHeader.tsx",
+    "src/components/Footer.tsx",
+    "src/components/AmenitiesSection.tsx",
+    "src/components/RoomsSection.tsx",
+    "src/components/LifestyleStorySection.tsx",
+    "src/components/GallerySection.tsx",
+    "src/components/AboutSection.tsx",
+    "src/components/ExperiencePillarsSection.tsx",
+    "src/components/WhyChooseSection.tsx",
+    "src/components/ReviewsPageSection.tsx"
+  ],
+  "limitations": [
+    "Headless Chromium/Playwright browser binary is unavailable in this container; live multi-viewport screenshot QA was not executed.",
+    "Supplied source photos supplied_twin_room_wardrobe.jpg (660x430) and supplied_twin_room_windows.jpg (818x498) have limited native resolution; CSS fixes reduce over-zoom and cropping distortion without altering source pixel data.",
+    "Unreferenced legacy files remain in public/ per strict preservation rules."
+  ]
+}

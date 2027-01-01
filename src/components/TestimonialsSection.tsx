@@ -98,7 +98,7 @@ export const TestimonialsSection: React.FC = () => {
               className="w-10 h-10 rounded-full border border-[#D8CEB9] bg-[#FDFBF7] text-[#102A1C] hover:bg-[#102A1C] hover:text-[#DFB76C] hover:border-[#102A1C] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Previous review"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft aria-hidden="true" className="w-4 h-4" />
             </motion.button>
             <motion.button
               type="button"
@@ -108,7 +108,7 @@ export const TestimonialsSection: React.FC = () => {
               className="w-10 h-10 rounded-full border border-[#D8CEB9] bg-[#FDFBF7] text-[#102A1C] hover:bg-[#102A1C] hover:text-[#DFB76C] hover:border-[#102A1C] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Next review"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight aria-hidden="true" className="w-4 h-4" />
             </motion.button>
           </div>
         </div>
@@ -157,10 +157,10 @@ export const TestimonialsSection: React.FC = () => {
                 >
                   <div className="space-y-5">
                     <div className="flex items-center justify-between gap-4">
-                      <Quote className="w-9 h-9 sm:w-11 sm:h-11 text-[#DFB76C]/80" strokeWidth={1.5} />
-                      <div className="flex items-center gap-1" aria-label="Rated 5 out of 5 stars">
+                      <Quote aria-hidden="true" className="w-9 h-9 sm:w-11 sm:h-11 text-[#DFB76C]/80" strokeWidth={1.5} />
+                      <div className="flex items-center gap-1" role="img" aria-label="Rated 5 out of 5 stars">
                         {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-[#DFB76C] text-[#DFB76C]" />
+                          <Star key={i} aria-hidden="true" className="w-4 h-4 fill-[#DFB76C] text-[#DFB76C]" />
                         ))}
                       </div>
                     </div>
@@ -224,9 +224,9 @@ export const TestimonialsSection: React.FC = () => {
                         <span className="font-serif text-xs font-semibold tracking-[0.18em] text-[#856626] tabular-nums">
                           {String(reviewIdx + 1).padStart(2, '0')}
                         </span>
-                        <div className="flex items-center gap-0.5">
+                        <div className="flex items-center gap-0.5" aria-hidden="true">
                           {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="w-3 h-3 fill-[#DFB76C] text-[#DFB76C]" />
+                            <Star key={i} aria-hidden="true" className="w-3 h-3 fill-[#DFB76C] text-[#DFB76C]" />
                           ))}
                         </div>
                       </div>
@@ -250,7 +250,7 @@ export const TestimonialsSection: React.FC = () => {
                           </span>
                         </div>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-[#856626] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                      <ArrowUpRight aria-hidden="true" className="w-4 h-4 text-[#856626] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                     </div>
                   </motion.button>
                 );

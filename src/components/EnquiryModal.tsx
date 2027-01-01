@@ -298,13 +298,13 @@ I am enquiring about room booking:
               </button>
 
               <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#DFB76C] mb-1">
-                <MessageSquare className="w-3.5 h-3.5" />
+                <MessageSquare aria-hidden="true" className="w-3.5 h-3.5" />
                 <span>Admissions &amp; Enquiry</span>
               </div>
 
-              <h3 id="enquiry-modal-title" className="heading-card text-xl sm:text-2xl font-bold !text-white pr-8">
+              <h2 id="enquiry-modal-title" className="heading-card text-xl sm:text-2xl font-bold !text-white pr-8">
                 Enquire for {enquiryContext || formData.room || 'Accommodation'}
-              </h3>
+              </h2>
 
               <p id="enquiry-modal-desc" className="text-xs text-[#EAE3D2] mt-1">
                 {HOSTEL_INFO.address}
@@ -332,9 +332,9 @@ I am enquiring about room booking:
                       <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
                     </motion.div>
 
-                    <h4 className="heading-card text-xl text-[#102A1C]">
+                    <h3 className="heading-card text-xl text-[#102A1C]">
                       Enquiry Details Prepared Locally
-                    </h4>
+                    </h3>
 
                     <p className="text-xs text-[#5B6676] max-w-sm mx-auto leading-relaxed">
                       Prepared for <strong>{formData.name}</strong> ({formData.room}). Local reference:{' '}
@@ -442,7 +442,7 @@ I am enquiring about room booking:
                           onChange={(e) => handleFieldChange('name', e.target.value)}
                           onBlur={() => handleFieldBlur('name')}
                           placeholder="Resident or Parent Name"
-                          className={`w-full pl-9 pr-9 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                          className={`w-full pl-9 pr-9 py-2.5 text-sm text-[#102A1C] placeholder:text-[#5B6676] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
                             errors.name
                               ? 'border-red-500 bg-red-50'
                               : isFieldValid('name')
@@ -498,7 +498,7 @@ I am enquiring about room booking:
                             onChange={(e) => handleFieldChange('phone', e.target.value)}
                             onBlur={() => handleFieldBlur('phone')}
                             placeholder="+91 98XXX XXXXX"
-                            className={`w-full pl-9 pr-9 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                            className={`w-full pl-9 pr-9 py-2.5 text-sm text-[#102A1C] placeholder:text-[#5B6676] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
                               errors.phone
                                 ? 'border-red-500 bg-red-50'
                                 : isFieldValid('phone')
@@ -552,7 +552,7 @@ I am enquiring about room booking:
                             onChange={(e) => handleFieldChange('email', e.target.value)}
                             onBlur={() => handleFieldBlur('email')}
                             placeholder="name@email.com"
-                            className={`w-full pl-9 pr-9 py-2.5 text-sm text-[#102A1C] placeholder:text-[#64748B] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
+                            className={`w-full pl-9 pr-9 py-2.5 text-sm text-[#102A1C] placeholder:text-[#5B6676] rounded-lg border focus:ring-2 focus:ring-[#102A1C] focus:outline-none bg-[#FAF8F5] transition-colors ${
                               errors.email
                                 ? 'border-red-500 bg-red-50'
                                 : isFieldValid('email')

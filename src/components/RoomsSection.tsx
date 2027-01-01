@@ -164,7 +164,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
   if (isStandalonePage) {
     return (
       <section className="section-space-lg bg-[#FDFBF7]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 lg:space-y-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9 sm:space-y-12 lg:space-y-14">
           {/* Quick-Jump Room Category Bar */}
           <nav aria-label="Jump to room category" className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             {ROOMS_DATA.map((room, i) => (
@@ -432,7 +432,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
             transition={{ duration: 0.55, ease: LUXURY_EASE }}
             className="grid grid-cols-1 lg:grid-cols-12 rounded-[24px] overflow-hidden bg-[#102A1C] text-white border border-[#DFB76C]/35 shadow-2xl scroll-mt-24"
           >
-            <div className="lg:col-span-6 bg-[#F6F1E7] p-3 sm:p-5 flex items-center justify-center relative">
+            <div className="lg:col-span-6 bg-[#F6F1E7] p-1.5 sm:p-2 flex items-center justify-center relative">
               <div className="relative overflow-hidden rounded-xl w-full aspect-[16/9]">
                 <ClipRevealFrame direction="left" className="w-full h-full">
                   <img
@@ -448,7 +448,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                 Showcase Collage · Supplied Room Photos
               </span>
             </div>
-            <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 text-left">
+            <div className="lg:col-span-6 p-6 sm:p-8 lg:p-9 flex flex-col justify-center space-y-3.5 text-left">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DFB76C]">
                 02 · Verify In Person
               </span>
@@ -471,7 +471,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.6, ease: LUXURY_EASE }}
-            className="relative py-10 sm:py-12 border-y border-[#102A1C]/15 space-y-8 scroll-mt-24"
+            className="relative py-7 sm:py-9 border-y border-[#102A1C]/15 space-y-6 scroll-mt-24"
           >
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div className="space-y-2 text-left">
@@ -561,7 +561,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
                       <img
                         src="/assets/images/supplied_twin_room_wardrobe.jpg"
                         alt="Supplied photograph of twin-bed room wooden wardrobe with mirror and window light at ISHANVI Hostel"
-                        className="w-full h-full object-cover object-left"
+                        className="w-full h-full object-cover object-[22%_center]"
                         loading="lazy"
                         decoding="async"
                       />

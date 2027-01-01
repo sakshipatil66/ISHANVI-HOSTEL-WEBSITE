@@ -31,6 +31,8 @@ export class ErrorBoundary extends React.Component<
           <img
             src={HOSTEL_INFO.logoUrl}
             alt="ISHANVI Hostel & Accommodation"
+            width={1600}
+            height={533}
             className="h-12 w-auto mx-auto object-contain mix-blend-multiply"
           />
           <div className="space-y-2">

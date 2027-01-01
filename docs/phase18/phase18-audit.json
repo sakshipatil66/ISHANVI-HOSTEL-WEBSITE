@@ -1,0 +1,233 @@
+{
+  "timestamp": "2027-01-01T13:34:16.295Z",
+  "desktop": {
+    "dotCount": 4,
+    "videoInfo": {
+      "state": "playing",
+      "src": "/assets/videos/hero_cinematic_loop.webm",
+      "muted": true,
+      "loop": true,
+      "playsInline": true,
+      "readyState": 4,
+      "width": 1280,
+      "height": 720,
+      "error": null
+    },
+    "initialCwv": {
+      "lcpMs": 1720,
+      "cls": 0
+    },
+    "autoAdvanceMs": 5155,
+    "manualSlide4ViaArrowRight": true,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "badLocalRequests": 0
+  },
+  "mobile": {
+    "videoInfo": {
+      "state": "playing",
+      "src": "/assets/videos/hero_cinematic_mobile.mp4",
+      "width": 960,
+      "height": 540,
+      "readyState": 4,
+      "error": null
+    },
+    "cwv": {
+      "lcpMs": 812,
+      "cls": 0
+    },
+    "overflow": false,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "fallback": {
+    "state": "poster-kenburns",
+    "videoPresent": false,
+    "posterOk": true
+  },
+  "reducedMotion": {
+    "activeDot": "Switch to slide 1",
+    "autoplayVideo": false
+  },
+  "routesDesktop": [
+    {
+      "route": "/",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/about",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/rooms",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/amenities",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/gallery",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/reviews",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/contact",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    }
+  ],
+  "routesMobile": [
+    {
+      "route": "/",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/about",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/rooms",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/amenities",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/gallery",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/reviews",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    },
+    {
+      "route": "/contact",
+      "h1": 1,
+      "brokenImgs": 0,
+      "videoErrors": 0,
+      "overflow": false,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "badLocalRequests": 0
+    }
+  ],
+  "phase": "18",
+  "status": "AWAITING_EXTERNAL_VEO_VIDEO_GENERATION",
+  "videoGenerationAvailable": false,
+  "reason": "GEMINI_API_KEY and GOOGLE_API_KEY are not set and no video-generation tool is available in this runtime. No fake MP4s or placeholder videos were created.",
+  "codeModified": false,
+  "sourceImagesVerified": {
+    "slide2Unchanged": {
+      "path": "public/assets/images/hero_slide_flyer_clean.jpg",
+      "width": 1376,
+      "height": 768
+    },
+    "slide3StartFrame": {
+      "path": "public/assets/images/supplied_twin_room_windows.jpg",
+      "width": 818,
+      "height": 498
+    },
+    "slide4StartFrame": {
+      "path": "public/assets/images/supplied_twin_room_wardrobe.jpg",
+      "width": 660,
+      "height": 430
+    }
+  },
+  "checks": {
+    "tscNoEmit": "PASS",
+    "viteBuild": "PASS"
+  },
+  "deliverables": [
+    "docs/phase18/VEO_FLOW_GENERATION_GUIDE.md",
+    "docs/phase18/PHASE18_REPORT.md",
+    "docs/phase18/phase18-audit.json",
+    "docs/phase18/screenshots/hero_slide0_1440.png",
+    "docs/phase18/screenshots/hero_slide2_1440.png",
+    "docs/phase18/screenshots/hero_slide3_1440.png",
+    "docs/phase18/screenshots/hero_slide0_mobile_375x812.png",
+    "docs/phase18/screenshots/hero_slide2_mobile_375x812.png",
+    "docs/phase18/screenshots/hero_slide3_mobile_375x812.png"
+  ]
+}

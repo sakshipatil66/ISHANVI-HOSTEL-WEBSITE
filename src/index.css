@@ -97,11 +97,11 @@ img {
 @layer components {
   /* Master Hero Section Height & Viewport System (Shared Across All 7 Pages) */
   .hero-shell {
-    @apply relative w-full flex flex-col justify-between bg-[#07170E] text-white overflow-hidden select-none md:h-[520px] lg:h-[560px] xl:h-[590px];
+    @apply relative w-full flex flex-col justify-between bg-[#07170E] text-white overflow-hidden select-none md:h-[500px] lg:h-[540px] xl:h-[570px];
   }
 
   .hero-viewport {
-    @apply relative w-full min-h-[410px] sm:min-h-[450px] md:min-h-0 md:flex-1 md:h-full overflow-hidden bg-[#07170E] flex flex-col justify-center;
+    @apply relative w-full min-h-[395px] sm:min-h-[430px] md:min-h-0 md:flex-1 md:h-full overflow-hidden bg-[#07170E] flex flex-col justify-center;
   }
 
   /* H1: Main Page & Hero Display Title (Unified Across ALL 7 Pages) */
@@ -262,13 +262,13 @@ img {
 
   /* Standardized Compact & Balanced Section Vertical Spacing */
   .section-space {
-    padding-top: clamp(2rem, 3.4vw, 3.5rem);
-    padding-bottom: clamp(2rem, 3.4vw, 3.5rem);
+    padding-top: clamp(1.75rem, 2.8vw, 2.85rem);
+    padding-bottom: clamp(1.75rem, 2.8vw, 2.85rem);
   }
 
   .section-space-lg {
-    padding-top: clamp(2.25rem, 3.8vw, 4rem);
-    padding-bottom: clamp(2.25rem, 3.8vw, 4rem);
+    padding-top: clamp(2rem, 3.2vw, 3.25rem);
+    padding-bottom: clamp(2rem, 3.2vw, 3.25rem);
   }
 
   /* Subtle Golden Divider Accent */
@@ -398,22 +398,22 @@ img {
   animation: cinematicVeilDrift 15s ease-in-out infinite;
 }
 
-/* Smooth GPU-composited Ken Burns fallback for CinematicVideo poster frames */
+/* Smooth GPU-composited Ken Burns fallback for CinematicVideo poster frames (gentler scale to preserve sharpness) */
 @keyframes cinemaVideoKenBurnsA {
   0% {
-    transform: scale(1.02) translate3d(0%, 0%, 0);
+    transform: scale(1.015) translate3d(0%, 0%, 0);
   }
   100% {
-    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+    transform: scale(1.058) translate3d(-0.9%, -0.6%, 0);
   }
 }
 
 @keyframes cinemaVideoKenBurnsB {
   0% {
-    transform: scale(1.08) translate3d(1%, -0.6%, 0);
+    transform: scale(1.055) translate3d(0.8%, -0.4%, 0);
   }
   100% {
-    transform: scale(1.02) translate3d(-0.6%, 0.5%, 0);
+    transform: scale(1.015) translate3d(-0.5%, 0.4%, 0);
   }
 }
 
@@ -425,6 +425,12 @@ img {
 .cinema-video-kb-b {
   animation: cinemaVideoKenBurnsB 18s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+/* Soft top dissolve mask for mobile hero background room photographs */
+.hero-mobile-photo-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 32%, #000000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 32%, #000000 100%);
 }
 
 /* Mobile / touch GPU relief: keep ambient orbs and continuous background drifts statically rendered */

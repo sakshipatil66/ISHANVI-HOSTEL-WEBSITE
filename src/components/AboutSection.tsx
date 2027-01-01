@@ -229,7 +229,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.65, ease: LUXURY_EASE }}
-            className="mt-12 sm:mt-16 pt-10 border-t border-[#EFEAE1] space-y-6 scroll-mt-24"
+            className="mt-8 sm:mt-11 pt-8 border-t border-[#EFEAE1] space-y-6 scroll-mt-24"
           >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div className="space-y-1.5">
@@ -312,7 +312,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         className="section-space-lg bg-[#0D2518] text-white relative overflow-hidden scroll-mt-24"
       >
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(197,160,89,0.14),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(255,255,255,0.04),transparent_55%)]" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-7 sm:space-y-8">
           {/* Editorial Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

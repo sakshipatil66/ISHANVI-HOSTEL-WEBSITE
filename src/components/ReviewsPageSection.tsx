@@ -362,7 +362,17 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
                   transition={{ duration: prefersReduced ? 0.01 : 0.42, delay: prefersReduced ? 0 : idx * 0.04, ease: LUXURY_EASE }}
-                  className={`flex ${isLeadFeature ? 'md:col-span-2 lg:col-span-2' : ''}`}
+                  className={`flex ${
+                    displayedReviews.length === 6
+                      ? idx === 0 || idx === 5
+                        ? 'md:col-span-2 lg:col-span-2'
+                        : idx === 3
+                          ? 'lg:col-span-2'
+                          : ''
+                      : isLeadFeature
+                        ? 'md:col-span-2 lg:col-span-2'
+                        : ''
+                  }`}
                 >
                   <TiltCard
                     maxTilt={isLeadFeature ? 1.8 : 2.5}
@@ -471,7 +481,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
               <img
                 src="/assets/images/supplied_twin_room_wardrobe.jpg"
                 alt="Supplied twin-bed room with wooden wardrobe and mirror at ISHANVI Hostel"
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                className="w-full h-full object-cover object-[28%_center] transition-transform duration-700 hover:scale-105"
                 loading="lazy"
               />
               <div
@@ -643,7 +653,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                       if (formErrors.name) setFormErrors((prev) => ({ ...prev, name: undefined }));
                     }}
                     placeholder="e.g. Aditi Sharma"
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#64748B] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5] ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#5B6676] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5] ${
                       formErrors.name ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
                     }`}
                   />
@@ -713,7 +723,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                     value={formInstitution}
                     onChange={(e) => setFormInstitution(e.target.value)}
                     placeholder="e.g. ISMS Sankalp Business School"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#5B6676] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5]"
                   />
                 </div>
 
@@ -733,7 +743,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                       if (formErrors.quote) setFormErrors((prev) => ({ ...prev, quote: undefined }));
                     }}
                     placeholder="Describe your stay, room comfort, safety, study environment, and staff friendliness..."
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#64748B] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5] ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#102A1C] placeholder:text-[#5B6676] focus:outline-none focus:border-[#102A1C] bg-[#FAF8F5] ${
                       formErrors.quote ? 'border-red-400 bg-red-50' : 'border-[#EFEAE1]'
                     }`}
                   />

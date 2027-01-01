@@ -16,7 +16,7 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOpenEnquir
       <BrandedArchitecturalBackdrop tone="warm-ivory" motif="arch" />
       <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#DFB76C]/12 rounded-full blur-3xl pointer-events-none animate-float-ambient" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-9 sm:space-y-11">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-7 sm:space-y-8">
         {/* Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
           <motion.div

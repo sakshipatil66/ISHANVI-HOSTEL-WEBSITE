@@ -130,8 +130,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       </div>
 
       {/* Main Split Editorial Masthead */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-10 sm:pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[380px] sm:min-h-[430px]">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-9 pb-7 sm:pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center min-h-[320px] sm:min-h-[370px]">
           {/* Typography Column */}
           <div
             className={`lg:col-span-6 space-y-5 text-left ${
@@ -165,15 +165,15 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 >
                   Home
                 </a>
-                <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-[#8C6D2D]' : 'text-[#DFB76C]/80'}`} />
-                <span className={`font-semibold ${isLight ? 'text-[#8C6D2D]' : 'text-[#DFB76C]'}`}>
+                <ChevronRight aria-hidden="true" className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-[#856626]' : 'text-[#DFB76C]/80'}`} />
+                <span className={`font-semibold ${isLight ? 'text-[#856626]' : 'text-[#DFB76C]'}`}>
                   {breadcrumb}
                 </span>
               </nav>
 
               <span
                 className={`font-mono text-[11px] uppercase tracking-[0.2em] tabular-nums ${
-                  isLight ? 'text-[#8C6D2D]' : 'text-[#DFB76C]/90'
+                  isLight ? 'text-[#856626]' : 'text-[#DFB76C]/90'
                 }`}
               >
                 {meta.num} / {meta.label}
@@ -193,7 +193,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               />
               <span
                 className={`text-[11px] font-bold uppercase tracking-[0.22em] ${
-                  isLight ? 'text-[#8C6D2D]' : 'text-[#DFB76C]'
+                  isLight ? 'text-[#856626]' : 'text-[#DFB76C]'
                 }`}
               >
                 {kicker}
@@ -219,7 +219,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                         stagger={0.055}
                         wordClassName={
                           isLight
-                            ? 'text-[#8C6D2D] italic font-normal'
+                            ? 'text-[#856626] italic font-normal'
                             : 'text-[#DFB76C] italic font-normal'
                         }
                       />
@@ -268,9 +268,9 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                         : 'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#DFB76C] via-[#E8C680] to-[#DFB76C] text-[#051009] text-xs sm:text-sm font-bold shadow-[0_6px_22px_rgba(223,183,108,0.3)] hover:shadow-[0_10px_28px_rgba(223,183,108,0.42)] transition-shadow cursor-pointer min-h-[44px] group card-gold-sheen'
                     }
                   >
-                    <MessageSquare className={`w-4 h-4 ${isLight ? 'text-[#DFB76C]' : 'text-[#051009]'}`} />
+                    <MessageSquare aria-hidden="true" className={`w-4 h-4 ${isLight ? 'text-[#DFB76C]' : 'text-[#051009]'}`} />
                     <span>Enquire Now</span>
-                    <ArrowRight className={`w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 ${isLight ? 'text-[#DFB76C]' : 'text-[#051009]'}`} />
+                    <ArrowRight aria-hidden="true" className={`w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 ${isLight ? 'text-[#DFB76C]' : 'text-[#051009]'}`} />
                   </motion.button>
                 </MagneticButton>
               )}
@@ -285,7 +285,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                     : 'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-transparent hover:bg-white/10 text-[#FDFBF7] border border-[#DFB76C]/55 hover:border-[#DFB76C] text-xs sm:text-sm font-semibold transition-colors cursor-pointer min-h-[44px]'
                 }
               >
-                <Phone className={`w-4 h-4 ${isLight ? 'text-[#8C6D2D]' : 'text-[#DFB76C]'}`} />
+                <Phone aria-hidden="true" className={`w-4 h-4 ${isLight ? 'text-[#856626]' : 'text-[#DFB76C]'}`} />
                 <span className="tabular-nums">{HOSTEL_INFO.phonePrimary}</span>
               </motion.a>
             </motion.div>
@@ -417,7 +417,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                   key={label}
                   className="flex items-center justify-center lg:justify-start gap-2.5 py-3 px-2 lg:px-5 text-[11.5px] sm:text-xs font-semibold tracking-[0.01em]"
                 >
-                  <Icon className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
+                  <Icon aria-hidden="true" className="w-3.5 h-3.5 text-[#DFB76C] shrink-0" />
                   <span className="truncate">{label}</span>
                 </div>
               ))}
@@ -428,11 +428,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               className={`hidden xl:inline-flex items-center gap-2 pl-5 py-3 border-l text-xs font-bold shrink-0 whitespace-nowrap transition-colors ${
                 isLight
                   ? 'border-[#DFB76C]/25 text-[#FDFBF7] hover:text-[#DFB76C]'
-                  : 'border-[#102A1C]/12 text-[#102A1C] hover:text-[#8C6D2D]'
+                  : 'border-[#102A1C]/12 text-[#102A1C] hover:text-[#856626]'
               }`}
             >
               <span className="uppercase tracking-[0.14em] text-[10px] opacity-75">Admissions</span>
-              <span className={`font-mono tabular-nums ${isLight ? 'text-[#DFB76C]' : 'text-[#8C6D2D]'}`}>
+              <span className={`font-mono tabular-nums ${isLight ? 'text-[#DFB76C]' : 'text-[#856626]'}`}>
                 {HOSTEL_INFO.phonePrimary}
               </span>
             </a>

@@ -117,6 +117,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               <img
                 src={HOSTEL_INFO.logoUrl}
                 alt="ISHANVI Hostel & Accommodation"
+                width={1600}
+                height={533}
                 className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain max-w-[132px] xs:max-w-[155px] sm:max-w-[180px] lg:max-w-[185px] xl:max-w-[215px] mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.01]"
                 fetchPriority="high"
                 decoding="async"
@@ -177,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               title={`Call Admissions Reception: ${HOSTEL_INFO.phonePrimary}`}
               aria-label={`Call Admissions Reception: ${HOSTEL_INFO.phonePrimary}`}
             >
-              <Phone className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+              <Phone aria-hidden="true" className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
               <span className="hidden xl:inline tabular-nums">{HOSTEL_INFO.phonePrimary}</span>
             </a>
 
@@ -187,9 +189,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => onOpenEnquiry()}
                 className="h-10 px-3.5 xl:px-5 rounded-full bg-[#102A1C] hover:bg-[#1B3B2B] text-white text-xs xl:text-[13px] font-bold shadow-sm hover:shadow-md transition-all inline-flex items-center justify-center gap-1.5 xl:gap-2 whitespace-nowrap shrink-0 cursor-pointer hover:-translate-y-0.5 active:scale-95 group"
               >
-                <MessageSquare className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#DFB76C] shrink-0" />
+                <MessageSquare aria-hidden="true" className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#DFB76C] shrink-0" />
                 <span>Enquire Now</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#DFB76C] transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 shrink-0 text-[#DFB76C] transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             </MagneticButton>
           </div>
@@ -201,7 +203,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="hidden sm:inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-full text-xs font-semibold text-[#102A1C] bg-white border border-[#EFEAE1] hover:border-[#102A1C] transition-colors shrink-0 shadow-2xs"
               title="Call Reception"
             >
-              <Phone className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+              <Phone aria-hidden="true" className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
               <span className="tabular-nums whitespace-nowrap">{HOSTEL_INFO.phonePrimary}</span>
             </a>
 
@@ -210,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onOpenEnquiry()}
               className="h-10 px-3.5 sm:px-4 inline-flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-[#102A1C] hover:bg-[#1B3B2B] active:scale-95 rounded-full transition-all shadow-xs shrink-0 cursor-pointer leading-none whitespace-nowrap"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-[#DFB76C] shrink-0 hidden xs:inline-block" />
+              <MessageSquare aria-hidden="true" className="w-3.5 h-3.5 text-[#DFB76C] shrink-0 hidden xs:inline-block" />
               <span>Enquire</span>
             </button>
 
@@ -233,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     transition={{ duration: 0.16, ease: LUXURY_EASE }}
                     className="inline-flex"
                   >
-                    <X className="w-5 h-5" />
+                    <X aria-hidden="true" className="w-5 h-5" />
                   </motion.span>
                 ) : (
                   <motion.span
@@ -244,7 +246,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     transition={{ duration: 0.16, ease: LUXURY_EASE }}
                     className="inline-flex"
                   >
-                    <Menu className="w-5 h-5" />
+                    <Menu aria-hidden="true" className="w-5 h-5" />
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -309,7 +311,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
                   className="flex items-center justify-center gap-2 w-full py-3 px-4 text-xs font-bold text-[#102A1C] bg-white border border-[#EFEAE1] hover:border-[#C5A059] rounded-full shadow-2xs transition-colors min-h-[44px]"
                 >
-                  <Phone className="w-4 h-4 text-[#C5A059]" />
+                  <Phone aria-hidden="true" className="w-4 h-4 text-[#C5A059]" />
                   <span>Call: {HOSTEL_INFO.phonePrimary}</span>
                 </a>
                 <button
@@ -320,9 +322,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className="flex items-center justify-center gap-2 w-full py-3 px-4 text-xs font-bold text-white bg-[#102A1C] hover:bg-[#1B3B2B] active:scale-95 rounded-full shadow-md transition-all min-h-[44px] cursor-pointer group"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#DFB76C]" />
+                  <MessageSquare aria-hidden="true" className="w-4 h-4 text-[#DFB76C]" />
                   <span>Enquire for Room</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </button>
               </motion.div>
             </div>

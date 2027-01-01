@@ -49,7 +49,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
     {
       src: '/assets/images/supplied_twin_room_windows.jpg',
       alt: 'Representative daylight corner angle of supplied twin-bed room for quiet study focus',
-      position: 'object-[85%_center]',
+      position: 'object-[58%_60%]',
       filter: 'saturate-[0.95] contrast-[1.03]',
       scrim: 'from-[#07170E]/68 via-[#102A1C]/16 to-[#07170E]/20',
       badge: 'Representative Daylight Angle',
@@ -65,7 +65,7 @@ export const LifestyleStorySection: React.FC<LifestyleStorySectionProps> = ({
     {
       src: '/assets/images/supplied_twin_room_wardrobe.jpg',
       alt: 'Representative twilight-graded view of supplied twin-bed room wardrobe and curtains for quiet hours',
-      position: 'object-center',
+      position: 'object-[30%_center]',
       filter: 'brightness-[0.72] contrast-[1.06] saturate-[0.88]',
       scrim: 'from-[#07170E]/82 via-[#102A1C]/28 to-[#07170E]/34',
       badge: 'Representative Room View · Quiet Hours',

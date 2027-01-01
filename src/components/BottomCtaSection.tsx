@@ -157,7 +157,7 @@ export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
             src="/assets/images/supplied_twin_room_wardrobe.jpg"
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-right opacity-[0.14] pointer-events-none select-none"
+            className="absolute inset-0 w-full h-full object-cover object-[28%_center] opacity-[0.16] pointer-events-none select-none"
             loading="lazy"
             decoding="async"
           />

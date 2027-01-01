@@ -1,0 +1,155 @@
+{
+  "phase": 15,
+  "overallStatus": "PASS",
+  "productionReadiness": "READY_FOR_OWNER_REVIEW_WITH_NON_BLOCKING_NOTES",
+  "date": "2027-01-01",
+  "browser": {
+    "engine": "chromium",
+    "version": "155.0.8059.12",
+    "driver": "playwright-core",
+    "realBrowserExecuted": true
+  },
+  "phase14BaselinePreserved": true,
+  "sourceFilesModifiedInPhase15": 0,
+  "routes": {
+    "primaryVerified": 7,
+    "list": ["/", "/about", "/rooms", "/amenities", "/gallery", "/reviews", "/contact"],
+    "browserBackForward": "PASS",
+    "nestedReload": "PASS",
+    "aliasRouteCheck": "PASS",
+    "footerNavigation": "PASS",
+    "deadHashLinks": 0,
+    "unknownRouteStatus": "PARTIAL",
+    "unknownRouteBehavior": "Renders Home via SPA fallback while preserving pathname"
+  },
+  "responsive": {
+    "status": "PASS",
+    "viewports": ["1440x900", "1366x768", "768x1024", "390x844", "375x812"],
+    "combinationsTested": 35,
+    "combinationsPassed": 35,
+    "overflowFailures": 0
+  },
+  "hero": {
+    "status": "PASS",
+    "slideCount": 4,
+    "slideDurationMsConstant": 5000,
+    "measuredAutoAdvanceMs": 5047,
+    "kenBurnsActive": true,
+    "keyboardEnterOnNextArrow": true,
+    "reducedMotionPaused": true
+  },
+  "media": {
+    "status": "PASS",
+    "renderedImgsTotal": 99,
+    "brokenImgs": 0,
+    "stretchedImgs": 0,
+    "liveVideosTotal": 13,
+    "videoErrors": 0,
+    "videoFilesInPublic": 21,
+    "hiddenOrStuckSections": 0
+  },
+  "seo": {
+    "status": "PASS",
+    "canonicalDomain": "https://ishanvihostel.com/",
+    "uniqueTitleAndDescriptionAllRoutes": true,
+    "openGraphAndTwitterAllRoutes": true,
+    "singleH1AllRoutes": true,
+    "headingSkipsAllRoutes": 0,
+    "robotsTxt": "PASS",
+    "sitemapXml": "PASS",
+    "jsonLd": {
+      "type": "Hostel",
+      "openingHours": "Mo-Su 09:00-20:00",
+      "telephone": "+91 74209 41414",
+      "url": "https://ishanvihostel.com/"
+    }
+  },
+  "accessibility": {
+    "status": "PASS",
+    "lang": "en",
+    "mainLandmarkAllRoutes": true,
+    "skipLinkAllRoutes": true,
+    "imgsMissingAlt": 0,
+    "buttonsMissingName": 0,
+    "linksMissingName": 0,
+    "inputsUnlabeled": 0,
+    "unlabeledNavs": 0,
+    "dialogAriaModal": true,
+    "escapeDismissal": true,
+    "reducedMotionSupport": true
+  },
+  "performance": {
+    "status": "PASS",
+    "desktop1440": {
+      "ttfbMs": 11,
+      "fcpMs": 888,
+      "lcpMs": 1492,
+      "cls": 0.0076,
+      "domInteractiveMs": 27,
+      "loadCompleteMs": 164,
+      "maxEventDurationSyntheticMs": 552
+    },
+    "mobile390": {
+      "ttfbMs": 4,
+      "fcpMs": 608,
+      "lcpMs": 928,
+      "cls": 0
+    },
+    "inpFieldStatus": "NOT VERIFIED",
+    "threeJsLazyLoad": {
+      "htmlPreloads": 0,
+      "1440x900": true,
+      "768x1024": true,
+      "390x844": false,
+      "375x812": false,
+      "reducedMotion1440": false
+    }
+  },
+  "interactions": {
+    "status": "PASS",
+    "contactEmptyValidation": true,
+    "contactHonestLocalPreparation": true,
+    "contactFakeDeliveryClaim": false,
+    "galleryLightboxArrowAndEscape": true,
+    "enquiryModalEscape": true,
+    "heroKeyboardNext": true,
+    "telLinksCountOnHome": 8,
+    "mailtoLinksCountOnHome": 1,
+    "whatsappLinksCountOnHome": 2
+  },
+  "brandAndContentLock": {
+    "status": "PASS",
+    "phonePrimary": "+91 74209 41414",
+    "whatsappNumber": "917420941414",
+    "email": "enquiry@ishanvihostel.com",
+    "website": "https://ishanvihostel.com/",
+    "visitingHours": "Monday–Sunday, 09:00–20:00",
+    "originalTestimonialsCount": 6,
+    "forbiddenReferencesFound": 0
+  },
+  "security": {
+    "status": "PASS",
+    "hardcodedSecrets": 0,
+    "clientEnvReads": 0,
+    "unsafeHtmlSinks": 0,
+    "targetBlankTotal": 11,
+    "targetBlankWithNoopener": 11,
+    "dependencyAuditStatus": "PARTIAL",
+    "dependencyAuditNote": "npm audit --omit=dev returned ENOLOCK (no package-lock.json present)"
+  },
+  "errors": {
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "consoleWarnings": 4,
+    "consoleWarningNote": "Benign headless Chromium WebGL ReadPixels warnings",
+    "failedRequests": 2,
+    "failedRequestsNote": "Offline sandbox aborted google.com/maps/embed requests only"
+  },
+  "buildVerification": {
+    "typescript": "PASS",
+    "viteBuild": "PASS"
+  },
+  "screenshotsDir": "docs/phase15/screenshots",
+  "screenshotCount": 15,
+  "deploymentPerformed": false
+}

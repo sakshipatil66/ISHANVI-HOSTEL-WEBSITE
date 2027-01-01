@@ -85,7 +85,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       image: '/assets/images/supplied_twin_room_wardrobe.jpg',
       caption: 'Supplied unedited photograph showing twin beds, mirrored wooden double-door wardrobe, curtains, and plain wall.',
       badge: 'Supplied Twin-Bed Room Photo',
-      objectPosition: 'object-center',
+      objectPosition: 'object-[30%_center]',
     },
   ];
 
@@ -327,7 +327,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
         {/* Unified Asymmetrical 3-Asset Exhibition on /gallery & Asymmetric Showcase on / */}
         {isStandalonePage ? (
-          <div id="gallery-exhibition" className="space-y-12 sm:space-y-14 scroll-mt-24">
+          <div id="gallery-exhibition" className="space-y-8 sm:space-y-10 scroll-mt-24">
             {/* Single Non-Duplicated Exhibition: 7-col Windows + 5-col Wardrobe + Full-Width Disclosed Collage Plate */}
             <div className="space-y-6 perspective-stage">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
@@ -352,7 +352,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                           aria-label={`Open ${photo.title} in lightbox`}
                           className="absolute inset-0 z-10 rounded-3xl cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
                         />
-                        <div className={`relative w-full overflow-hidden bg-[#07170E] card-gold-sheen ${index === 0 ? 'aspect-[16/10] lg:aspect-auto lg:h-[440px]' : 'aspect-[4/3] lg:aspect-auto lg:h-[440px]'}`}>
+                        <div className={`relative w-full overflow-hidden bg-[#07170E] card-gold-sheen ${index === 0 ? 'aspect-[16/10] lg:aspect-auto lg:h-[360px]' : 'aspect-[4/3] lg:aspect-auto lg:h-[360px]'}`}>
                           {index === 0 ? (
                             <CinematicVideo
                               slotId="GALLERY_CINEMATIC_MOMENTS"

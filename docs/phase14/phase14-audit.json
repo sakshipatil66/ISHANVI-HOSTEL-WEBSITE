@@ -1,0 +1,197 @@
+{
+  "phase": 14,
+  "status": "PASS",
+  "date": "2027-01-01",
+  "browser": {
+    "engine": "chromium",
+    "version": "155.0.8059.12",
+    "driver": "playwright-core",
+    "realBrowserExecuted": true
+  },
+  "routesTested": [
+    "/",
+    "/about",
+    "/rooms",
+    "/amenities",
+    "/gallery",
+    "/reviews",
+    "/contact"
+  ],
+  "viewportsTested": [
+    "1440x900",
+    "1366x768",
+    "768x1024",
+    "390x844",
+    "375x812"
+  ],
+  "horizontalOverflowChecks": {
+    "totalCombinations": 35,
+    "passed": 35,
+    "failed": 0
+  },
+  "scrollHeights": {
+    "1440x900": {
+      "/": 12640,
+      "/about": 6232,
+      "/rooms": 5568,
+      "/amenities": 5302,
+      "/gallery": 4049,
+      "/reviews": 4193,
+      "/contact": 5369
+    },
+    "1366x768": {
+      "/": 12599,
+      "/about": 6215,
+      "/rooms": 5558,
+      "/amenities": 5298,
+      "/gallery": 4044,
+      "/reviews": 4189,
+      "/contact": 5356
+    },
+    "768x1024": {
+      "/": 18831,
+      "/about": 8034,
+      "/rooms": 8226,
+      "/amenities": 8514,
+      "/gallery": 6131,
+      "/reviews": 6445,
+      "/contact": 7632
+    },
+    "390x844": {
+      "/": 19377,
+      "/about": 9544,
+      "/rooms": 8369,
+      "/amenities": 8018,
+      "/gallery": 5775,
+      "/reviews": 6887,
+      "/contact": 8267
+    },
+    "375x812": {
+      "/": 19518,
+      "/about": 9628,
+      "/rooms": 8319,
+      "/amenities": 8176,
+      "/gallery": 5777,
+      "/reviews": 7030,
+      "/contact": 8296
+    }
+  },
+  "heroVerification": {
+    "slideCount": 4,
+    "slideDurationMsConstant": 5000,
+    "measuredAutoAdvanceMs": {
+      "slide0To1": 4573,
+      "slide2To3": 4713
+    },
+    "kenBurnsTransformChanged": true,
+    "sampleTransforms": {
+      "t300ms": "matrix(1.02692, 0, 0, 1.02692, 13.7274, 2.70963)",
+      "t1800ms": "matrix(1.04252, 0, 0, 1.04252, 7.39008, 0.704317)"
+    },
+    "nextArrowWorked": true,
+    "prevArrowWorked": true,
+    "reducedMotionPausedAutoAdvance": true
+  },
+  "mediaIntegrity1440": {
+    "totalRenderedImgs": 99,
+    "brokenImgs": 0,
+    "totalLiveVideos": 13,
+    "videoErrors": 0,
+    "videoFilesInPublic": 21,
+    "hiddenOrStuckSections": 0,
+    "singleH1PerRoute": true
+  },
+  "interactions": {
+    "openingIntroSkip": true,
+    "mobileNavDrawer": true,
+    "galleryFilters": true,
+    "galleryLightboxEscapeDetached": true,
+    "roomsComparisonMatrixToggle": true,
+    "videoPreviewControl": true,
+    "enquiryModalCtaAndBackdrop": true,
+    "enquiryModalEscapeDetached": true,
+    "reviewsModalEscapeDetached": true,
+    "contactFormValidation": true,
+    "faqSearchAndClear": true
+  },
+  "performance": {
+    "cls": {
+      "desktop1440Home": 0.0123,
+      "mobile390Home": 0
+    },
+    "threeJsLazyLoad": {
+      "htmlPreloadCount": 0,
+      "desktop1440NormalMotion": {
+        "vendorThreeLoaded": true,
+        "threeCanvasLoaded": true
+      },
+      "desktop1440ReducedMotion": {
+        "vendorThreeLoaded": false,
+        "threeCanvasLoaded": false
+      },
+      "mobile390Touch": {
+        "vendorThreeLoaded": false,
+        "threeCanvasLoaded": false
+      },
+      "mobile375Touch": {
+        "vendorThreeLoaded": false,
+        "threeCanvasLoaded": false
+      }
+    },
+    "distChunks": {
+      "indexJs": "699K",
+      "vendorThreeJs": "1.2M",
+      "threeAmbientCanvasJs": "9.2K",
+      "vendorReactJs": "550K",
+      "vendorMotionJs": "372K",
+      "vendorIconsJs": "31K",
+      "rolldownRuntimeJs": "2.1K",
+      "indexCss": "204K"
+    }
+  },
+  "errors": {
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "httpErrors": 0,
+    "consoleWarnings": 4,
+    "consoleWarningNote": "Benign headless Chromium WebGL ReadPixels driver warnings only."
+  },
+  "targetedFixesApplied": [
+    {
+      "file": "src/components/HeroSection.tsx",
+      "issue": "Mobile hero Slides 2 and 3 appeared overly dark behind stacked bottom gradient and opacity-52",
+      "fix": "Raised mobile image opacity to opacity-95, switched mobile overlay gradient to top-down bg-gradient-to-b, and shifted Slide 3 mobile crop left (object-[22%_58%]) to show wooden wardrobe and mirror distinctly"
+    },
+    {
+      "file": "src/components/HeroSection.tsx",
+      "issue": "Desktop Slide 3 top-right badge overlapped upper diptych frame border",
+      "fix": "Adjusted diptych wrapper to h-[64%] max-h-[340px] mt-5 for clean top clearance"
+    },
+    {
+      "file": "src/components/HeroSection.tsx",
+      "issue": "vendor-three loaded on 390x844/375x812 contexts when Chromium reported pointer: fine",
+      "fix": "Added reactive (min-width: 768px) check to parallaxActive so Three.js never downloads on narrow/mobile viewports"
+    },
+    {
+      "file": "src/components/ReviewsPageSection.tsx",
+      "issue": "6th review card (Sunita Kulkarni) sat as an orphan in row 3 on desktop 3-column grid",
+      "fix": "Balanced spans for 6-review view (idx 0 and 5: md:col-span-2 lg:col-span-2; idx 3: lg:col-span-2) preserving exact 1-to-6 order and verbatim text"
+    }
+  ],
+  "buildVerification": {
+    "typescript": "PASS",
+    "viteBuild": "PASS",
+    "brandLocks": {
+      "slideDurationMs5000": true,
+      "originalTestimonialsCount": 6,
+      "oldPhoneReferences": 0,
+      "foodCopyReferences": 0
+    }
+  },
+  "screenshotsDir": "docs/phase14/screenshots",
+  "screenshotCount": 24,
+  "notes": [
+    "Google Maps iframe on /contact renders blank inside sandboxed offline Chromium without outbound internet access.",
+    "No files deleted from public/; no GitHub push or deploy performed."
+  ]
+}

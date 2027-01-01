@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { motion } from 'motion/react';
 import { HOSTEL_INFO } from '../data/hostelData';
 import { ArrowRight } from 'lucide-react';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 interface OpeningLogoIntroProps {
   onComplete: () => void;
@@ -16,6 +17,8 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const skipButtonRef = useRef<HTMLButtonElement | null>(null);
   const circleRef = useRef<SVGCircleElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -123,10 +126,19 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
     };
   }, [finishIntro, triggerReveal, prefersReducedMotion]);
 
+  useDialogFocus({
+    isOpen: true,
+    containerRef: dialogRef,
+    onClose: triggerReveal,
+    initialFocusRef: skipButtonRef,
+  });
+
   const isRevealing = phase === 'revealing';
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className={`fixed inset-0 z-[100] overflow-hidden select-none ${
         isRevealing ? 'pointer-events-none' : 'cursor-pointer'
       }`}
@@ -281,6 +293,8 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
                 <img
                   src={HOSTEL_INFO.logoUrl}
                   alt="ISHANVI Hostel & Accommodation Official Logo"
+                  width={1600}
+                  height={533}
                   className="w-full h-auto object-contain select-none"
                   fetchPriority="high"
                   loading="eager"
@@ -376,6 +390,7 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
 
         {/* Top-Right Skip Control */}
         <button
+          ref={skipButtonRef}
           type="button"
           onClick={(e) => {
             e.stopPropagation();
@@ -385,7 +400,7 @@ export const OpeningLogoIntro: React.FC<OpeningLogoIntroProps> = ({ onComplete }
           aria-label="Skip intro and enter website"
         >
           <span>Enter Website</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
         </button>
 
         {/* Bottom Precision Progress Line (GPU scaleX) */}

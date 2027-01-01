@@ -153,9 +153,9 @@ interface PageSeoData {
 
 export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
   home: {
-    title: 'ISHANVI Hostel & Accommodation | Ambegaon Pune near ISMS Sankalp',
+    title: 'ISHANVI Hostel | Ambegaon Bk, Pune near ISMS Sankalp',
     description:
-      'Safe, secure, and well-managed hostel accommodation in Ambegaon Pune near ISMS Sankalp Business School. Featuring furnished single and sharing rooms, 24/7 security, and Wi-Fi connectivity.',
+      'Safe, secure hostel accommodation in Ambegaon Bk, Pune near ISMS Sankalp Business School. Furnished single & sharing rooms, 24/7 security, and Wi-Fi.',
     keywords:
       'Hostel in Ambegaon Pune, Hostel and Accommodation in Pune, Accommodation near ISMS Sankalp Business School, Hostel near Ambegaon Budruk, Student hostel Pune, Working professional hostel Katraj Pune',
     path: '/',
@@ -213,14 +213,14 @@ export const PAGE_SEO_MAP: Record<PageRoute, PageSeoData> = {
 /**
  * Determine the active page from the window location pathname or hash.
  */
-function getPageFromLocation(): PageRoute {
-  if (typeof window === 'undefined') return 'home';
+function resolveLocationState(): { page: PageRoute; isNotFound: boolean } {
+  if (typeof window === 'undefined') return { page: 'home', isNotFound: false };
 
   const pathname =
     window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
 
   if (ROUTE_PATH_MAP[pathname]) {
-    return ROUTE_PATH_MAP[pathname];
+    return { page: ROUTE_PATH_MAP[pathname], isNotFound: false };
   }
 
   const hash = window.location.hash
@@ -233,17 +233,17 @@ function getPageFromLocation(): PageRoute {
     const hashPath = `/${hash}`;
 
     if (ROUTE_PATH_MAP[hashPath]) {
-      return ROUTE_PATH_MAP[hashPath];
+      return { page: ROUTE_PATH_MAP[hashPath], isNotFound: false };
     }
   }
 
-  return 'home';
+  return { page: 'home', isNotFound: pathname !== '/' };
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageRoute>(() =>
-    getPageFromLocation()
-  );
+  const initialRoute = resolveLocationState();
+  const [activePage, setActivePage] = useState<PageRoute>(initialRoute.page);
+  const [isNotFound, setIsNotFound] = useState<boolean>(initialRoute.isNotFound);
 
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] =
     useState<boolean>(false);
@@ -281,10 +281,6 @@ export default function App() {
 
   // Dynamically update SEO metadata for each page.
   useEffect(() => {
-    const seo = PAGE_SEO_MAP[activePage] || PAGE_SEO_MAP.home;
-
-    document.title = seo.title;
-
     const setMetaTag = (
       attrName: string,
       attrVal: string,
@@ -303,6 +299,26 @@ export default function App() {
       element.setAttribute('content', contentVal);
     };
 
+    if (isNotFound) {
+      const notFoundTitle = 'Page Not Found | ISHANVI Hostel';
+      const notFoundDesc =
+        'The requested page could not be found. Browse rooms, amenities, or contact ISHANVI Hostel near ISMS Sankalp Business School, Ambegaon Bk, Pune.';
+      document.title = notFoundTitle;
+      setMetaTag('name', 'robots', 'noindex, follow');
+      setMetaTag('name', 'description', notFoundDesc);
+      setMetaTag('property', 'og:title', notFoundTitle);
+      setMetaTag('property', 'og:description', notFoundDesc);
+      setMetaTag('name', 'twitter:title', notFoundTitle);
+      setMetaTag('name', 'twitter:description', notFoundDesc);
+      setRouteAnnouncement('Page not found');
+      return;
+    }
+
+    const seo = PAGE_SEO_MAP[activePage] || PAGE_SEO_MAP.home;
+
+    document.title = seo.title;
+    setMetaTag('name', 'robots', 'index, follow');
+
     setMetaTag('name', 'description', seo.description);
     setMetaTag('name', 'keywords', seo.keywords);
     setMetaTag('property', 'og:title', seo.title);
@@ -313,6 +329,7 @@ export default function App() {
     const canonicalUrl = `https://ishanvihostel.com${seo.path}`;
 
     setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('name', 'twitter:url', canonicalUrl);
 
     let canonical = document.querySelector(
       'link[rel="canonical"]'
@@ -326,13 +343,14 @@ export default function App() {
 
     canonical.setAttribute('href', canonicalUrl);
     setRouteAnnouncement(`Navigated to ${seo.title}`);
-  }, [activePage]);
+  }, [activePage, isNotFound]);
 
   // Handle browser Back / Forward buttons and URL hash changes.
   useEffect(() => {
     const syncRouteFromLocation = () => {
-      const page = getPageFromLocation();
-      setActivePage(page);
+      const next = resolveLocationState();
+      setActivePage(next.page);
+      setIsNotFound(next.isNotFound);
     };
 
     window.addEventListener('popstate', syncRouteFromLocation);
@@ -375,8 +393,9 @@ export default function App() {
     }
 
     pendingScrollTopRef.current = true;
+    setIsNotFound(false);
     setActivePage((prev) => {
-      if (prev === page) {
+      if (prev === page && !isNotFound) {
         pendingScrollTopRef.current = false;
         window.scrollTo({
           top: 0,
@@ -385,7 +404,7 @@ export default function App() {
       }
       return page;
     });
-  }, [prefersReducedMotion]);
+  }, [isNotFound, prefersReducedMotion]);
 
   const handleOpenEnquiry = (roomName?: string) => {
     setSelectedRoomForEnquiry(roomName);
@@ -478,8 +497,48 @@ export default function App() {
                 />
               )}
 
+              {/* 404 NOT FOUND VIEW (unknown routes only; prevents soft-404 duplicate Home) */}
+              {isNotFound && (
+                <section className="w-full py-20 sm:py-28 px-5 sm:px-8 bg-[#FDFBF7] text-center">
+                  <div className="max-w-xl mx-auto space-y-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6D2D]">
+                      Error 404 · Route Not Found
+                    </p>
+                    <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#102A1C] tracking-tight">
+                      We Couldn&rsquo;t Find That Page
+                    </h1>
+                    <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed">
+                      The address you opened doesn&rsquo;t match a page on ISHANVI Hostel &amp; Accommodation. Use the links below to continue exploring our rooms, amenities, or admissions desk.
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => handlePageChange('home')}
+                        className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#102A1C] hover:bg-[#1B3B2B] text-[#FDFBF7] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        Return Home
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handlePageChange('rooms')}
+                        className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#DFB76C] hover:bg-[#E8C680] text-[#07170E] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        Explore Rooms
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handlePageChange('contact')}
+                        className="min-h-[44px] px-6 py-2.5 rounded-full border border-[#102A1C]/25 text-[#102A1C] hover:bg-[#102A1C]/5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        Contact Admissions
+                      </button>
+                    </div>
+                  </div>
+                </section>
+              )}
+
               {/* PAGE 1: HOME */}
-              {activePage === 'home' && (
+              {!isNotFound && activePage === 'home' && (
                 <>
                   <HeroSection
                     onOpenEnquiry={handleOpenEnquiry}
@@ -568,7 +627,7 @@ export default function App() {
                     subtitle="Discover our philosophy of providing a peaceful sanctuary for scholars and professionals in Ambegaon Bk, Pune."
                     imageSrc="/assets/images/supplied_twin_room_wardrobe.jpg"
                     imageAlt="Supplied twin-bed room wardrobe and daylight view at ISHANVI Hostel"
-                    imagePosition="object-center"
+                    imagePosition="object-[30%_center]"
                     backdropMotif="arch"
                     onNavigateHome={() => handlePageChange('home')}
                     onOpenEnquiry={handleOpenEnquiry}
@@ -701,7 +760,7 @@ export default function App() {
                     subtitle="Feedback and experiences shared by students, working professionals, and parents regarding ISHANVI Hostel."
                     imageSrc="/assets/images/supplied_twin_room_wardrobe.jpg"
                     imageAlt="Supplied twin-bed room interior with wooden wardrobe at ISHANVI Hostel Ambegaon Bk Pune"
-                    imagePosition="object-center"
+                    imagePosition="object-[30%_center]"
                     badge="Supplied Room Photo"
                     backdropMotif="arch"
                     onNavigateHome={() => handlePageChange('home')}
@@ -789,10 +848,10 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Chat on WhatsApp with ISHANVI Hostel (${HOSTEL_INFO.phonePrimary}), opens in a new tab`}
-              className="w-12 h-12 rounded-full bg-[#1F9E50] hover:bg-[#1A8A45] text-white flex items-center justify-center shadow-2xl transition-all hover:shadow-[0_10px_28px_rgba(31,158,80,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
+              className="w-12 h-12 rounded-full bg-[#15803D] hover:bg-[#166534] text-white flex items-center justify-center shadow-2xl transition-all hover:shadow-[0_10px_28px_rgba(21,128,61,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102A1C] focus-visible:ring-offset-2"
               title={`Chat on WhatsApp (${HOSTEL_INFO.phonePrimary})`}
             >
-              <MessageCircle aria-hidden="true" className="w-6 h-6 fill-white text-[#1F9E50]" />
+              <MessageCircle aria-hidden="true" className="w-6 h-6 fill-white text-[#15803D]" />
             </motion.a>
           </motion.div>
         )}

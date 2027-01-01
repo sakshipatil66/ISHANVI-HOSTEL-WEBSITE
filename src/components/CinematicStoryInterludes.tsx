@@ -34,7 +34,7 @@ export const TheIshanviExperienceInterlude: React.FC<{
   return (
     <section
       aria-labelledby="ishanvi-experience-heading"
-      className="relative bg-gradient-to-b from-[#0A1D12] via-[#0D2317] to-[#102A1C] text-[#EFEAE1] pt-11 pb-8 sm:pt-14 sm:pb-10 lg:pt-16 lg:pb-12 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#0A1D12] via-[#0D2317] to-[#102A1C] text-[#EFEAE1] pt-9 pb-6 sm:pt-11 sm:pb-8 lg:pt-12 lg:pb-9 overflow-hidden"
     >
       {/* Calm static ambient warmth (leaves kinetic sunbeams exclusive to Hero) */}
       <div
@@ -170,7 +170,7 @@ export const TheIshanviExperienceInterlude: React.FC<{
         </div>
 
         {/* Quiet hairline transition separating emerald scenes */}
-        <EditorialDivider tone="dark" className="pt-9 sm:pt-11 opacity-75" />
+        <EditorialDivider tone="dark" className="pt-6 sm:pt-8 opacity-75" />
       </div>
     </section>
   );
@@ -189,7 +189,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
   return (
     <section
       aria-labelledby="feel-at-home-heading"
-      className="relative ivory-editorial-band py-10 sm:py-14 lg:py-16 overflow-hidden"
+      className="relative ivory-editorial-band py-8 sm:py-10 lg:py-12 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-11 items-center">
@@ -318,7 +318,7 @@ export const APlaceToFeelAtHomeBand: React.FC<{
                           <img
                             src="/assets/images/supplied_twin_room_wardrobe.jpg"
                             alt="Twin-bed room mirrored wooden wardrobe and parallel beds at ISHANVI Hostel"
-                            className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                            className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-105"
                             loading="lazy"
                             decoding="async"
                           />
@@ -354,7 +354,7 @@ export const ACloserLookInterlude: React.FC = () => {
   return (
     <section
       aria-labelledby="closer-look-heading"
-      className="relative w-full py-12 sm:py-16 lg:py-20 overflow-hidden bg-[#0D2417] text-white"
+      className="relative w-full py-9 sm:py-12 lg:py-14 overflow-hidden bg-[#0D2417] text-white"
     >
       <BrandedArchitecturalBackdrop tone="emerald" motif="arch" className="opacity-65" />
       <div
@@ -461,7 +461,7 @@ export const CinematicClosingScene: React.FC<{
   return (
     <section
       aria-labelledby="cinematic-closing-heading"
-      className="relative bg-gradient-to-b from-[#081A10] via-[#0B1F14] to-[#0E2016] text-[#EFEAE1] py-12 sm:py-16 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#081A10] via-[#0B1F14] to-[#0E2016] text-[#EFEAE1] py-9 sm:py-12 overflow-hidden"
     >
       <BrandedArchitecturalBackdrop tone="emerald" motif="compass" className="opacity-55" />
 

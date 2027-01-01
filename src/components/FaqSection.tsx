@@ -74,14 +74,14 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
         <div className="space-y-3.5 mb-6">
           {/* Search Box */}
           <div className="relative max-w-lg mx-auto">
-            <Search className="w-4 h-4 text-[#5B6676] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search aria-hidden="true" className="w-4 h-4 text-[#5B6676] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               aria-label="Search frequently asked questions"
               placeholder="Search questions (e.g. curfew, Wi-Fi, laundry, admission)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-16 py-2.5 rounded-full bg-white border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#64748B] shadow-2xs focus:outline-none focus:border-[#102A1C] focus:ring-2 focus:ring-[#DFB76C]/30 transition-all"
+              className="w-full pl-10 pr-16 py-2.5 rounded-full bg-white border border-[#EFEAE1] text-sm text-[#102A1C] placeholder:text-[#5B6676] shadow-2xs focus:outline-none focus:border-[#102A1C] focus:ring-2 focus:ring-[#DFB76C]/30 transition-all"
             />
             {searchQuery && (
               <button
@@ -189,7 +189,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                     aria-expanded={isOpen}
                   >
                     <div className="flex items-baseline gap-3.5 sm:gap-5 min-w-0">
-                      <span className={`font-serif text-sm sm:text-base font-bold tabular-nums shrink-0 transition-colors ${isOpen ? 'text-[#102A1C]' : 'text-[#C5A059]'}`}>
+                      <span className={`font-serif text-sm sm:text-base font-bold tabular-nums shrink-0 transition-colors ${isOpen ? 'text-[#102A1C]' : 'text-[#856626]'}`}>
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span className="font-serif text-base sm:text-lg font-bold text-[#102A1C] group-hover:text-[#856626] leading-snug transition-colors">
@@ -204,7 +204,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                           : 'bg-[#FDFBF7] border-[#DFD6C3] text-[#102A1C] group-hover:border-[#C5A059]'
                       }`}
                     >
-                      <ChevronDown className="w-4 h-4" />
+                      <ChevronDown aria-hidden="true" className="w-4 h-4" />
                     </div>
                   </button>
 
@@ -224,7 +224,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
                           <p className="max-w-3xl">{faq.answer}</p>
                           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-[#5B6676]">
                             <span className="flex items-center gap-1.5 capitalize">
-                              <Sparkles className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                              <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
                               Category: {faq.category || 'General Residence'}
                             </span>
                             <button
@@ -266,7 +266,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEnquiry }) => {
               href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
               className="btn-primary !py-2.5 !px-4 text-xs min-h-[44px]"
             >
-              <Phone className="w-3.5 h-3.5 text-[#DFB76C]" />
+              <Phone aria-hidden="true" className="w-3.5 h-3.5 text-[#DFB76C]" />
               <span>Call: {HOSTEL_INFO.phonePrimary}</span>
             </motion.a>
             <motion.a

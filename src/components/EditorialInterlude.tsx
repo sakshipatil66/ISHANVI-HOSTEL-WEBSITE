@@ -18,7 +18,7 @@ export const EditorialInterlude: React.FC = () => {
   return (
     <section
       id="about-promise"
-      className="relative py-16 sm:py-20 lg:py-24 bg-[#0B2014] text-white overflow-hidden scroll-mt-24"
+      className="relative py-10 sm:py-12 lg:py-14 bg-[#0B2014] text-white overflow-hidden scroll-mt-24"
     >
       {/* Crisp Live Ambient Film Background (brighter room light with AA-contrast scrim) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -40,7 +40,7 @@ export const EditorialInterlude: React.FC = () => {
         />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-10 sm:space-y-12">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7 sm:space-y-8">
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}

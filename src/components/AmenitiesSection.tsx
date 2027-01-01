@@ -33,23 +33,23 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
   const getAmenityIcon = (name: string) => {
     switch (name) {
       case 'Wifi':
-        return <Wifi className="w-6 h-6 text-[#C5A059]" />;
+        return <Wifi aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
       case 'Shield':
-        return <ShieldCheck className="w-6 h-6 text-[#C5A059]" />;
+        return <ShieldCheck aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
       case 'Shirt':
-        return <Shirt className="w-6 h-6 text-[#C5A059]" />;
+        return <Shirt aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
       case 'Sofa':
-        return <Armchair className="w-6 h-6 text-[#C5A059]" />;
+        return <Armchair aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
       case 'BookOpen':
-        return <BookOpen className="w-6 h-6 text-[#C5A059]" />;
+        return <BookOpen aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
       case 'Dumbbell':
-        return <Dumbbell className="w-6 h-6 text-[#C5A059]" />;
+        return <Dumbbell aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
       case 'MapPin':
-        return <MapPin className="w-6 h-6 text-[#C5A059]" />;
+        return <MapPin aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
       case 'Zap':
-        return <Zap className="w-6 h-6 text-[#C5A059]" />;
+        return <Zap aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
       default:
-        return <ShieldCheck className="w-6 h-6 text-[#C5A059]" />;
+        return <ShieldCheck aria-hidden="true" className="w-6 h-6 text-[#C5A059]" />;
     }
   };
 
@@ -57,7 +57,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
     <div id="amenities" className="scroll-mt-24">
       <section
         className={`${
-          isStandalonePage ? 'pt-12 pb-12 sm:pt-16 sm:pb-16' : 'section-space'
+          isStandalonePage ? 'pt-8 pb-8 sm:pt-10 sm:pb-11' : 'section-space'
         } bg-[#FDFBF7] relative overflow-hidden`}
       >
         <BrandedArchitecturalBackdrop tone="ivory" motif="grid" />
@@ -109,7 +109,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 } ${idx % 4 !== 0 ? 'lg:border-l lg:border-[#102A1C]/12' : 'lg:border-l-0'}`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-serif text-xl text-[#C5A059] tabular-nums leading-none">
+                  <span className="font-serif text-xl text-[#856626] tabular-nums leading-none">
                     0{idx + 1}
                   </span>
                   <span className="transition-transform duration-300 group-hover:scale-110">
@@ -130,7 +130,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
       {isStandalonePage && (
         <div id="amenities-spotlights" className="scroll-mt-24">
           {/* Intro Header Strip */}
-          <section className="bg-[#FAF6EE] border-t border-b border-[#EAE1CF] py-10 sm:py-12">
+          <section className="bg-[#FAF6EE] border-t border-b border-[#EAE1CF] py-7 sm:py-9">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2.5">
               <ChapterLabel chapter="01" label="RESIDENCE HIGHLIGHTS" centered />
               <h2 className="heading-section text-[#102A1C]">
@@ -147,7 +147,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
           <section
             data-photo-slot="STUDY_SPACES_PHOTO"
             data-photo-status="representative-supplied"
-            className="relative w-full bg-[#0D2518] text-white py-14 sm:py-16 lg:py-20 overflow-hidden"
+            className="relative w-full bg-[#0D2518] text-white py-10 sm:py-12 lg:py-14 overflow-hidden"
           >
             <BrandedArchitecturalBackdrop tone="emerald" motif="arch" className="opacity-50" />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -222,7 +222,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
           <section
             data-photo-slot="COMMON_AREAS_PHOTO"
             data-photo-status="representative-supplied"
-            className="relative w-full bg-[#FAF6EE] text-[#102A1C] py-14 sm:py-16 lg:py-20 overflow-hidden"
+            className="relative w-full bg-[#FAF6EE] text-[#102A1C] py-10 sm:py-12 lg:py-14 overflow-hidden"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <motion.div
@@ -290,7 +290,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.56, ease: LUXURY_EASE }}
-              className="relative overflow-hidden bg-[#102A1C] text-white px-6 py-10 sm:px-10 sm:py-12 lg:px-14 flex flex-col justify-between gap-7"
+              className="relative overflow-hidden bg-[#102A1C] text-white px-6 py-8 sm:px-10 sm:py-10 lg:px-12 flex flex-col justify-between gap-6"
             >
               <img
                 src="/assets/images/supplied_twin_room_wardrobe.jpg"
@@ -333,7 +333,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.56, delay: 0.08, ease: LUXURY_EASE }}
-              className="relative overflow-hidden bg-[#F2E9D8] text-[#102A1C] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 flex flex-col justify-between gap-7 border-t lg:border-t-0 lg:border-l border-[#C5A059]/35"
+              className="relative overflow-hidden bg-[#F2E9D8] text-[#102A1C] px-6 py-8 sm:px-10 sm:py-10 lg:px-12 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-[#C5A059]/35"
             >
               <img
                 src="/assets/images/supplied_twin_room_windows.jpg"
@@ -373,8 +373,8 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
           </section>
 
           {/* Band 04 — Prominent Genuine Photography Showcase: Upkeep & Connectivity */}
-          <section className="w-full bg-[#FDFBF7] py-14 sm:py-18 lg:py-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <section className="w-full bg-[#FDFBF7] py-10 sm:py-12 lg:py-14">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EAE1CF] pb-5">
                 <div className="space-y-1.5 text-left">
                   <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#856626] block">
@@ -442,7 +442,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                         <img
                           src="/assets/images/supplied_twin_room_wardrobe.jpg"
                           alt="Supplied photograph of twin-bed room with wooden wardrobe, wall switchboard, and two individual beds at ISHANVI Hostel"
-                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                          className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-105"
                           loading="lazy"
                           decoding="async"
                         />

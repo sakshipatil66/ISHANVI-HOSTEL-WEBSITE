@@ -307,7 +307,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     }}
                     className="py-3 first:pt-0 last:pb-0 flex items-start gap-4"
                   >
-                    <span className="font-serif text-xl font-bold text-[#9A7428] tabular-nums shrink-0 leading-none pt-0.5">
+                    <span className="font-serif text-xl font-bold text-[#856626] tabular-nums shrink-0 leading-none pt-0.5">
                       {item.step}
                     </span>
                     <div className="space-y-0.5">
@@ -536,7 +536,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     className="space-y-5 text-left"
                   >
                     <div className="pb-3.5 border-b border-[#EAE1CF] space-y-1">
-                      <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8C6D2D] block">
+                      <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#856626] block">
                         Enquiry Form
                       </span>
                       <h3 className="font-serif text-2xl font-bold text-[#102A1C]">

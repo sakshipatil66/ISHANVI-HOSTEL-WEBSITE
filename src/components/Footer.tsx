@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
   };
 
   return (
-    <footer className="relative bg-[#0E2016] text-[#EFEAE1] pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-14 lg:pb-10 border-t border-[#DFB76C]/20 overflow-hidden">
+    <footer className="relative bg-[#0E2016] text-[#EFEAE1] pt-7 pb-5 sm:pt-9 sm:pb-6 lg:pt-10 lg:pb-8 border-t border-[#DFB76C]/20 overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
         <img
           src="/assets/images/supplied_twin_room_windows.jpg"
@@ -60,6 +60,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                 <img
                   src={HOSTEL_INFO.logoUrl}
                   alt="ISHANVI Hostel & Accommodation"
+                  width={1600}
+                  height={533}
+                  loading="lazy"
+                  decoding="async"
                   className="h-9 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </a>
@@ -71,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                   aria-label="Call ISHANVI Hostel"
                   className="w-10 h-10 rounded-lg bg-[#142E20] border border-[#1B3B2B] hover:border-[#DFB76C]/60 flex items-center justify-center text-[#DFB76C] transition-colors"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone aria-hidden="true" className="w-4 h-4" />
                 </a>
                 <a
                   href={`https://wa.me/${HOSTEL_INFO.whatsappNumber}?text=${encodeURIComponent('Hello ISHANVI Hostel, I would like to enquire about accommodation.')}`}
@@ -153,7 +157,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
             </h2>
             <div className="space-y-2 lg:space-y-2.5 text-xs sm:text-sm text-[#CBD5E0]">
               <p className="flex items-start gap-2.5 min-w-0">
-                <MapPin className="w-4 h-4 text-[#DFB76C] shrink-0 mt-0.5" />
+                <MapPin aria-hidden="true" className="w-4 h-4 text-[#DFB76C] shrink-0 mt-0.5" />
                 <a
                   href={HOSTEL_INFO.googleMapsUrl}
                   target="_blank"
@@ -165,7 +169,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                 </a>
               </p>
               <p className="flex items-center gap-2.5 min-w-0">
-                <Phone className="w-4 h-4 text-[#DFB76C] shrink-0" />
+                <Phone aria-hidden="true" className="w-4 h-4 text-[#DFB76C] shrink-0" />
                 <a
                   href={`tel:${HOSTEL_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
                   className="hover:text-[#DFB76C] font-semibold text-white transition-colors whitespace-nowrap"
@@ -174,7 +178,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                 </a>
               </p>
               <p className="flex items-center gap-2.5 min-w-0">
-                <Mail className="w-4 h-4 text-[#DFB76C] shrink-0" />
+                <Mail aria-hidden="true" className="w-4 h-4 text-[#DFB76C] shrink-0" />
                 <a
                   href={`mailto:${HOSTEL_INFO.email}`}
                   className="hover:text-[#DFB76C] transition-colors min-w-0 break-all sm:break-normal"
@@ -183,7 +187,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
                 </a>
               </p>
               <p className="flex items-center gap-2.5 min-w-0">
-                <Globe className="w-4 h-4 text-[#DFB76C] shrink-0" />
+                <Globe aria-hidden="true" className="w-4 h-4 text-[#DFB76C] shrink-0" />
                 <a
                   href={HOSTEL_INFO.website}
                   target="_blank"
@@ -230,7 +234,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenEnquiry }) => 
             className="flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-[#142E20] hover:bg-[#1B3B2B] text-white transition-colors cursor-pointer shrink-0"
             title="Back to Top"
           >
-            <ArrowUp className="w-3.5 h-3.5 text-[#DFB76C]" />
+            <ArrowUp aria-hidden="true" className="w-3.5 h-3.5 text-[#DFB76C]" />
             <span>Top</span>
           </motion.button>
         </motion.div>

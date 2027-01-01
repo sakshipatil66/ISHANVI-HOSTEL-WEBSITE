@@ -56,7 +56,7 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
       <BrandedArchitecturalBackdrop tone="emerald" motif="grid" className="opacity-45" />
       <div className="absolute -top-24 left-1/4 w-96 h-96 bg-[#DFB76C]/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-7 sm:space-y-8">
         {/* Section Header */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
@@ -108,7 +108,7 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
                   <img
                     src="/assets/images/supplied_twin_room_wardrobe.jpg"
                     alt="Supplied photograph of twin-bed room with mirrored wooden wardrobe and parallel beds"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-[1.03]"
                     loading="lazy"
                     decoding="async"
                   />
@@ -139,15 +139,19 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
               </div>
             </figure>
 
-            <figure className="sm:col-span-5 relative rounded-[18px] overflow-hidden border border-[#DFB76C]/30 shadow-xl bg-[#F6F1E7] p-1.5 group">
-              <div className="relative aspect-[16/10] sm:aspect-auto sm:h-full w-full rounded-[13px] overflow-hidden">
+            <figure className="sm:col-span-5 relative rounded-[18px] overflow-hidden border border-[#DFB76C]/30 shadow-xl bg-[#07170E] group">
+              <div className="relative aspect-[16/10] sm:aspect-auto sm:h-full w-full overflow-hidden">
                 <img
                   src="/assets/images/hero_slide_flyer_clean.jpg"
                   alt="Showcase collage featuring supplied twin-bed room photographs at ISHANVI Hostel"
-                  className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="w-full h-full object-cover object-[76%_center] transition-transform duration-700 group-hover:scale-[1.03]"
                   loading="lazy"
                   decoding="async"
                 />
+                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#07170E]/75 to-transparent pointer-events-none" />
+                <figcaption className="absolute bottom-2.5 left-3 right-3 text-[10.5px] font-medium text-[#FDFBF7] pointer-events-none">
+                  Showcase Collage · Supplied Photos
+                </figcaption>
               </div>
             </figure>
           </motion.div>
@@ -161,7 +165,7 @@ export const HomeCommunityBand: React.FC<HomeCommunityBandProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: LUXURY_EASE }}
-                className="py-6 flex items-start gap-4 text-left group hover:bg-white/[0.03] px-2 transition-colors"
+                className="py-4 sm:py-5 flex items-start gap-4 text-left group hover:bg-white/[0.03] px-2 transition-colors"
               >
                 <div className="flex flex-col items-center gap-1.5 shrink-0 pt-0.5">
                   <span className="font-serif text-3xl leading-none text-[#DFB76C] tabular-nums">
