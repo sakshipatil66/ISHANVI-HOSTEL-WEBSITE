@@ -226,7 +226,7 @@ export const TestimonialsSection: React.FC = () => {
                         </span>
                         <div className="flex items-center gap-0.5" aria-hidden="true">
                           {[...Array(5)].map((_, i) => (
-                            <Star key={i} aria-hidden="true" className="w-3 h-3 fill-[#DFB76C] text-[#DFB76C]" />
+                            <Star key={i} aria-hidden="true" className="w-3 h-3 fill-[#B38A39] text-[#B38A39]" />
                           ))}
                         </div>
                       </div>

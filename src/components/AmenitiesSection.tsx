@@ -21,7 +21,6 @@ import {
   MaskedWordReveal,
 } from './CinematicReveal';
 import { BrandedArchitecturalBackdrop } from './BrandedArchitecturalPanel';
-import { CinematicVideo } from './CinematicVideo';
 
 interface AmenitiesSectionProps {
   isStandalonePage?: boolean;
@@ -400,19 +399,17 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <TiltCard maxTilt={2.2} className="w-full group rounded-3xl overflow-hidden bg-white border border-[#EFEAE1] shadow-md hover:shadow-xl hover:border-[#DFB76C]/80 transition-all duration-300 flex flex-col">
                     <div className="aspect-[16/10] lg:aspect-[16/10] overflow-hidden relative bg-[#0B1F14] card-gold-sheen">
                       <ClipRevealFrame direction="up" className="w-full h-full">
-                        <CinematicVideo
-                          slotId="AMENITIES_EXPERIENCE"
-                          kenBurns={true}
-                          kenBurnsVariant="a"
-                          showPlaybackToggle={true}
-                          allowMobileTapToPlay={true}
-                          className="w-full h-full"
-                          mediaClassName="transition-transform duration-700 group-hover:scale-105"
+                        <img
+                          src="/assets/images/supplied_twin_room_windows_enhanced.jpg"
+                          alt="Enhanced supplied photograph of twin-bed room showing tidy beds, wooden wardrobe edge, ceiling fan, and curtained windows at ISHANVI Hostel"
+                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </ClipRevealFrame>
                       <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/45 via-transparent to-transparent pointer-events-none" />
                       <span className="absolute top-3.5 right-3.5 z-10 max-w-[calc(100%-28px)] px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] leading-tight font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] shadow-sm pointer-events-none text-center">
-                        Motion Film · Supplied Room Photos
+                        Supplied Twin-Bed Room Photo
                       </span>
                     </div>
                     <div className="p-6 sm:p-7 space-y-2 flex-1 text-left">

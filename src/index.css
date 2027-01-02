@@ -793,6 +793,222 @@ img {
   will-change: transform, opacity;
 }
 
+/* Phase 29/30 Hero Cinematic Motion: brisk continuous sunlight beams, flowing architectural shadows, dynamic golden lighting, sunlit motes, and CTA shimmer */
+@keyframes heroSunSweepA {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44%, 0, 0) skewX(-24deg);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(54%, 0, 0) skewX(-24deg);
+  }
+}
+
+@keyframes heroSunSweepB {
+  0% {
+    opacity: 0;
+    transform: translate3d(-38%, 0, 0) skewX(-18deg);
+  }
+  20% {
+    opacity: 0.78;
+  }
+  70% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(48%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes heroShadowDrift {
+  0% {
+    opacity: 0.32;
+    transform: translate3d(-24%, 0, 0) skewX(-22deg);
+  }
+  50% {
+    opacity: 0.76;
+    transform: translate3d(22%, 0, 0) skewX(-22deg);
+  }
+  100% {
+    opacity: 0.32;
+    transform: translate3d(-24%, 0, 0) skewX(-22deg);
+  }
+}
+
+@keyframes heroBacklightBreathe {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes heroMotesDrift {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(18px, 18px, 0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(-22px, -18px, 0);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translate3d(18px, 18px, 0);
+  }
+}
+
+.hero-sun-sweep {
+  position: absolute;
+  inset: -14% -30%;
+  pointer-events: none;
+  background: linear-gradient(
+    98deg,
+    transparent 0%,
+    rgba(255, 232, 178, 0.0) 28%,
+    rgba(255, 240, 198, 0.28) 38%,
+    rgba(255, 246, 214, 0.64) 45%,
+    rgba(223, 183, 108, 0.44) 52%,
+    rgba(255, 236, 188, 0.14) 59%,
+    transparent 69%
+  );
+  mix-blend-mode: screen;
+  animation: heroSunSweepA 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-sun-sweep-secondary {
+  position: absolute;
+  inset: -14% -30%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(244, 196, 108, 0.0) 32%,
+    rgba(255, 234, 178, 0.24) 41%,
+    rgba(255, 232, 168, 0.48) 49%,
+    rgba(218, 168, 82, 0.24) 57%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  animation: heroSunSweepB 5.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: -2.1s;
+  will-change: transform, opacity;
+}
+
+.hero-shadow-drift {
+  position: absolute;
+  inset: -12% -30%;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    transparent 0%,
+    rgba(4, 18, 10, 0.0) 18%,
+    rgba(5, 20, 12, 0.44) 30%,
+    rgba(6, 22, 13, 0.1) 40%,
+    rgba(4, 18, 10, 0.0) 50%,
+    rgba(5, 20, 12, 0.38) 62%,
+    rgba(6, 22, 13, 0.08) 74%,
+    transparent 86%
+  );
+  mix-blend-mode: multiply;
+  animation: heroShadowDrift 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-sun-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.6px 2.6px at 41% 26%, rgba(255, 246, 214, 0.9), transparent 100%),
+    radial-gradient(2.2px 2.2px at 47% 46%, rgba(242, 206, 128, 0.82), transparent 100%),
+    radial-gradient(2.8px 2.8px at 54% 18%, rgba(255, 248, 224, 0.78), transparent 100%),
+    radial-gradient(2px 2px at 66% 16%, rgba(255, 240, 194, 0.86), transparent 100%),
+    radial-gradient(2.8px 2.8px at 78% 30%, rgba(255, 244, 212, 0.88), transparent 100%),
+    radial-gradient(2.2px 2.2px at 84% 48%, rgba(242, 206, 128, 0.8), transparent 100%),
+    radial-gradient(2.5px 2.5px at 90% 22%, rgba(255, 246, 214, 0.84), transparent 100%),
+    radial-gradient(1.9px 1.9px at 73% 56%, rgba(255, 234, 180, 0.74), transparent 100%);
+  mix-blend-mode: screen;
+  animation: heroMotesDrift 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-wall-glow {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 66% 62% at 75% 36%,
+    rgba(255, 236, 188, 0.58) 0%,
+    rgba(223, 183, 108, 0.32) 40%,
+    rgba(16, 42, 28, 0.0) 76%
+  );
+  mix-blend-mode: soft-light;
+  animation: heroBacklightBreathe 3.8s ease-in-out infinite;
+}
+
+.hero-signage-halo {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse 70% 64% at 50% 50%,
+    rgba(255, 244, 208, 0.68) 0%,
+    rgba(223, 183, 108, 0.34) 38%,
+    rgba(223, 183, 108, 0.12) 62%,
+    rgba(223, 183, 108, 0) 82%
+  );
+  mix-blend-mode: screen;
+  animation: heroBacklightBreathe 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-vignette-deep {
+  background: radial-gradient(
+    ellipse 96% 88% at 62% 46%,
+    transparent 40%,
+    rgba(4, 16, 9, 0.4) 78%,
+    rgba(3, 11, 6, 0.68) 100%
+  );
+}
+
+.hero-cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -40% auto -40% -35%;
+  width: 32%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 240, 0.55) 50%,
+    transparent 100%
+  );
+  transform: skewX(-24deg) translateX(-160%);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero-cta-shimmer:hover::after,
+.hero-cta-shimmer:focus-visible::after {
+  transform: skewX(-24deg) translateX(520%);
+}
+
 /* Accessibility: Prefers Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -802,6 +1018,7 @@ img {
     scroll-behavior: auto !important;
   }
   .card-gold-sheen::after,
+  .hero-cta-shimmer::after,
   .animate-hero-lens-sweep,
   .cinema-film-grain,
   .cinema-vignette {
@@ -818,6 +1035,12 @@ img {
   .animate-bg-drift-alt,
   .animate-veil-drift,
   .hero-light-ray,
+  .hero-sun-sweep,
+  .hero-sun-sweep-secondary,
+  .hero-shadow-drift,
+  .hero-sun-motes,
+  .hero-wall-glow,
+  .hero-signage-halo,
   .animate-kicker-settle,
   .cinema-video-kb-a,
   .cinema-video-kb-b,
@@ -834,15 +1057,15 @@ img {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8F5;
+  background: #F4EFE6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D8D2C2;
+  background: #CBBFA4;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1B3B2B;
+  background: #102A1C;
 }
 

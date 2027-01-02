@@ -151,7 +151,7 @@ export const LocationSection: React.FC = () => {
                     <p className="font-serif font-semibold text-sm text-[#DFB76C]">Ambegaon Bk, Pune 411066</p>
                     <p className="text-[11px] text-white/90">Visiting Hours: {HOSTEL_INFO.visitingHours}</p>
                   </div>
-                  <div className="relative h-[320px] sm:h-[360px] lg:h-[380px] w-full bg-[#F5EFE2]">
+                  <div className="relative h-[270px] sm:h-[300px] lg:h-[315px] w-full bg-[#F5EFE2]">
                     <iframe
                       title="ISHANVI Hostel Location near ISMS Sankalp Ambegaon Pune"
                       src="https://maps.google.com/maps?q=ISMS+Sankalp+Business+School+Ambegaon+Bk+Pune+411066&t=&z=15&ie=UTF8&iwloc=&output=embed"

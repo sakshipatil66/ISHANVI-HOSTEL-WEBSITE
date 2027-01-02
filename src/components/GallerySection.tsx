@@ -17,7 +17,6 @@ import {
   BrandedArchitecturalBackdrop,
   type ArchitecturalMotif,
 } from './BrandedArchitecturalPanel';
-import { CinematicVideo } from './CinematicVideo';
 
 const lightboxSlideVariants = createDirectionalSlideVariants(44);
 
@@ -353,41 +352,25 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                           className="absolute inset-0 z-10 rounded-3xl cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DFB76C]"
                         />
                         <div className={`relative w-full overflow-hidden bg-[#07170E] card-gold-sheen ${index === 0 ? 'aspect-[16/10] lg:aspect-auto lg:h-[360px]' : 'aspect-[4/3] lg:aspect-auto lg:h-[360px]'}`}>
-                          {index === 0 ? (
-                            <CinematicVideo
-                              slotId="GALLERY_CINEMATIC_MOMENTS"
-                              posterSrc={photo.image}
-                              alt={`${photo.title} - ${photo.caption}`}
-                              objectPosition={photo.objectPosition || 'object-center'}
-                              priority={true}
-                              kenBurns={true}
-                              kenBurnsVariant="a"
-                              showPlaybackToggle={true}
-                              allowMobileTapToPlay={true}
-                              className="w-full h-full"
-                              mediaClassName="transition-transform duration-700 group-hover:scale-105"
-                            />
-                          ) : (
-                            <ClipRevealFrame direction="right" delay={index * 0.08} className="absolute inset-0 w-full h-full">
-                              <ParallaxFrame offset={10} className="absolute inset-0 w-full h-full">
-                                <motion.img
-                                  layoutId={prefersReduced ? undefined : `gallery-photo-${photo.id}`}
-                                  src={photo.image}
-                                  alt={`${photo.title} - ${photo.caption}`}
-                                  className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
-                                  loading="eager"
-                                  decoding="async"
-                                />
-                              </ParallaxFrame>
-                            </ClipRevealFrame>
-                          )}
+                          <ClipRevealFrame direction={index === 0 ? 'left' : 'right'} delay={index * 0.08} className="absolute inset-0 w-full h-full">
+                            <ParallaxFrame offset={10} className="absolute inset-0 w-full h-full">
+                              <motion.img
+                                layoutId={prefersReduced ? undefined : `gallery-photo-${photo.id}`}
+                                src={photo.image}
+                                alt={`${photo.title} - ${photo.caption}`}
+                                className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 group-hover:scale-105`}
+                                loading="eager"
+                                decoding="async"
+                              />
+                            </ParallaxFrame>
+                          </ClipRevealFrame>
                           <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/70 via-transparent to-transparent pointer-events-none" />
                           <span className="absolute top-3.5 left-3.5 z-10 px-2.5 py-0.5 rounded-sm bg-[#07170E]/86 backdrop-blur-sm border border-[#DFB76C]/40 text-[10px] font-mono text-[#DFB76C] pointer-events-none">
                             0{index + 1}
                           </span>
-                          {(index === 0 || photo.badge) && (
+                          {photo.badge && (
                             <span className="absolute top-3.5 right-3.5 z-10 max-w-[calc(100%-76px)] px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.07em] leading-tight text-[#FDFBF7] shadow-sm pointer-events-none text-right">
-                              {index === 0 ? 'Motion Film · Supplied Room Photos' : photo.badge}
+                              {photo.badge}
                             </span>
                           )}
                           <span className="absolute bottom-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#07170E]/80 backdrop-blur-sm border border-white/20 text-[11px] font-medium text-white pointer-events-none">
@@ -489,29 +472,31 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             >
               <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3.5 text-left order-2 lg:order-1">
                 <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#DFB76C]">
-                  Motion Showcase · Supplied Media
+                  Architectural Study · Supplied Room View
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FDFBF7] leading-snug">
-                  Atmospheric Room Walkthrough Film
+                  Calm Daylight &amp; Practical Room Layout
                 </h3>
                 <p className="text-xs sm:text-sm text-[#EAE3D2]/85 leading-relaxed">
-                  A slow-paced motion study crafted directly from the genuine supplied twin-bed room photographs — offering a calm preview before your in-person residence visit near ISMS Sankalp.
+                  High-clarity view of the genuine supplied twin-bed room featuring the mirrored wooden wardrobe, parallel beds, ceiling fan, and natural window light — offering an honest preview before your visit near ISMS Sankalp.
                 </p>
                 <p className="text-[11px] text-[#DFB76C]/90 pt-3 border-t border-white/12">
                   Visiting hours: {HOSTEL_INFO.visitingHours} · Ambegaon Bk, Pune
                 </p>
               </div>
-              <div className="lg:col-span-7 relative aspect-[16/9] bg-[#07170E] order-1 lg:order-2">
-                <CinematicVideo
-                  slotId="HOME_INTRO_BRAND_FILM"
-                  kenBurns={true}
-                  kenBurnsVariant="b"
-                  showPlaybackToggle={true}
-                  allowMobileTapToPlay={true}
-                  className="w-full h-full"
-                />
+              <div className="lg:col-span-7 relative aspect-[16/9] bg-[#07170E] order-1 lg:order-2 overflow-hidden group">
+                <ClipRevealFrame direction="right" className="w-full h-full">
+                  <img
+                    src="/assets/images/supplied_twin_room_wardrobe_enhanced.jpg"
+                    alt="Enhanced supplied twin-bed room photograph showing wooden wardrobe, vertical mirror, curtains, and twin beds at ISHANVI Hostel"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-105"
+                  />
+                </ClipRevealFrame>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07170E]/38 via-transparent to-transparent pointer-events-none" />
                 <span className="absolute top-3.5 right-3.5 z-20 px-2.5 py-1 rounded-sm bg-[#07170E]/88 backdrop-blur-sm border border-[#DFB76C]/45 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FDFBF7] pointer-events-none">
-                  Motion Film · Compiled from Supplied Room Photos
+                  Enhanced · Supplied Room Photo
                 </span>
               </div>
             </motion.div>

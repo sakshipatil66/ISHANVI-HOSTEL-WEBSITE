@@ -364,7 +364,7 @@ export const ReviewsPageSection: React.FC<ReviewsPageSectionProps> = ({ onOpenEn
                   transition={{ duration: prefersReduced ? 0.01 : 0.42, delay: prefersReduced ? 0 : idx * 0.04, ease: LUXURY_EASE }}
                   className={`flex ${
                     displayedReviews.length === 6
-                      ? idx === 0 || idx === 5
+                      ? idx === 0 || idx === 4
                         ? 'md:col-span-2 lg:col-span-2'
                         : idx === 3
                           ? 'lg:col-span-2'
