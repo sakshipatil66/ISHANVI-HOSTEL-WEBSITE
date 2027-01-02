@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
@@ -23,9 +23,13 @@ interface HeroSectionProps {
   onExploreRooms?: () => void;
 }
 
-const HERO_VIDEO_SRC =
-  '/assets/aistudio/Girl_in_modern_hostel_reception_d5ff9c6e_2b0eecc2.mp4';
-const HERO_POSTER_SRC = '/assets/images/hero_reception_poster.jpg';
+const HERO_VIDEO = {
+  src: '/assets/aistudio/Girl_in_modern_hostel_reception_d5ff9c6e_2b0eecc2.mp4',
+  poster: '/assets/images/hero_reception_poster.jpg',
+  durationFallback: 8.04,
+  crossfadeSec: 0.95,
+  crossfadeTriggerLeadSec: 0.22,
+} as const;
 
 const HERO_ALT =
   'Smiling student holding books inside the sunlit ISHANVI Hostel & Accommodation reception lobby with warm wooden panels and illuminated wall signage';
@@ -61,65 +65,353 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreRooms,
 }) => {
   const prefersReduced = Boolean(useReducedMotion());
+  const videoRefs = useRef<[HTMLVideoElement | null, HTMLVideoElement | null]>([
+    null,
+    null,
+  ]);
+  const activeDeckRef = useRef<0 | 1>(0);
+  const crossfadingRef = useRef<boolean>(false);
+  const fadeStateRef = useRef<{
+    fromDeck: 0 | 1;
+    toDeck: 0 | 1;
+    startTime: number;
+  } | null>(null);
+  const swapFallbackTimerRef = useRef<number | null>(null);
+  const rvfcHandleRef = useRef<{ video: HTMLVideoElement; id: number } | null>(null);
+  const useLiveVideoRef = useRef<boolean>(true);
+
   const [videoFailed, setVideoFailed] = useState<boolean>(false);
+  const [videoReady, setVideoReady] = useState<boolean>(false);
 
   const showLiveVideo = !prefersReduced && !videoFailed;
+  useLiveVideoRef.current = showLiveVideo;
+
+  const clearScheduledTimers = useCallback(() => {
+    fadeStateRef.current = null;
+    if (swapFallbackTimerRef.current !== null) {
+      window.clearTimeout(swapFallbackTimerRef.current);
+      swapFallbackTimerRef.current = null;
+    }
+    if (rvfcHandleRef.current) {
+      const { video, id } = rvfcHandleRef.current;
+      const cancel = (
+        video as HTMLVideoElement & {
+          cancelVideoFrameCallback?: (h: number) => void;
+        }
+      ).cancelVideoFrameCallback;
+      if (typeof cancel === 'function') {
+        cancel.call(video, id);
+      }
+      rvfcHandleRef.current = null;
+    }
+  }, []);
+
+  const handleVideoError = useCallback(() => {
+    clearScheduledTimers();
+    crossfadingRef.current = false;
+    setVideoFailed(true);
+    setVideoReady(false);
+  }, [clearScheduledTimers]);
+
+  // Seamless dual-deck crossfade loop at natural 1.0x speed so the 8s reception
+  // video never shows a freeze, black frame, flash, or abrupt loop jump cut.
+  const triggerCrossfade = useCallback(
+    (fromDeck: 0 | 1) => {
+      if (crossfadingRef.current || !useLiveVideoRef.current) return;
+      const toDeck: 0 | 1 = fromDeck === 0 ? 1 : 0;
+      const nextVideo = videoRefs.current[toDeck];
+      const prevVideo = videoRefs.current[fromDeck];
+      if (!nextVideo || !prevVideo) return;
+
+      clearScheduledTimers();
+      crossfadingRef.current = true;
+      nextVideo.muted = true;
+      nextVideo.playsInline = true;
+      nextVideo.style.zIndex = '2';
+      prevVideo.style.zIndex = '1';
+      nextVideo.style.opacity = '0';
+      prevVideo.style.opacity = '1';
+
+      let startedFade = false;
+      const beginFade = () => {
+        if (startedFade || !useLiveVideoRef.current) return;
+        startedFade = true;
+        if (swapFallbackTimerRef.current !== null) {
+          window.clearTimeout(swapFallbackTimerRef.current);
+          swapFallbackTimerRef.current = null;
+        }
+        rvfcHandleRef.current = null;
+        fadeStateRef.current = {
+          fromDeck,
+          toDeck,
+          startTime: performance.now(),
+        };
+      };
+
+      const scheduleOnFirstFrame = () => {
+        if (!useLiveVideoRef.current) {
+          crossfadingRef.current = false;
+          return;
+        }
+        const rvfc = (
+          nextVideo as HTMLVideoElement & {
+            requestVideoFrameCallback?: (cb: () => void) => number;
+          }
+        ).requestVideoFrameCallback;
+        if (typeof rvfc === 'function') {
+          const id = rvfc.call(nextVideo, beginFade);
+          rvfcHandleRef.current = { video: nextVideo, id };
+          swapFallbackTimerRef.current = window.setTimeout(beginFade, 100);
+        } else {
+          beginFade();
+        }
+      };
+
+      const startPlayback = () => {
+        if (!useLiveVideoRef.current) {
+          crossfadingRef.current = false;
+          return;
+        }
+        const playPromise = nextVideo.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(scheduleOnFirstFrame).catch(() => {
+            crossfadingRef.current = false;
+          });
+        } else {
+          scheduleOnFirstFrame();
+        }
+      };
+
+      if (nextVideo.ended || nextVideo.currentTime > 0.05) {
+        let playbackStarted = false;
+        const kick = () => {
+          if (playbackStarted) return;
+          playbackStarted = true;
+          nextVideo.removeEventListener('seeked', kick);
+          startPlayback();
+        };
+        try {
+          nextVideo.addEventListener('seeked', kick, { once: true });
+          nextVideo.currentTime = 0;
+          swapFallbackTimerRef.current = window.setTimeout(kick, 150);
+        } catch {
+          nextVideo.removeEventListener('seeked', kick);
+          startPlayback();
+        }
+      } else {
+        startPlayback();
+      }
+    },
+    [clearScheduledTimers]
+  );
+
+  useEffect(() => {
+    if (!showLiveVideo) {
+      clearScheduledTimers();
+      crossfadingRef.current = false;
+      return;
+    }
+    const v0 = videoRefs.current[0];
+    const v1 = videoRefs.current[1];
+    if (!v0) return;
+
+    v0.muted = true;
+    v0.playsInline = true;
+    v0.style.zIndex = '2';
+    v0.style.opacity = '1';
+    if (v1) {
+      v1.muted = true;
+      v1.playsInline = true;
+      v1.style.zIndex = '1';
+      v1.style.opacity = '0';
+    }
+    activeDeckRef.current = 0;
+    crossfadingRef.current = false;
+
+    const playPromise = v0.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => setVideoReady(false));
+    }
+
+    let rafId: number | null = null;
+    const crossfadeMs = HERO_VIDEO.crossfadeSec * 1000;
+    const thresholdFromEnd =
+      HERO_VIDEO.crossfadeSec + HERO_VIDEO.crossfadeTriggerLeadSec;
+
+    const tick = () => {
+      if (!useLiveVideoRef.current) return;
+      const fade = fadeStateRef.current;
+
+      if (fade) {
+        const nextVideo = videoRefs.current[fade.toDeck];
+        const prevVideo = videoRefs.current[fade.fromDeck];
+        const progress = Math.min(
+          1,
+          Math.max(0, (performance.now() - fade.startTime) / crossfadeMs)
+        );
+        const eased =
+          progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        if (nextVideo) nextVideo.style.opacity = eased.toFixed(4);
+        if (prevVideo) prevVideo.style.opacity = '1';
+
+        if (progress >= 1) {
+          if (nextVideo) {
+            nextVideo.style.opacity = '1';
+            nextVideo.style.zIndex = '2';
+            if (nextVideo.ended || (nextVideo.paused && nextVideo.readyState >= 2)) {
+              try {
+                if (nextVideo.ended) nextVideo.currentTime = 0;
+                const resume = nextVideo.play();
+                if (resume && typeof resume.catch === 'function') {
+                  resume.catch(() => {});
+                }
+              } catch {
+                // Safe noop
+              }
+            }
+          }
+          if (prevVideo) {
+            prevVideo.style.opacity = '0';
+            prevVideo.style.zIndex = '1';
+            prevVideo.pause();
+            try {
+              prevVideo.currentTime = 0;
+            } catch {
+              // Safe noop
+            }
+          }
+          activeDeckRef.current = fade.toDeck;
+          fadeStateRef.current = null;
+          crossfadingRef.current = false;
+        }
+      } else if (!crossfadingRef.current) {
+        const deck = activeDeckRef.current;
+        const video = videoRefs.current[deck];
+        if (video && video.readyState >= 2) {
+          const dur =
+            Number.isFinite(video.duration) && video.duration > 1.5
+              ? video.duration
+              : HERO_VIDEO.durationFallback;
+          if (video.ended || dur - video.currentTime <= thresholdFromEnd) {
+            triggerCrossfade(deck);
+          } else if (video.paused && video.currentTime < dur - 0.1) {
+            const resume = video.play();
+            if (resume && typeof resume.catch === 'function') {
+              resume.catch(() => {});
+            }
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      clearScheduledTimers();
+    };
+  }, [clearScheduledTimers, showLiveVideo, triggerCrossfade]);
+
+  const handleTimeUpdate = useCallback(
+    (deck: 0 | 1) => {
+      if (!showLiveVideo || activeDeckRef.current !== deck || crossfadingRef.current) {
+        return;
+      }
+      const video = videoRefs.current[deck];
+      if (!video) return;
+      const dur =
+        Number.isFinite(video.duration) && video.duration > 1.5
+          ? video.duration
+          : HERO_VIDEO.durationFallback;
+      if (
+        dur - video.currentTime <=
+        HERO_VIDEO.crossfadeSec + HERO_VIDEO.crossfadeTriggerLeadSec
+      ) {
+        triggerCrossfade(deck);
+      }
+    },
+    [showLiveVideo, triggerCrossfade]
+  );
+
+  const handleDeckPlaying = useCallback((deck: 0 | 1) => {
+    if (activeDeckRef.current === deck) {
+      setVideoReady(true);
+    }
+  }, []);
 
   return (
     <section
-      className="relative w-full flex flex-col justify-between bg-[#041009] text-white overflow-hidden select-none md:h-[560px] lg:h-[620px] xl:h-[680px] min-[1680px]:h-[740px]"
+      className="relative w-full flex flex-col justify-between bg-[#FDFBF7] text-white overflow-x-clip select-none -mb-px md:h-[520px] lg:h-[565px] xl:h-[610px] min-[1680px]:h-[665px]"
       aria-label="ISHANVI Hostel Hero"
     >
       {/* MAIN HERO VISUAL + EDITORIAL STAGE */}
       <div className="relative w-full flex flex-col md:flex-1 md:h-full overflow-hidden bg-[#041009] md:justify-center">
-        {/* Media Container: stacked 16:10 header visual on mobile (<md), full-width edge-to-edge video background on desktop (md+) */}
-        <div className="relative w-full aspect-[16/10] md:aspect-auto md:absolute md:inset-0 md:w-full md:h-full overflow-hidden bg-[#041009] shrink-0">
-          {showLiveVideo ? (
-            <video
-              src={HERO_VIDEO_SRC}
-              poster={HERO_POSTER_SRC}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-              aria-label={HERO_ALT}
-              onError={() => setVideoFailed(true)}
-              className="w-full h-full object-cover object-[58%_14%] md:object-[54%_18%] select-none pointer-events-none"
-            />
-          ) : (
-            <img
-              src={HERO_POSTER_SRC}
-              alt={HERO_ALT}
-              width={1280}
-              height={720}
-              loading="eager"
-              fetchPriority="high"
-              decoding="sync"
-              className="w-full h-full object-cover object-[58%_14%] md:object-[54%_18%] select-none pointer-events-none"
-            />
-          )}
+        {/* Media Container: native 16:9 top visual on mobile (<md), full-bleed background extending behind the floating strip seam on desktop (md+) */}
+        <div className="relative w-full aspect-[16/9] md:aspect-auto md:absolute md:inset-0 md:w-full md:h-full overflow-hidden bg-[#041009] shrink-0">
+          {/* Crisp poster image underneath guarantees zero flash or black frame before first video frame */}
+          <img
+            src={HERO_VIDEO.poster}
+            alt={HERO_ALT}
+            width={1280}
+            height={720}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+            className="block absolute inset-0 z-0 w-full h-full object-cover object-[58%_14%] md:object-[54%_16%] select-none pointer-events-none"
+          />
 
-          {/* Subtle warm mobile bottom seam blending video cleanly into the forest-green copy panel */}
+          {/* Dual-deck genuine video playback at natural 1.0x speed for seamless, jump-free looping */}
+          {showLiveVideo &&
+            ([0, 1] as const).map((deck) => (
+              <video
+                key={deck}
+                ref={(el) => {
+                  videoRefs.current[deck] = el;
+                }}
+                src={HERO_VIDEO.src}
+                poster={HERO_VIDEO.poster}
+                autoPlay={deck === 0}
+                muted
+                playsInline
+                preload="auto"
+                disablePictureInPicture
+                aria-hidden="true"
+                onPlaying={() => handleDeckPlaying(deck)}
+                onTimeUpdate={() => handleTimeUpdate(deck)}
+                onEnded={() => triggerCrossfade(deck)}
+                onError={handleVideoError}
+                className="block absolute inset-0 w-full h-full object-cover object-[58%_14%] md:object-[54%_16%] select-none pointer-events-none"
+                style={{
+                  willChange: 'opacity',
+                  opacity: deck === 0 && videoReady ? 1 : 0,
+                  zIndex: deck === 0 ? 2 : 1,
+                }}
+              />
+            ))}
+
+          {/* Mobile subtle bottom seam blending video gently into the forest-green copy panel */}
           <div
             aria-hidden="true"
-            className="md:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#041009] via-[#041009]/45 to-transparent pointer-events-none"
+            className="md:hidden absolute inset-x-0 bottom-0 z-[3] h-12 bg-gradient-to-t from-[#041009] via-[#041009]/40 to-transparent pointer-events-none"
           />
 
           {/* Desktop left-side forest-green scrim ONLY — leaves the girl & ISHANVI signage bright and unblocked */}
           <div
             aria-hidden="true"
-            className="hidden md:block absolute inset-0 pointer-events-none"
+            className="hidden md:block absolute inset-0 z-[3] pointer-events-none"
           >
-            <div className="absolute inset-y-0 left-0 w-[68%] lg:w-[60%] bg-gradient-to-r from-[#041009]/92 via-[#071A10]/74 via-[44%] to-transparent" />
-            <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#030B06]/55 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#030D07]/78 via-[#06160D]/24 to-transparent" />
+            <div className="absolute inset-y-0 left-0 w-[68%] lg:w-[58%] bg-gradient-to-r from-[#041009]/92 via-[#071A10]/72 via-[45%] to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#030B06]/52 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#041009]/30 to-transparent" />
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#DFB76C]/55 to-transparent" />
           </div>
 
           {/* Mobile disclosure badge tucked in empty top-left corner clear of girl & signage */}
-          <div className="md:hidden absolute top-3 left-3 z-20 pointer-events-none">
+          <div className="md:hidden absolute top-2.5 left-3 z-20 pointer-events-none">
             <span className="inline-block leading-tight px-2.5 py-1 rounded-sm bg-[#041009]/82 backdrop-blur-md border border-[#DFB76C]/55 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#FDFBF7]">
               {HERO_COPY.disclosure}
             </span>
@@ -129,11 +421,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Desktop quiet brushed-gold corner hairlines */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-5 z-20 pointer-events-none"
+          className="hidden lg:block absolute inset-x-5 top-5 bottom-12 z-20 pointer-events-none"
         >
           <span className="cinema-aperture-corner top-0 left-0 border-t border-l border-[#DFB76C]/50 rounded-tl-md opacity-85" />
-          <span className="cinema-aperture-corner bottom-8 left-0 border-b border-l border-[#DFB76C]/50 rounded-bl-md opacity-85" />
-          <span className="cinema-aperture-corner bottom-8 right-0 border-b border-r border-[#DFB76C]/50 rounded-br-md opacity-85" />
+          <span className="cinema-aperture-corner bottom-0 left-0 border-b border-l border-[#DFB76C]/50 rounded-bl-md opacity-85" />
+          <span className="cinema-aperture-corner bottom-0 right-0 border-b border-r border-[#DFB76C]/50 rounded-br-md opacity-85" />
         </div>
 
         {/* Desktop disclosure badge tucked cleanly top-right */}
@@ -158,9 +450,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         />
 
         {/* FOREGROUND HTML EDITORIAL COPY — stacked below video on mobile, left negative space on desktop */}
-        <div className="relative z-20 w-full bg-gradient-to-b from-[#041009] via-[#071B10] to-[#0B2316] md:bg-none md:max-w-7xl md:mx-auto px-5 pt-4 pb-10 sm:px-8 sm:pt-5 sm:pb-11 md:px-12 lg:px-16 md:py-10 md:my-auto pointer-events-none">
-          <div className="w-full min-w-0 max-w-xl md:max-w-[440px] lg:max-w-[485px] xl:max-w-[520px] space-y-3 sm:space-y-3.5 md:space-y-4 text-left pointer-events-auto">
-            <div className="min-w-0 space-y-1.5 sm:space-y-2">
+        <div className="relative z-20 w-full bg-gradient-to-b from-[#041009] via-[#071B10] to-[#0B2316] md:bg-none md:max-w-7xl md:mx-auto px-5 pt-3 pb-10 sm:px-8 sm:pt-4 sm:pb-11 md:px-12 lg:px-16 md:pt-7 md:pb-14 md:my-auto pointer-events-none">
+          <div className="w-full min-w-0 max-w-xl md:max-w-[430px] lg:max-w-[555px] xl:max-w-[585px] space-y-2.5 sm:space-y-3 md:space-y-3.5 text-left pointer-events-auto">
+            <div className="min-w-0 space-y-1.5">
               <motion.div
                 initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -188,7 +480,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     stagger={0.065}
                   />
                 </span>
-                <span className="block pb-1.5">
+                <span className="block pb-1">
                   <MaskedWordReveal
                     text={HERO_COPY.titleAccent}
                     immediate
@@ -215,7 +507,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.68, delay: 0.48, ease: LUXURY_EASE }}
-              className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1"
+              className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5"
             >
               <MagneticButton>
                 <motion.button
@@ -229,7 +521,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       onOpenEnquiry('Room Enquiry');
                     }
                   }}
-                  className="hero-cta-shimmer inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-gradient-to-r from-[#D4A651] via-[#F2D99B] to-[#D4A651] text-[#051109] text-xs sm:text-sm font-bold shadow-[0_8px_28px_-4px_rgba(223,183,108,0.48),inset_0_1px_0_rgba(255,252,240,0.65)] hover:shadow-[0_12px_34px_-4px_rgba(223,183,108,0.62),inset_0_1px_0_rgba(255,252,240,0.85)] transition-shadow cursor-pointer min-h-[44px] group border border-[#F3DEA9]/60"
+                  className="hero-cta-shimmer inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-[#D4A651] via-[#F2D99B] to-[#D4A651] text-[#051109] text-xs sm:text-sm font-bold shadow-[0_8px_28px_-4px_rgba(223,183,108,0.48),inset_0_1px_0_rgba(255,252,240,0.65)] hover:shadow-[0_12px_34px_-4px_rgba(223,183,108,0.62),inset_0_1px_0_rgba(255,252,240,0.85)] transition-shadow cursor-pointer min-h-[44px] group border border-[#F3DEA9]/60"
                 >
                   <span>{HERO_COPY.primaryCta}</span>
                   <ArrowRight
@@ -244,7 +536,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 whileHover={prefersReduced ? undefined : { y: -2.5, scale: 1.02 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                 onClick={() => onOpenEnquiry('Admission Enquiry')}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-[#06180E]/82 hover:bg-[#102A1C]/94 text-[#FDFBF7] border border-[#DFB76C]/65 hover:border-[#F2D99B] text-xs sm:text-sm font-semibold backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(3,11,6,0.58)] hover:shadow-[0_10px_28px_-6px_rgba(223,183,108,0.28)] transition-all cursor-pointer min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full bg-[#06180E]/82 hover:bg-[#102A1C]/94 text-[#FDFBF7] border border-[#DFB76C]/65 hover:border-[#F2D99B] text-xs sm:text-sm font-semibold backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(3,11,6,0.58)] hover:shadow-[0_10px_28px_-6px_rgba(223,183,108,0.28)] transition-all cursor-pointer min-h-[44px]"
               >
                 <MessageSquare aria-hidden="true" className="w-4 h-4 text-[#E6BE72] shrink-0" />
                 <span>{HERO_COPY.secondaryCta}</span>
@@ -256,7 +548,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.58, ease: LUXURY_EASE }}
-              className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 pt-1.5"
+              className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 pt-1"
             >
               {TRUST_ITEMS.map(({ Icon, line1, line2 }, idx) => (
                 <motion.div
@@ -280,14 +572,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* ELEVATED FLOATING IVORY FEATURE STRIP (6 non-food items) */}
+      {/* Seamless organic fade bridging Hero directly into the warm ivory canvas beneath the floating strip (eliminates hard horizontal seam) */}
       <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+        initial={prefersReduced ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.62, delay: 0.52, ease: LUXURY_EASE }}
-        className="relative z-30 w-full bg-[#FDFBF7] px-3 sm:px-6 lg:px-8 pb-2.5 sm:pb-3 shrink-0"
+        transition={{ duration: 0.62, delay: 0.5, ease: LUXURY_EASE }}
+        className="relative z-30 w-full -mt-10 sm:-mt-11 pt-3 pb-2.5 sm:pb-3 px-3 sm:px-6 lg:px-8 shrink-0 bg-[linear-gradient(to_bottom,rgba(253,251,247,0)_0px,rgba(253,251,247,0.38)_14px,rgba(253,251,247,0.88)_28px,#FDFBF7_37px,#FDFBF7_100%)]"
       >
-        <div className="max-w-7xl mx-auto -mt-5 sm:-mt-6 bg-white/98 backdrop-blur-sm rounded-2xl border border-[#E4D7BE] shadow-[0_18px_40px_-14px_rgba(5,16,9,0.28),inset_0_1px_0_rgba(255,255,255,0.9)] px-2 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-7xl mx-auto bg-white/98 backdrop-blur-sm rounded-2xl border border-[#E4D7BE] shadow-[0_18px_40px_-14px_rgba(5,16,9,0.24),inset_0_1px_0_rgba(255,255,255,0.92)] px-2 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex-1 min-w-0 flex items-center justify-start lg:grid lg:grid-cols-6 gap-1.5 sm:gap-2 lg:gap-0 lg:divide-x lg:divide-[#EDE6D8] text-[#102A1C] overflow-x-auto lg:overflow-visible no-scrollbar scroll-smooth touch-pan-x py-0.5">
             {FEATURE_STRIP_ITEMS.map(({ label, query, Icon }, idx) => (
               <motion.button
